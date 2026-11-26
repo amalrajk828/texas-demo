@@ -7,7 +7,7 @@ import Link from "next/link";
 export const TOTAL_FRAMES = 300;
 export const BG_COLOR = "#b8b7ad"; // Warm neutral matching the new frame sequence
 export const LERP_FACTOR = 0.12; // Butter-smooth scroll interpolation factor
-export const SEQUENCE_PATH = "/hero-frames";
+export const SEQUENCE_PATH = "/hero-v3";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
@@ -748,7 +748,7 @@ export default function HeroSection() {
             <div className="card-bg-flange-layer" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/hero-frames/frame_300.webp"
+                src="/hero-v3/frame_300.webp?v=3"
                 alt=""
                 className="card-bg-flange-img"
                 loading="lazy"
