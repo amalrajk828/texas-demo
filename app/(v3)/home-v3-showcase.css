@@ -1667,7 +1667,7 @@
 
 @media (max-height: 500px) {
   :root {
-    --hero-hold-cover: 60svh;
+    --hero-hold-cover: 100svh;
   }
 }
 

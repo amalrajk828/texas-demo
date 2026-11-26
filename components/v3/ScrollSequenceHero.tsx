@@ -3,40 +3,67 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import Link from "next/link";
 
-// ── Shared Frame Count Constant (Exactly 300 Frames) ─────────────────────────
+// ── Shared Frame Count Constants ─────────────────────────────────────────────
 export const TOTAL_FRAMES = 300;
+export const MOBILE_TOTAL_FRAMES = 300;
 
-// ── Single Timeline Table (Single Source of Truth) ──────────────────────────
-// Format: [fadeInStart, fullyVisible, fadeOutStart, gone] in frame numbers (1 to 300)
-// The 3 sections are placed exactly where the 3 dots are:
-// - Dot 1: frames 1 to 100 (Section 1: Flow Measurement & Control System Solutions)
-// - Dot 2: frames 101 to 200 (Section 2: Precision solutions for critical industries)
-// - Dot 3: frames 201 to 300 (Section 3: Engineered Excellence in Custody Metering & Automation)
+// ── Tunable Hero Scroll & Release Constants ─────────────────────────────────
+// Phase A (80%): 3 equal stages (frames 1–240 of 300)
+// Phase B (20%): cinematic tail scrub (frames 241–300 of 300)
+// Phase C: hero stays pinned on final frame while #about rises 100% over hero
+export const DESKTOP_SCROLL_VH = 375; // 100vh per stage × 3 + 75vh tail
+export const MOBILE_SCROLL_SVH = 480; // 130svh per stage × 3 + 90svh tail
+export const RELEASE_ZONE_VH = 100;
+
+export const PHASE_A_END = 0.8;
+export const STAGE_SPAN = PHASE_A_END / 3; // 0.266666... per stage
+
+export type ProgressRange = readonly [number, number, number, number];
+
+// Map local stage-relative window fractions [0..1] to global normalized progress [0..1]
+function stageRange(stageIndex: 0 | 1 | 2, local: ProgressRange): ProgressRange {
+  const start = stageIndex * STAGE_SPAN;
+  return [
+    start + local[0] * STAGE_SPAN,
+    start + local[1] * STAGE_SPAN,
+    start + local[2] * STAGE_SPAN,
+    start + local[3] * STAGE_SPAN,
+  ] as const;
+}
+
+// ── Single Normalized Progress Timeline Table (Single Source of Truth) ───────
+// Format: [fadeInStart, fullyVisible, fadeOutStart, gone] in normalized progress (0 to 1)
+// Phase A (0.000–0.800) split equally into 3 stages (0.2667 each):
+//   Stage 1: 0.0000 – 0.2667 (frames 1–80 of 300; gone cleanly by frame 80)
+//   Stage 2: 0.2667 – 0.5333 (frames 81–160 of 300; all Stage 2 cards fully visible by frame 92 = 0.3067)
+//   Stage 3: 0.5333 – 0.8000 (frames 161–240 of 300)
+// Phase B (0.800–1.000): continuous tail scrub (frames 241–300 of 300), no new cards
 export const TIMELINE = {
   stage1: {
-    panel: [1, 1, 94, 102] as const,     // Section 1: active during Dot 1 (1–100)
-    slider: [1, 1, 94, 102] as const,    // Section 1: active during Dot 1 (1–100)
-    stats: [1, 1, 94, 102] as const,     // Section 1: active during Dot 1 (1–100)
+    panel: stageRange(0, [0.00, 0.00, 0.88, 0.98]),
+    slider: stageRange(0, [0.00, 0.00, 0.88, 0.98]),
+    stats: stageRange(0, [0.00, 0.00, 0.88, 0.98]),
   },
   stage2: {
-    panel: [96, 104, 194, 202] as const, // Section 2: active during Dot 2 (101–200)
-    card1: [98, 106, 194, 202] as const, // Flow Measurement
-    card2: [100, 108, 194, 202] as const, // Inspection & Testing
-    card3: [102, 110, 194, 202] as const, // Industrial Automation
+    panel: stageRange(1, [0.00, 0.13, 0.88, 1.00]),
+    card1: stageRange(1, [0.00, 0.13, 0.88, 1.00]),
+    card2: stageRange(1, [0.00, 0.13, 0.88, 1.00]),
+    card3: stageRange(1, [0.00, 0.13, 0.88, 1.00]),
   },
   stage3: {
-    panel: [196, 204, 292, 300] as const, // Section 3: active during Dot 3 (201–300)
-    endCtas: [292, 296, 300, 300] as const,
+    panel: stageRange(2, [0.00, 0.15, 0.90, 1.00]),
+    endCtas: [0.88, 0.93, 2, 2] as const, // Existing CTA row stays visible through frame 300 & release
   },
 };
 
 export const MOBILE_TIMELINE = {
-  stage1_topPanel: [1, 1, 94, 102] as const,
-  stage1_bottomArea: [1, 1, 94, 102] as const,
-  stage2_topPanel: [96, 104, 194, 202] as const,
-  stage2_cardDeck: [98, 106, 194, 202] as const,
-  stage3_topPanel: [196, 204, 290, 298] as const,
-  stage3_endCtas: [290, 296, 300, 300] as const,
+  stage1_topPanel: stageRange(0, [0.00, 0.00, 0.88, 0.98]),
+  stage1_slider: stageRange(0, [0.333, 0.433, 0.88, 0.98]),
+  stage1_stats: stageRange(0, [0.667, 0.767, 0.88, 0.98]),
+  stage2_topPanel: stageRange(1, [0.00, 0.13, 0.88, 1.00]),
+  stage2_cardDeck: stageRange(1, [0.00, 0.13, 0.88, 1.00]),
+  stage3_topPanel: stageRange(2, [0.00, 0.15, 0.90, 1.00]),
+  stage3_endCtas: [0.88, 0.93, 2, 2] as const,
 };
 
 // ── Math & Easing Helpers ───────────────────────────────────────────────────
@@ -50,25 +77,24 @@ export interface CardMotion {
   visible: boolean;
 }
 
-// Pure function computing opacity and translateY for any frame with ease-out
+// Pure function computing opacity and translateY for any normalized progress (0..1)
 export function getCardMotion(
-  frame: number,
-  range: readonly [number, number, number, number],
+  progress: number,
+  range: ProgressRange,
   slideDistance = 24
 ): CardMotion {
   const [inStart, inFull, outStart, outGone] = range;
 
   // 1. Before entrance
-  if (frame < inStart) {
+  if (progress < inStart) {
     return { opacity: 0, y: slideDistance, visible: false };
   }
-  // 2. Fading in
-  if (frame <= inFull) {
+  // 2. Fading in (handles immediate start when inStart === inFull)
+  if (progress <= inFull) {
     if (inStart === inFull) {
       return { opacity: 1, y: 0, visible: true };
     }
-    const t = clamp((frame - inStart) / (inFull - inStart), 0, 1);
-    // Smooth ease-out cubic
+    const t = clamp((progress - inStart) / (inFull - inStart), 0, 1);
     const ease = 1 - Math.pow(1 - t, 3);
     const opacity = Number(ease.toFixed(3));
     return {
@@ -78,16 +104,15 @@ export function getCardMotion(
     };
   }
   // 3. Fully visible hold range
-  if (frame < outStart) {
+  if (progress < outStart) {
     return { opacity: 1, y: 0, visible: true };
   }
   // 4. Fading out
-  if (frame <= outGone) {
+  if (progress <= outGone) {
     if (outStart === outGone) {
       return { opacity: 0, y: -Math.round(slideDistance * 0.6), visible: false };
     }
-    const t = clamp((frame - outStart) / (outGone - outStart), 0, 1);
-    // Smooth ease-in
+    const t = clamp((progress - outStart) / (outGone - outStart), 0, 1);
     const ease = t * t * (3 - 2 * t);
     const opacity = Number(Math.max(0, 1 - ease).toFixed(3));
     return {
@@ -108,17 +133,19 @@ const DESKTOP_CONFIG = {
   fps: 30,
   prefix: "frame_",
   ext: ".webp",
-  path: "/hero-frames",
+  path: "/hero-v3",
+  version: "3",
 };
 
 const MOBILE_CONFIG = {
-  count: TOTAL_FRAMES,
+  count: MOBILE_TOTAL_FRAMES,
   width: 720,
-  height: 900,
+  height: 960,
   fps: 30,
   prefix: "frame_",
   ext: ".webp",
-  path: "/hero-frames/mobile",
+  path: "/hero-v3/mobile",
+  version: "4",
 };
 
 export type DrawableFrame = ImageBitmap | HTMLImageElement;
@@ -214,11 +241,11 @@ const SERVICE_ITEMS = [
   },
 ];
 
-// Exactly 3 Stages navigation dots - placing user at the peak visible frame of each section
+// Exactly 3 Stages navigation dots - targeting the entry of each Phase A stage
 const CHAPTER_DOTS = [
-  { frame: 1, label: "Overview" },
-  { frame: 150, label: "Solutions" },
-  { frame: 250, label: "Excellence" },
+  { progress: 0, label: "Overview" },
+  { progress: STAGE_SPAN + 0.14 * STAGE_SPAN, label: "Solutions" },
+  { progress: STAGE_SPAN * 2 + 0.16 * STAGE_SPAN, label: "Excellence" },
 ];
 
 function isAppleSafari(): boolean {
@@ -245,22 +272,26 @@ export default function ScrollSequenceHero() {
   const mobileFrames = useRef<(DrawableFrame | null)[]>([]);
   const isVisible = useRef(true);
   const isDestroyed = useRef(false);
+  const wakeRafRef = useRef<(() => void) | null>(null);
 
-  // Scroll tracking: single smoothed progress value (0 to 1) & frame number (1 to 300)
+  // Scroll tracking: single smoothed progress value (0 to 1), release progress (0 to 1), & integer frame
   const currentProgress = useRef(0);
+  const currentRelease = useRef(0);
   const lastDrawnFrame = useRef(-1);
   const lastStateFrame = useRef(1);
+  const lastStateProgress = useRef(0);
+  const lastStateRelease = useRef(0);
 
-  // Single Shared Frame State driving both Canvas & Cards
+  // Single Shared State driving both Canvas & Cards
   const [frame, setFrame] = useState(1);
   const [progressVal, setProgressVal] = useState(0);
+  const [releaseVal, setReleaseVal] = useState(0);
 
-  // Stats counting state (synchronized with frame)
-  const [countYears, setCountYears] = useState(18);
-  const [countIndustries, setCountIndustries] = useState(8);
-  const [countClients, setCountClients] = useState(200);
-  const [countVendors, setCountVendors] = useState(16);
-  const statsCounted = useRef(true);
+  // Static final hero stats (always rendered immediately; never resets to 0)
+  const countYears = 18;
+  const countIndustries = 8;
+  const countClients = 200;
+  const countVendors = 16;
 
   // Showcase Slider state
   const [showcaseIndex, setShowcaseIndex] = useState(0);
@@ -287,12 +318,14 @@ export default function ScrollSequenceHero() {
     checkReduced();
 
     const updateDimensions = () => {
-      const mobile = window.innerWidth <= 768;
+      const isPortrait = window.innerHeight >= window.innerWidth;
+      const mobile = window.innerWidth <= 768 && isPortrait;
       if (mobile !== isMobileRef.current) {
         isMobileRef.current = mobile;
         setIsMobile(mobile);
-        lastDrawnFrame.current = -1; // force redraw on breakpoint switch
+        lastDrawnFrame.current = -1;
       }
+      wakeRafRef.current?.();
     };
     updateDimensions();
 
@@ -302,18 +335,20 @@ export default function ScrollSequenceHero() {
       resizeTimer = setTimeout(() => {
         updateDimensions();
         checkReduced();
-      }, 150);
+      }, 100);
     };
 
     window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("orientationchange", onResize, { passive: true });
     return () => {
       clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
     };
   }, []);
 
   // ── 2. Showcase Slider (Controlled Visibility & Reset) ────────────────────
-  const isSliderVisible = frame >= 1 && frame <= 100;
+  const isSliderVisible = progressVal >= TIMELINE.stage1.slider[0] && progressVal < STAGE_SPAN;
 
   const resetSliderTimer = useCallback(() => {
     if (autoPlayTimer.current) clearInterval(autoPlayTimer.current);
@@ -405,50 +440,87 @@ export default function ScrollSequenceHero() {
   const getFrameUrl = useCallback((mobile: boolean, index: number) => {
     const config = mobile ? MOBILE_CONFIG : DESKTOP_CONFIG;
     const padIndex = String(index + 1).padStart(3, "0");
-    return `${config.path}/${config.prefix}${padIndex}${config.ext}`;
+    return `${config.path}/${config.prefix}${padIndex}${config.ext}?v=${config.version}`;
   }, []);
+
+  // Track in-flight single-frame loads to avoid duplicate fetches on jumps
+  const pendingLoads = useRef<Set<string>>(new Set());
+
+  const ensureFrameRangeLoaded = useCallback((mobile: boolean, centerIdx: number) => {
+    const store = mobile ? mobileFrames.current : desktopFrames.current;
+    const total = mobile ? MOBILE_TOTAL_FRAMES : TOTAL_FRAMES;
+    const start = Math.max(0, centerIdx - 3);
+    const end = Math.min(total - 1, centerIdx + 8);
+    for (let i = start; i <= end; i++) {
+      if (!store[i]) {
+        const key = `${mobile ? "m" : "d"}_${i}`;
+        if (pendingLoads.current.has(key)) continue;
+        pendingLoads.current.add(key);
+        const url = getFrameUrl(mobile, i);
+        loadSingleFrame(url).then((drawable) => {
+          pendingLoads.current.delete(key);
+          if (!isDestroyed.current) {
+            store[i] = drawable;
+            if (lastDrawnFrame.current === i && isMobileRef.current === mobile) {
+              lastDrawnFrame.current = -1;
+              wakeRafRef.current?.();
+            }
+          }
+        }).catch(() => {
+          pendingLoads.current.delete(key);
+        });
+      }
+    }
+  }, [getFrameUrl, loadSingleFrame]);
 
   // ── 4. Frame Priority Preloading ──────────────────────────────────────────
   useEffect(() => {
     desktopFrames.current = Array.from({ length: TOTAL_FRAMES }, () => null);
-    mobileFrames.current = Array.from({ length: TOTAL_FRAMES }, () => null);
+    mobileFrames.current = Array.from({ length: MOBILE_TOTAL_FRAMES }, () => null);
+    pendingLoads.current.clear();
     isDestroyed.current = false;
 
     // Load first 15 frames immediately (priority 1)
     const priorityCount = 15;
     for (let i = 0; i < priorityCount; i++) {
-      // Desktop
-      const dUrl = getFrameUrl(false, i);
-      loadSingleFrame(dUrl).then((drawable) => {
-        if (!isDestroyed.current) {
-          desktopFrames.current[i] = drawable;
-          if (!isMobileRef.current && (lastDrawnFrame.current === -1 || lastDrawnFrame.current === 0)) {
-            lastDrawnFrame.current = -1;
+      if (i < TOTAL_FRAMES) {
+        const dUrl = getFrameUrl(false, i);
+        loadSingleFrame(dUrl).then((drawable) => {
+          if (!isDestroyed.current) {
+            desktopFrames.current[i] = drawable;
+            if (!isMobileRef.current && (lastDrawnFrame.current === -1 || lastDrawnFrame.current === 0)) {
+              lastDrawnFrame.current = -1;
+              wakeRafRef.current?.();
+            }
           }
-        }
-      }).catch(() => {});
+        }).catch(() => {});
+      }
 
-      // Mobile
-      const mUrl = getFrameUrl(true, i);
-      loadSingleFrame(mUrl).then((drawable) => {
-        if (!isDestroyed.current) {
-          mobileFrames.current[i] = drawable;
-          if (isMobileRef.current && (lastDrawnFrame.current === -1 || lastDrawnFrame.current === 0)) {
-            lastDrawnFrame.current = -1;
+      if (i < MOBILE_TOTAL_FRAMES) {
+        const mUrl = getFrameUrl(true, i);
+        loadSingleFrame(mUrl).then((drawable) => {
+          if (!isDestroyed.current) {
+            mobileFrames.current[i] = drawable;
+            if (isMobileRef.current && (lastDrawnFrame.current === -1 || lastDrawnFrame.current === 0)) {
+              lastDrawnFrame.current = -1;
+              wakeRafRef.current?.();
+            }
           }
-        }
-      }).catch(() => {});
+        }).catch(() => {});
+      }
     }
 
-    // Load remaining frames in small deferred batches
+    // Load remaining frames in deferred batches
     let currentBatch = priorityCount;
     const batchSize = 15;
+    let idleTimer: ReturnType<typeof setTimeout> | null = null;
     const loadRemaining = () => {
       if (isDestroyed.current) return;
       const targetMobile = isMobileRef.current;
       const store = targetMobile ? mobileFrames.current : desktopFrames.current;
+      const totalCount = targetMobile ? MOBILE_TOTAL_FRAMES : TOTAL_FRAMES;
 
-      const end = Math.min(TOTAL_FRAMES, currentBatch + batchSize);
+      const end = Math.min(totalCount, currentBatch + batchSize);
       for (let i = currentBatch; i < end; i++) {
         if (!store[i]) {
           const url = getFrameUrl(targetMobile, i);
@@ -460,20 +532,20 @@ export default function ScrollSequenceHero() {
         }
       }
       currentBatch = end;
-      if (currentBatch < TOTAL_FRAMES) {
+      if (currentBatch < totalCount) {
         if ("requestIdleCallback" in window) {
           (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(loadRemaining);
         } else {
-          setTimeout(loadRemaining, 50);
+          idleTimer = setTimeout(loadRemaining, 50);
         }
       }
     };
 
-    const idleTimer = setTimeout(loadRemaining, 200);
+    idleTimer = setTimeout(loadRemaining, 150);
 
     return () => {
       isDestroyed.current = true;
-      clearTimeout(idleTimer);
+      if (idleTimer) clearTimeout(idleTimer);
     };
   }, [getFrameUrl, loadSingleFrame]);
 
@@ -498,26 +570,17 @@ export default function ScrollSequenceHero() {
 
     const mobile = isMobileRef.current;
     const store = mobile ? mobileFrames.current : desktopFrames.current;
-    const total = TOTAL_FRAMES;
+    const total = mobile ? MOBILE_TOTAL_FRAMES : TOTAL_FRAMES;
 
     const frameIdx = Math.max(0, Math.min(total - 1, frameIndex));
     if (frameIdx === lastDrawnFrame.current && canvas.dataset.drawn === "true") {
       return;
     }
 
-    const frameImg = getNearestFrame(store, frameIdx, total);
     if (!store[frameIdx]) {
-      const url = getFrameUrl(mobile, frameIdx);
-      loadSingleFrame(url).then((drawable) => {
-        if (!isDestroyed.current) {
-          store[frameIdx] = drawable;
-          if (lastDrawnFrame.current === frameIdx) {
-            lastDrawnFrame.current = -1;
-            drawCanvas(frameIdx);
-          }
-        }
-      }).catch(() => {});
+      ensureFrameRangeLoaded(mobile, frameIdx);
     }
+    const frameImg = getNearestFrame(store, frameIdx, total);
     if (!frameImg) return;
 
     const stage = stageRef.current;
@@ -528,6 +591,8 @@ export default function ScrollSequenceHero() {
     const dpr = Math.min(typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1, 2);
     const targetW = Math.round(stageW * dpr);
     const targetH = Math.round(stageH * dpr);
+
+    if (targetW === 0 || targetH === 0) return;
 
     if (canvas.width !== targetW || canvas.height !== targetH) {
       canvas.width = targetW;
@@ -549,114 +614,179 @@ export default function ScrollSequenceHero() {
     ctx.drawImage(frameImg, sx, sy, sw, sh, 0, 0, targetW, targetH);
     lastDrawnFrame.current = frameIdx;
     canvas.dataset.drawn = "true";
-  }, [getNearestFrame]);
 
-  // ── 6. Stats Count-Up Animation (Purely Reversible) ────────────────────────
-  useEffect(() => {
-    const inStatsRange = frame >= 1 && frame <= 100;
-    if (!inStatsRange) {
-      setCountYears(0);
-      setCountIndustries(0);
-      setCountClients(0);
-      setCountVendors(0);
-      statsCounted.current = false;
-      return;
-    }
+    // Development frame number logging (as requested in outpu.md)
+    console.log(`Frame: ${frameIdx + 1} | public\\hero-v3${mobile ? "\\mobile" : ""}\\frame_${String(frameIdx + 1).padStart(3, "0")}.webp`);
+  }, [ensureFrameRangeLoaded, getNearestFrame]);
 
-    if (statsCounted.current) return;
-    statsCounted.current = true;
-
-    const startTime = performance.now();
-    const duration = 1000;
-    const animateStats = (now: number) => {
-      const elapsed = now - startTime;
-      const t = clamp(elapsed / duration, 0, 1);
-      const ease = 1 - Math.pow(1 - t, 3);
-      setCountYears(Math.floor(ease * 18));
-      setCountIndustries(Math.floor(ease * 8));
-      setCountClients(Math.floor(ease * 200));
-      setCountVendors(Math.floor(ease * 16));
-      if (t < 1) {
-        requestAnimationFrame(animateStats);
-      } else {
-        setCountYears(18);
-        setCountIndustries(8);
-        setCountClients(200);
-        setCountVendors(16);
-      }
-    };
-    requestAnimationFrame(animateStats);
-  }, [frame, isMobile]);
-
-  // ── 7. Single Scroll & rAF Engine (Canvas & Cards 100% Locked) ─────────────
+  // ── 6. Single Scroll & rAF Engine (Phase A / B / C, Canvas & Cards Locked) ─
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     let rafId = 0;
+    let isRafRunning = false;
     const EASE = 0.16;
 
-    const update = () => {
-      if (isDestroyed.current) return;
+    const getTrackMeasurements = () => {
       const track = trackRef.current;
-      if (!track) return;
-
+      const stage = stageRef.current;
+      if (!track) return null;
       const rect = track.getBoundingClientRect();
       const trackH = track.offsetHeight;
-      const viewH = window.innerHeight;
-
-      // Only skip if completely scrolled past the hero
-      if (rect.bottom < 0) return;
-
-      const scrollRange = trackH - viewH;
+      const stageH = stage ? stage.offsetHeight : window.innerHeight;
+      const pinRange = Math.max(1, trackH - stageH);
+      const scrollUnits = isMobileRef.current ? MOBILE_SCROLL_SVH : DESKTOP_SCROLL_VH;
+      const animRange = pinRange * (scrollUnits / (scrollUnits + RELEASE_ZONE_VH));
+      const releaseRange = Math.max(1, pinRange - animRange);
       const scrolled = -rect.top;
-      const rawP = scrollRange > 0 ? clamp(scrolled / scrollRange, 0, 1) : 0;
+      const rawP = clamp(scrolled / animRange, 0, 1);
+      const releaseP = scrolled > animRange ? clamp((scrolled - animRange) / releaseRange, 0, 1) : 0;
+      return { rect, trackH, stageH, animRange, releaseRange, scrolled, rawP, releaseP };
+    };
 
-      // Smooth progress with lerp
-      const diff = rawP - currentProgress.current;
-      if (Math.abs(diff) < 0.0001) {
-        currentProgress.current = rawP;
+    const syncState = (p: number, releaseP: number, immediateFrame?: number) => {
+      const mobile = isMobileRef.current;
+      const count = mobile ? MOBILE_TOTAL_FRAMES : TOTAL_FRAMES;
+      const frameIdx = immediateFrame !== undefined
+        ? clamp(immediateFrame - 1, 0, count - 1)
+        : (p >= 0.999
+          ? count - 1
+          : Math.max(0, Math.min(count - 1, Math.round(p * (count - 1)))));
+
+      drawCanvas(frameIdx);
+
+      const currentFrameNum = frameIdx + 1;
+      const pChanged =
+        Math.abs(p - lastStateProgress.current) >= 0.001 ||
+        (p === 0 && lastStateProgress.current !== 0) ||
+        (p === 1 && lastStateProgress.current !== 1);
+      const rChanged =
+        Math.abs(releaseP - lastStateRelease.current) >= 0.002 ||
+        (releaseP === 0 && lastStateRelease.current !== 0) ||
+        (releaseP === 1 && lastStateRelease.current !== 1);
+
+      if (currentFrameNum !== lastStateFrame.current) {
+        lastStateFrame.current = currentFrameNum;
+        setFrame(currentFrameNum);
+      }
+      if (pChanged) {
+        lastStateProgress.current = p;
+        setProgressVal(p);
+      }
+      if (rChanged) {
+        lastStateRelease.current = releaseP;
+        setReleaseVal(releaseP);
+      }
+    };
+
+    // Initial immediate sync (handles mid-page browser scroll restoration on load)
+    const m0 = getTrackMeasurements();
+    if (m0) {
+      currentProgress.current = m0.rawP;
+      currentRelease.current = m0.releaseP;
+      syncState(m0.rawP, m0.releaseP);
+      const mobile = isMobileRef.current;
+      const count = mobile ? MOBILE_TOTAL_FRAMES : TOTAL_FRAMES;
+      ensureFrameRangeLoaded(mobile, Math.round(m0.rawP * (count - 1)));
+    }
+
+    const tick = () => {
+      if (isDestroyed.current || !isVisible.current || document.hidden) {
+        isRafRunning = false;
+        rafId = 0;
+        return;
+      }
+
+      const m = getTrackMeasurements();
+      if (!m || m.rect.bottom < 0) {
+        isRafRunning = false;
+        rafId = 0;
+        return;
+      }
+
+      const diff = m.rawP - currentProgress.current;
+      let settled = false;
+      if (Math.abs(diff) < 0.0004) {
+        currentProgress.current = m.rawP;
+        settled = true;
       } else {
         currentProgress.current += diff * EASE;
       }
 
-      const p = currentProgress.current;
-      const frameIdx = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(p * (TOTAL_FRAMES - 1))));
-      const currentFrameNum = frameIdx + 1; // 1 to 300
+      currentRelease.current = m.releaseP;
+      syncState(currentProgress.current, m.releaseP);
 
-      // Draw canvas
-      drawCanvas(frameIdx);
-
-      // Synchronize React card state (only updates when integer frame changes)
-      if (currentFrameNum !== lastStateFrame.current) {
-        lastStateFrame.current = currentFrameNum;
-        setFrame(currentFrameNum);
-        setProgressVal(p);
+      const canvasReady = canvasRef.current?.dataset.drawn === "true";
+      if (settled && canvasReady) {
+        isRafRunning = false;
+        rafId = 0;
+      } else {
+        rafId = requestAnimationFrame(tick);
       }
     };
 
-    const loop = () => {
-      if (isDestroyed.current) return;
-      rafId = requestAnimationFrame(loop);
-      update();
+    const startRaf = () => {
+      if (isDestroyed.current || isRafRunning || !isVisible.current || document.hidden) return;
+      isRafRunning = true;
+      rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(loop);
+    wakeRafRef.current = startRaf;
+
+    // Pause work completely when hero scrolls out of viewport
+    let io: IntersectionObserver | null = null;
+    if (trackRef.current && typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          const visible = Boolean(entry?.isIntersecting);
+          isVisible.current = visible;
+          if (visible) {
+            startRaf();
+          } else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+            isRafRunning = false;
+          }
+        },
+        { threshold: 0 }
+      );
+      io.observe(trackRef.current);
+    }
+
+    const onVisibilityChange = () => {
+      if (!document.hidden && isVisible.current) {
+        startRaf();
+      } else if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        isRafRunning = false;
+      }
+    };
 
     const onScroll = () => {
-      update();
+      startRaf();
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
 
-    // Expose programmatic frame setter for exact test verification
-    (window as unknown as { __setHeroFrame?: (f: number) => void }).__setHeroFrame = (f: number) => {
-      const clampedF = clamp(f, 1, TOTAL_FRAMES);
-      const p = (clampedF - 1) / (TOTAL_FRAMES - 1);
-      const track = trackRef.current;
-      if (track) {
-        const trackH = track.offsetHeight;
-        const viewH = window.innerHeight;
-        const scrollRange = trackH - viewH;
-        const targetY = p * scrollRange;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    // Expose programmatic test setters for exact verification
+    const w = window as unknown as {
+      __setHeroFrame?: (f: number) => void;
+      __setHeroRelease?: (r: number) => void;
+      __getHeroMetrics?: () => unknown;
+    };
+
+    w.__setHeroFrame = (f: number) => {
+      const m = getTrackMeasurements();
+      const mobile = isMobileRef.current;
+      const count = mobile ? MOBILE_TOTAL_FRAMES : TOTAL_FRAMES;
+      const clampedF = Math.round(clamp(f, 1, count));
+      const p = count > 1 ? (clampedF - 1) / (count - 1) : 0;
+      if (m && trackRef.current) {
+        const trackTop = m.rect.top + (window.scrollY || window.pageYOffset);
+        const targetY = trackTop + p * m.animRange;
         const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, opts?: unknown) => void } }).__lenis;
         if (lenis) {
           lenis.scrollTo(targetY, { immediate: true });
@@ -665,28 +795,76 @@ export default function ScrollSequenceHero() {
         }
       }
       currentProgress.current = p;
-      drawCanvas(clampedF - 1);
-      setFrame(clampedF);
-      setProgressVal(p);
+      currentRelease.current = 0;
+      lastDrawnFrame.current = -1;
+      syncState(p, 0, clampedF);
     };
+
+    w.__setHeroRelease = (r: number) => {
+      const m = getTrackMeasurements();
+      const clampedR = clamp(r, 0, 1);
+      const mobile = isMobileRef.current;
+      const count = mobile ? MOBILE_TOTAL_FRAMES : TOTAL_FRAMES;
+      if (m && trackRef.current) {
+        const trackTop = m.rect.top + (window.scrollY || window.pageYOffset);
+        const targetY = trackTop + m.animRange + clampedR * m.releaseRange;
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, opts?: unknown) => void } }).__lenis;
+        if (lenis) {
+          lenis.scrollTo(targetY, { immediate: true });
+        } else {
+          window.scrollTo(0, targetY);
+        }
+      }
+      currentProgress.current = 1;
+      currentRelease.current = clampedR;
+      lastDrawnFrame.current = -1;
+      syncState(1, clampedR, count);
+    };
+
+    w.__getHeroMetrics = () => {
+      const m = getTrackMeasurements();
+      return {
+        isMobile: isMobileRef.current,
+        count: isMobileRef.current ? MOBILE_TOTAL_FRAMES : TOTAL_FRAMES,
+        progress: currentProgress.current,
+        release: currentRelease.current,
+        frame: lastStateFrame.current,
+        animRange: m?.animRange ?? 0,
+        releaseRange: m?.releaseRange ?? 0,
+        scrolled: m?.scrolled ?? 0,
+      };
+    };
+
+    startRaf();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
+      io?.disconnect();
+      wakeRafRef.current = null;
       window.removeEventListener("scroll", onScroll);
-      delete (window as unknown as { __setHeroFrame?: unknown }).__setHeroFrame;
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      delete w.__setHeroFrame;
+      delete w.__setHeroRelease;
+      delete w.__getHeroMetrics;
     };
-  }, [drawCanvas]);
+  }, [drawCanvas, ensureFrameRangeLoaded]);
 
-  // Chapter jump handler
-  const scrollToFrame = useCallback((targetFrame: number) => {
+  // Chapter jump handler (progress 0..1 inside Phase A)
+  const scrollToProgress = useCallback((targetProgress: number) => {
     const track = trackRef.current;
+    const stage = stageRef.current;
     if (!track) return;
     const trackH = track.offsetHeight;
-    const viewH = window.innerHeight;
-    const scrollRange = trackH - viewH;
+    const stageH = stage ? stage.offsetHeight : window.innerHeight;
+    const pinRange = Math.max(1, trackH - stageH);
+    const scrollUnits = isMobileRef.current ? MOBILE_SCROLL_SVH : DESKTOP_SCROLL_VH;
+    const animRange = pinRange * (scrollUnits / (scrollUnits + RELEASE_ZONE_VH));
     const trackTop = track.getBoundingClientRect().top + (window.scrollY || window.pageYOffset);
-    const targetP = (targetFrame - 1) / (TOTAL_FRAMES - 1);
-    const targetY = trackTop + targetP * scrollRange;
+    const targetY = trackTop + clamp(targetProgress, 0, 1) * animRange;
+
+    const mobile = isMobileRef.current;
+    const count = mobile ? MOBILE_TOTAL_FRAMES : TOTAL_FRAMES;
+    ensureFrameRangeLoaded(mobile, Math.round(clamp(targetProgress, 0, 1) * (count - 1)));
 
     const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, opts?: unknown) => void } }).__lenis;
     if (lenis) {
@@ -697,47 +875,49 @@ export default function ScrollSequenceHero() {
         behavior: "smooth",
       });
     }
-  }, []);
+  }, [ensureFrameRangeLoaded]);
 
-  // ── 8. Pure Card Motions Derived from Single Frame ────────────────────────
+  // ── 7. Pure Card Motions Derived from Single Normalized Progress ──────────
   const desktopMotions = useMemo(() => {
     return {
-      s1Panel: getCardMotion(frame, TIMELINE.stage1.panel, 24),
-      s1Slider: getCardMotion(frame, TIMELINE.stage1.slider, 24),
-      s1Stats: getCardMotion(frame, TIMELINE.stage1.stats, 20),
-      s2Panel: getCardMotion(frame, TIMELINE.stage2.panel, 24),
-      s2Card1: getCardMotion(frame, TIMELINE.stage2.card1, 24),
-      s2Card2: getCardMotion(frame, TIMELINE.stage2.card2, 24),
-      s2Card3: getCardMotion(frame, TIMELINE.stage2.card3, 24),
-      s3Panel: getCardMotion(frame, TIMELINE.stage3.panel, 24),
-      s3EndCtas: getCardMotion(frame, TIMELINE.stage3.endCtas, 20),
+      s1Panel: getCardMotion(progressVal, TIMELINE.stage1.panel, 24),
+      s1Slider: getCardMotion(progressVal, TIMELINE.stage1.slider, 24),
+      s1Stats: getCardMotion(progressVal, TIMELINE.stage1.stats, 20),
+      s2Panel: getCardMotion(progressVal, TIMELINE.stage2.panel, 24),
+      s2Card1: getCardMotion(progressVal, TIMELINE.stage2.card1, 24),
+      s2Card2: getCardMotion(progressVal, TIMELINE.stage2.card2, 24),
+      s2Card3: getCardMotion(progressVal, TIMELINE.stage2.card3, 24),
+      s3Panel: getCardMotion(progressVal, TIMELINE.stage3.panel, 24),
+      s3EndCtas: getCardMotion(progressVal, TIMELINE.stage3.endCtas, 20),
     };
-  }, [frame]);
+  }, [progressVal]);
 
   const mobileMotions = useMemo(() => {
     return {
-      s1TopPanel: getCardMotion(frame, MOBILE_TIMELINE.stage1_topPanel, 16),
-      s1BottomArea: getCardMotion(frame, MOBILE_TIMELINE.stage1_bottomArea, 16),
-      s2TopPanel: getCardMotion(frame, MOBILE_TIMELINE.stage2_topPanel, 16),
-      s2CardDeck: getCardMotion(frame, MOBILE_TIMELINE.stage2_cardDeck, 16),
-      s3TopPanel: getCardMotion(frame, MOBILE_TIMELINE.stage3_topPanel, 16),
-      s3EndCtas: getCardMotion(frame, MOBILE_TIMELINE.stage3_endCtas, 16),
+      s1TopPanel: getCardMotion(progressVal, MOBILE_TIMELINE.stage1_topPanel, 16),
+      s1Slider: getCardMotion(progressVal, MOBILE_TIMELINE.stage1_slider, 16),
+      s1Stats: getCardMotion(progressVal, MOBILE_TIMELINE.stage1_stats, 16),
+      s2TopPanel: getCardMotion(progressVal, MOBILE_TIMELINE.stage2_topPanel, 16),
+      s2CardDeck: getCardMotion(progressVal, MOBILE_TIMELINE.stage2_cardDeck, 16),
+      s3TopPanel: getCardMotion(progressVal, MOBILE_TIMELINE.stage3_topPanel, 16),
+      s3EndCtas: getCardMotion(progressVal, MOBILE_TIMELINE.stage3_endCtas, 16),
     };
-  }, [frame]);
+  }, [progressVal]);
 
-  // Mobile dark overlay in frames 288–300
-  const mobileDarkOpacity = useMemo(() => {
-    if (!isMobile || frame < 288) return 0;
-    const t = clamp((frame - 288) / (298 - 288), 0, 1);
-    return Number((t * 0.95).toFixed(3));
-  }, [isMobile, frame]);
-
-  // Current stage calculation for dots and debug HUD: exact 1/3 splits (1-100, 101-200, 201-300)
+  // Current stage (1, 2, or 3 — stays 3 during Phase B and Phase C) & Phase (A / B / C)
   const currentStage = useMemo(() => {
-    if (frame <= 100) return 1;
-    if (frame <= 200) return 2;
+    if (progressVal < STAGE_SPAN) return 1;
+    if (progressVal < STAGE_SPAN * 2) return 2;
     return 3;
-  }, [frame]);
+  }, [progressVal]);
+
+  const currentPhase = useMemo<"A" | "B" | "C">(() => {
+    if (releaseVal > 0.001) return "C";
+    if (progressVal > PHASE_A_END) return "B";
+    return "A";
+  }, [progressVal, releaseVal]);
+
+  const activeTotalFrames = isMobile ? MOBILE_TOTAL_FRAMES : TOTAL_FRAMES;
 
   // ── Reduced Motion Fallback ───────────────────────────────────────────────
   if (prefersReducedMotion) {
@@ -771,7 +951,9 @@ export default function ScrollSequenceHero() {
       id="hero-track"
       className="relative w-full bg-[#0b0f19] select-none"
       style={{
-        height: "600vh",
+        height: isMobile
+          ? `calc(${MOBILE_SCROLL_SVH}svh + ${RELEASE_ZONE_VH}svh + 100dvh)`
+          : `${DESKTOP_SCROLL_VH + RELEASE_ZONE_VH + 100}vh`,
       }}
       aria-label="Interactive Texas Technical Services presentation"
     >
@@ -783,13 +965,20 @@ export default function ScrollSequenceHero() {
         >
           <div className="text-yellow-400 font-bold text-sm tracking-wide">HERO DEBUG (?debug=1)</div>
           <div className="text-neutral-300">
-            Frame: <span className="text-emerald-400 font-black text-sm">{frame}</span> / {TOTAL_FRAMES}
-            <span className="text-neutral-500 ml-2">(p: {progressVal.toFixed(3)})</span>
+            Frame: <span className="text-emerald-400 font-black text-sm">{frame}</span> / {activeTotalFrames}
+            <span className="text-neutral-400 ml-2">p: {progressVal.toFixed(3)}</span>
           </div>
           <div className="text-neutral-300">
             Stage: <span className="text-cyan-400 font-bold">Stage {currentStage}</span>
+            {" · "}
+            <span className="text-amber-300 font-bold">Phase {currentPhase}</span>
             <span className="text-neutral-500 ml-2">({isMobile ? "Mobile" : "Desktop"})</span>
           </div>
+          {currentPhase === "C" && (
+            <div className="text-emerald-300 text-[11px]">
+              Release: {Math.round(releaseVal * 100)}% (Pinned Frame {frame})
+            </div>
+          )}
           <div className="border-t border-white/20 pt-1.5 text-[11px] space-y-0.5 text-neutral-300">
             {!isMobile ? (
               <>
@@ -804,11 +993,12 @@ export default function ScrollSequenceHero() {
             ) : (
               <>
                 <div>S1 Top: <span className="text-yellow-300">{mobileMotions.s1TopPanel.opacity}</span></div>
-                <div>S1 Bottom: <span className="text-yellow-300">{mobileMotions.s1BottomArea.opacity}</span></div>
+                <div>S1 Slider: <span className="text-yellow-300">{mobileMotions.s1Slider.opacity}</span></div>
+                <div>S1 Stats: <span className="text-yellow-300">{mobileMotions.s1Stats.opacity}</span></div>
                 <div>S2 Top: <span className="text-yellow-300">{mobileMotions.s2TopPanel.opacity}</span></div>
-                <div>S2 Deck: <span className="text-yellow-300">{mobileMotions.s2CardDeck.opacity}</span></div>
+                <div>S2 Rows: <span className="text-yellow-300">{mobileMotions.s2CardDeck.opacity}</span> (all 3)</div>
                 <div>S3 Top: <span className="text-yellow-300">{mobileMotions.s3TopPanel.opacity}</span></div>
-                <div>S3 End: <span className="text-yellow-300">{mobileMotions.s3EndCtas.opacity}</span></div>
+                <div>S3 End CTAs: <span className="text-yellow-300">{mobileMotions.s3EndCtas.opacity}</span></div>
               </>
             )}
           </div>
@@ -821,21 +1011,20 @@ export default function ScrollSequenceHero() {
         id="hero-stage"
         className="sticky top-0 left-0 w-full overflow-hidden"
         style={{
-          height: "100vh",
-          minHeight: "100svh",
-          maxHeight: "100dvh",
+          height: isMobile ? "100dvh" : "100vh",
+          minHeight: isMobile ? "100svh" : "100vh",
         }}
       >
         {/* LCP Poster (Frame 1): Instant paint before canvas runs */}
         <picture className="absolute inset-0 w-full h-full pointer-events-none z-0">
           <source
-            media="(max-width: 768px)"
-            srcSet="/hero-frames/mobile/frame_001.webp"
+            media="(max-width: 768px) and (orientation: portrait)"
+            srcSet="/hero-v3/mobile/frame_001.webp?v=4"
             type="image/webp"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/hero-frames/frame_001.webp"
+            src="/hero-v3/frame_001.webp?v=3"
             alt="Texas Technical Services Operations Showcase"
             className="w-full h-full object-cover"
             style={{
@@ -870,15 +1059,6 @@ export default function ScrollSequenceHero() {
           aria-hidden="true"
         />
 
-        {/* Mobile dark fade in frames 245–300 */}
-        {isMobile && mobileDarkOpacity > 0 && (
-          <div
-            className="absolute inset-0 pointer-events-none z-[3] bg-[#0b0f19] transition-opacity duration-150"
-            style={{ opacity: mobileDarkOpacity }}
-            aria-hidden="true"
-          />
-        )}
-
         {/* ── Overlay Layer: Cards & Placement ───────────────────────────── */}
         <div className="absolute inset-0 z-10 pointer-events-none">
 
@@ -906,7 +1086,7 @@ export default function ScrollSequenceHero() {
                     visibility: desktopMotions.s1Panel.visible ? "visible" : "hidden",
                   }}
                 >
-                  <div className="hero-glass-card hero-stage-card card-accent shadow-2xl w-full bg-white/94 backdrop-blur-xl border border-black/[0.08] rounded-[20px] p-6 sm:p-8 flex flex-col justify-between">
+                  <div className="hero-glass-card hero-stage-card card-accent shadow-2xl w-full bg-white/94 backdrop-blur-xl border border-black/[0.08] rounded-[20px] p-6 sm:p-8 !max-h-none flex flex-col justify-between">
                     <div className="hero-card-content">
                       <div className="hero-badge inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8a302f]/10 text-[#8a302f] text-xs font-bold uppercase tracking-wider">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#8a302f]" />
@@ -919,7 +1099,7 @@ export default function ScrollSequenceHero() {
                         Where flow measurement challenges meet solutions. Expert metering consultants with in-depth knowledge of API, AGA, and custody metering standards.
                       </p>
                     </div>
-                    <div className="hero-cta-group mt-6 flex items-center gap-3.5">
+                    <div className="hero-cta-group mt-auto pt-4 flex items-center gap-3.5">
                       <Link href="/services/" className="btn btn-primary" id="hero-btn-know-more">
                         Know More &rarr;
                       </Link>
@@ -1016,7 +1196,7 @@ export default function ScrollSequenceHero() {
                       })}
                     </div>
 
-                    {/* Slide navigation pill (← 02 / 04 NEXT →) anchored to bottom-right */}
+                    {/* Slide navigation pill (← 01 / 04 NEXT →) anchored to bottom-right */}
                     <div className="showcase-nav-bar">
                       <button
                         type="button"
@@ -1101,7 +1281,7 @@ export default function ScrollSequenceHero() {
                 </div>
               </div>
 
-              {/* Stage 2 Right Stack: 3 Tilted Cards */}
+              {/* Stage 2 Right Stack: 3 Tilted Cards (all arrive together by frame 92) */}
               <div
                 className="absolute right-[5vw] top-1/2 -translate-y-1/2 w-[clamp(260px,17vw,320px)] flex flex-col gap-3.5 z-20"
                 style={{
@@ -1109,7 +1289,7 @@ export default function ScrollSequenceHero() {
                   visibility: (desktopMotions.s2Card1.visible || desktopMotions.s2Card2.visible || desktopMotions.s2Card3.visible) ? "visible" : "hidden",
                 }}
               >
-                {/* Card 01: Flow Measurement (frame 128) */}
+                {/* Card 01: Flow Measurement */}
                 <Link
                   href={SERVICE_ITEMS[0].href}
                   className="solution-card card-interactive is-clickable bg-white/94 backdrop-blur-md rounded-[20px] p-5 border border-black/[0.08] shadow-xl hover:-translate-y-1 transition-transform block relative overflow-hidden !min-h-0 !h-auto"
@@ -1138,7 +1318,7 @@ export default function ScrollSequenceHero() {
                   <span className="solution-watermark">{SERVICE_ITEMS[0].number}</span>
                 </Link>
 
-                {/* Card 02: Inspection & Testing (frame 148) */}
+                {/* Card 02: Inspection & Testing */}
                 <Link
                   href={SERVICE_ITEMS[1].href}
                   className="solution-card card-interactive is-clickable bg-white/94 backdrop-blur-md rounded-[20px] p-5 border border-black/[0.08] shadow-xl hover:-translate-y-1 transition-transform block relative overflow-hidden !min-h-0 !h-auto"
@@ -1167,7 +1347,7 @@ export default function ScrollSequenceHero() {
                   <span className="solution-watermark">{SERVICE_ITEMS[1].number}</span>
                 </Link>
 
-                {/* Card 03: Industrial Automation (frame 168) */}
+                {/* Card 03: Industrial Automation */}
                 <Link
                   href={SERVICE_ITEMS[2].href}
                   className="solution-card card-interactive is-clickable bg-white/94 backdrop-blur-md rounded-[20px] p-5 border border-black/[0.08] shadow-xl hover:-translate-y-1 transition-transform block relative overflow-hidden !min-h-0 !h-auto"
@@ -1197,7 +1377,7 @@ export default function ScrollSequenceHero() {
                 </Link>
               </div>
 
-              {/* ── STAGE 3: Left Panel at left: 3vw, Fades out at 236–250 ──────── */}
+              {/* ── STAGE 3: Left Panel at left: 3vw ──────── */}
               <div
                 className="absolute left-[3vw] top-1/2 -translate-y-1/2 w-[clamp(340px,24vw,440px)] z-20"
                 style={{
@@ -1233,7 +1413,7 @@ export default function ScrollSequenceHero() {
                 </div>
               </div>
 
-              {/* Stage 3 End Card Centered Two-Button Row at 72vh (frames 252–300) */}
+              {/* Phase B Tail Centered Two-Button Row at 72vh */}
               <div
                 className="absolute top-[72vh] left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center gap-4 pointer-events-auto"
                 style={{
@@ -1258,40 +1438,10 @@ export default function ScrollSequenceHero() {
                   OUR SERVICES &rsaquo;
                 </Link>
               </div>
-
-              {/* ── Right-Edge Chapter Navigation Dots (3 Stages) ───────────── */}
-              <nav
-                className="absolute right-[20px] top-1/2 -translate-y-1/2 flex flex-col gap-3 z-30 pointer-events-auto"
-                aria-label="Hero navigation chapters"
-              >
-                {CHAPTER_DOTS.map((dot, idx) => {
-                  const isActive = currentStage === (idx + 1);
-                  return (
-                    <button
-                      key={dot.label}
-                      type="button"
-                      onClick={() => scrollToFrame(dot.frame)}
-                      aria-label={`Jump to stage ${idx + 1}: ${dot.label}`}
-                      className="group flex items-center justify-end gap-2 p-1 focus:outline-none"
-                    >
-                      <span className="text-[11px] font-mono text-white/70 opacity-0 group-hover:opacity-100 transition-opacity bg-black/60 px-2 py-0.5 rounded">
-                        {dot.label}
-                      </span>
-                      <span
-                        className={`block rounded-full transition-all duration-200 ${
-                          isActive
-                            ? "w-2.5 h-6 bg-[#8a302f]"
-                            : "w-2.5 h-2.5 bg-white/40 group-hover:bg-white"
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </nav>
             </>
           )}
 
-          {/* ── Right-Edge Chapter Navigation Dots (3 Stages - Desktop & Mobile) ───────────── */}
+          {/* ── Right-Edge Chapter Navigation Dots (3 Stages - Desktop & Mobile) ── */}
           <nav
             className="absolute right-2 sm:right-[20px] top-1/2 -translate-y-1/2 flex flex-col gap-2.5 sm:gap-3 z-30 pointer-events-auto"
             aria-label="Hero navigation chapters"
@@ -1302,7 +1452,7 @@ export default function ScrollSequenceHero() {
                 <button
                   key={dot.label}
                   type="button"
-                  onClick={() => scrollToFrame(dot.frame)}
+                  onClick={() => scrollToProgress(dot.progress)}
                   aria-label={`Jump to stage ${idx + 1}: ${dot.label}`}
                   className="group flex items-center justify-end gap-1.5 p-1 focus:outline-none"
                 >
@@ -1324,13 +1474,13 @@ export default function ScrollSequenceHero() {
           </nav>
 
           {/* ================================================================
-              MOBILE VIEWPORT LAYOUT (window.innerWidth <= 768px)
+              MOBILE VIEWPORT LAYOUT (window.innerWidth <= 768px portrait)
               Top Card + Center 3D Frame Viewport + Bottom Component Area
               ================================================================ */}
           {isMobile && (
             <>
               {/* ── MOBILE STAGE 1: Top Card + Bottom Slider & Stats ───────── */}
-              {/* Top Card: Flow Measurement & Control System Solutions */}
+              {/* Top Card (sub-step 1): Flow Measurement & Control System Solutions */}
               <div
                 className="absolute top-[72px] sm:top-[76px] left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 bg-white/95 backdrop-blur-xl rounded-[22px] p-4 sm:p-5 border border-black/[0.08] border-t-2 border-t-[#8a302f] shadow-xl"
                 style={{
@@ -1366,20 +1516,23 @@ export default function ScrollSequenceHero() {
                 </div>
               </div>
 
-              {/* Bottom Area: Slider Card + Stats Card */}
+              {/* Bottom Area: Slider Card (sub-step 2) + Stats Card (sub-step 3) */}
               <div
-                className="absolute bottom-2.5 left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 flex flex-col gap-2 pointer-events-auto"
+                className="absolute bottom-2.5 left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 flex flex-col gap-2 pointer-events-none"
                 style={{
-                  opacity: mobileMotions.s1BottomArea.opacity,
-                  transform: `translateY(${mobileMotions.s1BottomArea.y}px)`,
-                  pointerEvents: mobileMotions.s1BottomArea.opacity > 0.5 ? "auto" : "none",
-                  visibility: mobileMotions.s1BottomArea.visible ? "visible" : "hidden",
+                  visibility: (mobileMotions.s1Slider.visible || mobileMotions.s1Stats.visible) ? "visible" : "hidden",
                 }}
               >
-                {/* Showcase Slider Card (matching Image 1) */}
+                {/* Showcase Slider Card (sub-step 2 of Stage 1) */}
                 <div
                   className="hero-showcase-card shadow-2xl rounded-[18px] overflow-hidden bg-[#141820]/95 backdrop-blur-xl border border-white/12 h-[190px] sm:h-[210px] relative text-white"
                   id="hero-showcase-mobile"
+                  style={{
+                    opacity: mobileMotions.s1Slider.opacity,
+                    transform: `translateY(${mobileMotions.s1Slider.y}px)`,
+                    pointerEvents: mobileMotions.s1Slider.opacity > 0.5 ? "auto" : "none",
+                    visibility: mobileMotions.s1Slider.visible ? "visible" : "hidden",
+                  }}
                   onMouseEnter={() => { isSliderPaused.current = true; }}
                   onMouseLeave={() => { isSliderPaused.current = false; }}
                 >
@@ -1472,8 +1625,16 @@ export default function ScrollSequenceHero() {
                   </div>
                 </div>
 
-                {/* Stats Card: 2x2 Clean Grid (matching Image 1) */}
-                <div className="bg-white/95 backdrop-blur-xl rounded-[18px] p-2.5 px-4 border border-black/[0.08] shadow-lg grid grid-cols-2 gap-x-4 gap-y-1">
+                {/* Stats Card: 2x2 Clean Grid (sub-step 3 of Stage 1) */}
+                <div
+                  className="bg-white/95 backdrop-blur-xl rounded-[18px] p-2.5 px-4 border border-black/[0.08] shadow-lg grid grid-cols-2 gap-x-4 gap-y-1"
+                  style={{
+                    opacity: mobileMotions.s1Stats.opacity,
+                    transform: `translateY(${mobileMotions.s1Stats.y}px)`,
+                    pointerEvents: mobileMotions.s1Stats.opacity > 0.5 ? "auto" : "none",
+                    visibility: mobileMotions.s1Stats.visible ? "visible" : "hidden",
+                  }}
+                >
                   <div className="flex flex-col">
                     <span className="text-[15px] font-black text-[#111622] leading-none">{countYears}+</span>
                     <span className="text-[8.5px] font-bold text-neutral-500 uppercase tracking-tight mt-0.5">Years Experience</span>
@@ -1493,10 +1654,9 @@ export default function ScrollSequenceHero() {
                 </div>
               </div>
 
-              {/* ── MOBILE STAGE 2: Top Card + Stacked Card Deck ───────────── */}
-              {/* Top Card: Precision solutions for critical industries */}
+              {/* ── MOBILE STAGE 2: Top Card + 3 Compact Service Rows (01, 02, 03) ── */}
               <div
-                className="absolute top-[72px] sm:top-[76px] left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 bg-white/95 backdrop-blur-xl rounded-[22px] p-4 sm:p-5 border border-black/[0.08] border-t-2 border-t-[#8a302f] shadow-xl"
+                className="absolute top-[72px] sm:top-[76px] left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 bg-white/95 backdrop-blur-xl rounded-[22px] p-3.5 sm:p-4 border border-black/[0.08] border-t-2 border-t-[#8a302f] shadow-xl"
                 style={{
                   opacity: mobileMotions.s2TopPanel.opacity,
                   transform: `translateY(${mobileMotions.s2TopPanel.y}px)`,
@@ -1504,22 +1664,22 @@ export default function ScrollSequenceHero() {
                   visibility: mobileMotions.s2TopPanel.visible ? "visible" : "hidden",
                 }}
               >
-                <div className="text-[10.5px] font-mono font-bold tracking-widest text-[#8a302f] flex items-center gap-1.5 mb-1.5">
+                <div className="text-[10px] font-mono font-bold tracking-widest text-[#8a302f] flex items-center gap-1.5 mb-1">
                   <span className="w-3.5 h-0.5 bg-[#8a302f]" />
                   <span>WHAT WE DO</span>
                   <span className="w-3.5 h-0.5 bg-[#8a302f]" />
                 </div>
-                <h2 className="text-[18px] sm:text-[21px] font-extrabold text-[#1a1a1a] leading-tight">
+                <h2 className="text-[17px] sm:text-[20px] font-extrabold text-[#1a1a1a] leading-tight">
                   Precision solutions for critical industries
                 </h2>
-                <p className="text-[11px] sm:text-[12px] text-neutral-600 mt-1.5 leading-relaxed line-clamp-3">
+                <p className="text-[11px] sm:text-[12px] text-neutral-600 mt-1 leading-snug line-clamp-3">
                   Precision-engineered turnkey architectures across flow measurement, in-situ inspection, and industrial automation — trusted by leading operators since 2008.
                 </p>
               </div>
 
-              {/* Bottom Area: Stacked Layered Card Deck (matching Images 2 & 3) */}
+              {/* Bottom Area: All 3 Service Cards in Compact Rows (01, 02, 03) */}
               <div
-                className="absolute bottom-3 left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 pointer-events-auto"
+                className="absolute bottom-3 left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 flex flex-col gap-1.5"
                 style={{
                   opacity: mobileMotions.s2CardDeck.opacity,
                   transform: `translateY(${mobileMotions.s2CardDeck.y}px)`,
@@ -1527,52 +1687,39 @@ export default function ScrollSequenceHero() {
                   visibility: mobileMotions.s2CardDeck.visible ? "visible" : "hidden",
                 }}
               >
-                <div className="relative w-full h-[135px] flex items-end justify-center">
-                  {SERVICE_ITEMS.map((service, idx) => {
-                    const activeIdx = frame < 135 ? 0 : frame < 170 ? 1 : 2;
-                    const order = (idx - activeIdx + 3) % 3; // 0 = front, 1 = behind, 2 = furthest
-                    const translateY = order === 0 ? 0 : order === 1 ? -12 : -24;
-                    const scale = order === 0 ? 1 : order === 1 ? 0.96 : 0.92;
-                    const opacity = order === 0 ? 1 : order === 1 ? 0.75 : 0.45;
-                    const zIndex = order === 0 ? 10 : order === 1 ? 9 : 8;
-
-                    return (
-                      <Link
-                        key={service.number}
-                        href={service.href}
-                        className="absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-xl rounded-[20px] p-4 border border-black/[0.08] shadow-2xl transition-all duration-300 block overflow-hidden"
-                        style={{
-                          transform: `translateY(${translateY}px) scale(${scale})`,
-                          zIndex,
-                          opacity,
-                        }}
-                      >
-                        <div className="flex items-center justify-between mb-1.5">
-                          <div className="w-8 h-8 rounded-full border border-dashed border-[#8a302f]/40 bg-[#8a302f]/10 text-[#8a302f] flex items-center justify-center shrink-0">
-                            {service.icon}
-                          </div>
-                          <span className="font-mono font-bold text-xs text-[#8a302f]">
-                            {service.number}
-                          </span>
-                        </div>
-                        <h3 className="font-extrabold text-[15px] text-[#1a1a1a] leading-tight">
+                {SERVICE_ITEMS.map((service) => (
+                  <Link
+                    key={service.number}
+                    href={service.href}
+                    className="mobile-s2-row bg-white/95 backdrop-blur-xl rounded-[15px] px-3.5 py-2 border border-black/[0.08] shadow-lg flex items-center justify-between gap-2.5 relative overflow-hidden"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-7 h-7 rounded-full border border-dashed border-[#8a302f]/40 bg-[#8a302f]/10 text-[#8a302f] flex items-center justify-center shrink-0">
+                        {service.icon}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-extrabold text-[13px] sm:text-[14px] text-[#1a1a1a] leading-tight truncate">
                           {service.title}
                         </h3>
-                        <div className="mt-2 text-xs font-bold text-[#8a302f] flex items-center gap-1">
+                        <div className="text-[10.5px] font-bold text-[#8a302f] flex items-center gap-1 mt-0.5">
+                          <span className="font-mono">{service.number}</span>
+                          <span>&middot;</span>
                           <span>EXPLORE</span>
                           <span>&rsaquo;</span>
                         </div>
-                        <span className="absolute right-3 -bottom-1 text-[44px] font-black text-black/[0.04] select-none pointer-events-none">
-                          {service.number}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
+                      </div>
+                    </div>
+                    <span className="font-mono font-bold text-xs text-[#8a302f]/80 shrink-0 pr-12 sm:pr-0">
+                      {service.number}
+                    </span>
+                    <span className="absolute right-2 -bottom-1 text-[34px] font-black text-black/[0.04] select-none pointer-events-none">
+                      {service.number}
+                    </span>
+                  </Link>
+                ))}
               </div>
 
-              {/* ── MOBILE STAGE 3: Top Card + Dark End Brand Card ─────────── */}
-              {/* Top Card: Custody Metering & Automation */}
+              {/* ── MOBILE STAGE 3: Top Card ─────────── */}
               <div
                 className="absolute top-[72px] sm:top-[76px] left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 bg-white/95 backdrop-blur-xl rounded-[22px] p-4 sm:p-5 border border-black/[0.08] border-t-2 border-t-[#8a302f] shadow-xl"
                 style={{
@@ -1609,9 +1756,9 @@ export default function ScrollSequenceHero() {
                 </div>
               </div>
 
-              {/* Mobile Stage 3 End Card (frames 290–300) */}
+              {/* Mobile End-of-Animation Two-Button CTA Row (no new card added) */}
               <div
-                className="absolute inset-x-4 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center justify-center text-center p-6 bg-[#111622]/95 backdrop-blur-xl rounded-[24px] border border-white/10 shadow-2xl"
+                className="absolute bottom-20 left-4 right-4 z-20 flex items-center justify-center gap-3 max-w-sm mx-auto"
                 style={{
                   opacity: mobileMotions.s3EndCtas.opacity,
                   transform: `translateY(${mobileMotions.s3EndCtas.y}px)`,
@@ -1619,30 +1766,20 @@ export default function ScrollSequenceHero() {
                   visibility: mobileMotions.s3EndCtas.visible ? "visible" : "hidden",
                 }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo.svg" alt="Texas Technical Services" className="h-10 w-auto mb-3 invert" />
-                <h3 className="text-white text-lg font-bold tracking-tight">
-                  Texas Technical Services
-                </h3>
-                <p className="text-neutral-300 text-[12px] max-w-xs mt-1 leading-snug">
-                  Complete Automation &bull; Metering &bull; Instrumentation &bull; Digitalization Solutions
-                </p>
-                <div className="flex gap-3 mt-4 w-full max-w-xs">
-                  <Link
-                    href="/contacts/"
-                    className="btn btn-primary flex-1 py-2.5 text-[12px] text-center font-bold shadow-lg"
-                    id="hero-mobile-end-contact"
-                  >
-                    Contact Us &rarr;
-                  </Link>
-                  <Link
-                    href="/services/"
-                    className="btn btn-secondary flex-1 py-2.5 text-[12px] text-center font-bold shadow-lg bg-white/20 text-white border border-white/30"
-                    id="hero-mobile-end-services"
-                  >
-                    OUR SERVICES &rsaquo;
-                  </Link>
-                </div>
+                <Link
+                  href="/contacts/"
+                  className="btn btn-primary flex-1 py-2.5 text-[12px] text-center font-bold shadow-lg"
+                  id="hero-mobile-end-contact"
+                >
+                  Contact Us &rarr;
+                </Link>
+                <Link
+                  href="/services/"
+                  className="btn btn-secondary flex-1 py-2.5 text-[12px] text-center font-bold shadow-lg bg-white/20 text-white border border-white/30"
+                  id="hero-mobile-end-services"
+                >
+                  OUR SERVICES &rsaquo;
+                </Link>
               </div>
             </>
           )}
