@@ -42,6 +42,7 @@
   --accent-light: rgba(138, 48, 47, 0.08);
   --card-bg: #DCDCD9;
   --card-border: #C8C8C5;
+  --partner-tile-border: 1.5px solid rgba(138, 48, 47, 0.35);
   --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.06);
   --nav-border: rgba(0, 0, 0, 0.08);
   --card-hover-wave: #FFFFFF;

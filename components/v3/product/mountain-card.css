@@ -188,3 +188,115 @@
     font-size: 19px;
   }
 }
+
+/* ── Shared Showcase Grid & Industry Card Extension (Matches Products Catalog Grid) ── */
+.mountain-showcase-grid {
+  display: grid;
+  gap: 34px 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  width: 100%;
+  max-width: 1192px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mountain-card--industry {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, opacity 0.6s ease;
+}
+
+.mountain-card--industry.in {
+  opacity: 1;
+  transform: none;
+}
+
+.mountain-card--industry.in:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.35), 0 12px 26px -12px rgba(0, 0, 0, 0.16);
+}
+
+.mountain-shot.is-cover {
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+
+.mountain-shot.is-cover img.cover-img {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: scale(1) !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  padding: 0 !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  transition: transform 0.6s cubic-bezier(0.22, 0.8, 0.2, 1) !important;
+  z-index: 1 !important;
+}
+
+.mountain-card:hover .mountain-shot.is-cover img.cover-img {
+  transform: scale(1.06) !important;
+}
+
+.mountain-card--industry .mountain-say {
+  font-size: clamp(21px, 1.85vw, 25px);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mountain-card--industry .mountain-say b,
+.mountain-card--industry .mountain-say strong {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .mountain-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mountain-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .mountain-card--industry .mountain-shot.is-cover {
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+  .mountain-card--industry .mountain-go {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    max-width: 40px;
+    max-height: 40px;
+  }
+  .mountain-card--industry .mountain-say {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mountain-card--industry,
+  .mountain-card--industry.in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .mountain-card--industry .mountain-shot.is-cover img.cover-img,
+  .mountain-card--industry .mountain-go {
+    transition: none !important;
+  }
+}

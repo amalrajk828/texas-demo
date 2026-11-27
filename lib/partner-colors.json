@@ -1,0 +1,155 @@
+{
+  "mitsubishi-electric": {
+    "name": "Mitsubishi Electric",
+    "logo": "/about/mitsubishi-electric.png",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 0,
+    "reason": "edge-median"
+  },
+  "endress-hauser": {
+    "name": "Endress+Hauser",
+    "logo": "/about/endress-hauser.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 1,
+    "reason": "edge-median"
+  },
+  "sick": {
+    "name": "SICK AG",
+    "logo": "/about/sick.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 2,
+    "reason": "edge-median"
+  },
+  "meter-engineers": {
+    "name": "Meter Engineers",
+    "logo": "/about/meter-engineers.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 0,
+    "reason": "edge-median"
+  },
+  "faure-herman": {
+    "name": "Faure Herman",
+    "logo": "/about/faure-herman.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 2,
+    "reason": "edge-median"
+  },
+  "bis": {
+    "name": "BIS",
+    "logo": "/about/bis.png",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 0,
+    "reason": "edge-median"
+  },
+  "omni": {
+    "name": "OMNI Flow Computer",
+    "logo": "/about/omni.png",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 0,
+    "reason": "edge-median"
+  },
+  "kem-kuppers": {
+    "name": "KEM Küppers",
+    "logo": "/about/kem-kuppers.png",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 0,
+    "reason": "edge-median"
+  },
+  "tek-trol": {
+    "name": "Tek-Trol",
+    "logo": "/about/tek-trol.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 7,
+    "reason": "edge-median"
+  },
+  "rockwin": {
+    "name": "Rockwin Flowmeter India",
+    "logo": "/about/rockwin.jpg",
+    "bg": "#04993B",
+    "fallback": false,
+    "spread": 7,
+    "reason": "edge-median"
+  },
+  "kurz-instruments": {
+    "name": "Kurz Instruments",
+    "logo": "/about/kurz-instruments.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 1,
+    "reason": "edge-median"
+  },
+  "hms-networks": {
+    "name": "HMS Networks",
+    "logo": "/about/hms-networks.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 0,
+    "reason": "edge-median"
+  },
+  "pyrotech-workspace": {
+    "name": "Pyrotech Workspace",
+    "logo": "/about/pyrotech.jpg",
+    "bg": "#000000",
+    "fallback": false,
+    "spread": 0,
+    "reason": "edge-median"
+  },
+  "autocontrol": {
+    "name": "Autocontrol",
+    "logo": "/about/autocontrol.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 0,
+    "reason": "edge-median"
+  },
+  "euromag-international": {
+    "name": "Euromag International",
+    "logo": "/about/euromag.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 2,
+    "reason": "edge-median"
+  },
+  "novus-automation": {
+    "name": "NOVUS Automation",
+    "logo": "/about/novus-automation.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 5,
+    "reason": "edge-median"
+  },
+  "texaflow": {
+    "name": "Texaflow",
+    "logo": "/about/texaflow.svg",
+    "bg": "#A11E22",
+    "fallback": false,
+    "spread": 0,
+    "reason": "edge-median"
+  },
+  "space-ai": {
+    "name": "Space AI",
+    "logo": "/about/space-ai.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 0,
+    "reason": "edge-median",
+    "bgOverride": "#FFF5EB"
+  },
+  "pws-floor-solutions": {
+    "name": "PWS Floor Solutions",
+    "logo": "/about/pws-floors.jpg",
+    "bg": "#FFFFFF",
+    "fallback": false,
+    "spread": 4,
+    "reason": "edge-median"
+  }
+}

@@ -12,6 +12,7 @@
     "check:text": "node scripts/check-rendered-text.mjs",
     "check:source-text": "node scripts/check-source-text.mjs",
     "check:review-content": "node scripts/sync-homepage-review-content.mjs --check",
+    "partner-colors": "node scripts/extract-partner-colors.mjs",
     "analyze": "ANALYZE=true next build --webpack"
   },
   "dependencies": {

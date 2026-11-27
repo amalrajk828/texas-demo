@@ -7,8 +7,7 @@ import {
   Container,
   SectionHeading,
   CTASection,
-  ImageCard,
-  CardGrid,
+  ProductShowcaseGrid,
 } from "@/components/v3";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
@@ -66,23 +65,16 @@ export default function IndustryDetailPage({ data }: IndustryDetailPageProps) {
             </span>
           </div>
 
-          <CardGrid max={3}>
-            {data.products.map((product) => (
-              <ImageCard
-                key={product.slug}
-                variant="product"
-                tone="light"
-                elevation="flat"
-                href={`/portfolio/${product.slug}/`}
-                imageSrc={product.image}
-                title={product.name}
-                subtitle={product.desc}
-                meta={product.brand}
-                tag={product.category}
-                fit={product.fit}
-              />
-            ))}
-          </CardGrid>
+          <ProductShowcaseGrid
+            items={data.products.map((product) => ({
+              key: product.slug,
+              href: `/portfolio/${product.slug}/`,
+              imageSrc: product.image,
+              imageAlt: product.name,
+              title: product.name,
+              description: product.desc,
+            }))}
+          />
         </Container>
       </Section>
 
@@ -95,23 +87,17 @@ export default function IndustryDetailPage({ data }: IndustryDetailPageProps) {
             description="From initial feasibility studies and skid fabrication to in-situ recalibration and SIL-3 safety audits across Kuwait and GCC installations."
           />
 
-          <CardGrid max={4} className="mt-10">
-            {data.services.map((service, idx) => (
-              <ImageCard
-                key={idx}
-                variant="default"
-                tone="grey"
-                elevation="flat"
-                href={`/service/${service.slug}/`}
-                imageSrc={service.image}
-                title={service.title}
-                subtitle={service.desc}
-                meta="Engineering Service"
-                tag="Explore Service"
-                fit={service.fit || "cover"}
-              />
-            ))}
-          </CardGrid>
+          <ProductShowcaseGrid
+            className="mt-10"
+            items={data.services.map((service, idx) => ({
+              key: `${service.slug}-${idx}`,
+              href: `/service/${service.slug}/`,
+              imageSrc: service.image,
+              imageAlt: service.title,
+              title: service.title,
+              description: service.desc,
+            }))}
+          />
         </Container>
       </Section>
 
