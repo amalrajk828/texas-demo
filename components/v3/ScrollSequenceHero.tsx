@@ -40,9 +40,10 @@ function stageRange(stageIndex: 0 | 1 | 2, local: ProgressRange): ProgressRange 
 // Phase B (0.800–1.000): continuous tail scrub (frames 241–300 of 300), no new cards
 export const TIMELINE = {
   stage1: {
-    panel: stageRange(0, [0.00, 0.00, 0.88, 0.98]),
-    slider: stageRange(0, [0.00, 0.00, 0.88, 0.98]),
-    stats: stageRange(0, [0.00, 0.00, 0.88, 0.98]),
+    // Pure fractions of progress: cards stay full 1–36, then exit sequentially 37–50, 51–64, 65–78
+    slider: [0.00, 0.00, 36 / 300, 49 / 300] as ProgressRange,
+    stats: [0.00, 0.00, 50 / 300, 63 / 300] as ProgressRange,
+    panel: [0.00, 0.00, 64 / 300, 77 / 300] as ProgressRange,
   },
   stage2: {
     panel: stageRange(1, [0.00, 0.13, 0.88, 1.00]),
@@ -57,13 +58,14 @@ export const TIMELINE = {
 };
 
 export const MOBILE_TIMELINE = {
-  stage1_topPanel: stageRange(0, [0.00, 0.00, 0.88, 0.98]),
-  stage1_slider: stageRange(0, [0.333, 0.433, 0.88, 0.98]),
-  stage1_stats: stageRange(0, [0.667, 0.767, 0.88, 0.98]),
+  stage1_slider: [0.00, 0.00, 36 / 300, 49 / 300] as ProgressRange,
+  stage1_stats: [0.00, 0.00, 50 / 300, 63 / 300] as ProgressRange,
+  stage1_topPanel: [0.00, 0.00, 64 / 300, 77 / 300] as ProgressRange,
   stage2_topPanel: stageRange(1, [0.00, 0.13, 0.88, 1.00]),
   stage2_cardDeck: stageRange(1, [0.00, 0.13, 0.88, 1.00]),
   stage3_topPanel: stageRange(2, [0.00, 0.15, 0.90, 1.00]),
-  stage3_endCtas: [0.88, 0.93, 2, 2] as const,
+  stage3_endPoster: [0.86, 0.91, 2, 2] as const,
+  stage3_endCtas: [0.86, 0.91, 2, 2] as const,
 };
 
 // ── Math & Easing Helpers ───────────────────────────────────────────────────
@@ -73,56 +75,72 @@ function clamp(val: number, min = 0, max = 1) {
 
 export interface CardMotion {
   opacity: number;
+  x: number;
   y: number;
+  scale: number;
   visible: boolean;
 }
 
-// Pure function computing opacity and translateY for any normalized progress (0..1)
+export interface ExitMotionOptions {
+  exitX?: number;
+  exitY?: number;
+  exitScale?: number;
+}
+
+// Pure function computing opacity, translate and scale for any normalized progress (0..1)
 export function getCardMotion(
   progress: number,
   range: ProgressRange,
-  slideDistance = 24
+  slideDistance = 24,
+  exitOptions?: ExitMotionOptions
 ): CardMotion {
   const [inStart, inFull, outStart, outGone] = range;
+  const exitX = exitOptions?.exitX ?? 0;
+  const exitY = exitOptions?.exitY ?? -Math.round(slideDistance * 0.6);
+  const exitScale = exitOptions?.exitScale ?? 1;
 
   // 1. Before entrance
   if (progress < inStart) {
-    return { opacity: 0, y: slideDistance, visible: false };
+    return { opacity: 0, x: 0, y: slideDistance, scale: 1, visible: false };
   }
   // 2. Fading in (handles immediate start when inStart === inFull)
   if (progress <= inFull) {
     if (inStart === inFull) {
-      return { opacity: 1, y: 0, visible: true };
+      return { opacity: 1, x: 0, y: 0, scale: 1, visible: true };
     }
     const t = clamp((progress - inStart) / (inFull - inStart), 0, 1);
     const ease = 1 - Math.pow(1 - t, 3);
     const opacity = Number(ease.toFixed(3));
     return {
       opacity,
+      x: 0,
       y: Math.round(slideDistance * (1 - ease)),
+      scale: 1,
       visible: opacity > 0.005,
     };
   }
   // 3. Fully visible hold range
   if (progress < outStart) {
-    return { opacity: 1, y: 0, visible: true };
+    return { opacity: 1, x: 0, y: 0, scale: 1, visible: true };
   }
   // 4. Fading out
   if (progress <= outGone) {
     if (outStart === outGone) {
-      return { opacity: 0, y: -Math.round(slideDistance * 0.6), visible: false };
+      return { opacity: 0, x: exitX, y: exitY, scale: exitScale, visible: false };
     }
     const t = clamp((progress - outStart) / (outGone - outStart), 0, 1);
     const ease = t * t * (3 - 2 * t);
     const opacity = Number(Math.max(0, 1 - ease).toFixed(3));
     return {
       opacity,
-      y: Math.round(-slideDistance * 0.6 * ease),
+      x: Number((exitX * ease).toFixed(1)),
+      y: Number((exitY * ease).toFixed(1)),
+      scale: Number((1 + (exitScale - 1) * ease).toFixed(4)),
       visible: opacity > 0.005,
     };
   }
   // 5. After exit
-  return { opacity: 0, y: -Math.round(slideDistance * 0.6), visible: false };
+  return { opacity: 0, x: exitX, y: exitY, scale: exitScale, visible: false };
 }
 
 // ── Manifest Configuration ──────────────────────────────────────────────────
@@ -299,6 +317,230 @@ export default function ScrollSequenceHero() {
   const autoPlayTimer = useRef<NodeJS.Timeout | null>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
+  // Mobile Stage 2 Stacked Deck & Dynamic Navbar Height (--nav-h)
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [deckDrag, setDeckDrag] = useState<{ y: number; dragging: boolean }>({ y: 0, dragging: false });
+  const [deckAnim, setDeckAnim] = useState<
+    | null
+    | { type: "up-fly" | "up-settle" | "down-start" | "down-land"; cardIdx: number }
+  >(null);
+  const [showDeckNudge, setShowDeckNudge] = useState(false);
+  const [hasInteractedDeck, setHasInteractedDeck] = useState(false);
+  const hasNudgedDeckRef = useRef(false);
+  const prevProgressForDeckRef = useRef(0);
+  const deckTimersRef = useRef<number[]>([]);
+  const pointerStateRef = useRef<{
+    active: boolean;
+    pointerId: number | null;
+    startY: number;
+    lastY: number;
+    lastTime: number;
+    vy: number;
+    captured: boolean;
+    wasDrag: boolean;
+  }>({
+    active: false,
+    pointerId: null,
+    startY: 0,
+    lastY: 0,
+    lastTime: 0,
+    vy: 0,
+    captured: false,
+    wasDrag: false,
+  });
+
+  // Measure real navbar pill + top offset for mobile safe positioning (--nav-h)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const measureNav = () => {
+      const header = document.querySelector<HTMLElement>('header[role="banner"]');
+      const navPill = header?.querySelector<HTMLElement>("nav") ?? header;
+      if (!navPill) {
+        document.documentElement.style.setProperty("--nav-h", "72px");
+        return;
+      }
+      const rect = navPill.getBoundingClientRect();
+      const headerTop = header ? parseFloat(window.getComputedStyle(header).top || "12") || 12 : 12;
+      // Compute height + top offset independent of hide-on-scroll translateY transform
+      const navBottom = Math.max(56, Math.round(headerTop + rect.height));
+      document.documentElement.style.setProperty("--nav-h", `${navBottom}px`);
+    };
+
+    measureNav();
+    const header = document.querySelector<HTMLElement>('header[role="banner"]');
+    const navPill = header?.querySelector<HTMLElement>("nav");
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measureNav) : null;
+    if (ro && header) ro.observe(header);
+    if (ro && navPill) ro.observe(navPill);
+    window.addEventListener("resize", measureNav, { passive: true });
+    window.addEventListener("orientationchange", measureNav, { passive: true });
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", measureNav);
+      window.removeEventListener("orientationchange", measureNav);
+    };
+  }, []);
+
+  const clearDeckTimers = useCallback(() => {
+    deckTimersRef.current.forEach((id) => window.clearTimeout(id));
+    deckTimersRef.current = [];
+  }, []);
+
+  useEffect(() => clearDeckTimers, [clearDeckTimers]);
+
+  const cycleDeck = useCallback(
+    (direction: "up" | "down") => {
+      clearDeckTimers();
+      setHasInteractedDeck(true);
+      setShowDeckNudge(false);
+      const count = SERVICE_ITEMS.length;
+
+      if (prefersReducedMotion) {
+        setDeckAnim(null);
+        setActiveServiceIdx((prev) =>
+          direction === "up" ? (prev + 1) % count : (prev - 1 + count) % count
+        );
+        return;
+      }
+
+      if (direction === "up") {
+        setActiveServiceIdx((prev) => {
+          const outgoing = prev;
+          setDeckAnim({ type: "up-fly", cardIdx: outgoing });
+          const t1 = window.setTimeout(() => {
+            setDeckAnim({ type: "up-settle", cardIdx: outgoing });
+          }, 185);
+          const t2 = window.setTimeout(() => {
+            setDeckAnim(null);
+          }, 340);
+          deckTimersRef.current.push(t1, t2);
+          return (prev + 1) % count;
+        });
+      } else {
+        setActiveServiceIdx((prev) => {
+          const incoming = (prev - 1 + count) % count;
+          setDeckAnim({ type: "down-start", cardIdx: incoming });
+          const raf = window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              setActiveServiceIdx(incoming);
+              setDeckAnim({ type: "down-land", cardIdx: incoming });
+              const t1 = window.setTimeout(() => {
+                setDeckAnim(null);
+              }, 340);
+              deckTimersRef.current.push(t1);
+            });
+          });
+          deckTimersRef.current.push(raf as unknown as number);
+          return prev;
+        });
+      }
+    },
+    [clearDeckTimers, prefersReducedMotion]
+  );
+
+  const bringDeckCardToFront = useCallback(
+    (targetIdx: number) => {
+      clearDeckTimers();
+      setHasInteractedDeck(true);
+      setShowDeckNudge(false);
+      setDeckAnim(null);
+      setActiveServiceIdx(targetIdx);
+    },
+    [clearDeckTimers]
+  );
+
+  const handleDeckPointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    const now = performance.now();
+    pointerStateRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      startY: e.clientY,
+      lastY: e.clientY,
+      lastTime: now,
+      vy: 0,
+      captured: false,
+      wasDrag: false,
+    };
+  }, []);
+
+  const handleDeckPointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    const st = pointerStateRef.current;
+    if (!st.active || st.pointerId !== e.pointerId) return;
+
+    const rawDy = e.clientY - st.startY;
+    if (!st.captured && Math.abs(rawDy) > 6) {
+      st.captured = true;
+      st.wasDrag = true;
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch { }
+    }
+    if (!st.captured) return;
+
+    const now = performance.now();
+    const dt = Math.max(4, now - st.lastTime);
+    const instantVy = (e.clientY - st.lastY) / dt;
+    st.vy = st.vy * 0.4 + instantVy * 0.6;
+    st.lastY = e.clientY;
+    st.lastTime = now;
+
+    // Rubber-band resistance past 115px drag
+    const maxLinear = 115;
+    const dampedDy =
+      Math.abs(rawDy) <= maxLinear
+        ? rawDy
+        : Math.sign(rawDy) * (maxLinear + (Math.abs(rawDy) - maxLinear) * 0.28);
+
+    setDeckDrag({ y: dampedDy, dragging: true });
+  }, []);
+
+  const finishDeckDrag = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>, cancelled = false) => {
+      const st = pointerStateRef.current;
+      if (!st.active || st.pointerId !== e.pointerId) return;
+
+      if (st.captured) {
+        try {
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+            e.currentTarget.releasePointerCapture(e.pointerId);
+          }
+        } catch { }
+      }
+
+      const rawDy = e.clientY - st.startY;
+      const vy = st.vy;
+      st.active = false;
+      st.pointerId = null;
+
+      setDeckDrag({ y: 0, dragging: false });
+
+      if (cancelled || !st.captured) return;
+
+      if (rawDy < -48 || vy < -0.4) {
+        cycleDeck("up");
+      } else if (rawDy > 48 || vy > 0.4) {
+        cycleDeck("down");
+      }
+    },
+    [cycleDeck]
+  );
+
+  const handleDeckKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        cycleDeck("up");
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        cycleDeck("down");
+      }
+    },
+    [cycleDeck]
+  );
+
   // ── 0. Debug Param Check ──────────────────────────────────────────────────
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -348,7 +590,13 @@ export default function ScrollSequenceHero() {
   }, []);
 
   // ── 2. Showcase Slider (Controlled Visibility & Reset) ────────────────────
-  const isSliderVisible = progressVal >= TIMELINE.stage1.slider[0] && progressVal < STAGE_SPAN;
+  const isSliderVisible =
+    progressVal >= TIMELINE.stage1.slider[0] && progressVal < TIMELINE.stage1.slider[3];
+  const sliderSwipeRef = useRef<{ active: boolean; startX: number; startY: number }>({
+    active: false,
+    startX: 0,
+    startY: 0,
+  });
 
   const resetSliderTimer = useCallback(() => {
     if (autoPlayTimer.current) clearInterval(autoPlayTimer.current);
@@ -386,6 +634,29 @@ export default function ScrollSequenceHero() {
     resetSliderTimer();
   }, [resetSliderTimer]);
 
+  const handleMobileSliderPointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    isSliderPaused.current = true;
+    sliderSwipeRef.current = { active: true, startX: e.clientX, startY: e.clientY };
+  }, []);
+
+  const handleMobileSliderPointerEnd = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>, cancelled = false) => {
+      const st = sliderSwipeRef.current;
+      isSliderPaused.current = false;
+      if (!st.active) return;
+      st.active = false;
+      if (cancelled) return;
+
+      const dx = e.clientX - st.startX;
+      const dy = e.clientY - st.startY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) handleNextSlide();
+        else handlePrevSlide();
+      }
+    },
+    [handleNextSlide, handlePrevSlide]
+  );
+
   const handleSelectSlide = useCallback((idx: number) => {
     setShowcaseIndex(idx);
     resetSliderTimer();
@@ -397,7 +668,7 @@ export default function ScrollSequenceHero() {
       if (!vid) return;
       if (i === showcaseIndex && isSliderVisible && isVisible.current) {
         vid.currentTime = 0;
-        vid.play().catch(() => {});
+        vid.play().catch(() => { });
       } else {
         vid.pause();
       }
@@ -493,7 +764,7 @@ export default function ScrollSequenceHero() {
               wakeRafRef.current?.();
             }
           }
-        }).catch(() => {});
+        }).catch(() => { });
       }
 
       if (i < MOBILE_TOTAL_FRAMES) {
@@ -506,7 +777,7 @@ export default function ScrollSequenceHero() {
               wakeRafRef.current?.();
             }
           }
-        }).catch(() => {});
+        }).catch(() => { });
       }
     }
 
@@ -528,7 +799,7 @@ export default function ScrollSequenceHero() {
             if (!isDestroyed.current) {
               store[i] = drawable;
             }
-          }).catch(() => {});
+          }).catch(() => { });
         }
       }
       currentBatch = end;
@@ -614,6 +885,7 @@ export default function ScrollSequenceHero() {
     ctx.drawImage(frameImg, sx, sy, sw, sh, 0, 0, targetW, targetH);
     lastDrawnFrame.current = frameIdx;
     canvas.dataset.drawn = "true";
+    canvas.style.opacity = "1";
 
     // Development frame number logging (as requested in outpu.md)
     console.log(`Frame: ${frameIdx + 1} | public\\hero-v3${mobile ? "\\mobile" : ""}\\frame_${String(frameIdx + 1).padStart(3, "0")}.webp`);
@@ -880,9 +1152,21 @@ export default function ScrollSequenceHero() {
   // ── 7. Pure Card Motions Derived from Single Normalized Progress ──────────
   const desktopMotions = useMemo(() => {
     return {
-      s1Panel: getCardMotion(progressVal, TIMELINE.stage1.panel, 24),
-      s1Slider: getCardMotion(progressVal, TIMELINE.stage1.slider, 24),
-      s1Stats: getCardMotion(progressVal, TIMELINE.stage1.stats, 20),
+      s1Panel: getCardMotion(progressVal, TIMELINE.stage1.panel, 24, {
+        exitX: -24,
+        exitY: 0,
+        exitScale: 1,
+      }),
+      s1Slider: getCardMotion(progressVal, TIMELINE.stage1.slider, 24, {
+        exitX: 24,
+        exitY: 0,
+        exitScale: 0.98,
+      }),
+      s1Stats: getCardMotion(progressVal, TIMELINE.stage1.stats, 20, {
+        exitX: 0,
+        exitY: 24,
+        exitScale: 1,
+      }),
       s2Panel: getCardMotion(progressVal, TIMELINE.stage2.panel, 24),
       s2Card1: getCardMotion(progressVal, TIMELINE.stage2.card1, 24),
       s2Card2: getCardMotion(progressVal, TIMELINE.stage2.card2, 24),
@@ -894,15 +1178,51 @@ export default function ScrollSequenceHero() {
 
   const mobileMotions = useMemo(() => {
     return {
-      s1TopPanel: getCardMotion(progressVal, MOBILE_TIMELINE.stage1_topPanel, 16),
-      s1Slider: getCardMotion(progressVal, MOBILE_TIMELINE.stage1_slider, 16),
-      s1Stats: getCardMotion(progressVal, MOBILE_TIMELINE.stage1_stats, 16),
+      s1TopPanel: getCardMotion(progressVal, MOBILE_TIMELINE.stage1_topPanel, 16, {
+        exitX: 0,
+        exitY: -10,
+        exitScale: 1,
+      }),
+      s1Slider: getCardMotion(progressVal, MOBILE_TIMELINE.stage1_slider, 16, {
+        exitX: 24,
+        exitY: 0,
+        exitScale: 0.98,
+      }),
+      s1Stats: getCardMotion(progressVal, MOBILE_TIMELINE.stage1_stats, 16, {
+        exitX: 0,
+        exitY: 24,
+        exitScale: 1,
+      }),
       s2TopPanel: getCardMotion(progressVal, MOBILE_TIMELINE.stage2_topPanel, 16),
       s2CardDeck: getCardMotion(progressVal, MOBILE_TIMELINE.stage2_cardDeck, 16),
       s3TopPanel: getCardMotion(progressVal, MOBILE_TIMELINE.stage3_topPanel, 16),
-      s3EndCtas: getCardMotion(progressVal, MOBILE_TIMELINE.stage3_endCtas, 16),
+      s3EndPoster: getCardMotion(progressVal, MOBILE_TIMELINE.stage3_endPoster, 14),
     };
   }, [progressVal]);
+
+  // One-time 12px up-down nudge when Mobile Stage 2 deck first appears
+  useEffect(() => {
+    if (!isMobile || prefersReducedMotion || hasNudgedDeckRef.current) return;
+    if (mobileMotions.s2CardDeck.opacity >= 0.85) {
+      hasNudgedDeckRef.current = true;
+      setShowDeckNudge(true);
+      const timer = window.setTimeout(() => {
+        setShowDeckNudge(false);
+      }, 780);
+      return () => window.clearTimeout(timer);
+    }
+  }, [isMobile, prefersReducedMotion, mobileMotions.s2CardDeck.opacity]);
+
+  // Reset front card to 01 when entering Stage 2 from Stage 1 (top)
+  useEffect(() => {
+    const prev = prevProgressForDeckRef.current;
+    prevProgressForDeckRef.current = progressVal;
+    if (prev < STAGE_SPAN && progressVal >= STAGE_SPAN && progressVal < STAGE_SPAN * 2) {
+      clearDeckTimers();
+      setDeckAnim(null);
+      setActiveServiceIdx(0);
+    }
+  }, [progressVal, clearDeckTimers]);
 
   // Current stage (1, 2, or 3 — stays 3 during Phase B and Phase C) & Phase (A / B / C)
   const currentStage = useMemo(() => {
@@ -996,9 +1316,9 @@ export default function ScrollSequenceHero() {
                 <div>S1 Slider: <span className="text-yellow-300">{mobileMotions.s1Slider.opacity}</span></div>
                 <div>S1 Stats: <span className="text-yellow-300">{mobileMotions.s1Stats.opacity}</span></div>
                 <div>S2 Top: <span className="text-yellow-300">{mobileMotions.s2TopPanel.opacity}</span></div>
-                <div>S2 Rows: <span className="text-yellow-300">{mobileMotions.s2CardDeck.opacity}</span> (all 3)</div>
+                <div>S2 Deck: <span className="text-yellow-300">{mobileMotions.s2CardDeck.opacity}</span> (card {activeServiceIdx + 1}/3)</div>
                 <div>S3 Top: <span className="text-yellow-300">{mobileMotions.s3TopPanel.opacity}</span></div>
-                <div>S3 End CTAs: <span className="text-yellow-300">{mobileMotions.s3EndCtas.opacity}</span></div>
+                <div>End Poster: <span className="text-yellow-300">{mobileMotions.s3EndPoster.opacity}</span></div>
               </>
             )}
           </div>
@@ -1045,6 +1365,7 @@ export default function ScrollSequenceHero() {
           aria-label="Scroll-driven visual journey of industrial automation and flow metering"
           style={{
             height: "100%",
+            opacity: 0,
           }}
         />
 
@@ -1059,8 +1380,23 @@ export default function ScrollSequenceHero() {
           aria-hidden="true"
         />
 
+        {/* Mobile End Poster Dark Crossfade Scrim (suppresses cropped canvas text behind poster) */}
+        {isMobile && mobileMotions.s3EndPoster.visible && (
+          <div
+            className="mobile-end-scrim absolute inset-0 pointer-events-none z-[4]"
+            style={{
+              opacity: mobileMotions.s3EndPoster.opacity,
+              background:
+                "linear-gradient(180deg, rgba(8,10,15,0.88) 0%, rgba(8,10,15,0.95) 45%, rgba(8,10,15,0.92) 100%)",
+              backdropFilter: "blur(6px)",
+              WebkitBackdropFilter: "blur(6px)",
+            }}
+            aria-hidden="true"
+          />
+        )}
+
         {/* ── Overlay Layer: Cards & Placement ───────────────────────────── */}
-        <div className="absolute inset-0 z-10 pointer-events-none">
+        <div className="absolute inset-0 z-10 pointer-events-none overflow-x-clip">
 
           {/* ================================================================
               DESKTOP VIEWPORT LAYOUT (window.innerWidth > 768px)
@@ -1078,11 +1414,13 @@ export default function ScrollSequenceHero() {
               >
                 {/* Left Panel: ~45% width */}
                 <div
+                  id="hero-desktop-s1-panel"
                   className="w-[45%] flex"
+                  inert={desktopMotions.s1Panel.opacity <= 0.005}
                   style={{
                     opacity: desktopMotions.s1Panel.opacity,
-                    transform: `translateY(${desktopMotions.s1Panel.y}px)`,
-                    pointerEvents: desktopMotions.s1Panel.opacity > 0.5 ? "auto" : "none",
+                    transform: `translate3d(${desktopMotions.s1Panel.x}px, ${desktopMotions.s1Panel.y}px, 0)`,
+                    pointerEvents: desktopMotions.s1Panel.opacity >= 0.999 ? "auto" : "none",
                     visibility: desktopMotions.s1Panel.visible ? "visible" : "hidden",
                   }}
                 >
@@ -1112,11 +1450,13 @@ export default function ScrollSequenceHero() {
 
                 {/* Right Slider Card: ~52% width, starts on slide 1 (Industrial) */}
                 <div
+                  id="hero-desktop-s1-slider"
                   className="w-[52%] flex flex-col justify-center"
+                  inert={desktopMotions.s1Slider.opacity <= 0.005}
                   style={{
                     opacity: desktopMotions.s1Slider.opacity,
-                    transform: `translateY(${desktopMotions.s1Slider.y}px)`,
-                    pointerEvents: desktopMotions.s1Slider.opacity > 0.5 ? "auto" : "none",
+                    transform: `translate3d(${desktopMotions.s1Slider.x}px, ${desktopMotions.s1Slider.y}px, 0) scale(${desktopMotions.s1Slider.scale})`,
+                    pointerEvents: desktopMotions.s1Slider.opacity >= 0.999 ? "auto" : "none",
                     visibility: desktopMotions.s1Slider.visible ? "visible" : "hidden",
                   }}
                   onMouseEnter={() => { isSliderPaused.current = true; }}
@@ -1225,11 +1565,13 @@ export default function ScrollSequenceHero() {
 
               {/* Stage 1 Stats Bar: bottom 3vh, full container width, solid legible glass */}
               <div
+                id="hero-desktop-s1-stats"
                 className="hero-stats-strip absolute bottom-[clamp(16px,3vh,32px)] left-0 right-0 mx-auto w-[min(1420px,86vw)] z-20 shadow-2xl bg-white/94 backdrop-blur-xl border border-black/[0.08] rounded-[20px] px-8 py-4.5 grid grid-cols-4 gap-6"
+                inert={desktopMotions.s1Stats.opacity <= 0.005}
                 style={{
                   opacity: desktopMotions.s1Stats.opacity,
-                  transform: `translateY(${desktopMotions.s1Stats.y}px)`,
-                  pointerEvents: desktopMotions.s1Stats.opacity > 0.5 ? "auto" : "none",
+                  transform: `translate3d(${desktopMotions.s1Stats.x}px, ${desktopMotions.s1Stats.y}px, 0)`,
+                  pointerEvents: desktopMotions.s1Stats.opacity >= 0.999 ? "auto" : "none",
                   visibility: desktopMotions.s1Stats.visible ? "visible" : "hidden",
                 }}
               >
@@ -1257,6 +1599,7 @@ export default function ScrollSequenceHero() {
 
               {/* ── STAGE 2: Left Panel at left: 4vw, Right Stack at right: 5vw ── */}
               <div
+                id="hero-desktop-s2-panel"
                 className="absolute left-[4vw] top-1/2 -translate-y-1/2 w-[clamp(340px,24vw,440px)] z-20"
                 style={{
                   opacity: desktopMotions.s2Panel.opacity,
@@ -1460,13 +1803,12 @@ export default function ScrollSequenceHero() {
                     {dot.label}
                   </span>
                   <span
-                    className={`block rounded-full transition-all duration-300 ${
-                      isActive
-                        ? "w-2 sm:w-2.5 h-5.5 sm:h-6 bg-[#8a302f]"
-                        : isMobile
-                          ? "w-2 h-2 bg-black/35"
-                          : "w-2.5 h-2.5 bg-white/40 group-hover:bg-white"
-                    }`}
+                    className={`block rounded-full transition-all duration-300 ${isActive
+                      ? "w-2 sm:w-2.5 h-5.5 sm:h-6 bg-[#8a302f]"
+                      : isMobile
+                        ? "w-2 h-2 bg-black/35"
+                        : "w-2.5 h-2.5 bg-white/40 group-hover:bg-white"
+                      }`}
                   />
                 </button>
               );
@@ -1479,14 +1821,15 @@ export default function ScrollSequenceHero() {
               ================================================================ */}
           {isMobile && (
             <>
-              {/* ── MOBILE STAGE 1: Top Card + Bottom Slider & Stats ───────── */}
-              {/* Top Card (sub-step 1): Flow Measurement & Control System Solutions */}
+              {/* ── MOBILE STAGE 1: Shared Top Panel + Bottom Slider & 4-Col Stats ── */}
               <div
-                className="absolute top-[72px] sm:top-[76px] left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 bg-white/95 backdrop-blur-xl rounded-[22px] p-4 sm:p-5 border border-black/[0.08] border-t-2 border-t-[#8a302f] shadow-xl"
+                id="hero-mobile-s1-top"
+                className="mobile-hero-top-panel"
+                inert={mobileMotions.s1TopPanel.opacity <= 0.005}
                 style={{
                   opacity: mobileMotions.s1TopPanel.opacity,
-                  transform: `translateY(${mobileMotions.s1TopPanel.y}px)`,
-                  pointerEvents: mobileMotions.s1TopPanel.opacity > 0.5 ? "auto" : "none",
+                  transform: `translate3d(${mobileMotions.s1TopPanel.x}px, ${mobileMotions.s1TopPanel.y}px, 0)`,
+                  pointerEvents: mobileMotions.s1TopPanel.opacity >= 0.999 ? "auto" : "none",
                   visibility: mobileMotions.s1TopPanel.visible ? "visible" : "hidden",
                 }}
               >
@@ -1494,64 +1837,47 @@ export default function ScrollSequenceHero() {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#8a302f]" />
                   <span>FLOW MEASUREMENT &amp; AUTOMATION</span>
                 </div>
-                <h1 className="text-[18px] sm:text-[21px] font-extrabold text-[#1a1a1a] leading-tight">
+                <h1 className="mobile-hero-top-title">
                   Flow Measurement &amp; Control System Solutions
                 </h1>
-                <p className="text-[11px] sm:text-[12px] text-neutral-600 mt-1.5 leading-relaxed line-clamp-3">
+                <p className="mobile-hero-top-desc">
                   Where flow measurement challenges meet solutions. Expert metering consultants with in-depth knowledge of API, AGA, and custody metering standards.
                 </p>
-                <div className="flex gap-2.5 mt-3 pt-0.5">
-                  <Link
-                    href="/services/"
-                    className="btn btn-primary py-2 px-4 text-[12px] font-bold rounded-full shadow-md text-center flex-1"
-                  >
+                <div className="mobile-hero-btn-row">
+                  <Link href="/services/" className="btn btn-primary mobile-hero-btn">
                     Know More &rarr;
                   </Link>
-                  <Link
-                    href="/products/"
-                    className="btn btn-secondary py-2 px-4 text-[12px] font-bold rounded-full bg-white text-neutral-800 border border-neutral-300 text-center flex-1"
-                  >
+                  <Link href="/products/" className="btn btn-secondary mobile-hero-btn">
                     OUR PRODUCTS
                   </Link>
                 </div>
               </div>
 
-              {/* Bottom Area: Slider Card (sub-step 2) + Stats Card (sub-step 3) */}
+              {/* Bottom Area: Compact Horizontal Slider + 1-Row 4-Col Stats Bar (safe above WhatsApp) */}
               <div
-                className="absolute bottom-2.5 left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 flex flex-col gap-2 pointer-events-none"
+                className="mobile-s1-bottom"
                 style={{
                   visibility: (mobileMotions.s1Slider.visible || mobileMotions.s1Stats.visible) ? "visible" : "hidden",
                 }}
               >
-                {/* Showcase Slider Card (sub-step 2 of Stage 1) */}
+                {/* Full-Bleed Mobile Slider Card */}
                 <div
-                  className="hero-showcase-card shadow-2xl rounded-[18px] overflow-hidden bg-[#141820]/95 backdrop-blur-xl border border-white/12 h-[190px] sm:h-[210px] relative text-white"
                   id="hero-showcase-mobile"
+                  className="mobile-s1-slider"
+                  inert={mobileMotions.s1Slider.opacity <= 0.005}
                   style={{
                     opacity: mobileMotions.s1Slider.opacity,
-                    transform: `translateY(${mobileMotions.s1Slider.y}px)`,
-                    pointerEvents: mobileMotions.s1Slider.opacity > 0.5 ? "auto" : "none",
+                    transform: `translate3d(${mobileMotions.s1Slider.x}px, ${mobileMotions.s1Slider.y}px, 0) scale(${mobileMotions.s1Slider.scale})`,
+                    pointerEvents: mobileMotions.s1Slider.opacity >= 0.999 ? "auto" : "none",
                     visibility: mobileMotions.s1Slider.visible ? "visible" : "hidden",
                   }}
                   onMouseEnter={() => { isSliderPaused.current = true; }}
                   onMouseLeave={() => { isSliderPaused.current = false; }}
+                  onPointerDown={handleMobileSliderPointerDown}
+                  onPointerUp={(e) => handleMobileSliderPointerEnd(e, false)}
+                  onPointerCancel={(e) => handleMobileSliderPointerEnd(e, true)}
                 >
-                  <div className="showcase-top-bar">
-                    <div className="showcase-tag-pill">
-                      <span className="play-icon">&#9658;</span>
-                      <span>{SHOWCASE_SLIDES[showcaseIndex].tag}</span>
-                    </div>
-                    <div className="showcase-certs">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/about/cert-iso9001.png" alt="ISO 9001" className="showcase-cert-icon" />
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/about/cert-iso14001.png" alt="ISO 14001" className="showcase-cert-icon" />
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/about/cert-iso45001.png" alt="ISO 45001" className="showcase-cert-icon" />
-                    </div>
-                  </div>
-
-                  <div className="showcase-media-stage">
+                  <div className="mobile-s1-slider-media">
                     {SHOWCASE_SLIDES.map((slide, i) => {
                       const isActive = i === showcaseIndex;
                       if (slide.type === "video") {
@@ -1561,7 +1887,7 @@ export default function ScrollSequenceHero() {
                             ref={(el) => { videoRefs.current[i] = el; }}
                             src={slide.src}
                             poster={slide.poster}
-                            className={`showcase-media-item ${isActive ? "active" : ""}`}
+                            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-400 ${isActive ? "opacity-100" : "opacity-0 pointer-events-none"}`}
                             muted
                             loop
                             playsInline
@@ -1575,88 +1901,130 @@ export default function ScrollSequenceHero() {
                           key={slide.index}
                           src={slide.src}
                           alt={slide.alt}
-                          className={`showcase-media-item ${isActive ? "active" : ""}`}
+                          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-400 ${isActive ? "opacity-100" : "opacity-0 pointer-events-none"}`}
                         />
                       );
                     })}
                   </div>
 
-                  <div className="showcase-tabs" role="tablist">
-                    {SHOWCASE_SLIDES.map((slide, i) => {
-                      const isActive = i === showcaseIndex;
-                      return (
-                        <button
-                          key={slide.index}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          className={`showcase-tab ${isActive ? "active" : ""}`}
-                          onClick={() => handleSelectSlide(i)}
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={slide.thumb} alt={slide.name} className="tab-thumb" />
-                          <span>{slide.name}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                  {/* Top & Bottom Dark Readability Scrim */}
+                  <div className="mobile-s1-slider-scrim" aria-hidden="true" />
 
-                  <div className="showcase-nav-bar">
-                    <button
-                      type="button"
-                      className="showcase-arrow"
-                      onClick={handlePrevSlide}
-                      aria-label="Previous slide"
-                    >
-                      &larr;
-                    </button>
-                    <span className="showcase-counter">
-                      {String(showcaseIndex + 1).padStart(2, "0")} / {String(SHOWCASE_SLIDES.length).padStart(2, "0")}
-                    </span>
-                    <button
-                      type="button"
-                      className="showcase-next-btn"
-                      onClick={handleNextSlide}
-                      aria-label="Next slide"
-                    >
-                      <span>NEXT</span>
-                      <span>&rarr;</span>
-                    </button>
+                  {/* Foreground Overlaid Header, Title, Dots & Controls */}
+                  <div className="mobile-s1-slider-overlay">
+                    {/* Top Row: Slide Tag Pill Left + Certifications Right */}
+                    <div className="flex items-center justify-between gap-2 min-w-0">
+                      <div className="mobile-s1-slider-tag inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-[10.5px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
+                        <span className="text-[#e05250] text-[9px] leading-none">&#9658;</span>
+                        <span>{SHOWCASE_SLIDES[showcaseIndex].tag}</span>
+                      </div>
+                      <div className="mobile-s1-slider-certs flex items-center gap-1 shrink-0">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/about/cert-iso9001.png" alt="ISO 9001" className="h-[18px] sm:h-[20px] w-auto object-contain" />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/about/cert-iso14001.png" alt="ISO 14001" className="h-[18px] sm:h-[20px] w-auto object-contain" />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/about/cert-iso45001.png" alt="ISO 45001" className="h-[18px] sm:h-[20px] w-auto object-contain" />
+                      </div>
+                    </div>
+
+                    {/* Bottom Row: Full Title + 4 Tappable Dots Left, Control Pill Bottom-Right */}
+                    <div className="flex items-end justify-between gap-2 min-w-0">
+                      <div className="flex-1 min-w-0 flex flex-col justify-end">
+                        <h3 className="mobile-s1-slider-title-full text-[14px] sm:text-[15px] font-bold text-white leading-tight line-clamp-2 drop-shadow-sm">
+                          {SHOWCASE_SLIDES[showcaseIndex].alt}
+                        </h3>
+                        <div className="mt-1.5 flex items-center gap-1.5" role="tablist" aria-label="Showcase slide selectors">
+                          {SHOWCASE_SLIDES.map((slide, i) => {
+                            const isActive = i === showcaseIndex;
+                            return (
+                              <button
+                                key={slide.index}
+                                type="button"
+                                role="tab"
+                                aria-selected={isActive}
+                                aria-label={slide.alt}
+                                onClick={() => handleSelectSlide(i)}
+                                className="py-1 px-0.5 flex items-center justify-center focus:outline-none cursor-pointer"
+                              >
+                                <span
+                                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                                    isActive
+                                      ? "w-5 bg-[#e05250] shadow-sm"
+                                      : "w-1.5 bg-white/55 hover:bg-white/85"
+                                  }`}
+                                />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="mobile-s1-slider-controls inline-flex items-center rounded-full bg-white text-[#111622] shadow-lg h-[40px] px-0.5 shrink-0 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={handlePrevSlide}
+                          aria-label="Previous slide"
+                          className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[12px] font-bold hover:text-[#8a302f] cursor-pointer"
+                        >
+                          &larr;
+                        </button>
+                        <span className="mobile-s1-slider-counter font-mono font-bold text-[10.5px] tabular-nums px-0.5">
+                          {String(showcaseIndex + 1).padStart(2, "0")} / {String(SHOWCASE_SLIDES.length).padStart(2, "0")}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleNextSlide}
+                          aria-label="Next slide"
+                          className="min-w-[40px] min-h-[40px] px-2 inline-flex items-center justify-center gap-1 text-[10.5px] font-bold hover:text-[#8a302f] cursor-pointer whitespace-nowrap"
+                        >
+                          <span>NEXT</span>
+                          <span>&rarr;</span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Stats Card: 2x2 Clean Grid (sub-step 3 of Stage 1) */}
+                {/* Single-Row 4 Mini-Column Stats Bar (Always immediate final values) */}
                 <div
-                  className="bg-white/95 backdrop-blur-xl rounded-[18px] p-2.5 px-4 border border-black/[0.08] shadow-lg grid grid-cols-2 gap-x-4 gap-y-1"
+                  id="hero-mobile-stats"
+                  className="mobile-s1-stats"
+                  inert={mobileMotions.s1Stats.opacity <= 0.005}
                   style={{
                     opacity: mobileMotions.s1Stats.opacity,
-                    transform: `translateY(${mobileMotions.s1Stats.y}px)`,
-                    pointerEvents: mobileMotions.s1Stats.opacity > 0.5 ? "auto" : "none",
+                    transform: `translate3d(${mobileMotions.s1Stats.x}px, ${mobileMotions.s1Stats.y}px, 0)`,
+                    pointerEvents: mobileMotions.s1Stats.opacity >= 0.999 ? "auto" : "none",
                     visibility: mobileMotions.s1Stats.visible ? "visible" : "hidden",
                   }}
                 >
-                  <div className="flex flex-col">
-                    <span className="text-[15px] font-black text-[#111622] leading-none">{countYears}+</span>
-                    <span className="text-[8.5px] font-bold text-neutral-500 uppercase tracking-tight mt-0.5">Years Experience</span>
+                  <div className="mobile-s1-stat-item">
+                    <span className="mobile-s1-stat-idx text-[8px] font-mono font-bold text-[#8a302f] leading-none mb-0.5">/01</span>
+                    <span className="mobile-s1-stat-num">{countYears}+</span>
+                    <span className="mobile-s1-stat-label">YEARS EXPERIENCE</span>
                   </div>
-                  <div className="flex flex-col">
-                    <span className="text-[15px] font-black text-[#111622] leading-none">{countIndustries}</span>
-                    <span className="text-[8.5px] font-bold text-neutral-500 uppercase tracking-tight mt-0.5">Industries Served</span>
+                  <div className="mobile-s1-stat-item">
+                    <span className="mobile-s1-stat-idx text-[8px] font-mono font-bold text-[#8a302f] leading-none mb-0.5">/02</span>
+                    <span className="mobile-s1-stat-num">{countIndustries}</span>
+                    <span className="mobile-s1-stat-label">INDUSTRIES SERVED</span>
                   </div>
-                  <div className="flex flex-col">
-                    <span className="text-[15px] font-black text-[#111622] leading-none">{countClients}+</span>
-                    <span className="text-[8.5px] font-bold text-neutral-500 uppercase tracking-tight mt-0.5">Approved Clients</span>
+                  <div className="mobile-s1-stat-item">
+                    <span className="mobile-s1-stat-idx text-[8px] font-mono font-bold text-[#8a302f] leading-none mb-0.5">/03</span>
+                    <span className="mobile-s1-stat-num">{countClients}+</span>
+                    <span className="mobile-s1-stat-label">APPROVED CLIENTS</span>
                   </div>
-                  <div className="flex flex-col">
-                    <span className="text-[15px] font-black text-[#111622] leading-none">{countVendors}+</span>
-                    <span className="text-[8.5px] font-bold text-neutral-500 uppercase tracking-tight mt-0.5">Global Vendors</span>
+                  <div className="mobile-s1-stat-item">
+                    <span className="mobile-s1-stat-idx text-[8px] font-mono font-bold text-[#8a302f] leading-none mb-0.5">/04</span>
+                    <span className="mobile-s1-stat-num">{countVendors}+</span>
+                    <span className="mobile-s1-stat-label">GLOBAL VENDORS</span>
                   </div>
                 </div>
               </div>
 
-              {/* ── MOBILE STAGE 2: Top Card + 3 Compact Service Rows (01, 02, 03) ── */}
+              {/* ── MOBILE STAGE 2: Shared Top Panel + Square Swipeable Carousel ── */}
               <div
-                className="absolute top-[72px] sm:top-[76px] left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 bg-white/95 backdrop-blur-xl rounded-[22px] p-3.5 sm:p-4 border border-black/[0.08] border-t-2 border-t-[#8a302f] shadow-xl"
+                id="hero-mobile-s2-top"
+                className="mobile-hero-top-panel"
                 style={{
                   opacity: mobileMotions.s2TopPanel.opacity,
                   transform: `translateY(${mobileMotions.s2TopPanel.y}px)`,
@@ -1664,22 +2032,23 @@ export default function ScrollSequenceHero() {
                   visibility: mobileMotions.s2TopPanel.visible ? "visible" : "hidden",
                 }}
               >
-                <div className="text-[10px] font-mono font-bold tracking-widest text-[#8a302f] flex items-center gap-1.5 mb-1">
+                <div className="text-[10px] font-mono font-bold tracking-widest text-[#8a302f] flex items-center gap-1.5 mb-1.5">
                   <span className="w-3.5 h-0.5 bg-[#8a302f]" />
                   <span>WHAT WE DO</span>
                   <span className="w-3.5 h-0.5 bg-[#8a302f]" />
                 </div>
-                <h2 className="text-[17px] sm:text-[20px] font-extrabold text-[#1a1a1a] leading-tight">
+                <h2 className="mobile-hero-top-title">
                   Precision solutions for critical industries
                 </h2>
-                <p className="text-[11px] sm:text-[12px] text-neutral-600 mt-1 leading-snug line-clamp-3">
+                <p className="mobile-hero-top-desc">
                   Precision-engineered turnkey architectures across flow measurement, in-situ inspection, and industrial automation — trusted by leading operators since 2008.
                 </p>
               </div>
 
-              {/* Bottom Area: All 3 Service Cards in Compact Rows (01, 02, 03) */}
+              {/* Bottom Area: Cyclic Vertical-Swipe Stacked Service Deck + Dots + Swipe Hint */}
               <div
-                className="absolute bottom-3 left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 flex flex-col gap-1.5"
+                id="hero-mobile-s2-deck-wrap"
+                className={`mobile-s2-deck-wrap ${showDeckNudge ? "mobile-deck-nudge" : ""}`}
                 style={{
                   opacity: mobileMotions.s2CardDeck.opacity,
                   transform: `translateY(${mobileMotions.s2CardDeck.y}px)`,
@@ -1687,41 +2056,203 @@ export default function ScrollSequenceHero() {
                   visibility: mobileMotions.s2CardDeck.visible ? "visible" : "hidden",
                 }}
               >
-                {SERVICE_ITEMS.map((service) => (
-                  <Link
-                    key={service.number}
-                    href={service.href}
-                    className="mobile-s2-row bg-white/95 backdrop-blur-xl rounded-[15px] px-3.5 py-2 border border-black/[0.08] shadow-lg flex items-center justify-between gap-2.5 relative overflow-hidden"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-full border border-dashed border-[#8a302f]/40 bg-[#8a302f]/10 text-[#8a302f] flex items-center justify-center shrink-0">
-                        {service.icon}
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="font-extrabold text-[13px] sm:text-[14px] text-[#1a1a1a] leading-tight truncate">
+                <div
+                  id="hero-mobile-s2-deck"
+                  role="group"
+                  aria-roledescription="carousel"
+                  aria-label="Core service areas stacked deck"
+                  tabIndex={0}
+                  onKeyDown={handleDeckKeyDown}
+                  onPointerDown={handleDeckPointerDown}
+                  onPointerMove={handleDeckPointerMove}
+                  onPointerUp={(e) => finishDeckDrag(e, false)}
+                  onPointerCancel={(e) => finishDeckDrag(e, true)}
+                  onClickCapture={(e) => {
+                    if (pointerStateRef.current.wasDrag) {
+                      pointerStateRef.current.wasDrag = false;
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }
+                  }}
+                  className="mobile-s2-deck-stage"
+                >
+                  {SERVICE_ITEMS.map((service, idx) => {
+                    const count = SERVICE_ITEMS.length;
+                    const slot = (idx - activeServiceIdx + count) % count; // 0 = front, 1 = middle, 2 = back
+                    const isFront = slot === 0;
+
+                    let translateY = slot === 0 ? 0 : slot === 1 ? 13 : 26;
+                    let scale = slot === 0 ? 1 : slot === 1 ? 0.95 : 0.9;
+                    let opacity = slot === 0 ? 1 : slot === 1 ? 0.9 : 0.8;
+                    let rotate = 0;
+                    let zIndex = slot === 0 ? 30 : slot === 1 ? 20 : 10;
+                    let transition = prefersReducedMotion
+                      ? "opacity 220ms ease"
+                      : "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease";
+
+                    if (deckDrag.dragging && deckDrag.y !== 0) {
+                      transition = "none";
+                      const dy = deckDrag.y;
+                      const tilt = prefersReducedMotion
+                        ? 0
+                        : Math.max(-2, Math.min(2, dy / 55));
+
+                      if (dy < 0) {
+                        const dragT = Math.min(1, Math.abs(dy) / 140) * 0.55;
+                        if (slot === 0) {
+                          translateY = dy;
+                          rotate = tilt;
+                          opacity = Math.max(0.48, 1 - Math.abs(dy) / 320);
+                          zIndex = 35;
+                        } else if (slot === 1) {
+                          translateY = 13 * (1 - dragT);
+                          scale = 0.95 + 0.05 * dragT;
+                          opacity = 0.9 + 0.1 * dragT;
+                        } else {
+                          translateY = 26 - 13 * dragT;
+                          scale = 0.9 + 0.05 * dragT;
+                          opacity = 0.8 + 0.1 * dragT;
+                        }
+                      } else {
+                        if (slot === 2 && dy > 8) {
+                          const pullT = Math.min(1, dy / 115);
+                          translateY = -110 + dy * 0.85;
+                          scale = 0.96 + 0.04 * pullT;
+                          rotate = tilt;
+                          opacity = 0.35 + pullT * 0.65;
+                          zIndex = 35;
+                        } else if (slot === 0) {
+                          translateY = Math.min(24, dy * 0.32);
+                          rotate = tilt;
+                        } else if (slot === 1) {
+                          const shiftT = Math.min(1, dy / 140) * 0.5;
+                          translateY = 13 + 13 * shiftT;
+                          scale = 0.95 - 0.05 * shiftT;
+                        }
+                      }
+                    } else if (deckAnim && deckAnim.cardIdx === idx) {
+                      if (deckAnim.type === "up-fly") {
+                        translateY = -125;
+                        scale = 0.96;
+                        rotate = -1.5;
+                        opacity = 0.22;
+                        zIndex = 35;
+                        transition = "transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease";
+                      } else if (deckAnim.type === "up-settle") {
+                        zIndex = 10;
+                        transition = "transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease";
+                      } else if (deckAnim.type === "down-start") {
+                        translateY = -120;
+                        scale = 0.97;
+                        rotate = 1.5;
+                        opacity = 0.3;
+                        zIndex = 35;
+                        transition = "none";
+                      } else if (deckAnim.type === "down-land") {
+                        translateY = 0;
+                        scale = 1;
+                        rotate = 0;
+                        opacity = 1;
+                        zIndex = 30;
+                        transition = "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease";
+                      }
+                    }
+
+                    const slotClass =
+                      slot === 0 ? "is-front" : slot === 1 ? "is-middle" : "is-back";
+
+                    return (
+                      <Link
+                        key={service.number}
+                        href={service.href}
+                        data-service-index={idx}
+                        data-slot={slot}
+                        aria-hidden={!isFront}
+                        tabIndex={isFront ? 0 : -1}
+                        onClick={(e) => {
+                          if (!isFront) {
+                            e.preventDefault();
+                            bringDeckCardToFront(idx);
+                          }
+                        }}
+                        className={`mobile-s2-deck-card ${slotClass}`}
+                        style={{
+                          transform: `translate3d(0, ${translateY}px, 0) scale(${scale}) rotate(${rotate}deg)`,
+                          opacity,
+                          zIndex,
+                          transition,
+                        }}
+                      >
+                        <div className="flex items-start justify-between gap-2 relative z-10">
+                          <div className="w-8 h-8 rounded-full border border-dashed border-[#8a302f]/40 bg-[#8a302f]/10 text-[#8a302f] flex items-center justify-center shrink-0">
+                            {service.icon}
+                          </div>
+                          <span className="font-mono font-bold text-xs text-[#8a302f]">
+                            {service.number}
+                          </span>
+                        </div>
+
+                        <h3 className="font-extrabold text-[15.5px] sm:text-[16.5px] text-[#1a1a1a] leading-snug relative z-10 my-auto py-1">
                           {service.title}
                         </h3>
-                        <div className="text-[10.5px] font-bold text-[#8a302f] flex items-center gap-1 mt-0.5">
-                          <span className="font-mono">{service.number}</span>
-                          <span>&middot;</span>
+
+                        <div className="text-[11px] font-bold tracking-wide text-[#8a302f] flex items-center gap-1 relative z-10">
                           <span>EXPLORE</span>
                           <span>&rsaquo;</span>
                         </div>
-                      </div>
-                    </div>
-                    <span className="font-mono font-bold text-xs text-[#8a302f]/80 shrink-0 pr-12 sm:pr-0">
-                      {service.number}
-                    </span>
-                    <span className="absolute right-2 -bottom-1 text-[34px] font-black text-black/[0.04] select-none pointer-events-none">
-                      {service.number}
-                    </span>
-                  </Link>
-                ))}
+
+                        <span className="absolute right-3 bottom-1 text-[46px] font-black leading-none text-black/[0.045] select-none pointer-events-none">
+                          {service.number}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+
+                {/* 3 Tappable Deck Indicator Dots */}
+                <div className="mt-8 flex items-center justify-center gap-1.5" role="tablist" aria-label="Service card indicators">
+                  {SERVICE_ITEMS.map((service, idx) => {
+                    const isActive = idx === activeServiceIdx;
+                    return (
+                      <button
+                        key={service.number}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`Show card ${service.number}: ${service.title}`}
+                        onClick={() => bringDeckCardToFront(idx)}
+                        className="p-1 flex items-center justify-center focus:outline-none cursor-pointer"
+                      >
+                        <span
+                          className={`block h-1.5 rounded-full transition-all duration-300 ${isActive
+                            ? "w-5 bg-[#8a302f] shadow-sm"
+                            : "w-1.5 bg-white/55 hover:bg-white/80"
+                            }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Subtle Swipe Hint under Dots (fades after first interaction) */}
+                <div
+                  id="hero-mobile-s2-swipe-hint"
+                  className="mt-0.5 flex items-center justify-center gap-1 text-[10px] font-medium tracking-wider uppercase text-white/75 pointer-events-none transition-opacity duration-300"
+                  style={{ opacity: hasInteractedDeck ? 0 : 1 }}
+                  aria-hidden="true"
+                >
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m7 15 5 5 5-5" />
+                    <path d="m7 9 5-5 5 5" />
+                  </svg>
+                  <span>Swipe</span>
+                </div>
               </div>
 
-              {/* ── MOBILE STAGE 3: Top Card ─────────── */}
+              {/* ── MOBILE STAGE 3: Shared Top Panel ── */}
               <div
-                className="absolute top-[72px] sm:top-[76px] left-3.5 right-3.5 sm:left-4 sm:right-4 z-20 bg-white/95 backdrop-blur-xl rounded-[22px] p-4 sm:p-5 border border-black/[0.08] border-t-2 border-t-[#8a302f] shadow-xl"
+                id="hero-mobile-s3-top"
+                className="mobile-hero-top-panel"
                 style={{
                   opacity: mobileMotions.s3TopPanel.opacity,
                   transform: `translateY(${mobileMotions.s3TopPanel.y}px)`,
@@ -1729,57 +2260,68 @@ export default function ScrollSequenceHero() {
                   visibility: mobileMotions.s3TopPanel.visible ? "visible" : "hidden",
                 }}
               >
-                <div className="text-[10.5px] font-mono font-bold tracking-widest text-[#8a302f] flex items-center gap-1.5 mb-1.5">
+                <div className="text-[10px] font-mono font-bold tracking-widest text-[#8a302f] flex items-center gap-1.5 mb-1.5">
                   <span className="w-3.5 h-0.5 bg-[#8a302f]" />
                   <span>WHAT WE DO</span>
                   <span className="w-3.5 h-0.5 bg-[#8a302f]" />
                 </div>
-                <h2 className="text-[18px] sm:text-[21px] font-extrabold text-[#1a1a1a] leading-tight">
+                <h2 className="mobile-hero-top-title">
                   Engineered Excellence in Custody Metering &amp; Automation
                 </h2>
-                <p className="text-[11px] sm:text-[12px] text-neutral-600 mt-1.5 leading-relaxed line-clamp-3">
+                <p className="mobile-hero-top-desc">
                   Custody metering, industrial automation, and inspection &amp; testing — backed by strategic OEM partnerships across oil &amp; gas, power, and commercial sectors.
                 </p>
-                <div className="flex gap-2.5 mt-3 pt-0.5">
+                <div className="mobile-hero-btn-row">
+                  <Link href="/contacts/" className="btn btn-primary mobile-hero-btn">
+                    Contact Us &rarr;
+                  </Link>
+                  <Link href="/services/" className="btn btn-secondary mobile-hero-btn">
+                    <span>OUR SERVICES</span>
+                    <span className="hidden min-[360px]:inline">&rsaquo;</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* ── MOBILE END POSTER (Clean HTML Poster Replacing Cropped Frame Poster) ── */}
+              <div
+                id="hero-mobile-end-poster"
+                className="mobile-end-poster"
+                style={{
+                  opacity: mobileMotions.s3EndPoster.opacity,
+                  transform: `translateY(calc(-50% + ${mobileMotions.s3EndPoster.y}px))`,
+                  pointerEvents: mobileMotions.s3EndPoster.opacity > 0.5 ? "auto" : "none",
+                  visibility: mobileMotions.s3EndPoster.visible ? "visible" : "hidden",
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/logo.svg"
+                  alt="Texas Technical Services Co."
+                  className="w-16 h-16 max-[359px]:w-14 max-[359px]:h-14 object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.65)]"
+                />
+                <h2 className="mt-3.5 text-[21px] min-[400px]:text-[24px] leading-[1.15] font-extrabold tracking-tight text-white">
+                  TEXAS TECHNICAL<br />SERVICES CO.
+                </h2>
+                <p className="mt-2.5 text-[13px] sm:text-[14px] leading-snug text-neutral-300 max-w-[330px]">
+                  Complete Automation &bull; Metering &bull; Instrumentation &bull; Digitalization Solutions.
+                </p>
+                <div className="mobile-hero-btn-row mt-5 max-w-[340px]">
                   <Link
                     href="/contacts/"
-                    className="btn btn-primary py-2 px-4 text-[12px] font-bold rounded-full shadow-md text-center flex-1"
+                    className="btn btn-primary mobile-hero-btn shadow-lg"
+                    id="hero-mobile-end-contact"
                   >
                     Contact Us &rarr;
                   </Link>
                   <Link
                     href="/services/"
-                    className="btn btn-secondary py-2 px-4 text-[12px] font-bold rounded-full bg-white text-neutral-800 border border-neutral-300 text-center flex-1"
+                    className="btn btn-secondary mobile-hero-btn mobile-end-btn-secondary shadow-lg"
+                    id="hero-mobile-end-services"
                   >
-                    OUR SERVICES &rsaquo;
+                    <span>OUR SERVICES</span>
+                    <span className="hidden min-[360px]:inline">&rsaquo;</span>
                   </Link>
                 </div>
-              </div>
-
-              {/* Mobile End-of-Animation Two-Button CTA Row (no new card added) */}
-              <div
-                className="absolute bottom-20 left-4 right-4 z-20 flex items-center justify-center gap-3 max-w-sm mx-auto"
-                style={{
-                  opacity: mobileMotions.s3EndCtas.opacity,
-                  transform: `translateY(${mobileMotions.s3EndCtas.y}px)`,
-                  pointerEvents: mobileMotions.s3EndCtas.opacity > 0.5 ? "auto" : "none",
-                  visibility: mobileMotions.s3EndCtas.visible ? "visible" : "hidden",
-                }}
-              >
-                <Link
-                  href="/contacts/"
-                  className="btn btn-primary flex-1 py-2.5 text-[12px] text-center font-bold shadow-lg"
-                  id="hero-mobile-end-contact"
-                >
-                  Contact Us &rarr;
-                </Link>
-                <Link
-                  href="/services/"
-                  className="btn btn-secondary flex-1 py-2.5 text-[12px] text-center font-bold shadow-lg bg-white/20 text-white border border-white/30"
-                  id="hero-mobile-end-services"
-                >
-                  OUR SERVICES &rsaquo;
-                </Link>
               </div>
             </>
           )}
