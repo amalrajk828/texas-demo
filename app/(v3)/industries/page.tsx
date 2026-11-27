@@ -5,8 +5,7 @@ import {
   Container,
   SectionHeading,
   CTASection,
-  ImageCard,
-  CardGrid,
+  ProductShowcaseGrid,
 } from "@/components/v3";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
@@ -145,22 +144,16 @@ export default function IndustriesPage() {
             className="mb-12 sm:mb-16"
           />
 
-          <CardGrid max={4}>
-            {INDUSTRIES.map((ind) => (
-              <ImageCard
-                key={ind.slug}
-                href={`/industries/${ind.slug}/`}
-                imageSrc={ind.image}
-                imageAlt={ind.name}
-                title={ind.name}
-                subtitle={ind.desc}
-                meta={ind.sub}
-                tag="Explore Sector"
-                tone="grey"
-                elevation="flat"
-              />
-            ))}
-          </CardGrid>
+          <ProductShowcaseGrid
+            items={INDUSTRIES.map((ind) => ({
+              key: ind.slug,
+              href: `/industries/${ind.slug}/`,
+              imageSrc: ind.image,
+              imageAlt: ind.name,
+              title: ind.name,
+              description: ind.desc,
+            }))}
+          />
         </Container>
       </Section>
 

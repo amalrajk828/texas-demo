@@ -6036,6 +6036,8 @@ button.card-interactive,
     text-decoration: none;
     transform-origin: center bottom;
     will-change: transform, opacity;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
 
   #hero-track .mobile-s2-deck-card.is-front {

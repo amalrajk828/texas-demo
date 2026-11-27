@@ -1,7 +1,11 @@
+import partnerColors from "./partner-colors.json";
+
 export interface Partner {
   slug: string;
   name: string;
   logo: string;
+  bg?: string;
+  bgOverride?: string;
   country: string;
   relationship: string;
   product: string;
@@ -443,6 +447,7 @@ export const STRATEGIC_PARTNERS: Partner[] = [
     slug: "space-ai",
     name: "Space AI",
     logo: "/about/space-ai.jpg",
+    bgOverride: "#FFF5EB",
     country: "UAE",
     relationship: "Strategic Partner",
     product: "Industrial AI & Machine Learning",
@@ -463,7 +468,18 @@ export const STRATEGIC_PARTNERS: Partner[] = [
   },
 ];
 
-export const ALL_PARTNERS: Partner[] = [...PARTNERS, ...STRATEGIC_PARTNERS];
+type PartnerColorMap = Record<string, { bg?: string; bgOverride?: string }>;
+
+const PARTNER_COLOR_MAP = partnerColors as PartnerColorMap;
+
+export const ALL_PARTNERS: Partner[] = [...PARTNERS, ...STRATEGIC_PARTNERS].map((p) => {
+  const entry = PARTNER_COLOR_MAP[p.slug];
+  const resolvedBg = p.bgOverride || entry?.bgOverride || entry?.bg || "#FFFFFF";
+  return {
+    ...p,
+    bg: resolvedBg,
+  };
+});
 
 export function getAllPartnerSlugs(): string[] {
   return ALL_PARTNERS.map((p) => p.slug);

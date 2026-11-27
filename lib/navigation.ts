@@ -280,7 +280,8 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     label: "Solutions",
-    href: "/solutions/",
+    // Automatically targets first dropdown child (Global Network)
+    href: SOLUTIONS_CHILDREN[0]?.href || "/partners/",
     id: "link-solutions",
     sectionId: "solutions",
     children: SOLUTIONS_CHILDREN,

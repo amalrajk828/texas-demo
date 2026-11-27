@@ -318,17 +318,29 @@ export default function ScrollSequenceHero() {
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   // Mobile Stage 2 Stacked Deck & Dynamic Navbar Height (--nav-h)
+  const deckStageRef = useRef<HTMLDivElement | null>(null);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const activeServiceRef = useRef(0);
   const [deckDrag, setDeckDrag] = useState<{ y: number; dragging: boolean }>({ y: 0, dragging: false });
-  const [deckAnim, setDeckAnim] = useState<
+  const [deckTransition, setDeckTransition] = useState<
     | null
-    | { type: "up-fly" | "up-settle" | "down-start" | "down-land"; cardIdx: number }
+    | {
+        mode: "next-fly" | "next-settle" | "prev-prep" | "prev-animate" | "spring-down" | "spring-down-reset";
+        cardIdx: number;
+        startY?: number;
+        startOpacity?: number;
+        startRotate?: number;
+        fromPropT?: number;
+      }
   >(null);
+  const isDeckAnimatingRef = useRef(false);
+  const queuedDeckStepsRef = useRef<("next" | "prev")[]>([]);
   const [showDeckNudge, setShowDeckNudge] = useState(false);
   const [hasInteractedDeck, setHasInteractedDeck] = useState(false);
   const hasNudgedDeckRef = useRef(false);
   const prevProgressForDeckRef = useRef(0);
   const deckTimersRef = useRef<number[]>([]);
+  const deckRafsRef = useRef<number[]>([]);
   const pointerStateRef = useRef<{
     active: boolean;
     pointerId: number | null;
@@ -386,69 +398,110 @@ export default function ScrollSequenceHero() {
   const clearDeckTimers = useCallback(() => {
     deckTimersRef.current.forEach((id) => window.clearTimeout(id));
     deckTimersRef.current = [];
+    deckRafsRef.current.forEach((id) => window.cancelAnimationFrame(id));
+    deckRafsRef.current = [];
   }, []);
 
   useEffect(() => clearDeckTimers, [clearDeckTimers]);
 
-  const cycleDeck = useCallback(
-    (direction: "up" | "down") => {
-      clearDeckTimers();
-      setHasInteractedDeck(true);
-      setShowDeckNudge(false);
-      const count = SERVICE_ITEMS.length;
+  const setActiveDeckIdx = useCallback((nextIdx: number) => {
+    activeServiceRef.current = nextIdx;
+    setActiveServiceIdx(nextIdx);
+  }, []);
 
-      if (prefersReducedMotion) {
-        setDeckAnim(null);
-        setActiveServiceIdx((prev) =>
-          direction === "up" ? (prev + 1) % count : (prev - 1 + count) % count
-        );
+  const stepDeck = useCallback(
+    (direction: "next" | "prev", releaseDragY = 0) => {
+      // Queue gesture cleanly if a previous swipe animation is currently running
+      if (isDeckAnimatingRef.current) {
+        queuedDeckStepsRef.current.push(direction);
         return;
       }
 
-      if (direction === "up") {
-        setActiveServiceIdx((prev) => {
-          const outgoing = prev;
-          setDeckAnim({ type: "up-fly", cardIdx: outgoing });
-          const t1 = window.setTimeout(() => {
-            setDeckAnim({ type: "up-settle", cardIdx: outgoing });
-          }, 185);
-          const t2 = window.setTimeout(() => {
-            setDeckAnim(null);
-          }, 340);
-          deckTimersRef.current.push(t1, t2);
-          return (prev + 1) % count;
-        });
+      clearDeckTimers();
+      setHasInteractedDeck(true);
+      setShowDeckNudge(false);
+
+      const count = SERVICE_ITEMS.length;
+      const curIdx = activeServiceRef.current;
+      const nextIdx = direction === "next" ? (curIdx + 1) % count : (curIdx - 1 + count) % count;
+
+      const finishAndDrainQueue = () => {
+        setDeckTransition(null);
+        isDeckAnimatingRef.current = false;
+        const queued = queuedDeckStepsRef.current.shift();
+        if (queued) {
+          stepDeck(queued, 0);
+        }
+      };
+
+      if (prefersReducedMotion) {
+        setDeckTransition(null);
+        setActiveDeckIdx(nextIdx);
+        isDeckAnimatingRef.current = false;
+        const queued = queuedDeckStepsRef.current.shift();
+        if (queued) stepDeck(queued, 0);
+        return;
+      }
+
+      isDeckAnimatingRef.current = true;
+
+      if (direction === "next") {
+        // Swipe UP: outgoing card flies up off front, then tucks into back slot behind
+        setActiveDeckIdx(nextIdx);
+        setDeckTransition({ mode: "next-fly", cardIdx: curIdx });
+        const t1 = window.setTimeout(() => {
+          setDeckTransition({ mode: "next-settle", cardIdx: curIdx });
+        }, 175);
+        const t2 = window.setTimeout(finishAndDrainQueue, 325);
+        deckTimersRef.current.push(t1, t2);
       } else {
-        setActiveServiceIdx((prev) => {
-          const incoming = (prev - 1 + count) % count;
-          setDeckAnim({ type: "down-start", cardIdx: incoming });
-          const raf = window.requestAnimationFrame(() => {
-            window.requestAnimationFrame(() => {
-              setActiveServiceIdx(incoming);
-              setDeckAnim({ type: "down-land", cardIdx: incoming });
-              const t1 = window.setTimeout(() => {
-                setDeckAnim(null);
-              }, 340);
-              deckTimersRef.current.push(t1);
-            });
-          });
-          deckTimersRef.current.push(raf as unknown as number);
-          return prev;
+        // Swipe DOWN: incoming back card prepares above stack with top z-index and NO transition,
+        // forces paint/reflow, then glides smoothly down into slot 0 over 300ms while others shift back
+        const stageH = deckStageRef.current?.clientHeight || 220;
+        const aboveY = -Math.round(stageH * 1.1);
+        const fromDrag = releaseDragY > 8;
+        const startY = fromDrag ? Math.min(0, aboveY + releaseDragY * 1.1) : aboveY;
+        const dragProgress = fromDrag ? clamp((releaseDragY - 8) / 140, 0, 1) : 0;
+        const startOpacity = fromDrag ? Number((0.2 + dragProgress * 0.8).toFixed(3)) : 0.2;
+        const startRotate = fromDrag ? Math.min(2, releaseDragY / 55) : 1.2;
+        const fromPropT = fromDrag ? Math.min(1, releaseDragY / 140) * 0.5 : 0;
+
+        setActiveDeckIdx(nextIdx);
+        setDeckTransition({
+          mode: "prev-prep",
+          cardIdx: nextIdx,
+          startY,
+          startOpacity,
+          startRotate,
+          fromPropT,
         });
+
+        const r1 = window.requestAnimationFrame(() => {
+          void deckStageRef.current?.offsetHeight;
+          const r2 = window.requestAnimationFrame(() => {
+            setDeckTransition({ mode: "prev-animate", cardIdx: nextIdx });
+            const t1 = window.setTimeout(finishAndDrainQueue, 320);
+            deckTimersRef.current.push(t1);
+          });
+          deckRafsRef.current.push(r2);
+        });
+        deckRafsRef.current.push(r1);
       }
     },
-    [clearDeckTimers, prefersReducedMotion]
+    [clearDeckTimers, prefersReducedMotion, setActiveDeckIdx]
   );
 
   const bringDeckCardToFront = useCallback(
     (targetIdx: number) => {
       clearDeckTimers();
+      queuedDeckStepsRef.current = [];
+      isDeckAnimatingRef.current = false;
       setHasInteractedDeck(true);
       setShowDeckNudge(false);
-      setDeckAnim(null);
-      setActiveServiceIdx(targetIdx);
+      setDeckTransition(null);
+      setActiveDeckIdx(targetIdx);
     },
-    [clearDeckTimers]
+    [clearDeckTimers, setActiveDeckIdx]
   );
 
   const handleDeckPointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
@@ -487,6 +540,9 @@ export default function ScrollSequenceHero() {
     st.lastY = e.clientY;
     st.lastTime = now;
 
+    // Do not interrupt an in-flight transition with drag offsets; finished swipe will queue
+    if (isDeckAnimatingRef.current) return;
+
     // Rubber-band resistance past 115px drag
     const maxLinear = 115;
     const dampedDy =
@@ -512,33 +568,64 @@ export default function ScrollSequenceHero() {
 
       const rawDy = e.clientY - st.startY;
       const vy = st.vy;
+      const stageH = deckStageRef.current?.clientHeight || 220;
+      const maxLinear = 115;
+      const dragDy =
+        Math.abs(rawDy) <= maxLinear
+          ? rawDy
+          : Math.sign(rawDy) * (maxLinear + (Math.abs(rawDy) - maxLinear) * 0.28);
+
       st.active = false;
       st.pointerId = null;
 
-      setDeckDrag({ y: 0, dragging: false });
+      setDeckDrag((prev) => (prev.dragging || prev.y !== 0 ? { y: 0, dragging: false } : prev));
 
       if (cancelled || !st.captured) return;
 
+      const animating = isDeckAnimatingRef.current;
       if (rawDy < -48 || vy < -0.4) {
-        cycleDeck("up");
+        stepDeck("next", animating ? 0 : dragDy);
       } else if (rawDy > 48 || vy > 0.4) {
-        cycleDeck("down");
+        stepDeck("prev", animating ? 0 : dragDy);
+      } else if (rawDy > 8 && !prefersReducedMotion && !animating) {
+        // Spring incoming back card cleanly back above top before silently restoring slot 2
+        const backIdx = (activeServiceRef.current - 1 + SERVICE_ITEMS.length) % SERVICE_ITEMS.length;
+        const aboveY = -Math.round(stageH * 1.1);
+        isDeckAnimatingRef.current = true;
+        setDeckTransition({ mode: "spring-down", cardIdx: backIdx, startY: aboveY });
+        const t1 = window.setTimeout(() => {
+          setDeckTransition({ mode: "spring-down-reset", cardIdx: backIdx });
+          const r1 = window.requestAnimationFrame(() => {
+            void deckStageRef.current?.offsetHeight;
+            const r2 = window.requestAnimationFrame(() => {
+              setDeckTransition(null);
+              isDeckAnimatingRef.current = false;
+              const queued = queuedDeckStepsRef.current.shift();
+              if (queued) {
+                stepDeck(queued, 0);
+              }
+            });
+            deckRafsRef.current.push(r2);
+          });
+          deckRafsRef.current.push(r1);
+        }, 265);
+        deckTimersRef.current.push(t1);
       }
     },
-    [cycleDeck]
+    [prefersReducedMotion, stepDeck]
   );
 
   const handleDeckKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
       if (e.key === "ArrowUp") {
         e.preventDefault();
-        cycleDeck("up");
+        stepDeck("next", 0);
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        cycleDeck("down");
+        stepDeck("prev", 0);
       }
     },
-    [cycleDeck]
+    [stepDeck]
   );
 
   // ── 0. Debug Param Check ──────────────────────────────────────────────────
@@ -1219,10 +1306,12 @@ export default function ScrollSequenceHero() {
     prevProgressForDeckRef.current = progressVal;
     if (prev < STAGE_SPAN && progressVal >= STAGE_SPAN && progressVal < STAGE_SPAN * 2) {
       clearDeckTimers();
-      setDeckAnim(null);
-      setActiveServiceIdx(0);
+      queuedDeckStepsRef.current = [];
+      isDeckAnimatingRef.current = false;
+      setDeckTransition(null);
+      setActiveDeckIdx(0);
     }
-  }, [progressVal, clearDeckTimers]);
+  }, [progressVal, clearDeckTimers, setActiveDeckIdx]);
 
   // Current stage (1, 2, or 3 — stays 3 during Phase B and Phase C) & Phase (A / B / C)
   const currentStage = useMemo(() => {
@@ -2057,6 +2146,7 @@ export default function ScrollSequenceHero() {
                 }}
               >
                 <div
+                  ref={deckStageRef}
                   id="hero-mobile-s2-deck"
                   role="group"
                   aria-roledescription="carousel"
@@ -2088,7 +2178,10 @@ export default function ScrollSequenceHero() {
                     let zIndex = slot === 0 ? 30 : slot === 1 ? 20 : 10;
                     let transition = prefersReducedMotion
                       ? "opacity 220ms ease"
-                      : "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease";
+                      : "transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease";
+
+                    const stageH = deckStageRef.current?.clientHeight || 220;
+                    const aboveY = -Math.round(stageH * 1.1);
 
                     if (deckDrag.dragging && deckDrag.y !== 0) {
                       transition = "none";
@@ -2113,48 +2206,79 @@ export default function ScrollSequenceHero() {
                           scale = 0.9 + 0.05 * dragT;
                           opacity = 0.8 + 0.1 * dragT;
                         }
-                      } else {
-                        if (slot === 2 && dy > 8) {
-                          const pullT = Math.min(1, dy / 115);
-                          translateY = -110 + dy * 0.85;
-                          scale = 0.96 + 0.04 * pullT;
+                      } else if (dy > 8) {
+                        const dragProgress = clamp((dy - 8) / 140, 0, 1);
+                        const propT = Math.min(1, dy / 140) * 0.5;
+                        if (slot === 2) {
+                          // Incoming back card tracks finger down from above deck with top z-index
+                          translateY = Math.min(0, aboveY + dy * 1.1);
+                          scale = 1;
                           rotate = tilt;
-                          opacity = 0.35 + pullT * 0.65;
+                          opacity = 0.2 + dragProgress * 0.8;
                           zIndex = 35;
                         } else if (slot === 0) {
-                          translateY = Math.min(24, dy * 0.32);
-                          rotate = tilt;
-                        } else if (slot === 1) {
-                          const shiftT = Math.min(1, dy / 140) * 0.5;
-                          translateY = 13 + 13 * shiftT;
-                          scale = 0.95 - 0.05 * shiftT;
+                          translateY = 13 * propT;
+                          scale = 1 - 0.05 * propT;
+                          opacity = 1 - 0.1 * propT;
+                          zIndex = 20;
+                        } else {
+                          translateY = 13 + 13 * propT;
+                          scale = 0.95 - 0.05 * propT;
+                          opacity = 0.9 - 0.1 * propT;
+                          zIndex = 10;
                         }
                       }
-                    } else if (deckAnim && deckAnim.cardIdx === idx) {
-                      if (deckAnim.type === "up-fly") {
+                    } else if (deckTransition) {
+                      if (deckTransition.mode === "next-fly" && deckTransition.cardIdx === idx) {
                         translateY = -125;
                         scale = 0.96;
                         rotate = -1.5;
                         opacity = 0.22;
                         zIndex = 35;
-                        transition = "transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease";
-                      } else if (deckAnim.type === "up-settle") {
+                        transition = "transform 175ms cubic-bezier(0.22, 1, 0.36, 1), opacity 175ms ease";
+                      } else if (deckTransition.mode === "next-settle" && deckTransition.cardIdx === idx) {
                         zIndex = 10;
-                        transition = "transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease";
-                      } else if (deckAnim.type === "down-start") {
-                        translateY = -120;
-                        scale = 0.97;
-                        rotate = 1.5;
-                        opacity = 0.3;
-                        zIndex = 35;
+                        transition = "transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease";
+                      } else if (deckTransition.mode === "prev-prep") {
+                        // Set incoming start pose & ALL final z-indexes WITHOUT transition before animating
                         transition = "none";
-                      } else if (deckAnim.type === "down-land") {
-                        translateY = 0;
-                        scale = 1;
-                        rotate = 0;
-                        opacity = 1;
-                        zIndex = 30;
-                        transition = "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease";
+                        if (idx === deckTransition.cardIdx) {
+                          translateY = deckTransition.startY ?? aboveY;
+                          scale = 1;
+                          rotate = deckTransition.startRotate ?? 1.2;
+                          opacity = deckTransition.startOpacity ?? 0.2;
+                          zIndex = 30;
+                        } else if (slot === 1) {
+                          const propT = deckTransition.fromPropT ?? 0;
+                          translateY = 13 * propT;
+                          scale = 1 - 0.05 * propT;
+                          opacity = 1 - 0.1 * propT;
+                          zIndex = 20;
+                        } else {
+                          const propT = deckTransition.fromPropT ?? 0;
+                          translateY = 13 + 13 * propT;
+                          scale = 0.95 - 0.05 * propT;
+                          opacity = 0.9 - 0.1 * propT;
+                          zIndex = 10;
+                        }
+                      } else if (deckTransition.mode === "prev-animate") {
+                        // Z-index already matches final order (30 / 20 / 10); glide cleanly into rest slots
+                        transition = prefersReducedMotion
+                          ? "opacity 220ms ease"
+                          : "transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease";
+                      } else if (deckTransition.mode === "spring-down") {
+                        if (idx === deckTransition.cardIdx) {
+                          translateY = deckTransition.startY ?? aboveY;
+                          scale = 1;
+                          rotate = 0;
+                          opacity = 0;
+                          zIndex = 35;
+                          transition = "transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease";
+                        } else {
+                          transition = "transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease";
+                        }
+                      } else if (deckTransition.mode === "spring-down-reset") {
+                        transition = "none";
                       }
                     }
 
