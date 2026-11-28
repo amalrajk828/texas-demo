@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import ScrollSequenceHero from "@/components/v3/ScrollSequenceHero";
+import { preload } from "react-dom";
+import { HeroPeekProvider } from "@/components/home/HeroPeekContext";
+import HeroVideo from "@/components/home/HeroVideo";
+import AboutPeekCard from "@/components/home/AboutPeekCard";
 import HomeSections from "@/components/home/HomeSections";
 
 export const metadata: Metadata = {
@@ -26,10 +29,23 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  preload("/videos/texas-hero-mobile-poster.jpg", {
+    as: "image",
+    media: "(max-width: 767px) and (orientation: portrait)",
+  });
+  preload("/videos/texas-hero-desktop-poster.jpg", {
+    as: "image",
+    media: "(min-width: 768px), (orientation: landscape)",
+  });
+
   return (
-    <>
-      <ScrollSequenceHero />
-      <HomeSections />
-    </>
+    <HeroPeekProvider>
+      <div className="home-hero-flow">
+        <HeroVideo />
+        <AboutPeekCard>
+          <HomeSections />
+        </AboutPeekCard>
+      </div>
+    </HeroPeekProvider>
   );
 }

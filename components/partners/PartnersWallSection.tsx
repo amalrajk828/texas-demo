@@ -59,7 +59,13 @@ export default function PartnersWallSection({
 }: PartnersWallSectionProps) {
   const wallRef = useRef<HTMLDivElement>(null);
   const blockRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const [hasMounted, setHasMounted] = useState(false);
+  const rawReducedMotion = useReducedMotion();
+  const prefersReducedMotion = hasMounted && Boolean(rawReducedMotion);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   const [tooltip, setTooltip] = useState<{
     name: string;
