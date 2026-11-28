@@ -1,29 +1,103 @@
 "use client";
 
 import React from "react";
+import { motion, type Variants } from "framer-motion";
 import { useHeroPeek } from "./HeroPeekContext";
 
 export interface AboutPeekCardProps {
   children: React.ReactNode;
 }
 
+export const HERO_RESTART_TRANSITION_S = 0.6;
+
+const peekCardVariants: Variants = {
+  playing: {
+    y: "100vh",
+    transition: { duration: 0 },
+  },
+  peek: {
+    y: ["100vh", "-5vh", "0vh"],
+    transition: {
+      duration: 1.2,
+      times: [0, 0.6, 1],
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+  peekSettled: (reduced: boolean) => ({
+    y: "0vh",
+    transition: reduced
+      ? { duration: 0 }
+      : {
+          duration: 0.25,
+          ease: [0.22, 1, 0.36, 1],
+        },
+  }),
+  restarting: (reduced: boolean) => ({
+    y: "100vh",
+    transition: reduced
+      ? { duration: 0 }
+      : {
+          duration: HERO_RESTART_TRANSITION_S,
+          ease: [0.4, 0, 0.2, 1],
+        },
+  }),
+  scrolled: {
+    y: "0vh",
+    transition: {
+      duration: 0.32,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export default function AboutPeekCard({ children }: AboutPeekCardProps) {
   const {
-    peekState,
+    phase,
+    isNearTop,
+    isAtPeek,
+    shouldBounce,
+    isPeekSettled,
     isReducedMotion,
     userHasScrolledPastTop,
-    markPeekCompleted,
+    markPeekSettled,
+    completeRestart,
   } = useHeroPeek();
 
-  const showNudgeHint = peekState === "settled" && !userHasScrolledPastTop && !isReducedMotion;
+  const variantKey = !isNearTop
+    ? "scrolled"
+    : phase === "peek"
+      ? shouldBounce && !isReducedMotion
+        ? "peek"
+        : "peekSettled"
+      : phase;
+
+  const dataPeekState =
+    !isNearTop || (phase === "peek" && isPeekSettled)
+      ? "settled"
+      : phase === "peek"
+        ? "peeking"
+        : phase === "restarting"
+          ? "restarting"
+          : "hidden";
+
+  const showNudgeHint =
+    isAtPeek && isPeekSettled && !userHasScrolledPastTop && !isReducedMotion;
 
   return (
-    <div
-      className={`about-peek-wrapper peek-${peekState}`}
-      data-peek-state={peekState}
-      onAnimationEnd={(e) => {
-        if (e.animationName === "aboutPeekBounce") {
-          markPeekCompleted();
+    <motion.div
+      className={`about-peek-wrapper peek-${dataPeekState}`}
+      data-peek-state={dataPeekState}
+      data-hero-phase={phase}
+      data-at-peek={isAtPeek ? "true" : "false"}
+      initial={false}
+      animate={variantKey}
+      custom={isReducedMotion}
+      variants={peekCardVariants}
+      onAnimationComplete={(definition) => {
+        if (definition === "peek" || definition === "peekSettled") {
+          markPeekSettled();
+        } else if (definition === "restarting") {
+          completeRestart();
         }
       }}
     >
@@ -35,6 +109,6 @@ export default function AboutPeekCard({ children }: AboutPeekCardProps) {
         <span className="about-peek-pill" />
       </div>
       {children}
-    </div>
+    </motion.div>
   );
 }

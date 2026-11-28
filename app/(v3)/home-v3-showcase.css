@@ -705,15 +705,11 @@
   inset: 0;
   z-index: 4;
   pointer-events: none;
-  opacity: 0;
-  transform: translate3d(0, 10px, 0);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
 }
 
-.hero-video-overlay.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+.hero-video-overlay:not(.is-visible):not(.is-fallback) {
+  background: transparent;
 }
 
 .hero-video-content {
@@ -729,10 +725,22 @@
   text-align: center;
 }
 
-/* On desktop landscape active video, the video end-slate renders the tagline across mid-frame;
+/* Desktop landscape active playback: position loading line right on the baked-in divider under tagline (59.5svh),
+   while keeping CTA buttons cleanly anchored at bottom: 20svh above the 15% peek card. */
+@media (min-width: 768px) and (min-aspect-ratio: 11/10) {
+  .hero-video-overlay:not(.is-fallback) .hero-video-content {
+    top: 59.5svh;
+    top: 59.5dvh;
+    bottom: 20svh;
+    bottom: 20dvh;
+    width: min(86vw, 110svh);
+    justify-content: space-between;
+  }
+}
+
+/* On desktop landscape & portrait mobile active video, the baked-in end-slate renders the tagline across mid-frame;
    keep HTML tagline screen-reader accessible so text doesn't double up, and display visibly on fallback / tablet portrait. */
-.hero-video-overlay:not(.is-fallback) .hero-video-tagline,
-.hero-video-overlay:not(.is-fallback) .hero-video-divider {
+.hero-video-overlay:not(.is-fallback) .hero-video-tagline {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -755,17 +763,42 @@
   margin: 0 0 12px 0;
 }
 
-.hero-video-divider {
-  width: min(76vw, 440px);
-  height: 1px;
+/* Horizontal auto-restart track + GPU-accelerated crimson fill bar */
+.hero-restart-track {
+  position: relative;
+  width: min(74vw, 660px);
+  height: 2px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 1px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
   margin-bottom: 16px;
-  background: linear-gradient(
-    90deg,
-    rgba(120, 210, 240, 0) 0%,
-    rgba(140, 224, 248, 0.85) 50%,
-    rgba(120, 210, 240, 0) 100%
-  );
-  box-shadow: 0 0 12px rgba(110, 210, 245, 0.45);
+  transition: opacity 0.25s ease;
+}
+
+.hero-restart-track.is-active {
+  opacity: 1;
+}
+
+.hero-restart-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background-color: #8a302f;
+  box-shadow: 0 0 8px rgba(138, 48, 47, 0.5);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 11/10) {
+  .hero-video-overlay:not(.is-fallback) .hero-restart-track {
+    width: min(70vw, 108svh);
+    margin-bottom: 0;
+  }
 }
 
 .hero-video-overlay.is-fallback .hero-video-content {
@@ -879,8 +912,7 @@
     );
   }
 
-  .hero-video-overlay:not(.is-fallback) .hero-video-tagline,
-  .hero-video-overlay:not(.is-fallback) .hero-video-divider {
+  .hero-video-overlay:not(.is-fallback) .hero-video-tagline {
     position: static;
     width: auto;
     height: auto;
@@ -889,12 +921,6 @@
     overflow: visible;
     clip-path: none;
     white-space: normal;
-  }
-
-  .hero-video-overlay:not(.is-fallback) .hero-video-divider {
-    width: min(72vw, 300px);
-    height: 1px;
-    margin: 0 0 14px 0;
   }
 }
 
@@ -915,8 +941,9 @@
     margin-bottom: 10px;
   }
 
-  .hero-video-divider {
-    margin-bottom: 12px;
+  .hero-restart-track {
+    width: min(80vw, 320px);
+    margin-bottom: 14px;
   }
 
   .hero-video-actions {
@@ -940,32 +967,6 @@
   width: 100%;
   margin-top: -15svh;
   will-change: transform;
-}
-
-.about-peek-wrapper.peek-hidden {
-  transform: translate3d(0, 15svh, 0);
-}
-
-.about-peek-wrapper.peek-peeking {
-  animation: aboutPeekBounce 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.about-peek-wrapper.peek-settled {
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: auto;
-}
-
-@keyframes aboutPeekBounce {
-  0% {
-    transform: translate3d(0, 15svh, 0);
-  }
-  60% {
-    transform: translate3d(0, -5svh, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
 }
 
 .about-peek-hint {
@@ -1008,55 +1009,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-video-media {
-    display: none !important;
-  }
-
-  .hero-video-overlay {
-    opacity: 1 !important;
-    transform: none !important;
+  .hero-restart-track {
     transition: none !important;
-    background: linear-gradient(
-      to top,
-      rgba(6, 10, 16, 0.88) 0%,
-      rgba(6, 10, 16, 0.56) 44%,
-      rgba(6, 10, 16, 0.16) 78%,
-      rgba(6, 10, 16, 0.08) 100%
-    );
-  }
-
-  .hero-video-overlay .hero-video-tagline,
-  .hero-video-overlay .hero-video-divider {
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    padding: 0 !important;
-    margin: 0 0 14px 0 !important;
-    overflow: visible !important;
-    clip-path: none !important;
-    white-space: normal !important;
-  }
-
-  .hero-video-overlay .hero-video-divider {
-    width: min(76vw, 460px) !important;
-    height: 1px !important;
-    margin: 0 0 18px 0 !important;
-  }
-
-  .hero-video-overlay .hero-video-content {
-    top: auto !important;
-    bottom: 21.5svh !important;
-    bottom: 21.5dvh !important;
-  }
-
-  .about-peek-wrapper,
-  .about-peek-wrapper.peek-hidden,
-  .about-peek-wrapper.peek-peeking,
-  .about-peek-wrapper.peek-settled {
-    animation: none !important;
-    transition: none !important;
-    transform: translate3d(0, 0, 0) !important;
-    will-change: auto !important;
   }
 
   .about-peek-hint,
@@ -2320,17 +2274,25 @@
         }
 
         .client-logo-item {
-          background: #DCDCD9 !important;
-          border: 1px solid rgba(0, 0, 0, 0.1) !important;
+          /* Reuse the exact frosted slate-glass tokens used by blog / industry cards (.card-glass) */
+          background-color: var(--card-glass-bg-color) !important;
+          background-image: var(--card-glass-bg-image) !important;
+          background-repeat: repeat, no-repeat, no-repeat, no-repeat !important;
+          background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100% !important;
+          backdrop-filter: var(--card-glass-blur) !important;
+          -webkit-backdrop-filter: var(--card-glass-blur) !important;
+          border: 1px solid var(--card-glass-border-color) !important;
+          border-bottom: 2.5px solid var(--card-glass-border-bottom-color) !important;
           border-radius: 20px !important;
+          box-shadow: var(--card-glass-shadow) !important;
+          overflow: hidden !important;
+          transition: none !important;
           padding: 26px 16px !important;
           display: flex !important;
           flex-direction: column !important;
           align-items: center !important;
           justify-content: center !important;
           text-align: center !important;
-          box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.02) !important;
-          transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease !important;
           min-height: 180px;
           height: 100%;
           width: 100%;
@@ -2338,20 +2300,29 @@
           position: relative;
         }
 
-        /* Remove red top accent line from client cards only */
-        .client-logo-item::before,
-        .client-logo-item.card-accent::before,
-        .clients-logo-grid .card-accent::before,
-        .clients-section .client-logo-item::before {
-          content: none !important;
-          display: none !important;
+        /* Thin maroon top accent line matching the blog cards, clipped by border-radius */
+        .client-logo-item::before {
+          content: "" !important;
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          right: 0 !important;
+          height: 4px !important;
+          background-color: var(--accent, #8a302f) !important;
+          z-index: 3 !important;
+          pointer-events: none !important;
         }
 
         @media (max-width: 1023px) {
           .client-logo-item {
             min-height: 160px;
             padding: 20px 14px !important;
-            border-radius: 16px !important;
+          }
+        }
+
+        @media (max-width: 767px) {
+          .client-logo-item {
+            border-radius: 18px !important;
           }
         }
 
@@ -2359,16 +2330,7 @@
           .client-logo-item {
             min-height: 150px;
             padding: 18px 12px !important;
-            border-radius: 14px !important;
           }
-        }
-
-        .client-logo-item:hover {
-          transform: translateY(-4px) !important;
-          border-color: rgba(0, 0, 0, 0.14) !important;
-          background-color: #d4d4d1 !important;
-          box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.1) !important;
-          z-index: 2;
         }
 
         .client-logo-box {
@@ -2407,11 +2369,6 @@
           object-position: center !important;
           max-width: 100% !important;
           max-height: 100% !important;
-          transition: transform 0.25s ease;
-        }
-
-        .client-logo-item:hover .client-logo-img {
-          transform: scale(1.04);
         }
 
         .client-logo-name {
@@ -2430,11 +2387,6 @@
           max-width: 100%;
           padding: 0 4px;
           box-sizing: border-box;
-          transition: color 0.2s ease;
-        }
-
-        .client-logo-item:hover .client-logo-name {
-          color: var(--brand-action, #8a302f);
         }
 
         /* Blog / Insights Grid */

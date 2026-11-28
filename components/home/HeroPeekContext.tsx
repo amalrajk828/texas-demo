@@ -10,70 +10,85 @@ import React, {
   useState,
 } from "react";
 
-export type PeekState = "hidden" | "peeking" | "settled";
+export type HeroPhase = "playing" | "peek" | "restarting";
+
+const LEAVE_TOP_SCROLL_PX = 80;
+const RETURN_TOP_SCROLL_PX = 40;
 
 export interface HeroPeekContextValue {
-  peekState: PeekState;
+  phase: HeroPhase;
+  isNearTop: boolean;
+  isAtPeek: boolean;
+  shouldBounce: boolean;
+  isPeekSettled: boolean;
   isReducedMotion: boolean;
   heroCtaVisible: boolean;
   userHasScrolledPastTop: boolean;
-  showCtaNow: () => void;
-  triggerPeek: () => void;
-  resetPeek: () => void;
-  markPeekCompleted: () => void;
+  enterPeek: () => void;
+  markPeekSettled: () => void;
+  startRestart: () => void;
+  completeRestart: () => void;
+  resetForMediaSwap: () => void;
 }
 
 const HeroPeekContext = createContext<HeroPeekContextValue | null>(null);
 
 export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
-  const [peekState, setPeekState] = useState<PeekState>("hidden");
+  const [phase, setPhase] = useState<HeroPhase>("playing");
+  const [isNearTop, setIsNearTop] = useState(true);
+  const [shouldBounce, setShouldBounce] = useState(false);
+  const [isPeekSettled, setIsPeekSettled] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
-  const [heroCtaVisible, setHeroCtaVisible] = useState(false);
   const [userHasScrolledPastTop, setUserHasScrolledPastTop] = useState(false);
 
-  const stateRef = useRef<PeekState>("hidden");
+  const phaseRef = useRef<HeroPhase>("playing");
+  const nearTopRef = useRef(true);
   const reducedMotionRef = useRef(false);
-  const settledOrTriggeredRef = useRef(false);
 
-  const updatePeekState = useCallback((next: PeekState) => {
-    stateRef.current = next;
-    setPeekState(next);
+  const updatePhase = useCallback((next: HeroPhase) => {
+    phaseRef.current = next;
+    setPhase(next);
   }, []);
 
-  const showCtaNow = useCallback(() => {
-    setHeroCtaVisible(true);
+  const enterPeek = useCallback(() => {
+    if (phaseRef.current === "peek") return;
+    const canBounce = nearTopRef.current && !reducedMotionRef.current;
+    setShouldBounce(canBounce);
+    setIsPeekSettled(!canBounce);
+    updatePhase("peek");
+  }, [updatePhase]);
+
+  const markPeekSettled = useCallback(() => {
+    if (phaseRef.current === "peek") {
+      setShouldBounce(false);
+      setIsPeekSettled(true);
+    }
   }, []);
 
-  const triggerPeek = useCallback(() => {
-    setHeroCtaVisible(true);
-    if (settledOrTriggeredRef.current) return;
-    settledOrTriggeredRef.current = true;
+  const startRestart = useCallback(() => {
+    if (!nearTopRef.current || phaseRef.current !== "peek") return;
+    setShouldBounce(false);
+    setIsPeekSettled(false);
+    updatePhase("restarting");
+  }, [updatePhase]);
 
-    if (reducedMotionRef.current || (typeof window !== "undefined" && window.scrollY > 4)) {
-      updatePeekState("settled");
+  const completeRestart = useCallback(() => {
+    if (!nearTopRef.current || phaseRef.current !== "restarting") return;
+    setShouldBounce(false);
+    setIsPeekSettled(false);
+    updatePhase("playing");
+  }, [updatePhase]);
+
+  const resetForMediaSwap = useCallback(() => {
+    setShouldBounce(false);
+    if (!nearTopRef.current) {
+      setIsPeekSettled(true);
+      updatePhase("peek");
       return;
     }
-
-    updatePeekState("peeking");
-  }, [updatePeekState]);
-
-  const markPeekCompleted = useCallback(() => {
-    if (stateRef.current === "peeking") {
-      updatePeekState("settled");
-    }
-  }, [updatePeekState]);
-
-  const resetPeek = useCallback(() => {
-    settledOrTriggeredRef.current = false;
-    if (reducedMotionRef.current || (typeof window !== "undefined" && window.scrollY > 4)) {
-      settledOrTriggeredRef.current = true;
-      updatePeekState("settled");
-      setHeroCtaVisible(true);
-      return;
-    }
-    updatePeekState("hidden");
-    setHeroCtaVisible(false);
-  }, [updatePeekState]);
+    setIsPeekSettled(false);
+    updatePhase("playing");
+  }, [updatePhase]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -82,10 +97,9 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
     const syncReduced = (matches: boolean) => {
       reducedMotionRef.current = matches;
       setIsReducedMotion(matches);
-      if (matches) {
-        settledOrTriggeredRef.current = true;
-        updatePeekState("settled");
-        setHeroCtaVisible(true);
+      if (matches && phaseRef.current === "peek") {
+        setShouldBounce(false);
+        setIsPeekSettled(true);
       }
     };
 
@@ -93,23 +107,47 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
       syncReduced(mq.matches);
     }
 
-    if (window.scrollY > 4) {
-      settledOrTriggeredRef.current = true;
-      updatePeekState("settled");
-      setHeroCtaVisible(true);
-      setUserHasScrolledPastTop(window.scrollY > 40);
+    const initialY = window.scrollY;
+    setUserHasScrolledPastTop(initialY > RETURN_TOP_SCROLL_PX);
+    if (initialY > LEAVE_TOP_SCROLL_PX) {
+      nearTopRef.current = false;
+      setIsNearTop(false);
+      setShouldBounce(false);
+      setIsPeekSettled(true);
+      updatePhase("peek");
     }
 
-    const onScroll = () => {
+    let rafId = 0;
+    const evaluateScroll = () => {
+      rafId = 0;
       const y = window.scrollY;
-      setUserHasScrolledPastTop(y > 40);
+      setUserHasScrolledPastTop(y > RETURN_TOP_SCROLL_PX);
 
-      // If user scrolls before video ends or mid-bounce, skip peek bounce and surface card naturally
-      if (y > 4 && stateRef.current !== "settled") {
-        settledOrTriggeredRef.current = true;
-        updatePeekState("settled");
-        setHeroCtaVisible(true);
+      const currentlyNear = nearTopRef.current;
+      if (currentlyNear && y > LEAVE_TOP_SCROLL_PX) {
+        nearTopRef.current = false;
+        setIsNearTop(false);
+        setShouldBounce(false);
+        // If user scrolls down mid-restart, hold at peek so the card settles naturally without restarting in background
+        if (phaseRef.current === "restarting") {
+          setIsPeekSettled(true);
+          updatePhase("peek");
+        } else if (phaseRef.current === "peek") {
+          setIsPeekSettled(true);
+        }
+      } else if (!currentlyNear && y < RETURN_TOP_SCROLL_PX) {
+        nearTopRef.current = true;
+        setIsNearTop(true);
+        if (phaseRef.current === "peek") {
+          setShouldBounce(false);
+          setIsPeekSettled(true);
+        }
       }
+    };
+
+    const onScroll = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(evaluateScroll);
     };
 
     const onMqChange = (ev: MediaQueryListEvent) => syncReduced(ev.matches);
@@ -120,29 +158,45 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
     return () => {
       window.removeEventListener("scroll", onScroll);
       mq?.removeEventListener?.("change", onMqChange);
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
-  }, [updatePeekState]);
+  }, [updatePhase]);
+
+  const isAtPeek = phase === "peek" && isNearTop;
+  const heroCtaVisible = phase === "peek" || !isNearTop;
 
   const value = useMemo<HeroPeekContextValue>(
     () => ({
-      peekState,
+      phase,
+      isNearTop,
+      isAtPeek,
+      shouldBounce,
+      isPeekSettled,
       isReducedMotion,
       heroCtaVisible,
       userHasScrolledPastTop,
-      showCtaNow,
-      triggerPeek,
-      resetPeek,
-      markPeekCompleted,
+      enterPeek,
+      markPeekSettled,
+      startRestart,
+      completeRestart,
+      resetForMediaSwap,
     }),
     [
-      peekState,
+      phase,
+      isNearTop,
+      isAtPeek,
+      shouldBounce,
+      isPeekSettled,
       isReducedMotion,
       heroCtaVisible,
       userHasScrolledPastTop,
-      showCtaNow,
-      triggerPeek,
-      resetPeek,
-      markPeekCompleted,
+      enterPeek,
+      markPeekSettled,
+      startRestart,
+      completeRestart,
+      resetForMediaSwap,
     ]
   );
 
