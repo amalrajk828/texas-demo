@@ -177,6 +177,12 @@ export const SHOWCASE_SLIDES = [
     src: "/homevideos/homebannerimage.jpg",
     thumb: "/homevideos/homebannerimage.jpg",
     alt: "Industrial Services",
+    panelPill: "TEXAS TECHNICAL SERVICES CO.",
+    panelHeading: "Welcome to Texas Technical Services Company",
+    panelDesc:
+      "In quality, we believe. Providing flow measurement, inspection, and automation solutions for the world's most demanding industrial environments.",
+    panelCtaLabel: "About Us",
+    panelCtaHref: "/about-us/",
   },
   {
     index: 1,
@@ -187,6 +193,12 @@ export const SHOWCASE_SLIDES = [
     poster: "/homevideos/Automated-1-2-poster.jpg",
     thumb: "/homevideos/Automated-1-2-poster.jpg",
     alt: "Automation",
+    panelPill: "FLOW MEASUREMENT & AUTOMATION",
+    panelHeading: "Flow Measurement & Control System Solutions",
+    panelDesc:
+      "Where flow measurement challenges meet solutions. Expert metering consultants with in-depth knowledge of API, AGA, and custody metering standards.",
+    panelCtaLabel: "Know More",
+    panelCtaHref: "/service/flow-measurement-solutions/",
   },
   {
     index: 2,
@@ -197,6 +209,12 @@ export const SHOWCASE_SLIDES = [
     poster: "/homevideos/newproduct-poster.jpg",
     thumb: "/homevideos/newproduct-poster.jpg",
     alt: "Metering",
+    panelPill: "INSPECTION & TESTING",
+    panelHeading: "Inspection and Testing",
+    panelDesc:
+      "Your partner in inspecting excellence and testing confidence. ISO 14001:2015, ISO 45001:2018, and ISO 9001:2015 certified inspection and NDT services.",
+    panelCtaLabel: "Know More",
+    panelCtaHref: "/service/inspection-testing/",
   },
   {
     index: 3,
@@ -206,6 +224,12 @@ export const SHOWCASE_SLIDES = [
     src: "/homevideos/INSPECTION-AND-TESTING1.jpg",
     thumb: "/homevideos/INSPECTION-AND-TESTING1.jpg",
     alt: "NDT and Testing",
+    panelPill: "INDUSTRIAL AUTOMATION",
+    panelHeading: "Industrial Process Automation Solutions",
+    panelDesc:
+      "Empowering industries through industrial automation. PLC SCADA systems, control integration, and commissioning for oil & gas, manufacturing, and power generation.",
+    panelCtaLabel: "Know More",
+    panelCtaHref: "/service/industrial-automation/",
   },
 ];
 
@@ -313,25 +337,30 @@ export default function ScrollSequenceHero() {
 
   // Showcase Slider state
   const [showcaseIndex, setShowcaseIndex] = useState(0);
+  const [prevShowcaseIndex, setPrevShowcaseIndex] = useState<number | null>(null);
+  const [panelTransitionSeq, setPanelTransitionSeq] = useState(0);
+  const prevShowcaseRef = useRef(0);
+  const panelCrossfadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isSliderPaused = useRef(false);
   const autoPlayTimer = useRef<NodeJS.Timeout | null>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   // Mobile Stage 2 Stacked Deck & Dynamic Navbar Height (--nav-h)
   const deckStageRef = useRef<HTMLDivElement | null>(null);
+  const [deckStageHeight, setDeckStageHeight] = useState(220);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const activeServiceRef = useRef(0);
   const [deckDrag, setDeckDrag] = useState<{ y: number; dragging: boolean }>({ y: 0, dragging: false });
   const [deckTransition, setDeckTransition] = useState<
     | null
     | {
-        mode: "next-fly" | "next-settle" | "prev-prep" | "prev-animate" | "spring-down" | "spring-down-reset";
-        cardIdx: number;
-        startY?: number;
-        startOpacity?: number;
-        startRotate?: number;
-        fromPropT?: number;
-      }
+      mode: "next-fly" | "next-settle" | "prev-prep" | "prev-animate" | "spring-down" | "spring-down-reset";
+      cardIdx: number;
+      startY?: number;
+      startOpacity?: number;
+      startRotate?: number;
+      fromPropT?: number;
+    }
   >(null);
   const isDeckAnimatingRef = useRef(false);
   const queuedDeckStepsRef = useRef<("next" | "prev")[]>([]);
@@ -409,6 +438,8 @@ export default function ScrollSequenceHero() {
     setActiveServiceIdx(nextIdx);
   }, []);
 
+  const stepDeckRef = useRef<((direction: "next" | "prev", releaseDragY?: number) => void) | null>(null);
+
   const stepDeck = useCallback(
     (direction: "next" | "prev", releaseDragY = 0) => {
       // Queue gesture cleanly if a previous swipe animation is currently running
@@ -430,7 +461,7 @@ export default function ScrollSequenceHero() {
         isDeckAnimatingRef.current = false;
         const queued = queuedDeckStepsRef.current.shift();
         if (queued) {
-          stepDeck(queued, 0);
+          stepDeckRef.current?.(queued, 0);
         }
       };
 
@@ -439,7 +470,7 @@ export default function ScrollSequenceHero() {
         setActiveDeckIdx(nextIdx);
         isDeckAnimatingRef.current = false;
         const queued = queuedDeckStepsRef.current.shift();
-        if (queued) stepDeck(queued, 0);
+        if (queued) stepDeckRef.current?.(queued, 0);
         return;
       }
 
@@ -490,6 +521,22 @@ export default function ScrollSequenceHero() {
     },
     [clearDeckTimers, prefersReducedMotion, setActiveDeckIdx]
   );
+
+  useEffect(() => {
+    stepDeckRef.current = stepDeck;
+  }, [stepDeck]);
+
+  useEffect(() => {
+    const el = deckStageRef.current;
+    if (!el) return;
+    const syncHeight = () => {
+      if (el.clientHeight) setDeckStageHeight(el.clientHeight);
+    };
+    syncHeight();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncHeight) : null;
+    ro?.observe(el);
+    return () => ro?.disconnect();
+  }, []);
 
   const bringDeckCardToFront = useCallback(
     (targetIdx: number) => {
@@ -699,6 +746,10 @@ export default function ScrollSequenceHero() {
   // When slider goes out of range: reset to slide 1 (index 0) and stop timer
   useEffect(() => {
     if (!isSliderVisible) {
+      if (panelCrossfadeTimerRef.current) clearTimeout(panelCrossfadeTimerRef.current);
+      panelCrossfadeTimerRef.current = null;
+      prevShowcaseRef.current = 0;
+      setPrevShowcaseIndex(null);
       setShowcaseIndex(0);
       if (autoPlayTimer.current) clearInterval(autoPlayTimer.current);
       autoPlayTimer.current = null;
@@ -711,6 +762,31 @@ export default function ScrollSequenceHero() {
     };
   }, [isSliderVisible, resetSliderTimer]);
 
+  // Synchronized Stage 1 panel text crossfade (no entrance animation on initial mount)
+  useEffect(() => {
+    const prev = prevShowcaseRef.current;
+    if (!isSliderVisible || prev === showcaseIndex) {
+      prevShowcaseRef.current = showcaseIndex;
+      return;
+    }
+    prevShowcaseRef.current = showcaseIndex;
+    if (panelCrossfadeTimerRef.current) {
+      clearTimeout(panelCrossfadeTimerRef.current);
+    }
+    setPrevShowcaseIndex(prev);
+    setPanelTransitionSeq((n) => n + 1);
+    panelCrossfadeTimerRef.current = setTimeout(() => {
+      panelCrossfadeTimerRef.current = null;
+      setPrevShowcaseIndex(null);
+    }, 290);
+  }, [showcaseIndex, isSliderVisible]);
+
+  useEffect(() => {
+    return () => {
+      if (panelCrossfadeTimerRef.current) clearTimeout(panelCrossfadeTimerRef.current);
+    };
+  }, []);
+
   const handlePrevSlide = useCallback(() => {
     setShowcaseIndex((prev) => (prev - 1 + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length);
     resetSliderTimer();
@@ -720,6 +796,19 @@ export default function ScrollSequenceHero() {
     setShowcaseIndex((prev) => (prev + 1) % SHOWCASE_SLIDES.length);
     resetSliderTimer();
   }, [resetSliderTimer]);
+
+  const handleSliderKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        handleNextSlide();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        handlePrevSlide();
+      }
+    },
+    [handleNextSlide, handlePrevSlide]
+  );
 
   const handleMobileSliderPointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     isSliderPaused.current = true;
@@ -748,6 +837,9 @@ export default function ScrollSequenceHero() {
     setShowcaseIndex(idx);
     resetSliderTimer();
   }, [resetSliderTimer]);
+
+  const activeStage1Slide = SHOWCASE_SLIDES[showcaseIndex] ?? SHOWCASE_SLIDES[0];
+  const outgoingStage1Slide = prevShowcaseIndex !== null ? SHOWCASE_SLIDES[prevShowcaseIndex] ?? null : null;
 
   // Video sync
   useEffect(() => {
@@ -1514,21 +1606,50 @@ export default function ScrollSequenceHero() {
                   }}
                 >
                   <div className="hero-glass-card hero-stage-card card-accent shadow-2xl w-full bg-white/94 backdrop-blur-xl border border-black/[0.08] rounded-[20px] p-6 sm:p-8 !max-h-none flex flex-col justify-between">
-                    <div className="hero-card-content">
-                      <div className="hero-badge inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8a302f]/10 text-[#8a302f] text-xs font-bold uppercase tracking-wider">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#8a302f]" />
-                        <span>FLOW MEASUREMENT &amp; AUTOMATION</span>
+                    <div className="hero-card-content hero-s1-crossfade-stack">
+                      {outgoingStage1Slide && (
+                        <div
+                          key={`desk-exit-${panelTransitionSeq}-${outgoingStage1Slide.index}`}
+                          className="hero-s1-crossfade-layer is-exiting"
+                          aria-hidden="true"
+                        >
+                          <div className="hero-badge inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8a302f]/10 text-[#8a302f] text-xs font-bold uppercase tracking-wider">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#8a302f]" />
+                            <span>{outgoingStage1Slide.panelPill}</span>
+                          </div>
+                          <div className="hero-title mt-4 text-2xl sm:text-[32px] font-extrabold leading-tight text-[#1a1a1a]">
+                            {outgoingStage1Slide.panelHeading}
+                          </div>
+                          <p className="hero-desc mt-3.5 text-sm sm:text-base text-neutral-600 leading-relaxed">
+                            {outgoingStage1Slide.panelDesc}
+                          </p>
+                        </div>
+                      )}
+                      <div
+                        key={`desk-enter-${panelTransitionSeq}-${activeStage1Slide.index}`}
+                        className={`hero-s1-crossfade-layer${panelTransitionSeq > 0 ? " is-entering" : ""}`}
+                      >
+                        <div className="hero-badge inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8a302f]/10 text-[#8a302f] text-xs font-bold uppercase tracking-wider">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#8a302f]" />
+                          <span>{activeStage1Slide.panelPill}</span>
+                        </div>
+                        <h1 className="hero-title mt-4 text-2xl sm:text-[32px] font-extrabold leading-tight text-[#1a1a1a]">
+                          {activeStage1Slide.panelHeading}
+                        </h1>
+                        <p className="hero-desc mt-3.5 text-sm sm:text-base text-neutral-600 leading-relaxed">
+                          {activeStage1Slide.panelDesc}
+                        </p>
                       </div>
-                      <h1 className="hero-title mt-4 text-2xl sm:text-[32px] font-extrabold leading-tight text-[#1a1a1a]">
-                        Flow Measurement &amp;<br />Control System Solutions
-                      </h1>
-                      <p className="hero-desc mt-3.5 text-sm sm:text-base text-neutral-600 leading-relaxed">
-                        Where flow measurement challenges meet solutions. Expert metering consultants with in-depth knowledge of API, AGA, and custody metering standards.
-                      </p>
                     </div>
                     <div className="hero-cta-group mt-auto pt-4 flex items-center gap-3.5">
-                      <Link href="/services/" className="btn btn-primary" id="hero-btn-know-more">
-                        Know More &rarr;
+                      <Link href={activeStage1Slide.panelCtaHref} className="btn btn-primary" id="hero-btn-know-more">
+                        <span
+                          key={`desk-cta-${panelTransitionSeq}-${activeStage1Slide.index}`}
+                          className={panelTransitionSeq > 0 ? "hero-s1-crossfade-layer is-entering inline-flex items-center gap-1.5" : "inline-flex items-center gap-1.5"}
+                        >
+                          <span>{activeStage1Slide.panelCtaLabel}</span>
+                          <span aria-hidden="true">&rarr;</span>
+                        </span>
                       </Link>
                       <Link href="/products/" className="btn btn-secondary" id="hero-btn-products">
                         OUR PRODUCTS
@@ -1554,6 +1675,7 @@ export default function ScrollSequenceHero() {
                   <div
                     className="hero-showcase-card shadow-2xl rounded-[24px] overflow-hidden bg-[#111622] border border-white/12 h-[380px] relative"
                     id="hero-showcase"
+                    onKeyDown={handleSliderKeyDown}
                   >
                     {/* Top bar: Pill on left, ISO certifications on right */}
                     <div className="showcase-top-bar">
@@ -1922,19 +2044,50 @@ export default function ScrollSequenceHero() {
                   visibility: mobileMotions.s1TopPanel.visible ? "visible" : "hidden",
                 }}
               >
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#8a302f]/10 text-[#8a302f] text-[10px] font-bold uppercase tracking-wider mb-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#8a302f]" />
-                  <span>FLOW MEASUREMENT &amp; AUTOMATION</span>
+                <div className="hero-s1-crossfade-stack">
+                  {outgoingStage1Slide && (
+                    <div
+                      key={`mob-exit-${panelTransitionSeq}-${outgoingStage1Slide.index}`}
+                      className="hero-s1-crossfade-layer is-exiting"
+                      aria-hidden="true"
+                    >
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#8a302f]/10 text-[#8a302f] text-[10px] font-bold uppercase tracking-wider mb-1.5 whitespace-nowrap">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#8a302f]" />
+                        <span>{outgoingStage1Slide.panelPill}</span>
+                      </div>
+                      <div className="mobile-hero-top-title">
+                        {outgoingStage1Slide.panelHeading}
+                      </div>
+                      <p className="mobile-hero-top-desc">
+                        {outgoingStage1Slide.panelDesc}
+                      </p>
+                    </div>
+                  )}
+                  <div
+                    key={`mob-enter-${panelTransitionSeq}-${activeStage1Slide.index}`}
+                    className={`hero-s1-crossfade-layer${panelTransitionSeq > 0 ? " is-entering" : ""}`}
+                  >
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#8a302f]/10 text-[#8a302f] text-[10px] font-bold uppercase tracking-wider mb-1.5 whitespace-nowrap">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#8a302f]" />
+                      <span>{activeStage1Slide.panelPill}</span>
+                    </div>
+                    <h1 className="mobile-hero-top-title">
+                      {activeStage1Slide.panelHeading}
+                    </h1>
+                    <p className="mobile-hero-top-desc">
+                      {activeStage1Slide.panelDesc}
+                    </p>
+                  </div>
                 </div>
-                <h1 className="mobile-hero-top-title">
-                  Flow Measurement &amp; Control System Solutions
-                </h1>
-                <p className="mobile-hero-top-desc">
-                  Where flow measurement challenges meet solutions. Expert metering consultants with in-depth knowledge of API, AGA, and custody metering standards.
-                </p>
                 <div className="mobile-hero-btn-row">
-                  <Link href="/services/" className="btn btn-primary mobile-hero-btn">
-                    Know More &rarr;
+                  <Link href={activeStage1Slide.panelCtaHref} className="btn btn-primary mobile-hero-btn">
+                    <span
+                      key={`mob-cta-${panelTransitionSeq}-${activeStage1Slide.index}`}
+                      className={panelTransitionSeq > 0 ? "hero-s1-crossfade-layer is-entering inline-flex items-center gap-1.5" : "inline-flex items-center gap-1.5"}
+                    >
+                      <span>{activeStage1Slide.panelCtaLabel}</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </span>
                   </Link>
                   <Link href="/products/" className="btn btn-secondary mobile-hero-btn">
                     OUR PRODUCTS
@@ -1960,6 +2113,7 @@ export default function ScrollSequenceHero() {
                     pointerEvents: mobileMotions.s1Slider.opacity >= 0.999 ? "auto" : "none",
                     visibility: mobileMotions.s1Slider.visible ? "visible" : "hidden",
                   }}
+                  onKeyDown={handleSliderKeyDown}
                   onMouseEnter={() => { isSliderPaused.current = true; }}
                   onMouseLeave={() => { isSliderPaused.current = false; }}
                   onPointerDown={handleMobileSliderPointerDown}
@@ -2037,11 +2191,10 @@ export default function ScrollSequenceHero() {
                                 className="py-1 px-0.5 flex items-center justify-center focus:outline-none cursor-pointer"
                               >
                                 <span
-                                  className={`block h-1.5 rounded-full transition-all duration-300 ${
-                                    isActive
-                                      ? "w-5 bg-[#e05250] shadow-sm"
-                                      : "w-1.5 bg-white/55 hover:bg-white/85"
-                                  }`}
+                                  className={`block h-1.5 rounded-full transition-all duration-300 ${isActive
+                                    ? "w-5 bg-[#e05250] shadow-sm"
+                                    : "w-1.5 bg-white/55 hover:bg-white/85"
+                                    }`}
                                 />
                               </button>
                             );
@@ -2180,7 +2333,7 @@ export default function ScrollSequenceHero() {
                       ? "opacity 220ms ease"
                       : "transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease";
 
-                    const stageH = deckStageRef.current?.clientHeight || 220;
+                    const stageH = deckStageHeight || 220;
                     const aboveY = -Math.round(stageH * 1.1);
 
                     if (deckDrag.dragging && deckDrag.y !== 0) {

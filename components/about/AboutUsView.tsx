@@ -101,7 +101,6 @@ function useCountUp({
 
     let rafId: number;
     let startTime: number | null = null;
-    let timeoutId: NodeJS.Timeout;
 
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
@@ -119,7 +118,7 @@ function useCountUp({
       }
     };
 
-    timeoutId = setTimeout(() => {
+    const timeoutId = setTimeout(() => {
       rafId = requestAnimationFrame(animate);
     }, delay);
 

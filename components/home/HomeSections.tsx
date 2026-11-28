@@ -31,7 +31,7 @@ export default function HomeSections() {
 
           <CardGrid max={4} className="about-stats-grid">
             <Reveal delay={0}>
-              <article className="stat-card card-wave-hover">
+              <article className="stat-card card-wave-hover card-glass">
                 <div className="card-content stat-card-content">
                   <div className="stat-number">18+</div>
                   <div className="stat-title">Years Industrial Precision</div>
@@ -43,7 +43,7 @@ export default function HomeSections() {
               </article>
             </Reveal>
             <Reveal delay={0.08}>
-              <article className="stat-card card-wave-hover">
+              <article className="stat-card card-wave-hover card-glass">
                 <div className="card-content stat-card-content">
                   <div className="stat-number">200+</div>
                   <div className="stat-title">Completed Skid Packages</div>
@@ -55,7 +55,7 @@ export default function HomeSections() {
               </article>
             </Reveal>
             <Reveal delay={0.16}>
-              <article className="stat-card card-wave-hover">
+              <article className="stat-card card-wave-hover card-glass">
                 <div className="card-content stat-card-content">
                   <div className="stat-number">16+</div>
                   <div className="stat-title">Global OEM Alliances</div>
@@ -67,7 +67,7 @@ export default function HomeSections() {
               </article>
             </Reveal>
             <Reveal delay={0.24}>
-              <article className="stat-card card-wave-hover">
+              <article className="stat-card card-wave-hover card-glass">
                 <div className="card-content stat-card-content">
                   <div className="stat-number">100%</div>
                   <div className="stat-title">Certified Quality &amp; Safety</div>
@@ -135,7 +135,7 @@ export default function HomeSections() {
 
           <CardGrid max={4} className="industries-grid">
             <Reveal delay={0}>
-              <article className="industry-card card-wave-hover">
+              <article className="industry-card card-wave-hover card-glass">
                 <div className="card-content industry-card-content">
                   <div className="industry-badge">Upstream</div>
                   <h3 className="industry-title">Oil &amp; Gas Production</h3>
@@ -147,7 +147,7 @@ export default function HomeSections() {
               </article>
             </Reveal>
             <Reveal delay={0.08}>
-              <article className="industry-card card-wave-hover">
+              <article className="industry-card card-wave-hover card-glass">
                 <div className="card-content industry-card-content">
                   <div className="industry-badge">Downstream</div>
                   <h3 className="industry-title">Refining &amp; Petrochemicals</h3>
@@ -159,7 +159,7 @@ export default function HomeSections() {
               </article>
             </Reveal>
             <Reveal delay={0.16}>
-              <article className="industry-card card-wave-hover">
+              <article className="industry-card card-wave-hover card-glass">
                 <div className="card-content industry-card-content">
                   <div className="industry-badge">Utilities</div>
                   <h3 className="industry-title">Power &amp; Desalination</h3>
@@ -171,7 +171,7 @@ export default function HomeSections() {
               </article>
             </Reveal>
             <Reveal delay={0.24}>
-              <article className="industry-card card-wave-hover">
+              <article className="industry-card card-wave-hover card-glass">
                 <div className="card-content industry-card-content">
                   <div className="industry-badge">Offshore</div>
                   <h3 className="industry-title">Marine Terminals &amp; Bunkering</h3>
@@ -438,7 +438,7 @@ export default function HomeSections() {
 
           <CardGrid max={3}>
             <Reveal delay={0}>
-              <article className="blog-card card-wave-hover">
+              <article className="blog-card card-wave-hover card-glass">
                 <div className="card-content blog-card-content">
                   <div className="blog-meta">Flow Measurement &bull; 10 min read</div>
                   <h3 className="blog-title">
@@ -456,7 +456,7 @@ export default function HomeSections() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <article className="blog-card card-wave-hover">
+              <article className="blog-card card-wave-hover card-glass">
                 <div className="card-content blog-card-content">
                   <div className="blog-meta">Industrial Automation &bull; 8 min read</div>
                   <h3 className="blog-title">
@@ -474,7 +474,7 @@ export default function HomeSections() {
             </Reveal>
 
             <Reveal delay={0.16}>
-              <article className="blog-card card-wave-hover">
+              <article className="blog-card card-wave-hover card-glass">
                 <div className="card-content blog-card-content">
                   <div className="blog-meta">NDT &amp; Inspection &bull; 10 min read</div>
                   <h3 className="blog-title">

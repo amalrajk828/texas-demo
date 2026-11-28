@@ -16,7 +16,10 @@ export function useAutoplay<T extends HTMLElement = HTMLElement>({
   const [inView, setInView] = useState(true);
   const rootRef = useRef<T | null>(null);
   const nextRef = useRef(onNext);
-  nextRef.current = onNext;
+
+  useEffect(() => {
+    nextRef.current = onNext;
+  }, [onNext]);
 
   // Respect reduced motion
   const reduced =
