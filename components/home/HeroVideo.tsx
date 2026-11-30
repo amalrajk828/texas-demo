@@ -24,10 +24,10 @@ interface NetworkInformationLike {
 }
 
 const MOBILE_MEDIA_QUERY = "(max-width: 767px) and (orientation: portrait)";
-const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop.mp4";
-const MOBILE_VIDEO_SRC = "/videos/texas-hero-mobile.mp4";
-const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg";
-const MOBILE_POSTER_SRC = "/videos/texas-hero-mobile-poster.jpg";
+const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop.mp4?v=3";
+const MOBILE_VIDEO_SRC = "/videos/texas-hero-mobile.mp4?v=2";
+const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg?v=3";
+const MOBILE_POSTER_SRC = "/videos/texas-hero-mobile-poster.jpg?v=2";
 
 const DATA_SAVER_PEEK_DELAY_MS = 2000;
 const FALLBACK_PEEK_DELAY_MS = 3000;
