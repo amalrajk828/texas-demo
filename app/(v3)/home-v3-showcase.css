@@ -725,12 +725,12 @@
   text-align: center;
 }
 
-/* Desktop landscape active playback: position loading line cleanly below the tagline (60.5svh),
+/* Desktop landscape active playback: position loading line cleanly below the tagline (64svh),
    while keeping CTA buttons cleanly anchored at bottom: 20svh above the 15% peek card. */
 @media (min-width: 768px) and (min-aspect-ratio: 11/10) {
   .hero-video-overlay:not(.is-fallback) .hero-video-content {
-    top: 60.5svh;
-    top: 60.5dvh;
+    top: 64svh;
+    top: 64dvh;
     bottom: 20svh;
     bottom: 20dvh;
     width: min(86vw, 110svh);

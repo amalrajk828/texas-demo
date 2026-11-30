@@ -1207,6 +1207,93 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           }
         }
 
+        @media (max-width: 768px) {
+          .flow-stage {
+            display: flex;
+            align-items: center;
+          }
+          .flow-panel {
+            top: auto;
+            bottom: auto;
+            left: 50%;
+            width: calc(100vw - 84px);
+            margin-left: calc((100vw - 84px) / -2 + 26px);
+            height: auto;
+            min-height: 0;
+            margin-top: 0;
+            margin-bottom: 0;
+            transform-origin: 50% 50%;
+          }
+          .flow-card {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            min-height: auto;
+            overflow: visible;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto auto auto auto;
+            row-gap: 16px;
+            align-content: start;
+            padding: 20px 18px;
+          }
+          .flow-card h2 {
+            grid-column: 1;
+            grid-row: 1;
+            margin: 0;
+            padding-right: 40px;
+          }
+          .flow-num {
+            top: 20px;
+            right: 18px;
+          }
+          .flow-desc {
+            grid-column: 1;
+            grid-row: 2;
+            margin-top: 0;
+            max-width: 100%;
+          }
+          .flow-side {
+            grid-column: 1;
+            grid-row: 3;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: stretch;
+            gap: 16px;
+          }
+          .flow-thumbs {
+            width: 100%;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 8px;
+          }
+          .flow-thumb {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: none;
+            width: auto;
+          }
+          .flow-thumb:nth-child(2) {
+            transform: translateY(-4px) rotate(1deg);
+          }
+          .flow-btn {
+            width: 100%;
+            justify-content: center;
+            box-sizing: border-box;
+          }
+          .flow-meta {
+            grid-column: 1;
+            grid-row: 4;
+            align-self: start;
+            margin-top: 0;
+            width: 100%;
+          }
+        }
+
         @media (max-width: 640px) {
           .flow-trusted-actions {
             flex-direction: column;
