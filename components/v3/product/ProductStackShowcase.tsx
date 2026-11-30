@@ -150,6 +150,9 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
     const bar = barRef.current;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const stage = track.querySelector<HTMLElement>(".flow-stage");
+    const mobileMq = window.matchMedia("(max-width: 768px)");
+
     function clamp(v: number, a: number, b: number) {
       return Math.max(a, Math.min(b, v));
     }
@@ -162,6 +165,58 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
 
     function update() {
       if (!track) return;
+
+      if (mobileMq.matches) {
+        const stickyTop = 96;
+        let currentActive = 0;
+
+        panels.forEach((el, i) => {
+          if (!el) return;
+          el.style.visibility = "visible";
+          el.style.zIndex = String(10 + i);
+
+          const curRect = el.getBoundingClientRect();
+          if (curRect.top <= stickyTop + 48) {
+            currentActive = i;
+          }
+
+          if (reduce || i === N - 1) {
+            el.style.opacity = "1";
+            el.style.filter = "none";
+            el.style.transform = "translateZ(0)";
+            return;
+          }
+
+          const nextEl = panels[i + 1];
+          const nextRect = nextEl?.getBoundingClientRect();
+          const travel = Math.max(1, el.offsetHeight || curRect.height);
+          const cover = nextRect
+            ? clamp((stickyTop + travel - nextRect.top) / travel, 0, 1)
+            : 0;
+
+          const thirdEl = panels[i + 2];
+          const thirdRect = thirdEl?.getBoundingClientRect();
+          const thirdTravel = nextEl ? Math.max(1, nextEl.offsetHeight || nextRect?.height || travel) : travel;
+          const secondCover = thirdRect
+            ? clamp((stickyTop + thirdTravel - thirdRect.top) / thirdTravel, 0, 1)
+            : 0;
+
+          const scale = 1 - cover * 0.06;
+          const opacity = secondCover > 0 ? 0.4 * (1 - secondCover) : 1 - cover * 0.6;
+          const brightness = 1 - cover * 0.12;
+
+          el.style.transform = `translateZ(0) scale(${scale.toFixed(4)})`;
+          el.style.opacity = opacity.toFixed(4);
+          el.style.filter = cover > 0 ? `brightness(${brightness.toFixed(4)})` : "none";
+        });
+
+        setActiveCard(currentActive);
+        if (stage) {
+          stage.style.minHeight = "";
+        }
+        return;
+      }
+
       const vh = window.innerHeight;
       const rect = track.getBoundingClientRect();
       const range = track.offsetHeight - vh;
@@ -171,6 +226,7 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
 
       panels.forEach((el, i) => {
         if (!el) return;
+        el.style.filter = "";
         const t = p - i; // <-1 waiting, -1..0 entering, 0..1 leaving
         const isLast = i === N - 1;
 
@@ -240,17 +296,34 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", update);
+    mobileMq.addEventListener("change", update);
     update();
 
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", update);
+      mobileMq.removeEventListener("change", update);
     };
   }, [N, maxP]);
 
   // Smooth scroll to card index
   const scrollToCard = (idx: number) => {
     if (!trackRef.current) return;
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      const stage = trackRef.current.querySelector<HTMLElement>(".flow-stage");
+      if (!stage) return;
+      const stageCs = getComputedStyle(stage);
+      const padTop = parseFloat(stageCs.paddingTop) || 0;
+      const gap = parseFloat(stageCs.rowGap) || 0;
+      let offset = padTop;
+      for (let k = 0; k < idx; k++) {
+        offset += (panelRefs.current[k]?.offsetHeight || 0) + gap;
+      }
+      const stageTop = stage.getBoundingClientRect().top + window.pageYOffset;
+      const stickyTop = 96;
+      window.scrollTo({ top: Math.max(0, stageTop + offset - stickyTop), behavior: "smooth" });
+      return;
+    }
     const vh = window.innerHeight;
     const range = trackRef.current.offsetHeight - vh;
     const trackTop = trackRef.current.getBoundingClientRect().top + window.pageYOffset;
@@ -262,6 +335,7 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
   // Keyboard navigation
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
+      if (window.matchMedia("(max-width: 768px)").matches) return;
       if (["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(e.key)) {
         if (!trackRef.current) return;
         const rect = trackRef.current.getBoundingClientRect();
@@ -1208,21 +1282,59 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
         }
 
         @media (max-width: 768px) {
+          .flow-showcase-container,
+          .flow-track,
+          .flow-stage,
+          .flow-chrome {
+            overflow: visible;
+          }
+          .flow-track {
+            height: auto;
+          }
           .flow-stage {
+            position: relative;
+            top: auto;
+            height: auto;
+            perspective: none;
+            perspective-origin: initial;
             display: flex;
-            align-items: center;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 110px;
+            padding: 16px 0 110px;
+          }
+          .flow-chrome {
+            position: absolute;
+            inset: 0;
+            display: block;
+          }
+          .flow-dock {
+            position: sticky;
+            top: 210px;
+            left: auto;
+            margin-left: 12px;
+            width: fit-content;
+            transform: none;
           }
           .flow-panel {
-            top: auto;
+            position: sticky;
+            top: 96px;
+            left: auto;
+            right: auto;
             bottom: auto;
-            left: 50%;
             width: calc(100vw - 84px);
-            margin-left: calc((100vw - 84px) / -2 + 26px);
+            margin-left: 68px;
+            margin-right: 16px;
             height: auto;
             min-height: 0;
             margin-top: 0;
             margin-bottom: 0;
-            transform-origin: 50% 50%;
+            transform-origin: top center;
+            will-change: transform, opacity;
+            transform: translateZ(0);
+            backface-visibility: visible;
+            -webkit-backface-visibility: visible;
+            visibility: visible !important;
           }
           .flow-card {
             width: 100%;
