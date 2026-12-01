@@ -100,7 +100,7 @@ export default function OurTeam() {
               <h2
                 className="text-[clamp(2rem,4vw,2.8rem)] font-bold leading-[1.12] mb-6 text-white"
               >
-                Meet the people behind the scenes
+                Meet the People Behind the Scenes
               </h2>
             </div>
 

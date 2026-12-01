@@ -69,7 +69,7 @@ const ALL_SERVICES: ServiceItem[] = [
   { title: "Hand Rail Fabrication", category: "Constructions", image: "/images/services/Handrail.jpeg", href: "/service/#construction", body: "Skilled creation of safety handrails and support structures — steel, aluminum, and durable materials compliant with safety regulations." },
   { title: "Structural Steel Erection", category: "Constructions", image: "/images/services/Structural-Steel-Work.webp", href: "/service/#construction", body: "Pre-fabricated steel component assembly creating skeletal frameworks for buildings, bridges, and large industrial structures." },
   { title: "Steel Fabrication", category: "Constructions", image: "/images/services/Fabrication-Shop-Grinding.jpg", href: "/service/#construction", body: "Transforming raw steel into finished structures through cutting, bending, welding, and assembling — skids, pipework, and structural components." },
-  { title: "Commissioning and Start-up Support", category: "Industrial Automation", image: "/images/services/DigitalOilAndGas-1 (1).webp", href: "/service/commissioning-and-start-up-support/", body: "Validating automation systems from pre-commissioning through hot commissioning, start-up, and post-commissioning handover." },
+  { title: "Commissioning and Start-Up Support", category: "Industrial Automation", image: "/images/services/DigitalOilAndGas-1 (1).webp", href: "/service/commissioning-and-start-up-support/", body: "Validating automation systems from pre-commissioning through hot commissioning, start-up, and post-commissioning handover." },
   { title: "Control System Integration and Upgradation", category: "Industrial Automation", image: "/images/services/Blank-Funky-Collage-Template.webp", href: "/service/system-software-upgrade/", body: "PLC and SCADA-based automation and system integration — from legacy system migrations to full greenfield automation builds." },
   { title: "Process Plant Automation", category: "Industrial Automation", image: "/images/services/automation.jpg", href: "/service/plant-automation/", body: "Top-tier Plant Automation solutions streamlining industrial processes — boosting efficiency, reducing costs, and enhancing productivity." },
 
@@ -187,7 +187,7 @@ export default function ServicesAllGrid({ initialPage = 1 }: { initialPage?: num
         {filteredServices.length === 0 ? (
           <div className="text-center py-16 bg-white/80 backdrop-blur-md border border-black/[0.06] rounded-2xl p-8 mb-14 shadow-sm">
             <Search className="w-10 h-10 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-[16px] font-bold text-[#1a1c20] mb-1">No services found</h3>
+            <h3 className="text-[16px] font-bold text-[#1a1c20] mb-1">No Services Found</h3>
             <p className="text-[13px] text-gray-500">
               We couldn't find any services matching &ldquo;{searchQuery}&rdquo;.
             </p>

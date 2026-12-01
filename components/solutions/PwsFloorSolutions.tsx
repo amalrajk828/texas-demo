@@ -209,7 +209,7 @@ export default function PwsFloorSolutions() {
             </div>
             <h2 className="text-3xl sm:text-[2.4rem] font-bold text-[#0B0D26] leading-[1.15] max-w-3xl">
               Engineered for{" "}
-              <em className="not-italic text-current">every critical space</em>
+              <em className="not-italic text-current">Every Critical Space</em>
             </h2>
           </div>
 
@@ -269,8 +269,8 @@ export default function PwsFloorSolutions() {
                 </span>
               </div>
               <h2 className="text-3xl lg:text-4xl font-bold text-[#0B0D26] leading-[1.15] mb-5">
-                Built to last{" "}
-                <em className="not-italic text-current">15-25+ years</em>
+                Built to Last{" "}
+                <em className="not-italic text-current">15-25+ Years</em>
               </h2>
               <p className="text-gray-500 text-[15px] leading-relaxed mb-7 max-w-xl">
                 PWS panels are built around a high-density calcium sulphate

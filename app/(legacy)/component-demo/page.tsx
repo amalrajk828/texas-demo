@@ -183,7 +183,7 @@ export default function ComponentDemo() {
                       <ShoppingCart className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-[#0b0d26]">Your cart is empty</h4>
+                      <h4 className="text-sm font-bold text-[#0b0d26]">Your Cart Is Empty</h4>
                       <p className="text-xs text-gray-400 mt-1 max-w-xs">
                         Configure equipment in the catalog to add items to your quote.
                       </p>

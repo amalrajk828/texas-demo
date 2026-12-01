@@ -220,9 +220,9 @@ export default function SpaceAiContent() {
               </span>
             </div>
             <h2 className="text-3xl sm:text-[2.4rem] font-bold text-[#0B0D26] leading-[1.15] max-w-3xl">
-              Three categories of AI that{" "}
+              Three Categories of AI That{" "}
               <em className="not-italic text-current">
-                transform industrial operations
+                Transform Industrial Operations
               </em>
             </h2>
           </div>
@@ -309,8 +309,8 @@ export default function SpaceAiContent() {
                   <span className="w-5 h-px bg-[#0891B2]" />
                 </div>
                 <h2 className="text-3xl lg:text-4xl font-bold text-white leading-[1.15]">
-                  From data to decisions in{" "}
-                  <em className="not-italic text-current">three steps</em>
+                  From Data to Decisions in{" "}
+                  <em className="not-italic text-current">Three Steps</em>
                 </h2>
               </div>
 

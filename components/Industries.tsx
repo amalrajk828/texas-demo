@@ -37,7 +37,7 @@ export default function Industries() {
             <span className="w-8 h-px bg-[#0891B2]/40" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-[#0B0D26]">
-            Built for the world&apos;s most demanding sectors
+            Built for the World&apos;s Most Demanding Sectors
           </h2>
         </div>
 

@@ -309,8 +309,8 @@ export default function TexaflowContent() {
               </div>
               <h2 className="text-3xl lg:text-4xl font-bold text-[#0B0D26] leading-[1.15] mb-5">
                 Engineered for{" "}
-                <em className="not-italic text-current">fiscal accuracy</em>{" "}
-                and operational confidence
+                <em className="not-italic text-current">Fiscal Accuracy</em>{" "}
+                and Operational Confidence
               </h2>
               <p className="text-gray-500 text-[15px] leading-relaxed mb-7 max-w-xl">
                 Texaflow brings every custody transfer function under a single

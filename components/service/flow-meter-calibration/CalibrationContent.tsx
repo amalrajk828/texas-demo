@@ -20,12 +20,12 @@ const SERVICES = [
   },
   {
     Icon: FlaskConical,
-    title: "Laboratory As Found Calibration",
+    title: "Laboratory as Found Calibration",
     body: "Laboratory activities including As Found Calibration to monitor the performance of your equipment. Provides documented baseline data to track meter drift, identify performance degradation, and support informed maintenance decisions.",
   },
   {
     Icon: Droplets,
-    title: "Calibration with Real Target Fluids",
+    title: "Calibration With Real Target Fluids",
     body: "Calibration of non-Faure Herman meters with real target fluids at field-specified viscosity. Eliminates the uncertainty introduced by substitution fluids — delivering calibration data that truly reflects your custody transfer conditions.",
   },
   {

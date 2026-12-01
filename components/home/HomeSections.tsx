@@ -18,7 +18,7 @@ export default function HomeSections() {
             <div className="section-header">
               <span className="section-eyebrow">About Texas Technical Services</span>
               <h2 className="section-title">
-                Why was Texas Technical Services established in 2008?
+                Why Was Texas Technical Services Established in 2008?
               </h2>
               <p className="section-subtitle">
                 Texas Technical Service Company is an ISO 9001:2015 certified company established in
@@ -90,6 +90,102 @@ export default function HomeSections() {
         </div>
       </section>
 
+      {/* Section Divider between About and Core Engineering Disciplines */}
+      <div className="section-divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 130" role="presentation">
+          <defs>
+            <linearGradient id="sd-metal" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="92">
+              <stop offset="0" stopColor="#fbf8f1" />
+              <stop offset=".35" stopColor="#d8d0c0" />
+              <stop offset=".7" stopColor="#b9af9c" />
+              <stop offset="1" stopColor="#8f8573" />
+            </linearGradient>
+            <linearGradient id="sd-hi" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0" />
+              <stop offset=".5" stopColor="#fff" stopOpacity=".45" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="sd-inside" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#efe9dd" />
+              <stop offset="1" stopColor="#ffffff" />
+            </linearGradient>
+            <radialGradient
+              id="sd-glow"
+              cx="600"
+              cy="14"
+              r="190"
+              gradientUnits="userSpaceOnUse"
+              gradientTransform="translate(600 14) scale(1 .42) translate(-600 -14)"
+            >
+              <stop offset="0" stopColor="#fff6df" stopOpacity=".95" />
+              <stop offset="1" stopColor="#fff6df" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="sd-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#f4efe5" />
+              <stop offset=".55" stopColor="#cfc6b4" />
+              <stop offset="1" stopColor="#9d9380" />
+            </linearGradient>
+            <filter id="sd-soft" x="-5%" y="-20%" width="110%" height="160%">
+              <feDropShadow dx="0" dy="9" stdDeviation="8" floodColor="#6b5a3c" floodOpacity=".28" />
+            </filter>
+            <path id="sd-pipe" d="M455 14 V52 Q455 92 497 92 H700 Q745 92 745 52 V14" />
+            <path id="sd-pipe2" d="M690 14 V40 Q690 56 706 56 H724" />
+          </defs>
+
+          <path
+            d="M8 40 Q8 11 40 11 H1160 Q1192 11 1192 40 V52 Q1192 84 1160 84 H775 Q750 84 745 62 H455 Q450 84 425 84 H40 Q8 84 8 52Z"
+            fill="url(#sd-inside)"
+            opacity=".85"
+          />
+          <rect x="360" y="0" width="480" height="112" fill="url(#sd-glow)" />
+
+          <g filter="url(#sd-soft)">
+            <path
+              d="M455 62 Q447 84 410 84 H40 Q8 84 8 52 V40 Q8 11 40 11 H1160 Q1192 11 1192 40 V52 Q1192 84 1160 84 H790 Q753 84 745 62"
+              fill="none"
+              stroke="url(#sd-metal)"
+              strokeWidth="15"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path d="M30 7.5 H1170" stroke="url(#sd-hi)" strokeWidth="2" fill="none" />
+          </g>
+
+          <g fill="none">
+            <use href="#sd-pipe" stroke="#8d8370" strokeWidth="31" opacity=".75" />
+            <use href="#sd-pipe" stroke="#f6f1e6" strokeWidth="28.5" opacity=".9" />
+            <use href="#sd-pipe" stroke="#8d8370" strokeWidth="28" strokeDasharray="1 4.2" opacity=".6" />
+            <use href="#sd-pipe" stroke="#fff" strokeWidth="2" opacity=".8" transform="translate(0 -7)" />
+            <use href="#sd-pipe2" stroke="#8d8370" strokeWidth="13" opacity=".7" />
+            <use href="#sd-pipe2" stroke="#f6f1e6" strokeWidth="11" opacity=".9" />
+            <use href="#sd-pipe2" stroke="#8d8370" strokeWidth="11" strokeDasharray="1 3.5" opacity=".55" />
+          </g>
+          <g fill="url(#sd-body)" stroke="#8d8370" strokeWidth=".8">
+            <rect x="441" y="14" width="28" height="7" rx="2" />
+            <rect x="731" y="14" width="28" height="7" rx="2" />
+            <rect x="683" y="14" width="14" height="5" rx="1.5" />
+          </g>
+
+          <g stroke="#8d8370" strokeWidth=".9">
+            <rect x="545" y="73" width="10" height="38" rx="2" fill="url(#sd-body)" />
+            <rect x="645" y="73" width="10" height="38" rx="2" fill="url(#sd-body)" />
+            <rect x="555" y="78" width="90" height="28" fill="url(#sd-body)" />
+            <rect x="590" y="58" width="20" height="21" fill="url(#sd-body)" />
+            <circle cx="600" cy="46" r="21" fill="url(#sd-body)" />
+            <circle cx="600" cy="46" r="16" fill="#fbf8f1" />
+            <circle cx="600" cy="46" r="16" fill="none" strokeWidth=".6" strokeDasharray="1 2.4" />
+            <path d="M600 46 L611 36" stroke="#8b2e2e" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="600" cy="46" r="2.2" fill="#8d8370" />
+          </g>
+          <g fill="#8d8370">
+            <circle cx="550" cy="80" r="1.4" />
+            <circle cx="550" cy="104" r="1.4" />
+            <circle cx="650" cy="80" r="1.4" />
+            <circle cx="650" cy="104" r="1.4" />
+          </g>
+        </svg>
+      </div>
+
       {/* Services / Features Section */}
       <section id="services" className="content-section">
         <div className="section-container">
@@ -97,7 +193,7 @@ export default function HomeSections() {
             <div className="section-header">
               <span className="section-eyebrow">Core Engineering Disciplines</span>
               <h2 className="section-title">
-                What services do we offer for industrial automation and flow measurement?
+                What Services Do We Offer for Industrial Automation and Flow Measurement?
               </h2>
               <p className="section-subtitle">
                 Engineered modular skid packages, telemetric process automation, and full-spectrum
@@ -442,7 +538,7 @@ export default function HomeSections() {
                 <div className="card-content blog-card-content">
                   <div className="blog-meta">Flow Measurement &bull; 10 min read</div>
                   <h3 className="blog-title">
-                    What is Custody Transfer Metering? A Complete Guide to Standards and Accuracy
+                    What Is Custody Transfer Metering? A Complete Guide to Standards and Accuracy
                   </h3>
                   <p className="blog-excerpt">
                     Critical principles of fiscal custody metering, including API MPMS and AGA

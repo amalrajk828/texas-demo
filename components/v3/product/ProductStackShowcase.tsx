@@ -119,6 +119,8 @@ function renderDockIcon(card: StackShowcaseCard) {
 export default function ProductStackShowcase({ config }: ProductStackShowcaseProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLElement | null)[]>([]);
+  const liquidCardRef = useRef<HTMLDivElement>(null);
+  const liquidLayerRef = useRef<HTMLDivElement>(null);
   const progRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const [activeCard, setActiveCard] = useState<number>(0);
@@ -358,6 +360,686 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [N, maxP]);
 
+  // Calm, realistic SVG water-drop flow + pointer ripple strictly for card 01 ("liquid")
+  useEffect(() => {
+    const card = liquidCardRef.current;
+    const layer = liquidLayerRef.current;
+    if (!card || !layer) return;
+
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMq.matches) return;
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const rand = (a: number, b: number) => a + Math.random() * (b - a);
+    const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+    // Remove any leftover overlay nodes from previous renders/StrictMode mounts
+    layer.querySelectorAll(".lq-run, .lq-svg, .lq-canvas, .lq-drop, .lq-bead").forEach((n) => n.remove());
+
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "lq-svg");
+    svg.setAttribute("aria-hidden", "true");
+
+    const defs = document.createElementNS(SVG_NS, "defs");
+
+    const addGradStop = (
+      grad: SVGElement,
+      offset: string,
+      color: string,
+      opacity?: string
+    ) => {
+      const stop = document.createElementNS(SVG_NS, "stop");
+      stop.setAttribute("offset", offset);
+      stop.setAttribute("stop-color", color);
+      if (opacity !== undefined) stop.setAttribute("stop-opacity", opacity);
+      grad.appendChild(stop);
+    };
+
+    // Translucent water dome radial tint
+    const bodyGrad = document.createElementNS(SVG_NS, "radialGradient");
+    bodyGrad.setAttribute("id", "lq-drop-body-grad");
+    bodyGrad.setAttribute("cx", "34%");
+    bodyGrad.setAttribute("cy", "30%");
+    bodyGrad.setAttribute("fx", "28%");
+    bodyGrad.setAttribute("fy", "22%");
+    bodyGrad.setAttribute("r", "74%");
+    addGradStop(bodyGrad, "0%", "#fff2f0", "0.34");
+    addGradStop(bodyGrad, "42%", "#ffd8d2", "0.14");
+    addGradStop(bodyGrad, "78%", "#730a0a", "0.24");
+    addGradStop(bodyGrad, "100%", "#320000", "0.45");
+    defs.appendChild(bodyGrad);
+
+    // Tall vertical specular highlight gradient along left side of drop
+    const hlGrad = document.createElementNS(SVG_NS, "linearGradient");
+    hlGrad.setAttribute("id", "lq-drop-hl-grad");
+    hlGrad.setAttribute("x1", "0%");
+    hlGrad.setAttribute("y1", "0%");
+    hlGrad.setAttribute("x2", "0%");
+    hlGrad.setAttribute("y2", "100%");
+    addGradStop(hlGrad, "0%", "#ffffff", "0.18");
+    addGradStop(hlGrad, "30%", "#ffffff", "0.90");
+    addGradStop(hlGrad, "78%", "#ffffff", "0.86");
+    addGradStop(hlGrad, "100%", "#ffffff", "0.16");
+    defs.appendChild(hlGrad);
+
+    // Dark-red rim along bottom-right edge only
+    const rimGrad = document.createElementNS(SVG_NS, "linearGradient");
+    rimGrad.setAttribute("id", "lq-drop-rim-grad");
+    rimGrad.setAttribute("x1", "85%");
+    rimGrad.setAttribute("y1", "10%");
+    rimGrad.setAttribute("x2", "30%");
+    rimGrad.setAttribute("y2", "100%");
+    addGradStop(rimGrad, "0%", "#4e0000", "0.14");
+    addGradStop(rimGrad, "45%", "#3e0000", "0.52");
+    addGradStop(rimGrad, "100%", "#280000", "0.68");
+    defs.appendChild(rimGrad);
+
+    // Soft surface drop shadow filter
+    const shadowFilter = document.createElementNS(SVG_NS, "filter");
+    shadowFilter.setAttribute("id", "lq-drop-shadow");
+    shadowFilter.setAttribute("x", "-60%");
+    shadowFilter.setAttribute("y", "-60%");
+    shadowFilter.setAttribute("width", "220%");
+    shadowFilter.setAttribute("height", "220%");
+    const shadowBlur = document.createElementNS(SVG_NS, "feGaussianBlur");
+    shadowBlur.setAttribute("stdDeviation", "2.1");
+    shadowFilter.appendChild(shadowBlur);
+    defs.appendChild(shadowFilter);
+
+    // Soft optical blur for highlight & bottom bounce glow
+    const softFilter = document.createElementNS(SVG_NS, "filter");
+    softFilter.setAttribute("id", "lq-drop-soft");
+    softFilter.setAttribute("x", "-60%");
+    softFilter.setAttribute("y", "-60%");
+    softFilter.setAttribute("width", "220%");
+    softFilter.setAttribute("height", "220%");
+    const softBlur = document.createElementNS(SVG_NS, "feGaussianBlur");
+    softBlur.setAttribute("stdDeviation", "0.85");
+    softFilter.appendChild(softBlur);
+    defs.appendChild(softFilter);
+
+    svg.appendChild(defs);
+    layer.appendChild(svg);
+
+    let cardW = Math.max(1, card.offsetWidth);
+    let cardH = Math.max(1, card.offsetHeight);
+    const updateSize = () => {
+      cardW = Math.max(1, card.offsetWidth);
+      cardH = Math.max(1, card.offsetHeight);
+    };
+    const ro = new ResizeObserver(updateSize);
+    ro.observe(card);
+
+    interface SpinePt {
+      x: number;
+      y: number;
+      tx: number;
+      ty: number;
+      cS: number;
+      lS: number;
+      rS: number;
+    }
+
+    interface SvgDropRun {
+      spine: SpinePt[];
+      cTotal: number;
+      lTotal: number;
+      rTotal: number;
+      sHang: number;
+      s: number;
+      v: number;
+      stretch: number;
+      angle: number;
+      phase: "grow" | "tremble" | "slide" | "fade";
+      t: number;
+      growDur: number;
+      trembleDur: number;
+      runDur: number;
+      slideT: number;
+      burstActive: boolean;
+      phaseTimer: number;
+      fadeT: number;
+      vCruise: number;
+      groupEl: SVGGElement;
+      trailGroupEl: SVGGElement;
+      headGroupEl: SVGGElement;
+      centerPathEl: SVGPathElement;
+      leftPathEl: SVGPathElement;
+      rightPathEl: SVGPathElement;
+    }
+
+    const runs: SvgDropRun[] = [];
+    const fallbackTimers = new Set<number>();
+    let disposed = false;
+    let isVisible = true;
+    let isTabHidden = document.hidden;
+    let rafId: number | null = null;
+    let spawnTimer: number | null = null;
+    let lastTime = performance.now();
+
+    const isPaused = () => disposed || !isVisible || isTabHidden || reducedMq.matches;
+    const maxDrops = () => (window.innerWidth < 768 ? 1 : 2);
+
+    const buildMeanderingSpine = (
+      x0: number,
+      w: number,
+      h: number,
+      halfRidge: number
+    ) => {
+      const ctrl: [number, number][] = [
+        [x0, 0],
+        [x0 + rand(-2.5, 2.5), Math.min(48, h * 0.14)],
+      ];
+      let x = ctrl[1][0];
+      let y = ctrl[1][1];
+      let vx = rand(-6, 6);
+      let sweep = 0;
+
+      while (y < h + 4) {
+        if (!sweep && Math.random() < 0.22) {
+          sweep = Math.floor(rand(2, 4)) * (Math.random() < 0.5 ? -1 : 1);
+        }
+        if (sweep) {
+          vx = clamp(vx + Math.sign(sweep) * rand(6, 12), -24, 24);
+          sweep -= Math.sign(sweep);
+        } else {
+          vx = clamp(vx * 0.52 + rand(-10, 10), -18, 18);
+        }
+        y += rand(56, 86);
+        x = clamp(x + vx, 24, Math.max(36, w - 24));
+        ctrl.push([x, Math.min(y, h + 4)]);
+      }
+
+      const raw: [number, number][] = [];
+      const sub = 22;
+      for (let i = 0; i < ctrl.length - 1; i++) {
+        const p0 = ctrl[i - 1] || ctrl[i];
+        const p1 = ctrl[i];
+        const p2 = ctrl[i + 1];
+        const p3 = ctrl[i + 2] || p2;
+        const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+        const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+        const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+        const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+
+        for (let k = 0; k < (i === ctrl.length - 2 ? sub + 1 : sub); k++) {
+          const u = k / sub;
+          const inv = 1 - u;
+          const px =
+            inv * inv * inv * p1[0] +
+            3 * inv * inv * u * c1x +
+            3 * inv * u * u * c2x +
+            u * u * u * p2[0];
+          const py =
+            inv * inv * inv * p1[1] +
+            3 * inv * inv * u * c1y +
+            3 * inv * u * u * c2y +
+            u * u * u * p2[1];
+          raw.push([px, py]);
+        }
+      }
+
+      const spine: SpinePt[] = [];
+      let cTotal = 0;
+      let lTotal = 0;
+      let rTotal = 0;
+      let cD = "";
+      let lD = "";
+      let rD = "";
+      let prevLx = 0;
+      let prevLy = 0;
+      let prevRx = 0;
+      let prevRy = 0;
+
+      for (let i = 0; i < raw.length; i++) {
+        const [px, py] = raw[i];
+        const prev = raw[Math.max(0, i - 1)];
+        const next = raw[Math.min(raw.length - 1, i + 1)];
+        const dx = next[0] - prev[0];
+        const dy = next[1] - prev[1];
+        const mag = Math.max(1e-5, Math.hypot(dx, dy));
+        const tx = dx / mag;
+        const ty = dy / mag;
+        // Downward tangent (0, 1) -> screen-left (-1, 0), screen-right (+1, 0)
+        const lx = px - ty * halfRidge;
+        const ly = py + tx * halfRidge;
+        const rx = px + ty * halfRidge;
+        const ry = py - tx * halfRidge;
+
+        if (i > 0) {
+          cTotal += Math.hypot(px - raw[i - 1][0], py - raw[i - 1][1]);
+          lTotal += Math.hypot(lx - prevLx, ly - prevLy);
+          rTotal += Math.hypot(rx - prevRx, ry - prevRy);
+        }
+        prevLx = lx;
+        prevLy = ly;
+        prevRx = rx;
+        prevRy = ry;
+
+        const cmd = i === 0 ? "M" : "L";
+        cD += `${cmd}${px.toFixed(2)} ${py.toFixed(2)} `;
+        lD += `${cmd}${lx.toFixed(2)} ${ly.toFixed(2)} `;
+        rD += `${cmd}${rx.toFixed(2)} ${ry.toFixed(2)} `;
+
+        spine.push({ x: px, y: py, tx, ty, cS: cTotal, lS: lTotal, rS: rTotal });
+      }
+
+      return { spine, cTotal, lTotal, rTotal, cD, lD, rD };
+    };
+
+    const sampleSpine = (spine: SpinePt[], sQuery: number) => {
+      const targetS = clamp(sQuery, 0, spine[spine.length - 1].cS);
+      let lo = 0;
+      let hi = spine.length - 1;
+      while (lo + 1 < hi) {
+        const mid = (lo + hi) >> 1;
+        if (spine[mid].cS <= targetS) lo = mid;
+        else hi = mid;
+      }
+      const a = spine[lo];
+      const b = spine[hi];
+      const span = Math.max(1e-5, b.cS - a.cS);
+      const t = clamp((targetS - a.cS) / span, 0, 1);
+      return {
+        x: a.x + (b.x - a.x) * t,
+        y: a.y + (b.y - a.y) * t,
+        tx: a.tx + (b.tx - a.tx) * t,
+        ty: a.ty + (b.ty - a.ty) * t,
+        lS: a.lS + (b.lS - a.lS) * t,
+        rS: a.rS + (b.rS - a.rS) * t,
+      };
+    };
+
+    const createTeardropHead = (rx: number): SVGGElement => {
+      const head = document.createElementNS(SVG_NS, "g");
+      head.setAttribute("opacity", "0");
+
+      // Fat teardrop silhouette: round bottom, slightly narrower rounded top, NO thin tail/neck
+      const bodyD = [
+        `M 0 ${(-1.46 * rx).toFixed(2)}`,
+        `C ${(0.36 * rx).toFixed(2)} ${(-1.46 * rx).toFixed(2)}, ${(0.58 * rx).toFixed(2)} ${(-1.00 * rx).toFixed(2)}, ${(0.74 * rx).toFixed(2)} ${(-0.44 * rx).toFixed(2)}`,
+        `C ${(0.93 * rx).toFixed(2)} ${(0.08 * rx).toFixed(2)}, ${(1.04 * rx).toFixed(2)} ${(0.34 * rx).toFixed(2)}, ${(0.98 * rx).toFixed(2)} ${(0.64 * rx).toFixed(2)}`,
+        `C ${(0.88 * rx).toFixed(2)} ${(1.00 * rx).toFixed(2)}, ${(0.50 * rx).toFixed(2)} ${(1.16 * rx).toFixed(2)}, 0 ${(1.16 * rx).toFixed(2)}`,
+        `C ${(-0.50 * rx).toFixed(2)} ${(1.16 * rx).toFixed(2)}, ${(-0.88 * rx).toFixed(2)} ${(1.00 * rx).toFixed(2)}, ${(-0.98 * rx).toFixed(2)} ${(0.64 * rx).toFixed(2)}`,
+        `C ${(-1.04 * rx).toFixed(2)} ${(0.34 * rx).toFixed(2)}, ${(-0.93 * rx).toFixed(2)} ${(0.08 * rx).toFixed(2)}, ${(-0.74 * rx).toFixed(2)} ${(-0.44 * rx).toFixed(2)}`,
+        `C ${(-0.58 * rx).toFixed(2)} ${(-1.00 * rx).toFixed(2)}, ${(-0.36 * rx).toFixed(2)} ${(-1.46 * rx).toFixed(2)}, 0 ${(-1.46 * rx).toFixed(2)} Z`,
+      ].join(" ");
+
+      const shadowEl = document.createElementNS(SVG_NS, "path");
+      shadowEl.setAttribute("d", bodyD);
+      shadowEl.setAttribute("transform", "translate(1.8 2.6)");
+      shadowEl.setAttribute("fill", "rgba(32, 0, 0, 0.36)");
+      shadowEl.setAttribute("filter", "url(#lq-drop-shadow)");
+      head.appendChild(shadowEl);
+
+      const bodyEl = document.createElementNS(SVG_NS, "path");
+      bodyEl.setAttribute("d", bodyD);
+      bodyEl.setAttribute("fill", "url(#lq-drop-body-grad)");
+      head.appendChild(bodyEl);
+
+      // Tall narrow white highlight on the left (~22% of width, ~55% of height)
+      const hlEl = document.createElementNS(SVG_NS, "path");
+      hlEl.setAttribute(
+        "d",
+        `M ${(-0.46 * rx).toFixed(2)} ${(-0.68 * rx).toFixed(2)} Q ${(-0.75 * rx).toFixed(2)} ${(0.04 * rx).toFixed(2)} ${(-0.52 * rx).toFixed(2)} ${(0.74 * rx).toFixed(2)}`
+      );
+      hlEl.setAttribute("fill", "none");
+      hlEl.setAttribute("stroke", "url(#lq-drop-hl-grad)");
+      hlEl.setAttribute("stroke-width", (0.36 * rx).toFixed(2));
+      hlEl.setAttribute("stroke-linecap", "round");
+      hlEl.setAttribute("filter", "url(#lq-drop-soft)");
+      head.appendChild(hlEl);
+
+      // Faint bright caustic bounce glow at the bottom edge
+      const causticEl = document.createElementNS(SVG_NS, "ellipse");
+      causticEl.setAttribute("cx", (0.04 * rx).toFixed(2));
+      causticEl.setAttribute("cy", (0.94 * rx).toFixed(2));
+      causticEl.setAttribute("rx", (0.44 * rx).toFixed(2));
+      causticEl.setAttribute("ry", (0.15 * rx).toFixed(2));
+      causticEl.setAttribute("fill", "rgba(255, 246, 242, 0.56)");
+      causticEl.setAttribute("filter", "url(#lq-drop-soft)");
+      head.appendChild(causticEl);
+
+      // Dark red rim along bottom-right edge only
+      const rimEl = document.createElementNS(SVG_NS, "path");
+      rimEl.setAttribute(
+        "d",
+        [
+          `M ${(0.74 * rx).toFixed(2)} ${(-0.44 * rx).toFixed(2)}`,
+          `C ${(0.93 * rx).toFixed(2)} ${(0.08 * rx).toFixed(2)}, ${(1.04 * rx).toFixed(2)} ${(0.34 * rx).toFixed(2)}, ${(0.98 * rx).toFixed(2)} ${(0.64 * rx).toFixed(2)}`,
+          `C ${(0.88 * rx).toFixed(2)} ${(1.00 * rx).toFixed(2)}, ${(0.50 * rx).toFixed(2)} ${(1.16 * rx).toFixed(2)}, ${(-0.14 * rx).toFixed(2)} ${(1.15 * rx).toFixed(2)}`,
+        ].join(" ")
+      );
+      rimEl.setAttribute("fill", "none");
+      rimEl.setAttribute("stroke", "url(#lq-drop-rim-grad)");
+      rimEl.setAttribute("stroke-width", "1.4");
+      rimEl.setAttribute("stroke-linecap", "round");
+      head.appendChild(rimEl);
+
+      return head;
+    };
+
+    const spawnRun = () => {
+      if (cardW < 60 || cardH < 60) return;
+
+      const dropW = rand(15, 21.5); // 14-22px wide fat teardrop
+      const rx = dropW * 0.5;
+      const ridgeW = dropW * 0.45; // constant wet ridge (~45% of drop width)
+      const halfRidge = ridgeW * 0.48;
+      const x0 = rand(28, Math.max(40, cardW - 28));
+      const sHang = rand(10, 14); // short wet band above top-edge hanging drop
+
+      const { spine, cTotal, lTotal, rTotal, cD, lD, rD } = buildMeanderingSpine(
+        x0,
+        cardW,
+        cardH,
+        halfRidge
+      );
+
+      const groupEl = document.createElementNS(SVG_NS, "g");
+      const trailGroupEl = document.createElementNS(SVG_NS, "g");
+      trailGroupEl.setAttribute("opacity", "0");
+
+      const centerPathEl = document.createElementNS(SVG_NS, "path");
+      centerPathEl.setAttribute("d", cD);
+      centerPathEl.setAttribute("fill", "none");
+      centerPathEl.setAttribute("stroke", "rgba(255, 224, 218, 0.16)");
+      centerPathEl.setAttribute("stroke-width", ridgeW.toFixed(2));
+      centerPathEl.setAttribute("stroke-linecap", "round");
+      centerPathEl.setAttribute("stroke-linejoin", "round");
+      centerPathEl.setAttribute("stroke-dasharray", `${(cTotal + 12).toFixed(2)} ${(cTotal + 24).toFixed(2)}`);
+      centerPathEl.setAttribute("stroke-dashoffset", (cTotal + 12 - sHang).toFixed(2));
+
+      const leftPathEl = document.createElementNS(SVG_NS, "path");
+      leftPathEl.setAttribute("d", lD);
+      leftPathEl.setAttribute("fill", "none");
+      leftPathEl.setAttribute("stroke", "rgba(255, 240, 238, 0.28)");
+      leftPathEl.setAttribute("stroke-width", "1.1");
+      leftPathEl.setAttribute("stroke-linecap", "round");
+      leftPathEl.setAttribute("stroke-linejoin", "round");
+      leftPathEl.setAttribute("stroke-dasharray", `${(lTotal + 12).toFixed(2)} ${(lTotal + 24).toFixed(2)}`);
+
+      const rightPathEl = document.createElementNS(SVG_NS, "path");
+      rightPathEl.setAttribute("d", rD);
+      rightPathEl.setAttribute("fill", "none");
+      rightPathEl.setAttribute("stroke", "rgba(50, 0, 0, 0.46)");
+      rightPathEl.setAttribute("stroke-width", "1.2");
+      rightPathEl.setAttribute("stroke-linecap", "round");
+      rightPathEl.setAttribute("stroke-linejoin", "round");
+      rightPathEl.setAttribute("stroke-dasharray", `${(rTotal + 12).toFixed(2)} ${(rTotal + 24).toFixed(2)}`);
+
+      const initSample = sampleSpine(spine, sHang);
+      leftPathEl.setAttribute("stroke-dashoffset", (lTotal + 12 - initSample.lS).toFixed(2));
+      rightPathEl.setAttribute("stroke-dashoffset", (rTotal + 12 - initSample.rS).toFixed(2));
+
+      trailGroupEl.appendChild(centerPathEl);
+      trailGroupEl.appendChild(leftPathEl);
+      trailGroupEl.appendChild(rightPathEl);
+
+      const headGroupEl = createTeardropHead(rx);
+      headGroupEl.setAttribute(
+        "transform",
+        `translate(${initSample.x.toFixed(2)} ${initSample.y.toFixed(2)}) scale(0.60)`
+      );
+
+      groupEl.appendChild(trailGroupEl);
+      groupEl.appendChild(headGroupEl);
+      svg.appendChild(groupEl);
+
+      const runDur = rand(8.0, 12.0);
+      runs.push({
+        spine,
+        cTotal,
+        lTotal,
+        rTotal,
+        sHang,
+        s: sHang,
+        v: 0,
+        stretch: 0,
+        angle: 0,
+        phase: "grow",
+        t: 0,
+        growDur: rand(1.0, 1.5),
+        trembleDur: 0.3,
+        runDur,
+        slideT: 0,
+        burstActive: true,
+        phaseTimer: rand(0.6, 1.4),
+        fadeT: 0,
+        vCruise: Math.max(12, (cTotal - sHang) / runDur / 0.56),
+        groupEl,
+        trailGroupEl,
+        headGroupEl,
+        centerPathEl,
+        leftPathEl,
+        rightPathEl,
+      });
+    };
+
+    const clearSpawnTimer = () => {
+      if (spawnTimer !== null) {
+        window.clearTimeout(spawnTimer);
+        spawnTimer = null;
+      }
+    };
+
+    const scheduleSpawn = (delayMs: number) => {
+      clearSpawnTimer();
+      if (isPaused()) return;
+      spawnTimer = window.setTimeout(() => {
+        spawnTimer = null;
+        if (isPaused()) return;
+        const activeCount = runs.filter((r) => r.phase !== "fade").length;
+        if (activeCount < maxDrops()) {
+          spawnRun();
+        }
+        scheduleSpawn(rand(4500, 8000));
+      }, delayMs);
+    };
+
+    const stepAndRenderRun = (r: SvgDropRun, dt: number): boolean => {
+      r.t += dt;
+
+      let sx = 1;
+      let sy = 1;
+      let headOpacity = 1;
+      let trailOpacity = 1;
+      let trembleX = 0;
+      let trembleRot = 0;
+
+      if (r.phase === "grow") {
+        const u = clamp(r.t / r.growDur, 0, 1);
+        const eased = 1 - Math.pow(1 - u, 3);
+        const scale = 0.60 + 0.40 * eased;
+        sx = scale;
+        sy = scale;
+        headOpacity = clamp(r.t / 0.28, 0, 1);
+        trailOpacity = clamp(r.t / 0.35, 0, 1);
+        if (r.t >= r.growDur) {
+          r.phase = "tremble";
+          r.t = 0;
+        }
+      } else if (r.phase === "tremble") {
+        trembleX = Math.sin(r.t * 64) * 0.85;
+        trembleRot = Math.sin(r.t * 50) * 1.6;
+        sx = 0.98;
+        sy = 1.03;
+        if (r.t >= r.trembleDur) {
+          r.phase = "slide";
+          r.t = 0;
+        }
+      } else if (r.phase === "slide") {
+        r.slideT += dt;
+        r.phaseTimer -= dt;
+        if (r.phaseTimer <= 0) {
+          r.burstActive = !r.burstActive;
+          if (r.burstActive) {
+            r.phaseTimer = rand(0.6, 1.4);
+          } else {
+            // Keep final approach calm without stalling past target run window
+            r.phaseTimer = r.slideT > r.runDur * 0.90 ? rand(0.25, 0.5) : rand(0.5, 1.2);
+          }
+        }
+
+        const progress = clamp((r.s - r.sHang) / Math.max(1, r.cTotal - r.sHang), 0, 1);
+        const targetSpeed = r.burstActive ? r.vCruise * (0.86 + 0.30 * progress) : 0;
+        r.v += (targetSpeed - r.v) * Math.min(1, dt * 4.2);
+        r.s = Math.min(r.cTotal, r.s + r.v * dt);
+
+        const stretchTarget = r.burstActive ? clamp(r.v / Math.max(1e-5, r.vCruise), 0, 1) : 0;
+        r.stretch += (stretchTarget - r.stretch) * Math.min(1, dt * 5.0);
+
+        const sizeGrow = 1 + 0.20 * progress;
+        // Stretch taller when sliding, relax back to plump drop when stopped
+        sx = sizeGrow * (1.02 - 0.10 * r.stretch);
+        sy = sizeGrow * (0.97 + 0.21 * r.stretch);
+
+        if (r.s >= r.cTotal) {
+          r.phase = "fade";
+          r.fadeT = 0;
+        }
+      } else {
+        r.fadeT += dt;
+        const sizeGrow = 1.20;
+        sx = sizeGrow * 1.02;
+        sy = sizeGrow * 0.97;
+        headOpacity = clamp(1 - r.fadeT / 0.45, 0, 1);
+        // Trail stays ~3 seconds, then fades evenly over ~3 seconds (opacity only)
+        trailOpacity = r.fadeT <= 3.0 ? 1 : clamp(1 - (r.fadeT - 3.0) / 3.0, 0, 1);
+        if (r.fadeT >= 6.0) {
+          r.groupEl.remove();
+          return false;
+        }
+      }
+
+      const pt = sampleSpine(r.spine, r.s);
+      const targetAngle = clamp(Math.atan2(pt.ty, pt.tx) * (180 / Math.PI) - 90, -28, 28);
+      r.angle += (targetAngle - r.angle) * Math.min(1, dt * 6.5);
+
+      r.centerPathEl.setAttribute("stroke-dashoffset", (r.cTotal + 12 - r.s).toFixed(2));
+      r.leftPathEl.setAttribute("stroke-dashoffset", (r.lTotal + 12 - pt.lS).toFixed(2));
+      r.rightPathEl.setAttribute("stroke-dashoffset", (r.rTotal + 12 - pt.rS).toFixed(2));
+
+      r.trailGroupEl.setAttribute("opacity", trailOpacity.toFixed(3));
+      r.headGroupEl.setAttribute("opacity", headOpacity.toFixed(3));
+      r.headGroupEl.setAttribute(
+        "transform",
+        `translate(${(pt.x + trembleX).toFixed(2)} ${pt.y.toFixed(2)}) rotate(${(r.angle + trembleRot).toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`
+      );
+
+      return true;
+    };
+
+    const tick = (now: number) => {
+      if (isPaused()) {
+        rafId = null;
+        return;
+      }
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      for (let i = runs.length - 1; i >= 0; i--) {
+        if (!stepAndRenderRun(runs[i], dt)) {
+          runs.splice(i, 1);
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const updatePausedState = () => {
+      const paused = isPaused();
+      layer.classList.toggle("lq-paused", paused);
+      if (paused) {
+        clearSpawnTimer();
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else {
+        if (rafId === null) {
+          lastTime = performance.now();
+          rafId = window.requestAnimationFrame(tick);
+        }
+        if (spawnTimer === null) {
+          scheduleSpawn(runs.length === 0 ? rand(600, 1200) : rand(4500, 8000));
+        }
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) {
+          isVisible = entries[0].isIntersecting;
+          updatePausedState();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(card);
+
+    const onVisibilityChange = () => {
+      isTabHidden = document.hidden;
+      updatePausedState();
+    };
+    const onReducedMotionChange = () => {
+      updatePausedState();
+      if (reducedMq.matches) {
+        runs.forEach((r) => r.groupEl.remove());
+        runs.splice(0, runs.length);
+        svg.remove();
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    reducedMq.addEventListener?.("change", onReducedMotionChange);
+    updatePausedState();
+
+    const createRipple = (clientX: number, clientY: number) => {
+      if (disposed || reducedMq.matches) return;
+      const rect = card.getBoundingClientRect();
+      const el = document.createElement("span");
+      el.className = "lq-ripple";
+      el.style.left = `${clientX - rect.left}px`;
+      el.style.top = `${clientY - rect.top}px`;
+      el.addEventListener("animationend", () => el.remove(), { once: true });
+      const safetyId = window.setTimeout(() => {
+        fallbackTimers.delete(safetyId);
+        el.remove();
+      }, 1000);
+      fallbackTimers.add(safetyId);
+      layer.appendChild(el);
+    };
+
+    const onPointerEnter = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      createRipple(e.clientX, e.clientY);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      createRipple(e.clientX, e.clientY);
+    };
+
+    card.addEventListener("pointerenter", onPointerEnter);
+    card.addEventListener("pointerdown", onPointerDown);
+
+    return () => {
+      disposed = true;
+      ro.disconnect();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      reducedMq.removeEventListener?.("change", onReducedMotionChange);
+      clearSpawnTimer();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      fallbackTimers.forEach((id) => window.clearTimeout(id));
+      fallbackTimers.clear();
+      card.removeEventListener("pointerenter", onPointerEnter);
+      card.removeEventListener("pointerdown", onPointerDown);
+      runs.forEach((r) => r.groupEl.remove());
+      runs.splice(0, runs.length);
+      layer.querySelectorAll(".lq-svg, .lq-ripple").forEach((node) => node.remove());
+    };
+  }, []);
+
   return (
     <div className="flow-showcase-container">
       {/* ── 1. STACKED CARDS SHOWCASE (Sticky Stage) ── */}
@@ -416,7 +1098,20 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
               className="flow-panel"
               style={{ zIndex: 10 + i }}
             >
-              <div className="flow-card" style={{ backgroundColor: card.bgColor }}>
+              <div
+                ref={card.id === "liquid" ? liquidCardRef : undefined}
+                className="flow-card"
+                style={{ backgroundColor: card.bgColor }}
+                data-card-03={card.num === "(03)" ? "true" : undefined}
+                data-card-liquid={card.id === "liquid" ? "true" : undefined}
+              >
+                {card.id === "liquid" && (
+                  <div
+                    ref={liquidLayerRef}
+                    className="lq-layer"
+                    aria-hidden="true"
+                  />
+                )}
                 <h2>{card.title}</h2>
                 <div className="flow-num">{card.num}</div>
                 <p className="flow-desc">{card.desc}</p>
@@ -761,6 +1456,14 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           position: relative;
           box-sizing: border-box;
         }
+        .flow-card[data-card-03="true"] {
+          background-color: var(--card-03-color, #1F6F6B);
+          background-image: var(--card-03-bg, linear-gradient(135deg, #2E8A85 0%, var(--card-03-color, #1F6F6B) 35%, #175A57 100%));
+          box-shadow: 0 40px 80px -30px var(--card-03-shadow, rgba(15, 63, 61, 0.30)), 0 2px 0 var(--card-03-border-top, rgba(255, 255, 255, 0.18)) inset;
+        }
+        .flow-card[data-card-03="true"] .flow-thumb {
+          background: var(--card-03-tile-bg, #0F3F3D);
+        }
         .flow-card::before {
           content: "";
           position: absolute;
@@ -768,6 +1471,103 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           border-radius: inherit;
           pointer-events: none;
           background: radial-gradient(90% 70% at 15% 0%, rgba(255, 255, 255, 0.14), transparent 60%);
+        }
+
+        /* Water-drop glass overlay strictly for card 01 ("liquid") */
+        .flow-card[data-card-liquid="true"] {
+          isolation: isolate;
+        }
+        .flow-card[data-card-liquid="true"] > :not(.lq-layer):not(.flow-num) {
+          position: relative;
+          z-index: 1;
+        }
+        .flow-card[data-card-liquid="true"] > .flow-num {
+          z-index: 1;
+        }
+        .lq-layer {
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          overflow: hidden;
+          pointer-events: none;
+          z-index: 0;
+        }
+        /* Non-repeating realistic water droplets + vertical wet streaks overlay */
+        .lq-layer::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          background-image: url("/images/liquid-droplets-overlay.webp");
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          opacity: 0.96;
+        }
+        /* Slow gentle shimmer drifting across the card */
+        .lq-layer::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          left: -60%;
+          width: 220%;
+          border-radius: inherit;
+          pointer-events: none;
+          background: linear-gradient(
+            115deg,
+            transparent 38%,
+            rgba(255, 255, 255, 0.10) 50%,
+            transparent 62%
+          );
+          will-change: transform, opacity;
+          animation: lq-shimmer 8s linear infinite;
+        }
+        @keyframes lq-shimmer {
+          0% {
+            transform: translate3d(-45%, 0, 0);
+            opacity: 0.7;
+          }
+          50% {
+            opacity: 1;
+          }
+          100% {
+            transform: translate3d(45%, 0, 0);
+            opacity: 0.7;
+          }
+        }
+        .lq-layer.lq-paused::after,
+        .lq-layer.lq-paused .lq-ripple {
+          animation-play-state: paused;
+        }
+        .lq-svg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          overflow: hidden;
+        }
+        .lq-ripple {
+          position: absolute;
+          width: 20px;
+          height: 20px;
+          margin: -10px 0 0 -10px;
+          border-radius: 50%;
+          border: 2px solid rgba(255, 255, 255, 0.55);
+          opacity: 0.85;
+          will-change: transform, opacity;
+          animation: lq-ripple 0.8s ease-out forwards;
+        }
+        @keyframes lq-ripple {
+          0% {
+            transform: scale(0.8);
+            opacity: 0.85;
+          }
+          100% {
+            transform: scale(10);
+            opacity: 0;
+          }
         }
 
         .flow-card h2 {
@@ -1427,6 +2227,12 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           .flow-panel {
             transform: none !important;
             opacity: 1 !important;
+          }
+          .lq-layer::after,
+          .lq-svg,
+          .lq-ripple {
+            animation: none !important;
+            display: none !important;
           }
         }
       `,

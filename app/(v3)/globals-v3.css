@@ -52,7 +52,12 @@
   /* Shared Showcase & Capability Card Color Palette */
   --card-red: #a11d1d;
   --card-navy: #1f2c4b;
-  --card-orange: #ba4913;
+  --card-03-color: #1F6F6B;
+  --card-03-bg: linear-gradient(135deg, #2E8A85 0%, var(--card-03-color) 35%, #175A57 100%);
+  --card-03-border-top: rgba(255, 255, 255, 0.18);
+  --card-03-shadow: rgba(15, 63, 61, 0.30);
+  --card-03-tile-bg: #0F3F3D;
+  --card-orange: var(--card-03-color);
   --card-green: #1b4d3e;
   --card-purple: #3e2752;
   --card-teal: #1d4354;

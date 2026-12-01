@@ -123,7 +123,7 @@ export default function Footer() {
       <div className="v2-cta-strip">
         <div className="v2-cta-container">
           <div className="v2-cta-content">
-            <h3 className="v2-cta-title">Have a project in mind?</h3>
+            <h3 className="v2-cta-title">Have a Project in Mind?</h3>
             <p className="v2-cta-desc">Talk to our team about your requirements.</p>
           </div>
           <Link href="/contacts/" className="v2-cta-btn">

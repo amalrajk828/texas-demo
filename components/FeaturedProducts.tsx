@@ -32,8 +32,8 @@ export default function FeaturedProducts() {
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#0B0D26]">
-              Trusted instrumentation
-              <br className="hidden sm:block" /> &amp; automation
+              Trusted Instrumentation
+              <br className="hidden sm:block" /> &amp; Automation
             </h2>
           </div>
           <Link

@@ -15,7 +15,7 @@ export interface TiltStackCard {
     icon?: React.ReactNode;
     tags?: string[];
     image?: string;
-  theme?: string;
+    theme?: string;
 }
 
 export interface TiltStackScrollProps {
@@ -327,121 +327,120 @@ export function TiltStackScroll({
                 >
                     {cards.map((card, idx) => {
                         const hasImage = Boolean(card.image);
-            const THEME_CYCLE = ["red", "navy", "orange", "green", "purple", "teal"] as const;
-            const cardTheme = card.theme || THEME_CYCLE[idx % THEME_CYCLE.length];
+                        const THEME_CYCLE = ["red", "navy", "orange", "green", "purple", "teal"] as const;
+                        const cardTheme = card.theme || THEME_CYCLE[idx % THEME_CYCLE.length];
 
                         return (
-              <div
-                key={card.title || idx}
-                ref={(el) => {
-                  cardRefs.current[idx] = el;
-                }}
-                className="tss-card absolute w-full max-w-[880px] h-[min(450px,calc(100%-24px))]"
-                style={{
-                  transformStyle: "preserve-3d",
-                  transformOrigin: "50% 90%",
-                  willChange: "transform, opacity, filter",
-                }}
-              >
-                {/* ── Card Box (Scoped Palette Design matching Products/Analyzers Cards) ── */}
-                <div
-                  className={`capability-card--solid capability-card--${cardTheme} relative w-full h-full text-white select-none ${hasImage ? "has-bg-image" : ""}`}
-                  data-theme={cardTheme}
-                >
-                  {/* Soft Radial Highlight in top-left (matching Products card .flow-card::before) */}
-                  <div className="capability-card-highlight" aria-hidden="true" />
+                            <div
+                                key={card.title || idx}
+                                ref={(el) => {
+                                    cardRefs.current[idx] = el;
+                                }}
+                                className="tss-card absolute w-full max-w-[880px] h-[min(450px,calc(100%-24px))]"
+                                style={{
+                                    transformStyle: "preserve-3d",
+                                    transformOrigin: "50% 90%",
+                                    willChange: "transform, opacity, filter",
+                                }}
+                            >
+                                {/* ── Card Box (Scoped Palette Design matching Products/Analyzers Cards) ── */}
+                                <div
+                                    className={`capability-card--solid capability-card--${cardTheme} relative w-full h-full text-white select-none ${hasImage ? "has-bg-image" : ""}`}
+                                    data-theme={cardTheme}
+                                >
+                                    {/* Soft Radial Highlight in top-left (matching Products card .flow-card::before) */}
+                                    <div className="capability-card-highlight" aria-hidden="true" />
 
-                  {hasImage && (
-                    <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        className="absolute inset-0 w-full h-full object-cover z-0"
-                        loading="eager"
-                        decoding="async"
-                      />
-                      <div
-                        className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/40 z-1"
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
+                                    {hasImage && (
+                                        <>
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img
+                                                src={card.image}
+                                                alt={card.title}
+                                                className="absolute inset-0 w-full h-full object-cover z-0"
+                                                loading="eager"
+                                                decoding="async"
+                                            />
+                                            <div
+                                                className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/40 z-1"
+                                                aria-hidden="true"
+                                            />
+                                        </>
+                                    )}
 
-                  {/* ── Top-Right Slide Number (matching Products card .flow-num) ── */}
-                  <div className="capability-card-num" aria-hidden="true">
-                    ({String(idx + 1).padStart(2, "0")})
-                  </div>
+                                    {/* ── Top-Right Slide Number (matching Products card .flow-num) ── */}
+                                    <div className="capability-card-num" aria-hidden="true">
+                                        ({String(idx + 1).padStart(2, "0")})
+                                    </div>
 
-                  {/* ── Top-Left: Label (kicker), Heading, Description ── */}
-                  <div className="capability-card-main">
-                    {card.kicker && (
-                      <div className="capability-card-kicker">
-                        {card.kicker}
-                      </div>
-                    )}
-                    <h3 className="capability-card-title">{card.title}</h3>
-                    <p className="capability-card-desc">{card.description}</p>
-                  </div>
+                                    {/* ── Top-Left: Label (kicker), Heading, Description ── */}
+                                    <div className="capability-card-main">
+                                        {card.kicker && (
+                                            <div className="capability-card-kicker">
+                                                {card.kicker}
+                                            </div>
+                                        )}
+                                        <h3 className="capability-card-title">{card.title}</h3>
+                                        <p className="capability-card-desc">{card.description}</p>
+                                    </div>
 
-                  {/* ── Bottom-Left: Small text meta (matching Products card .flow-meta) ── */}
-                  <div className="capability-card-meta">
-                    <b className="capability-card-meta-label">{card.kicker || "CAPABILITY"}</b>
-                    <span className="capability-card-meta-sub">
-                      Capability {String(idx + 1).padStart(2, "0")} · Approved Engineering
-                    </span>
-                  </div>
+                                    {/* ── Bottom-Left: Small text meta (matching Products card .flow-meta) ── */}
+                                    <div className="capability-card-meta">
+                                        <b className="capability-card-meta-label">{card.kicker || "CAPABILITY"}</b>
+                                        <span className="capability-card-meta-sub">
+                                            Capability {String(idx + 1).padStart(2, "0")} · Approved Engineering
+                                        </span>
+                                    </div>
 
-                  {/* ── Bottom-Right: Action Area (Tags pills + Translucent Icon box) ── */}
-                  <div className="capability-card-action">
-                    {card.tags && card.tags.length > 0 && (
-                      <div className="capability-card-tags">
-                        {card.tags.map((tag) => (
-                          <span key={tag} className="capability-card-tag">
-                            <span className="capability-card-tag-dot" aria-hidden="true" />
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                                    {/* ── Bottom-Right: Action Area (Tags pills + Translucent Icon box) ── */}
+                                    <div className="capability-card-action">
+                                        {card.tags && card.tags.length > 0 && (
+                                            <div className="capability-card-tags">
+                                                {card.tags.map((tag) => (
+                                                    <span key={tag} className="capability-card-tag">
+                                                        <span className="capability-card-tag-dot" aria-hidden="true" />
+                                                        {tag}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        )}
 
-                    {/* Translucent white icon box with rounded corners */}
-                    <div className="capability-card-icon" aria-hidden="true">
-                      {card.icon ? (
-                        card.icon
-                      ) : (
-                        <span className="font-mono font-bold text-base">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                      )}
-                    </div>
-                  </div>
+                                        {/* Translucent white icon box with rounded corners */}
+                                        <div className="capability-card-icon" aria-hidden="true">
+                                            {card.icon ? (
+                                                card.icon
+                                            ) : (
+                                                <span className="font-mono font-bold text-base">
+                                                    {String(idx + 1).padStart(2, "0")}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    })}
                 </div>
-              </div>
-            );
-          })}
-        </div>
 
-        {/* ── Bottom Indicator Hint ── */}
-        <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 md:px-8 flex items-center justify-between text-[11px] sm:text-xs text-neutral-500 font-medium shrink-0 pt-2">
-          <span>Scroll to explore capabilities</span>
-          <div className="flex items-center gap-1.5">
-            {cards.map((_, i) => (
-              <span
-                key={i}
-                className={`h-1.5 rounded-full transition-all duration-200 ${
-                  i === activeIndex
-                    ? "w-6 bg-[#9b2c2c]"
-                    : "w-1.5 bg-neutral-300"
-                }`}
-                aria-hidden="true"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
+                {/* ── Bottom Indicator Hint ── */}
+                <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 md:px-8 flex items-center justify-between text-[11px] sm:text-xs text-neutral-500 font-medium shrink-0 pt-2">
+                    <span>Scroll to explore capabilities</span>
+                    <div className="flex items-center gap-1.5">
+                        {cards.map((_, i) => (
+                            <span
+                                key={i}
+                                className={`h-1.5 rounded-full transition-all duration-200 ${i === activeIndex
+                                    ? "w-6 bg-[#9b2c2c]"
+                                    : "w-1.5 bg-neutral-300"
+                                    }`}
+                                aria-hidden="true"
+                            />
+                        ))}
+                    </div>
+                </div>
+            </div>
 
-      <style>{`
+            <style>{`
         /* ==========================================================================
            Core Capabilities Palette Card (.capability-card--solid)
            Scoped palette design matching Products & Analyzers cards
@@ -449,7 +448,7 @@ export function TiltStackScroll({
         :root, .tss-deck {
           --card-red: #a11d1d;
           --card-navy: #1f2c4b;
-          --card-orange: #ba4913;
+          --card-orange: var(--card-03-color, #1F6F6B);
           --card-green: #1b4d3e;
           --card-purple: #3e2752;
           --card-teal: #1d4354;
@@ -486,7 +485,18 @@ export function TiltStackScroll({
 
         .capability-card--solid[data-theme="orange"],
         .capability-card--orange {
-          --card-color: var(--card-orange, #ba4913);
+          --card-color: var(--card-03-color, #1F6F6B);
+          background-color: var(--card-color);
+          background-image: var(--card-03-bg, linear-gradient(135deg, #2E8A85 0%, var(--card-color) 35%, #175A57 100%));
+          box-shadow: 0 40px 80px -30px var(--card-03-shadow, rgba(15, 63, 61, 0.30)), 0 2px 0 var(--card-03-border-top, rgba(255, 255, 255, 0.18)) inset;
+        }
+
+        .capability-card--solid[data-theme="orange"] .capability-card-tag,
+        .capability-card--orange .capability-card-tag,
+        .capability-card--solid[data-theme="orange"] .capability-card-icon,
+        .capability-card--orange .capability-card-icon {
+          background: rgba(255, 255, 255, 0.18);
+          border-color: rgba(255, 255, 255, 0.35);
         }
 
         .capability-card--solid[data-theme="green"],
@@ -759,8 +769,8 @@ export function TiltStackScroll({
           }
         }
       `}</style>
-    </section>
-  );
+        </section>
+    );
 }
 
 export default TiltStackScroll;
