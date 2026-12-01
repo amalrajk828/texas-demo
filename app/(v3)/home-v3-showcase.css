@@ -4426,13 +4426,7 @@
 
         @media (max-width: 767px) {
           .section-divider {
-            padding: 1px 4%;
-          }
-
-          .section-divider.section-divider--pipes,
-          .section-divider.section-divider--skid,
-          .section-divider.section-divider--tanker {
-            padding: 4px 3%;
+            display: none;
           }
         }
 
