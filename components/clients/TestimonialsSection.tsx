@@ -78,7 +78,7 @@ export default function TestimonialsSection({ tone = "white" }: TestimonialsSect
           </div>
           <div className="fade-up d1">
             <h2 className="mt-4 font-heading text-[28px] sm:text-[34px] lg:text-[42px] font-extrabold tracking-[-0.025em] text-[#1a1c20] leading-[1.16]">
-              What people say
+              What People Say
             </h2>
           </div>
         </div>

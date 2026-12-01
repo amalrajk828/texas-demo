@@ -421,7 +421,7 @@ export default function MitsubishiContent() {
             <span className="w-8 h-px bg-[#0891B2]/40" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-medium text-white mb-3">
-            Looking for Mitsubishi automation solutions?
+            Looking for Mitsubishi Automation Solutions?
           </h2>
           <p className="text-white/70 text-base mb-8 max-w-md mx-auto">
             Talk to our Mitsubishi-certified team about PLC, HMI, servo, VFD, or Iconics

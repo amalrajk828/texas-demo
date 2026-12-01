@@ -613,6 +613,8 @@
    ========================================================================== */
 :root {
   --cover-radius: 40px;
+  --hero-shift: 56px;
+  --line-top: 38px;
 
   /* Card Interactive Effect Tokens */
   --card-scale-hover: 1.05;
@@ -633,6 +635,8 @@
 @media (max-width: 767px) {
   :root {
     --cover-radius: 24px;
+    --hero-shift: 36px;
+    --line-top: 18px;
   }
 }
 
@@ -725,16 +729,12 @@
   text-align: center;
 }
 
-/* Desktop landscape active playback: position loading line cleanly below the tagline (64svh),
-   while keeping CTA buttons cleanly anchored at bottom: 20svh above the 15% peek card. */
+/* Desktop landscape active playback: keep CTA wrapper anchored cleanly at bottom: 20svh above peek card. */
 @media (min-width: 768px) and (min-aspect-ratio: 11/10) {
   .hero-video-overlay:not(.is-fallback) .hero-video-content {
-    top: 64svh;
-    top: 64dvh;
     bottom: 20svh;
     bottom: 20dvh;
     width: min(86vw, 110svh);
-    justify-content: space-between;
   }
 }
 
@@ -766,6 +766,7 @@
 /* Horizontal auto-restart track + GPU-accelerated crimson fill bar */
 .hero-restart-track {
   position: relative;
+  top: var(--line-top);
   width: min(74vw, 660px);
   height: 2px;
   border-radius: 999px;
@@ -774,7 +775,7 @@
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
-  margin-bottom: 16px;
+  margin: 0 auto;
   transition: opacity 0.25s ease;
 }
 
@@ -822,6 +823,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
+  translate: 0 var(--hero-shift);
   pointer-events: auto;
 }
 
@@ -943,7 +945,7 @@
 
   .hero-restart-track {
     width: min(80vw, 320px);
-    margin-bottom: 14px;
+    margin: 0 auto;
   }
 
   .hero-video-actions {
@@ -965,7 +967,7 @@
   position: relative;
   z-index: 20;
   width: 100%;
-  margin-top: -15svh;
+  margin-top: min(0px, calc(-15svh + var(--hero-shift)));
   will-change: transform;
 }
 
@@ -3964,6 +3966,33 @@
           .stack-scroll>section+section {
             border-radius: 0 !important;
             box-shadow: none !important;
+          }
+        }
+
+        /* Decorative section divider between About and Core Engineering Disciplines */
+        .section-divider {
+          position: relative;
+          z-index: 20;
+          width: 100%;
+          background-color: #ffffff;
+          margin: -1px 0;
+          padding: 1px calc(6vw + 12px);
+          box-sizing: border-box;
+          pointer-events: none;
+        }
+
+        .section-divider svg {
+          display: block;
+          width: 100%;
+          max-width: 1376px;
+          height: auto;
+          margin: 0 auto;
+          overflow: visible;
+        }
+
+        @media (max-width: 767px) {
+          .section-divider {
+            padding: 1px 4%;
           }
         }
 

@@ -161,13 +161,13 @@ export default function NavDropdownPanel({
                     {/* 36x36 Icon Box */}
                     {Icon && (
                       <div
-                        className={`w-9 h-9 min-w-9 min-h-9 rounded-[10px] flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                        className={`w-9 h-9 min-w-9 min-h-9 rounded-[10px] flex items-center justify-center shrink-0 transition-colors duration-200 border bg-white text-[#8B2E2E] group-hover/item:text-[#8B2E2E] group-focus-visible/item:text-[#8B2E2E] group-active/item:text-[#8B2E2E] ${
                           isChildActive
-                            ? "bg-[#8a302f] border border-[#8a302f] text-white"
-                            : "border border-black/[0.08] bg-white text-[#8a302f] group-hover/item:bg-[#8a302f] group-hover/item:border-[#8a302f] group-hover/item:text-white"
+                            ? "border-[#8B2E2E]"
+                            : "border-black/[0.08] group-hover/item:border-[#8B2E2E] group-focus-visible/item:border-[#8B2E2E]"
                         }`}
                       >
-                        <Icon size={18} strokeWidth={2} />
+                        <Icon size={18} strokeWidth={2} className="opacity-100" />
                       </div>
                     )}
 

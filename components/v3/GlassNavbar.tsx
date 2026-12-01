@@ -623,12 +623,12 @@ export default function GlassNavbar({
                                   <div className="flex items-center gap-3 min-w-0">
                                     {Icon && (
                                       <div
-                                        className={`w-9 h-9 min-w-9 min-h-9 rounded-[10px] flex items-center justify-center transition-colors duration-200 ${isChildActive
-                                          ? "bg-[#8a302f] border border-[#8a302f] text-white"
-                                          : "border border-black/[0.08] bg-white text-[#8a302f]"
+                                        className={`w-9 h-9 min-w-9 min-h-9 rounded-[10px] flex items-center justify-center transition-colors duration-200 border bg-white text-[#8B2E2E] ${isChildActive
+                                          ? "border-[#8B2E2E]"
+                                          : "border-black/[0.08]"
                                           }`}
                                       >
-                                        <Icon size={18} strokeWidth={2} />
+                                        <Icon size={18} strokeWidth={2} className="opacity-100" />
                                       </div>
                                     )}
                                     <span

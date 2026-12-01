@@ -33,7 +33,7 @@ export default function HomePage() {
     as: "image",
     media: "(max-width: 767px) and (orientation: portrait)",
   });
-  preload("/videos/texas-hero-desktop-poster.jpg?v=3", {
+  preload("/videos/texas-hero-desktop-poster.jpg?v=5", {
     as: "image",
     media: "(min-width: 768px), (orientation: landscape)",
   });

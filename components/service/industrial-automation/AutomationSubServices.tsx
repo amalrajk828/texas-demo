@@ -19,7 +19,7 @@ const AUTOMATION_SERVICES = [
     href: "/service/system-software-upgrade/",
   },
   {
-    title: "Commissioning and Start-up Support",
+    title: "Commissioning and Start-Up Support",
     category: "Industrial Automation",
     description:
       "Commissioning for Industrial Process Automation involves the meticulous process of validating and fine-tuning automation systems to ensure they operate in strict accordance with predefined specifications. Our experienced team guides your project from pre-commissioning through hot commissioning, start-up, and post-commissioning handover — minimizing downtime and risk.",

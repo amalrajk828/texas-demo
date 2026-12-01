@@ -63,3 +63,16 @@
 .nav-dd__footer > a {
   width: 100%;
 }
+
+/* Keep dropdown row icons maroon (#8B2E2E) at full opacity on hover, focus & active */
+.nav-dd-panel .nav-dd-col a svg,
+.nav-dd-panel .nav-dd-col a:hover svg,
+.nav-dd-panel .nav-dd-col a:focus-visible svg,
+.nav-dd-panel .nav-dd-col a:active svg,
+#mobile-glass-panel a svg.lucide,
+#mobile-glass-panel a:hover svg.lucide,
+#mobile-glass-panel a:focus-visible svg.lucide,
+#mobile-glass-panel a:active svg.lucide {
+  color: #8B2E2E;
+  opacity: 1;
+}

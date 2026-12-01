@@ -25,7 +25,7 @@ export default function AboutStrip() {
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-              Established 2008. Built on precision.
+              Established 2008. Built on Precision.
             </h2>
             <p className="text-white/70 text-[15px] leading-relaxed mb-6">
               Texas Technical Service Company is an ISO 9001, ISO 14001, ISO 45001, UASL &amp; Accurate certified company established

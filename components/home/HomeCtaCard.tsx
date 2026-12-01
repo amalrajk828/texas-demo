@@ -114,7 +114,7 @@ export default function HomeCtaCard() {
               willChange: "transform",
             }}
           >
-            How can we solve your flow measurement challenge?
+            How Can We Solve Your Flow Measurement Challenge?
           </h2>
 
           {/* Paragraph: translateZ(40px) */}
