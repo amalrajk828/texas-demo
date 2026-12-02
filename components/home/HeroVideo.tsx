@@ -1,14 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { motion, type Variants } from "framer-motion";
-import { useHeroPeek } from "./HeroPeekContext";
-
-export const AUTO_RESTART_MS = 3000;
-const RESTART_FADE_S = 0.6;
+import { ArrowRight } from "lucide-react";
 
 export interface HeroVideoProps {
+  theme?: "dark" | "light";
   desktopSrc?: string;
   mobileSrc?: string;
   desktopPoster?: string;
@@ -16,7 +13,6 @@ export interface HeroVideoProps {
 }
 
 type VideoMode = "desktop" | "mobile";
-type PosterOnlyReason = "none" | "data-saver" | "fallback";
 
 interface NetworkInformationLike {
   saveData?: boolean;
@@ -24,14 +20,17 @@ interface NetworkInformationLike {
 }
 
 const MOBILE_MEDIA_QUERY = "(max-width: 767px) and (orientation: portrait)";
+const REDUCED_MEDIA_QUERY = "(prefers-reduced-motion: reduce)";
 const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop.mp4?v=5";
 const MOBILE_VIDEO_SRC = "/videos/texas-hero-mobile.mp4?v=2";
 const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg?v=5";
 const MOBILE_POSTER_SRC = "/videos/texas-hero-mobile-poster.jpg?v=2";
 
-const DATA_SAVER_PEEK_DELAY_MS = 2000;
-const FALLBACK_PEEK_DELAY_MS = 3000;
-const AUTOPLAY_CHECK_DELAY_MS = 1800;
+const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
+const easeInOutCubic = (p: number) =>
+  p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const easeOutCubic = (p: number) => 1 - Math.pow(1 - p, 3);
 
 function isConstrainedConnection(): boolean {
   if (typeof navigator === "undefined") return false;
@@ -47,439 +46,396 @@ function isConstrainedConnection(): boolean {
   return effective === "2g" || effective === "slow-2g";
 }
 
-const ctaActionsVariants: Variants = {
-  hidden: (reduced: boolean) => ({
-    opacity: 0,
-    y: reduced ? 0 : 12,
-    transition: reduced
-      ? { duration: 0 }
-      : { duration: RESTART_FADE_S, ease: [0.4, 0, 0.2, 1] },
-  }),
-  visible: (reduced: boolean) => ({
-    opacity: 1,
-    y: 0,
-    transition: reduced
-      ? { duration: 0 }
-      : { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  }),
+const subscribeMedia = (query: string) => (cb: () => void) => {
+  const mq = window.matchMedia(query);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
 };
 
+const subscribeMobile = subscribeMedia(MOBILE_MEDIA_QUERY);
+const subscribeReduced = subscribeMedia(REDUCED_MEDIA_QUERY);
+const subscribeNoop = () => () => {};
+
+const HERO_TRACES: {
+  d: string;
+  tone: "crimson" | "steel";
+  duration: string;
+  delay: string;
+}[] = [
+  { d: "M 490 355 H 310 L 245 290 H 70", tone: "crimson", duration: "5.4s", delay: "0s" },
+  { d: "M 470 450 H 215 L 155 510 H 35", tone: "steel", duration: "6.4s", delay: "1.3s" },
+  { d: "M 490 545 H 325 L 260 615 H 95", tone: "crimson", duration: "5.8s", delay: "2.6s" },
+  { d: "M 950 355 H 1130 L 1195 290 H 1370", tone: "steel", duration: "5.6s", delay: "0.7s" },
+  { d: "M 970 450 H 1225 L 1285 390 H 1405", tone: "crimson", duration: "6.1s", delay: "2.1s" },
+  { d: "M 950 545 H 1115 L 1180 615 H 1345", tone: "steel", duration: "5.2s", delay: "3.4s" },
+  { d: "M 310 355 V 165 L 360 115", tone: "steel", duration: "6.8s", delay: "1.9s" },
+  { d: "M 1130 545 V 735 L 1080 785", tone: "crimson", duration: "6.5s", delay: "0.4s" },
+];
+
+const HERO_NODES: [x: number, y: number, crimson: boolean][] = [
+  [310, 355, true],
+  [245, 290, false],
+  [70, 290, false],
+  [215, 450, false],
+  [155, 510, true],
+  [35, 510, false],
+  [325, 545, false],
+  [260, 615, true],
+  [95, 615, false],
+  [1130, 355, false],
+  [1195, 290, true],
+  [1370, 290, false],
+  [1225, 450, true],
+  [1285, 390, false],
+  [1405, 390, false],
+  [1115, 545, false],
+  [1180, 615, true],
+  [1345, 615, false],
+  [360, 115, false],
+  [1080, 785, true],
+];
+
 export default function HeroVideo({
+  theme = "dark",
   desktopSrc = DESKTOP_VIDEO_SRC,
   mobileSrc = MOBILE_VIDEO_SRC,
   desktopPoster = DESKTOP_POSTER_SRC,
   mobilePoster = MOBILE_POSTER_SRC,
 }: HeroVideoProps) {
-  const {
-    phase,
-    isAtPeek,
-    isReducedMotion,
-    heroCtaVisible,
-    enterPeek,
-    startRestart,
-    resetForMediaSwap,
-  } = useHeroPeek();
-
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const topTextRef = useRef<HTMLDivElement | null>(null);
+  const bottomTextRef = useRef<HTMLDivElement | null>(null);
+  const leftFlankRef = useRef<HTMLDivElement | null>(null);
+  const rightFlankRef = useRef<HTMLDivElement | null>(null);
+  const nodesRef = useRef<SVGSVGElement | null>(null);
+  const shellRef = useRef<HTMLDivElement | null>(null);
+  const frameRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const lineFillRef = useRef<HTMLSpanElement | null>(null);
-  const currentModeRef = useRef<VideoMode | null>(null);
-  const phaseRef = useRef(phase);
-  const hasPlayedRef = useRef(false);
   const pausedByVisibilityRef = useRef(false);
-  const needsSourceLoadRef = useRef(false);
-  const fallbackTimerRef = useRef<number | null>(null);
 
-  // Elapsed milliseconds tracked across hover/visibility pause within a single peek cycle
-  const fillElapsedMsRef = useRef(0);
-  const fillLastTickRef = useRef<number | null>(null);
+  const mode = useSyncExternalStore<VideoMode | null>(
+    subscribeMobile,
+    () => (window.matchMedia(MOBILE_MEDIA_QUERY).matches ? "mobile" : "desktop"),
+    () => null,
+  );
+  const isReducedMotion = useSyncExternalStore(
+    subscribeReduced,
+    () => window.matchMedia(REDUCED_MEDIA_QUERY).matches,
+    () => false,
+  );
+  const isDataSaver = useSyncExternalStore(
+    subscribeNoop,
+    () => isConstrainedConnection(),
+    () => false,
+  );
+  const [videoFallback, setVideoFallback] = useState(false);
 
-  // Initial SSR & hydration state stays null so only the responsive <picture> poster renders
-  // and neither video downloads until matchMedia resolves the active breakpoint on mount.
-  const [mode, setMode] = useState<VideoMode | null>(null);
-  const [posterOnlyReason, setPosterOnlyReason] = useState<PosterOnlyReason>("none");
-  const [cycleKey, setCycleKey] = useState(0);
-  const [isUserPaused, setIsUserPaused] = useState(false);
-  const [isTabHidden, setIsTabHidden] = useState(false);
+  const isPosterOnly = isDataSaver || videoFallback;
 
+  // Continuous muted autoplay on mount and tab return
   useEffect(() => {
-    phaseRef.current = phase;
-  }, [phase]);
-
-  // Track browser tab visibility for pausing both active playback and the auto-restart bar
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    setIsTabHidden(document.hidden);
-    const onVisibilityChange = () => {
-      setIsTabHidden(document.hidden);
-    };
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-    };
-  }, []);
-
-  // Resolve breakpoint on mount and listen to matchMedia changes (resize / orientation swap)
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const mq = window.matchMedia(MOBILE_MEDIA_QUERY);
-    const resolvePosterReason = (): PosterOnlyReason =>
-      isConstrainedConnection() ? "data-saver" : "none";
-
-    const initialMode: VideoMode = mq.matches ? "mobile" : "desktop";
-    currentModeRef.current = initialMode;
-    setPosterOnlyReason(resolvePosterReason());
-    setMode(initialMode);
-
-    const handleMediaChange = (ev: MediaQueryListEvent) => {
-      const nextMode: VideoMode = ev.matches ? "mobile" : "desktop";
-      if (currentModeRef.current === nextMode) return;
-
-      currentModeRef.current = nextMode;
-      hasPlayedRef.current = false;
-      pausedByVisibilityRef.current = false;
-      needsSourceLoadRef.current = true;
-      fillElapsedMsRef.current = 0;
-      fillLastTickRef.current = null;
-      setIsUserPaused(false);
-      setCycleKey((k) => k + 1);
-
-      if (fallbackTimerRef.current !== null) {
-        window.clearTimeout(fallbackTimerRef.current);
-        fallbackTimerRef.current = null;
-      }
-
-      resetForMediaSwap();
-      setPosterOnlyReason(resolvePosterReason());
-      setMode(nextMode);
-    };
-
-    mq.addEventListener("change", handleMediaChange);
-    return () => {
-      mq.removeEventListener("change", handleMediaChange);
-    };
-  }, [resetForMediaSwap]);
-
-  // Video playback & fallback controller keyed strictly to active video playing phase
-  useEffect(() => {
-    if (mode === null) return;
+    if (mode === null || isPosterOnly) return;
+    const video = videoRef.current;
+    if (!video) return;
 
     let cancelled = false;
-    const clearFallbackTimer = () => {
-      if (fallbackTimerRef.current !== null) {
-        window.clearTimeout(fallbackTimerRef.current);
-        fallbackTimerRef.current = null;
-      }
-    };
-
-    const scheduleFallbackPeek = (delayMs: number) => {
-      clearFallbackTimer();
-      fallbackTimerRef.current = window.setTimeout(() => {
-        fallbackTimerRef.current = null;
-        if (!cancelled) enterPeek();
-      }, delayMs);
-    };
-
-    if (posterOnlyReason === "data-saver" || isConstrainedConnection()) {
-      setPosterOnlyReason("data-saver");
-      scheduleFallbackPeek(DATA_SAVER_PEEK_DELAY_MS);
-      return () => {
-        cancelled = true;
-        clearFallbackTimer();
-      };
-    }
-
-    if (posterOnlyReason === "fallback") {
-      scheduleFallbackPeek(FALLBACK_PEEK_DELAY_MS);
-      return () => {
-        cancelled = true;
-        clearFallbackTimer();
-      };
-    }
-
-    const video = videoRef.current;
-    if (!video || phase !== "playing") return;
-
     video.defaultMuted = true;
     video.muted = true;
 
-    const isSwap = needsSourceLoadRef.current;
-    if (isSwap) {
-      needsSourceLoadRef.current = false;
-      try {
-        video.pause();
-        video.load();
-      } catch {
-        // Ignore load errors before metadata arrives
-      }
-    }
-
-    try {
-      video.currentTime = 0;
-    } catch {
-      // Ignore seek errors before metadata is ready
-    }
-
-    hasPlayedRef.current = false;
-
     const attemptPlay = () => {
-      if (cancelled || document.hidden || phaseRef.current !== "playing") return;
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          if (!cancelled && !document.hidden && phaseRef.current === "playing") {
-            setPosterOnlyReason("fallback");
-            scheduleFallbackPeek(FALLBACK_PEEK_DELAY_MS);
-          }
+      if (cancelled || document.hidden) {
+        pausedByVisibilityRef.current = document.hidden;
+        return;
+      }
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          if (!cancelled) setVideoFallback(true);
         });
       }
     };
 
-    const autoplayWatchTimer = window.setTimeout(() => {
-      if (
-        !cancelled &&
-        !document.hidden &&
-        !hasPlayedRef.current &&
-        phaseRef.current === "playing" &&
-        video.paused
-      ) {
-        setPosterOnlyReason("fallback");
-        scheduleFallbackPeek(FALLBACK_PEEK_DELAY_MS);
+    attemptPlay();
+
+    const onVisibilityChange = () => {
+      if (cancelled) return;
+      if (document.hidden) {
+        if (!video.paused) {
+          pausedByVisibilityRef.current = true;
+          video.pause();
+        }
+      } else if (pausedByVisibilityRef.current) {
+        pausedByVisibilityRef.current = false;
+        attemptPlay();
       }
-    }, AUTOPLAY_CHECK_DELAY_MS);
+    };
 
-    if (!document.hidden) {
-      attemptPlay();
-    } else {
-      pausedByVisibilityRef.current = true;
-    }
-
+    document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       cancelled = true;
-      window.clearTimeout(autoplayWatchTimer);
-      clearFallbackTimer();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [mode, phase, posterOnlyReason, enterPeek]);
+  }, [mode, isPosterOnly]);
 
-  // Pause active video on tab hide and resume where left off when tab returns
+  // Scroll choreography:
+  // - Centered video smoothly scales up to fill 100% of the viewport
+  // - Upper display & left flank push left; lower display & right flank push right
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || phase !== "playing" || posterOnlyReason !== "none") return;
+    const track = trackRef.current;
+    const stage = stageRef.current;
+    const topText = topTextRef.current;
+    const bottomText = bottomTextRef.current;
+    const leftFlank = leftFlankRef.current;
+    const rightFlank = rightFlankRef.current;
+    const nodes = nodesRef.current;
+    const shell = shellRef.current;
+    const frame = frameRef.current;
+    if (!track || !stage || !topText || !bottomText || !shell || !frame) return;
 
-    if (isTabHidden) {
-      if (!video.paused && !video.ended) {
-        pausedByVisibilityRef.current = true;
-        video.pause();
+    if (isReducedMotion) {
+      topText.style.opacity = "1";
+      topText.style.transform = "translate3d(0, 0, 0)";
+      bottomText.style.opacity = "1";
+      bottomText.style.transform = "translate3d(0, 0, 0)";
+      if (leftFlank) {
+        leftFlank.style.opacity = "1";
+        leftFlank.style.transform = "translate3d(0, -50%, 0)";
       }
-    } else if (pausedByVisibilityRef.current && !video.ended) {
-      pausedByVisibilityRef.current = false;
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          if (phaseRef.current === "playing") {
-            setPosterOnlyReason("fallback");
-          }
-        });
+      if (rightFlank) {
+        rightFlank.style.opacity = "1";
+        rightFlank.style.transform = "translate3d(0, -50%, 0)";
       }
-    }
-  }, [isTabHidden, phase, posterOnlyReason]);
-
-  const isPosterOnly = posterOnlyReason !== "none";
-  const shouldRunRestartBar = isAtPeek && !isPosterOnly;
-  const isRestartBarPaused = isUserPaused || isTabHidden;
-
-  // Reset line cleanly to 0% whenever entering (or leaving) `[phase, isAtPeek]`
-  useEffect(() => {
-    fillElapsedMsRef.current = 0;
-    fillLastTickRef.current = null;
-    setIsUserPaused(false);
-
-    if (phase === "peek" && isAtPeek && !isPosterOnly) {
-      setCycleKey((k) => k + 1);
-    } else if (lineFillRef.current) {
-      lineFillRef.current.style.transform = "scaleX(0)";
-    }
-  }, [phase, isAtPeek, isPosterOnly]);
-
-  // Single linear rAF timeline driving loading bar scaleX(0 -> 1) from fresh cycleKey mount
-  useEffect(() => {
-    if (!shouldRunRestartBar) {
-      fillLastTickRef.current = null;
-      return;
-    }
-
-    if (isRestartBarPaused) {
-      fillLastTickRef.current = null;
+      if (nodes) nodes.style.opacity = "1";
+      shell.style.transform = "translate3d(0, 0, 0) scale(1)";
+      shell.style.filter = "none";
+      frame.style.clipPath = "inset(0% 0% 0% 0% round 0px)";
       return;
     }
 
     let rafId = 0;
-    const step = (now: number) => {
-      if (fillLastTickRef.current === null) {
-        fillLastTickRef.current = now;
-      } else {
-        fillElapsedMsRef.current = Math.min(
-          AUTO_RESTART_MS,
-          fillElapsedMsRef.current + (now - fillLastTickRef.current)
-        );
-        fillLastTickRef.current = now;
-      }
 
-      const progress = Math.min(1, fillElapsedMsRef.current / AUTO_RESTART_MS);
-      if (lineFillRef.current) {
-        lineFillRef.current.style.transform = `scaleX(${progress})`;
-      }
+    const update = () => {
+      rafId = 0;
+      const rect = track.getBoundingClientRect();
+      const stageW = stage.clientWidth || window.innerWidth;
+      const stageH = stage.clientHeight || window.innerHeight;
+      const totalTravel = Math.max(1, track.offsetHeight - stageH);
+      const raw = clamp(-rect.top / totalTravel);
 
-      if (fillElapsedMsRef.current >= AUTO_RESTART_MS) {
-        fillLastTickRef.current = null;
-        startRestart();
-        return;
-      }
+      const scaleP = easeInOutCubic(clamp(raw / 0.86));
+      const textP = easeOutCubic(clamp(raw / 0.6));
 
-      rafId = window.requestAnimationFrame(step);
+      const isPortrait = stageH > stageW;
+      const startScale = isPortrait ? 0.76 : stageW < 1100 ? 0.54 : 0.48;
+      const startY = isPortrait ? 0 : stageH * 0.015;
+      const radius = lerp(isPortrait ? 14 : 16, 0, scaleP);
+
+      const targetAspectH = isPortrait ? stageW * 0.64 : stageH;
+      const baseClipPct = isPortrait
+        ? clamp(((stageH - targetAspectH) / (2 * stageH)) * 100, 0, 35)
+        : 0;
+      const clipPct = lerp(baseClipPct, 0, scaleP);
+
+      const scale = lerp(startScale, 1, scaleP);
+      const y = lerp(startY, 0, scaleP);
+      const shadowAlpha = lerp(theme === "dark" ? 0.75 : 0.24, 0, scaleP);
+      const shiftX = Math.min(stageW * 0.56, 720) * textP;
+      const flankShift = Math.min(stageW * 0.25, 280) * textP;
+      const textOpacity = Math.max(0, 1 - textP * 1.15);
+
+      shell.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      shell.style.filter =
+        shadowAlpha > 0.02
+          ? `drop-shadow(0 36px 76px rgba(0, 0, 0, ${shadowAlpha.toFixed(3)}))`
+          : "none";
+      frame.style.clipPath = `inset(${clipPct.toFixed(2)}% 0% ${clipPct.toFixed(2)}% 0% round ${radius.toFixed(1)}px)`;
+
+      topText.style.transform = `translate3d(${(-shiftX).toFixed(2)}px, 0, 0)`;
+      topText.style.opacity = String(textOpacity);
+
+      bottomText.style.transform = `translate3d(${shiftX.toFixed(2)}px, 0, 0)`;
+      bottomText.style.opacity = String(textOpacity);
+      bottomText.style.pointerEvents = textP > 0.6 ? "none" : "auto";
+
+      if (leftFlank) {
+        leftFlank.style.transform = `translate3d(${(-flankShift).toFixed(2)}px, -50%, 0)`;
+        leftFlank.style.opacity = String(textOpacity);
+      }
+      if (rightFlank) {
+        rightFlank.style.transform = `translate3d(${flankShift.toFixed(2)}px, -50%, 0)`;
+        rightFlank.style.opacity = String(textOpacity);
+      }
+      if (nodes) {
+        nodes.style.opacity = String(Math.max(0, 1 - textP * 1.25));
+      }
     };
 
-    rafId = window.requestAnimationFrame(step);
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
 
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.cancelAnimationFrame(rafId);
-      fillLastTickRef.current = null;
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [shouldRunRestartBar, isRestartBarPaused, cycleKey, startRestart]);
-
-  const handlePlaying = () => {
-    hasPlayedRef.current = true;
-    pausedByVisibilityRef.current = false;
-    if (fallbackTimerRef.current !== null) {
-      window.clearTimeout(fallbackTimerRef.current);
-      fallbackTimerRef.current = null;
-    }
-  };
-
-  const handleTimeUpdate = () => {
-    const video = videoRef.current;
-    if (video && video.currentTime > 0.15) {
-      hasPlayedRef.current = true;
-    }
-  };
-
-  const handleEnded = () => {
-    pausedByVisibilityRef.current = false;
-    enterPeek();
-  };
-
-  const handleError = () => {
-    setPosterOnlyReason("fallback");
-    if (fallbackTimerRef.current === null) {
-      fallbackTimerRef.current = window.setTimeout(() => {
-        fallbackTimerRef.current = null;
-        enterPeek();
-      }, FALLBACK_PEEK_DELAY_MS);
-    }
-  };
+  }, [isReducedMotion, mode, theme]);
 
   const activeSrc = mode === "mobile" ? mobileSrc : mode === "desktop" ? desktopSrc : undefined;
   const activePoster = mode === "mobile" ? mobilePoster : desktopPoster;
   const activePreload = mode === "mobile" ? "metadata" : "auto";
-  const ctaAnimateState = heroCtaVisible ? "visible" : "hidden";
 
   return (
     <section
       id="hero"
+      ref={trackRef}
       aria-label="Texas Technical Services Showcase"
-      className="hero-video-section"
+      className={`hero-scale-track ${theme === "light" ? "is-light" : "is-dark"}`}
       data-video-mode={mode ?? "ssr"}
-      data-hero-phase={phase}
-      data-at-peek={isAtPeek ? "true" : "false"}
-      data-cycle-key={cycleKey}
-      data-restart-paused={isRestartBarPaused ? "true" : "false"}
+      data-hero-theme={theme}
     >
-      {/* Responsive <picture> poster prevents hydration mismatch or flash before JS sets video src */}
-      <picture className="hero-video-poster-picture">
-        <source media={MOBILE_MEDIA_QUERY} srcSet={mobilePoster} />
-        <img
-          src={desktopPoster}
-          alt="Texas Technical Services — Complete Automation, Metering, Instrumentation, and Digitalization Solutions"
-          className="hero-video-poster"
-          fetchPriority="high"
-        />
-      </picture>
-
-      {/* Single <video> element mounted only once the active breakpoint is resolved (never loads both files) */}
-      {mode !== null && !isPosterOnly && activeSrc && (
-        <video
-          ref={videoRef}
-          src={activeSrc}
-          poster={activePoster}
-          autoPlay
-          muted
-          playsInline
-          preload={activePreload}
-          aria-hidden="true"
-          onPlaying={handlePlaying}
-          onTimeUpdate={handleTimeUpdate}
-          onEnded={handleEnded}
-          onError={handleError}
-          className="hero-video-media"
-        />
-      )}
-
-      {/* Subtle dark bottom gradient keeps tagline & CTA buttons legible */}
-      <div className="hero-video-scrim" aria-hidden="true" />
-
-      {/* Overlaid Tagline, Auto-Restart Loading Line & CTA Buttons */}
-      <div
-        className={`hero-video-overlay ${heroCtaVisible ? "is-visible" : ""} ${
-          isPosterOnly ? "is-fallback" : ""
-        }`}
-      >
-        <div className="hero-video-content">
-          <p className="hero-video-tagline">
-            Complete Automation &bull; Metering &bull; Instrumentation &bull; Digitalization Solutions.
-          </p>
-
-          {/* Thin loading track directly under tagline; key={cycleKey} guarantees 0 -> 100% restart on every return */}
-          <div
-            className={`hero-restart-track ${shouldRunRestartBar ? "is-active" : ""}`}
-            aria-hidden="true"
+      <div ref={stageRef} className="hero-scale-stage">
+        {/* Studio crimson-obsidian backdrop + architectural grid + travelling telemetry light nodes */}
+        <div className="hero-scale-backdrop" aria-hidden="true">
+          <div className="hero-scale-grid" />
+          <svg
+            ref={nodesRef}
+            className="hero-scale-nodes"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="xMidYMid slice"
           >
-            <span key={cycleKey} ref={lineFillRef} className="hero-restart-fill" />
+            {HERO_TRACES.map((trace, i) => (
+              <g key={i}>
+                <path
+                  d={trace.d}
+                  fill="none"
+                  strokeWidth={1.15}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="hero-node-track"
+                />
+                <path
+                  d={trace.d}
+                  fill="none"
+                  pathLength={100}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`hero-node-beam hero-node-beam-${trace.tone}`}
+                  style={{
+                    animationDuration: trace.duration,
+                    animationDelay: trace.delay,
+                  }}
+                />
+              </g>
+            ))}
+            {HERO_NODES.map(([cx, cy, crimson], i) => (
+              <g key={i}>
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={6.5}
+                  fill="none"
+                  strokeWidth={1}
+                  className={`hero-node-halo ${crimson ? "hero-node-halo-crimson" : "hero-node-halo-steel"}`}
+                  style={{ animationDelay: `${(i * 0.35) % 4}s` }}
+                />
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={2.2}
+                  className={crimson ? "hero-node-core-crimson" : "hero-node-core-steel"}
+                />
+              </g>
+            ))}
+          </svg>
+          <div className="hero-scale-vignette" />
+        </div>
+
+        {/* Accessible semantic heading */}
+        <h1 className="sr-only">
+          Texas Technical Services — Precision Beyond Measure. Flow Measurement, Industrial
+          Automation, and Inspection across Kuwait and the GCC.
+        </h1>
+
+        {/* Top Display Word — glides left on scroll */}
+        <div ref={topTextRef} className="hero-scale-word-top" aria-hidden="true">
+          <span className="hero-scale-kicker">Texas Technical Services Co.</span>
+          <span className="hero-scale-display">PRECISION</span>
+        </div>
+
+        {/* Left Architectural Flank (Desktop) — glides left on scroll */}
+        <div ref={leftFlankRef} className="hero-scale-flank hero-scale-flank-left" aria-hidden="true">
+          <span className="hero-scale-flank-rule" />
+          <span className="hero-scale-flank-label">01 &nbsp; Custody Metering</span>
+          <span className="hero-scale-flank-label">02 &nbsp; PLC &amp; SCADA</span>
+          <span className="hero-scale-flank-label">03 &nbsp; NDT &amp; Testing</span>
+        </div>
+
+        {/* Right Architectural Flank (Desktop) — glides right on scroll */}
+        <div ref={rightFlankRef} className="hero-scale-flank hero-scale-flank-right" aria-hidden="true">
+          <span className="hero-scale-flank-rule" />
+          <span className="hero-scale-flank-stat">18+ Years &middot; Est. 2008</span>
+          <span className="hero-scale-flank-stat">&plusmn;0.15% Fiscal Accuracy</span>
+          <span className="hero-scale-flank-stat">Kuwait &middot; UAE &middot; GCC</span>
+        </div>
+
+        {/* Centered Video Stage — scales up to 100% viewport on scroll */}
+        <div ref={shellRef} className="hero-scale-frame-shell">
+          <div ref={frameRef} className="hero-scale-frame">
+            <div className="hero-scale-frame-accent" aria-hidden="true" />
+            <div className="hero-scale-frame-border" aria-hidden="true" />
+
+            <picture className="hero-video-poster-picture">
+              <source media={MOBILE_MEDIA_QUERY} srcSet={mobilePoster} />
+              <img
+                src={desktopPoster}
+                alt="Texas Technical Services — Complete Automation, Metering, Instrumentation, and Digitalization Solutions"
+                className="hero-video-poster"
+                fetchPriority="high"
+              />
+            </picture>
+
+            {mode !== null && !isPosterOnly && activeSrc && (
+              <video
+                ref={videoRef}
+                src={activeSrc}
+                poster={activePoster}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload={activePreload}
+                aria-hidden="true"
+                onError={() => setVideoFallback(true)}
+                className="hero-video-media"
+              />
+            )}
+
+            <div className="hero-scale-frame-scrim" aria-hidden="true" />
           </div>
+        </div>
 
-          <motion.div
-            className="hero-video-actions"
-            initial={false}
-            animate={ctaAnimateState}
-            custom={isReducedMotion}
-            variants={ctaActionsVariants}
-            style={{ pointerEvents: heroCtaVisible ? "auto" : "none" }}
-            onMouseEnter={() => setIsUserPaused(true)}
-            onMouseLeave={() => setIsUserPaused(false)}
-            onFocusCapture={() => setIsUserPaused(true)}
-            onBlurCapture={() => setIsUserPaused(false)}
-            onTouchStart={() => setIsUserPaused(true)}
-            onTouchEnd={() => setIsUserPaused(false)}
-            onTouchCancel={() => setIsUserPaused(false)}
-          >
-            <Link
-              href="/contacts/"
-              className="btn btn-primary hero-video-btn-primary"
-              id="hero-end-btn-contact"
-            >
-              <span>Contact Us</span>
-              <span className="hero-btn-arrow" aria-hidden="true">
-                &rarr;
-              </span>
+        {/* Bottom Display Line + Minimal Editorial Actions — glides right on scroll */}
+        <div ref={bottomTextRef} className="hero-scale-word-bottom">
+          <span className="hero-scale-display hero-scale-display-bottom" aria-hidden="true">
+            BEYOND <span className="hero-scale-display-accent">MEASURE</span>
+          </span>
+
+          <div className="hero-scale-links">
+            <Link href="/services/" className="hero-scale-link">
+              <span>Explore Services</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-            <Link
-              href="/services/"
-              className="hero-video-btn-secondary"
-              id="hero-end-btn-services"
-            >
-              <span>OUR SERVICES</span>
-              <span aria-hidden="true">&rsaquo;</span>
+            <span className="hero-scale-link-sep" aria-hidden="true">/</span>
+            <Link href="/contacts/" className="hero-scale-link hero-scale-link-primary">
+              <span>Discuss a Project</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

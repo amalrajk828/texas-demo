@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { preload } from "react-dom";
-import { HeroPeekProvider } from "@/components/home/HeroPeekContext";
-import HeroVideo from "@/components/home/HeroVideo";
-import AboutPeekCard from "@/components/home/AboutPeekCard";
+import HomeHeroShowcase from "@/components/home/HomeHeroShowcase";
 import HomeSections from "@/components/home/HomeSections";
 
 export const metadata: Metadata = {
@@ -39,13 +37,8 @@ export default function HomePage() {
   });
 
   return (
-    <HeroPeekProvider>
-      <div className="home-hero-flow">
-        <HeroVideo />
-        <AboutPeekCard>
-          <HomeSections />
-        </AboutPeekCard>
-      </div>
-    </HeroPeekProvider>
+    <HomeHeroShowcase>
+      <HomeSections />
+    </HomeHeroShowcase>
   );
 }
