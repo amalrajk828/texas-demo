@@ -1226,6 +1226,349 @@ export default function HomeSections() {
         </div>
       </section>
 
+      {/* Section Divider between Clients and Authorized Partnerships */}
+      <div className="section-divider section-divider--wake" aria-hidden="true">
+        <svg viewBox="0 0 1200 144" role="presentation">
+          <defs>
+            <linearGradient id="sf-glass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#fcfcfd" />
+              <stop offset=".18" stopColor="#eceff2" />
+              <stop offset=".48" stopColor="#f8f9fa" />
+              <stop offset=".82" stopColor="#e1e5e9" />
+              <stop offset="1" stopColor="#eef1f4" />
+            </linearGradient>
+            <linearGradient id="sf-edge" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#c7ccd1" stopOpacity=".65" />
+              <stop offset=".025" stopColor="#ffffff" stopOpacity=".9" />
+              <stop offset=".05" stopColor="#d9dde2" stopOpacity=".25" />
+              <stop offset=".95" stopColor="#d9dde2" stopOpacity=".25" />
+              <stop offset=".975" stopColor="#ffffff" stopOpacity=".9" />
+              <stop offset="1" stopColor="#c7ccd1" stopOpacity=".65" />
+            </linearGradient>
+            <linearGradient id="sf-wave" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#cfd4da" stopOpacity=".25" />
+              <stop offset=".35" stopColor="#ffffff" stopOpacity=".85" />
+              <stop offset=".7" stopColor="#d7dce2" stopOpacity=".4" />
+              <stop offset="1" stopColor="#eef1f4" stopOpacity=".2" />
+            </linearGradient>
+            <linearGradient id="sf-deck" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#cec3ae" />
+              <stop offset=".25" stopColor="#ede6d6" />
+              <stop offset=".5" stopColor="#f5efe3" />
+              <stop offset=".75" stopColor="#e5dcc8" />
+              <stop offset="1" stopColor="#c5baa4" />
+            </linearGradient>
+            <linearGradient id="sf-spar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#b0a48e" />
+              <stop offset=".4" stopColor="#dfd6c3" />
+              <stop offset="1" stopColor="#6e6454" />
+            </linearGradient>
+            <filter id="sf-soft" x="-4%" y="-20%" width="108%" height="160%">
+              <feDropShadow dx="0" dy="9" stdDeviation="6.5" floodColor="#464b53" floodOpacity=".18" />
+            </filter>
+            <filter id="sf-blur" x="-15%" y="-200%" width="130%" height="500%">
+              <feGaussianBlur stdDeviation="5" />
+            </filter>
+            <filter id="sf-blur-sm" x="-20%" y="-40%" width="140%" height="180%">
+              <feGaussianBlur stdDeviation="2.4" />
+            </filter>
+            <filter id="sf-foam-blur" x="-15%" y="-30%" width="130%" height="160%">
+              <feGaussianBlur stdDeviation="1.2" />
+            </filter>
+            <clipPath id="sf-tray">
+              <rect x="12" y="14" width="1176" height="110" rx="20" />
+            </clipPath>
+            <clipPath id="sf-deck-clip">
+              <path d="M385 56C412 47 476 45.5 562 45.5H642C704 45.5 764 52.5 816 69C764 85.5 704 92.5 642 92.5H562C476 92.5 412 91 385 82Z" />
+            </clipPath>
+          </defs>
+
+          {/* Soft Ground Contact Shadow */}
+          <ellipse cx="600" cy="131" rx="560" ry="6.5" fill="#52565e" opacity=".15" filter="url(#sf-blur)" />
+
+          {/* Frosted Acrylic Glass Prism Tray */}
+          <g filter="url(#sf-soft)">
+            <rect
+              x="12"
+              y="14"
+              width="1176"
+              height="110"
+              rx="20"
+              fill="url(#sf-glass)"
+              stroke="#b7bcc3"
+              strokeWidth="1.1"
+            />
+          </g>
+
+          {/* Clipped Sculpted Liquid Waves & Glass Refraction */}
+          <g clipPath="url(#sf-tray)">
+            {/* Broad Translucent Water Swells (Drifting Gently) */}
+            <g className="sf-wave-drift">
+              <path
+                d="M-16 24C85 28 145 50 235 42C300 36 345 52 395 56L415 80C350 86 295 102 225 94C135 84 80 108 -16 114Z"
+                fill="url(#sf-wave)"
+                opacity=".55"
+              />
+              <path
+                d="M780 68C840 42 915 26 1015 44C1090 58 1140 34 1216 26V112C1135 102 1085 84 1010 98C915 116 840 96 780 70Z"
+                fill="url(#sf-wave)"
+                opacity=".48"
+              />
+
+              {/* Stern Wake Sculpted Wave Ridges & Crest Highlights (Left) */}
+              <g fill="none" strokeLinecap="round">
+                <path d="M384 54C320 40 245 20 155 34C95 43 45 24 -16 22" stroke="#9ea4ac" strokeOpacity=".35" strokeWidth="1.4" />
+                <path d="M384 52.5C320 38.5 245 18.5 155 32.5C95 41.5 45 22.5 -16 20.5" stroke="#ffffff" strokeOpacity=".82" strokeWidth="2.4" />
+
+                <path d="M378 63C305 56 225 38 140 56C82 68 42 48 -16 46" stroke="#9ea4ac" strokeOpacity=".38" strokeWidth="1.5" />
+                <path d="M378 61.5C305 54.5 225 36.5 140 54.5C82 66.5 42 46.5 -16 44.5" stroke="#ffffff" strokeOpacity=".85" strokeWidth="2.6" />
+
+                <path d="M376 69C298 69 225 60 150 69C90 76 46 67 -16 69" stroke="#a6acb4" strokeOpacity=".32" strokeWidth="1.3" />
+                <path d="M376 67.5C298 67.5 225 58.5 150 67.5C90 74.5 46 65.5 -16 67.5" stroke="#ffffff" strokeOpacity=".78" strokeWidth="2.2" />
+
+                <path d="M378 75C305 82 225 100 140 82C82 70 42 90 -16 92" stroke="#9ea4ac" strokeOpacity=".38" strokeWidth="1.5" />
+                <path d="M378 73.5C305 80.5 225 98.5 140 80.5C82 68.5 42 88.5 -16 90.5" stroke="#ffffff" strokeOpacity=".85" strokeWidth="2.6" />
+
+                <path d="M384 84C320 98 245 118 155 104C95 95 45 114 -16 116" stroke="#9ea4ac" strokeOpacity=".35" strokeWidth="1.4" />
+                <path d="M384 82.5C320 96.5 245 116.5 155 102.5C95 93.5 45 112.5 -16 114.5" stroke="#ffffff" strokeOpacity=".82" strokeWidth="2.4" />
+
+                {/* Secondary Mid-Wake Curl Swirls */}
+                <path d="M340 44C285 28 240 48 188 46" stroke="#ffffff" strokeOpacity=".68" strokeWidth="1.8" />
+                <path d="M340 94C285 110 240 90 188 92" stroke="#ffffff" strokeOpacity=".68" strokeWidth="1.8" />
+                <path d="M130 38C98 48 70 60 32 56" stroke="#9ea4ac" strokeOpacity=".32" strokeWidth="1.2" />
+                <path d="M130 100C98 90 70 78 32 82" stroke="#9ea4ac" strokeOpacity=".32" strokeWidth="1.2" />
+
+                {/* Flanking Kelvin Bow-Wave Crests Around Hull */}
+                <path d="M834 66C775 40 700 22 610 26C525 30 460 22 390 40" stroke="#9ca2aa" strokeOpacity=".38" strokeWidth="1.5" />
+                <path d="M834 64.5C775 38.5 700 20.5 610 24.5C525 28.5 460 20.5 390 38.5" stroke="#ffffff" strokeOpacity=".84" strokeWidth="2.4" />
+                <path d="M834 72C775 98 700 116 610 112C525 108 460 116 390 98" stroke="#9ca2aa" strokeOpacity=".38" strokeWidth="1.5" />
+                <path d="M834 70.5C775 96.5 700 114.5 610 110.5C525 106.5 460 114.5 390 96.5" stroke="#ffffff" strokeOpacity=".84" strokeWidth="2.4" />
+
+                {/* Bow Water Swells (Right) */}
+                <path d="M812 64C872 38 945 24 1030 40C1098 52 1152 34 1216 26" stroke="#9ea4ac" strokeOpacity=".35" strokeWidth="1.4" />
+                <path d="M812 62.5C872 36.5 945 22.5 1030 38.5C1098 50.5 1152 32.5 1216 24.5" stroke="#ffffff" strokeOpacity=".82" strokeWidth="2.5" />
+
+                <path d="M830 69C900 58 965 44 1045 58C1105 68 1154 56 1216 52" stroke="#a4aab2" strokeOpacity=".32" strokeWidth="1.3" />
+                <path d="M830 67.5C900 56.5 965 42.5 1045 56.5C1105 66.5 1154 54.5 1216 50.5" stroke="#ffffff" strokeOpacity=".78" strokeWidth="2.2" />
+
+                <path d="M830 71C900 82 965 96 1045 82C1105 72 1154 84 1216 88" stroke="#a4aab2" strokeOpacity=".32" strokeWidth="1.3" />
+                <path d="M830 69.5C900 80.5 965 94.5 1045 80.5C1105 70.5 1154 82.5 1216 86.5" stroke="#ffffff" strokeOpacity=".78" strokeWidth="2.2" />
+
+                <path d="M812 74C872 100 945 114 1030 98C1098 86 1152 104 1216 112" stroke="#9ea4ac" strokeOpacity=".35" strokeWidth="1.4" />
+                <path d="M812 72.5C872 98.5 945 112.5 1030 96.5C1098 84.5 1152 102.5 1216 110.5" stroke="#ffffff" strokeOpacity=".82" strokeWidth="2.5" />
+
+                <path d="M925 32C995 18 1065 30 1135 24" stroke="#ffffff" strokeOpacity=".68" strokeWidth="1.8" />
+                <path d="M925 106C995 120 1065 108 1135 114" stroke="#ffffff" strokeOpacity=".68" strokeWidth="1.8" />
+              </g>
+            </g>
+
+            {/* Animated Traveling Liquid Shimmer Crests */}
+            <g fill="none" stroke="#ffffff" strokeLinecap="round" strokeWidth="2.8" strokeOpacity=".75">
+              <path
+                className="sf-wave-glint sf-glint-a"
+                pathLength={100}
+                d="M1216 32C1135 44 1060 28 975 40C890 52 835 38 775 48C695 24 585 26 485 36C385 46 285 28 190 42C110 54 45 34 -16 32"
+              />
+              <path
+                className="sf-wave-glint sf-glint-b"
+                pathLength={100}
+                d="M1216 106C1135 94 1060 110 975 98C890 86 835 100 775 90C695 114 585 112 485 102C385 92 285 110 190 96C110 84 45 104 -16 106"
+              />
+            </g>
+
+            {/* Swirling White Sea-Foam Splash Rings & Wake Eddies (Matching Video Swell) */}
+            <g className="sf-foam-hull" fill="none" stroke="#ffffff" strokeLinecap="round" filter="url(#sf-foam-blur)">
+              <path d="M828 69C775 44 705 34 615 34C520 34 450 40 390 52" strokeWidth="4.2" strokeOpacity=".75" strokeDasharray="16 12 8 18" />
+              <path d="M828 69C775 94 705 104 615 104C520 104 450 98 390 86" strokeWidth="4.2" strokeOpacity=".75" strokeDasharray="14 10 10 16" />
+              <path d="M675 96C640 108 585 112 535 104C490 97 455 106 420 98" strokeWidth="3.2" strokeOpacity=".65" strokeDasharray="10 8" />
+              <path d="M665 42C625 32 575 30 525 36C480 42 448 34 415 44" strokeWidth="3" strokeOpacity=".6" strokeDasharray="9 8" />
+            </g>
+            <g className="sf-eddy" fill="none" stroke="#ffffff" strokeLinecap="round" filter="url(#sf-foam-blur)">
+              <path d="M362 56C332 40 296 36 276 52C264 62 280 76 296 68" strokeWidth="2.8" strokeOpacity=".7" strokeDasharray="12 6" />
+              <path d="M362 82C332 98 296 102 276 86C264 76 280 62 296 70" strokeWidth="2.8" strokeOpacity=".7" strokeDasharray="12 6" />
+              <path d="M224 44C198 32 170 42 168 58C166 70 184 74 192 64" strokeWidth="2.4" strokeOpacity=".55" strokeDasharray="8 6" />
+              <path d="M224 94C198 106 170 96 168 80C166 68 184 64 192 74" strokeWidth="2.4" strokeOpacity=".55" strokeDasharray="8 6" />
+              <circle cx="842" cy="69" r="9" strokeWidth="2.4" strokeOpacity=".5" strokeDasharray="6 6" />
+            </g>
+
+            {/* Crystal End-Wall Thickness & Gloss Specular Reflection */}
+            <rect x="12" y="14" width="1176" height="110" rx="20" fill="url(#sf-edge)" />
+            <path
+              d="M32 18Q21 69 32 120M39 20Q29 69 39 118M1168 18Q1179 69 1168 120M1161 20Q1171 69 1161 118"
+              fill="none"
+              stroke="#ffffff"
+              strokeOpacity=".65"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+            <path
+              d="M22 18H1178V34C920 42 280 42 22 34Z"
+              fill="#ffffff"
+              opacity=".28"
+            />
+            <rect
+              x="14"
+              y="16"
+              width="1172"
+              height="106"
+              rx="18"
+              fill="none"
+              stroke="#ffffff"
+              strokeOpacity=".7"
+              strokeWidth="1.2"
+            />
+          </g>
+
+          {/* Overhead Ship & Mast Shadows Cast onto Glass Water */}
+          <g className="sf-ship-shadow" fill="#454a52" opacity=".18" filter="url(#sf-blur-sm)" transform="translate(-3 5)">
+            <path d="M380 54C408 44 474 42 562 42H642C706 42 770 50 826 69C770 88 706 96 642 96H562C474 96 408 94 380 84Z" />
+            <rect x="593" y="22" width="4" height="94" rx="1.5" />
+            <rect x="697" y="26" width="3.5" height="86" rx="1.5" />
+            <rect x="480" y="36" width="3" height="66" rx="1.5" />
+          </g>
+
+          {/* Centerpiece Overhead Top-Down Ship (Facing Right) */}
+          <g className="sf-ship">
+            {/* Stern Ensign Staff & Brand-Maroon Flag */}
+            <line x1="380" y1="69" x2="365" y2="69" stroke="#6f6556" strokeWidth="1.2" strokeLinecap="round" />
+            <path
+              className="sf-flag"
+              d="M367 69Q361 66.2 355 68.5V72.2Q361 70.5 367 70.8Z"
+              fill="#8a302f"
+              stroke="#5c1d1c"
+              strokeWidth=".45"
+            />
+
+            {/* Outboard Mast Channels / Chainplate Shelves */}
+            <g fill="#6d6354" stroke="#4f483d" strokeWidth=".6">
+              <rect x="470" y="39" width="24" height="4" rx="1" />
+              <rect x="470" y="95" width="24" height="4" rx="1" />
+              <rect x="580" y="39" width="28" height="4" rx="1" />
+              <rect x="580" y="95" width="28" height="4" rx="1" />
+              <rect x="686" y="40" width="24" height="4" rx="1" />
+              <rect x="686" y="94" width="24" height="4" rx="1" />
+            </g>
+
+            {/* Outer Timber Hull Bulwarks & Gunwale Rim */}
+            <path
+              d="M380 54C408 44 474 42 562 42H642C706 42 770 50 826 69C770 88 706 96 642 96H562C474 96 408 94 380 84Q375 69 380 54Z"
+              fill="#7c7262"
+              stroke="#4f483d"
+              strokeWidth=".9"
+            />
+
+            {/* Planked Main Deck */}
+            <path
+              d="M385 56C412 47 476 45.5 562 45.5H642C704 45.5 764 52.5 816 69C764 85.5 704 92.5 642 92.5H562C476 92.5 412 91 385 82Z"
+              fill="url(#sf-deck)"
+              stroke="#685f51"
+              strokeWidth=".7"
+            />
+            <g clipPath="url(#sf-deck-clip)" stroke="#8c7f6b" strokeOpacity=".36" strokeWidth=".5">
+              <line x1="382" y1="50" x2="818" y2="50" />
+              <line x1="382" y1="54" x2="818" y2="54" />
+              <line x1="382" y1="58" x2="818" y2="58" />
+              <line x1="382" y1="62" x2="818" y2="62" />
+              <line x1="382" y1="65.5" x2="818" y2="65.5" />
+              <line x1="382" y1="72.5" x2="818" y2="72.5" />
+              <line x1="382" y1="76" x2="818" y2="76" />
+              <line x1="382" y1="80" x2="818" y2="80" />
+              <line x1="382" y1="84" x2="818" y2="84" />
+              <line x1="382" y1="88" x2="818" y2="88" />
+              <line x1="454" y1="44" x2="454" y2="94" strokeOpacity=".55" strokeWidth=".85" />
+              <line x1="722" y1="45" x2="722" y2="93" strokeOpacity=".5" strokeWidth=".8" />
+            </g>
+
+            {/* Deck Superstructure: Poop Skylight, Cargo Hatch, Ship Boats, Galley, Capstan */}
+            <g stroke="#685f51" strokeWidth=".7">
+              {/* Aft Quarterdeck Helm & Skylight */}
+              <rect x="422" y="64.5" width="16" height="9" rx="1.2" fill="#fbf9f3" />
+              <line x1="430" y1="64.5" x2="430" y2="73.5" strokeOpacity=".5" />
+              <circle cx="406" cy="69" r="3.2" fill="#8b7e69" />
+
+              {/* Main Cargo Hatch */}
+              <rect x="516" y="63" width="28" height="12" rx="1.5" fill="#d9cfbc" />
+              <rect x="520" y="65.2" width="20" height="7.6" rx="1" fill="#efe8da" />
+
+              {/* Port & Starboard Ship Launches / Lifeboats */}
+              <path d="M506 53Q528 48 550 53Q528 58 506 53Z" fill="#fbfaf6" />
+              <path d="M512 53H544" strokeOpacity=".45" strokeWidth=".6" />
+              <path d="M506 85Q528 80 550 85Q528 90 506 85Z" fill="#fbfaf6" />
+              <path d="M512 85H544" strokeOpacity=".45" strokeWidth=".6" />
+
+              {/* Forward Deckhouse & Anchor Windlass */}
+              <rect x="626" y="62.5" width="32" height="13" rx="1.8" fill="#f7f3ea" />
+              <rect x="630" y="65" width="11" height="8" rx="1" fill="#dfd5c2" />
+              <rect x="644" y="65" width="10" height="8" rx="1" fill="#dfd5c2" />
+              <circle cx="744" cy="69" r="4" fill="#9c907b" />
+              <circle cx="744" cy="69" r="1.8" fill="#efe9dd" />
+            </g>
+
+            {/* Bowsprit & Jibboom Extending Forward (Right) */}
+            <g strokeLinecap="round">
+              <line x1="774" y1="69" x2="845" y2="69" stroke="#625849" strokeWidth="3.6" />
+              <line x1="774" y1="68.3" x2="845" y2="68.3" stroke="#dfd6c3" strokeWidth="1.3" />
+              <line x1="842" y1="69" x2="898" y2="69" stroke="#6b6152" strokeWidth="2.1" />
+              <line x1="842" y1="68.4" x2="898" y2="68.4" stroke="#ebe4d4" strokeWidth=".8" />
+            </g>
+
+            {/* Fine Standing & Running Rigging Stays Web */}
+            <g stroke="#564f45" strokeOpacity=".58" strokeWidth=".6" fill="none">
+              {/* Bowsprit Stays & Whiskers to Bow/Foremast */}
+              <path d="M898 69L806 56M898 69L806 82M872 69L776 52M872 69L776 86" />
+              <path d="M898 69L701 26M898 69L701 112M868 69L697 34M868 69L697 104" />
+              <path d="M844 69L744 69L698 69" strokeWidth=".85" />
+
+              {/* Centerline Fore-and-Aft Overhead Stays */}
+              <path d="M698 69L594 69L482 69L378 69" strokeWidth=".85" />
+              <path d="M698 66L594 65M698 72L594 73M594 65L482 66M594 73L482 72" />
+
+              {/* Inter-Mast Yard Braces & Stays */}
+              <path d="M701 26L594 69M701 112L594 69M697 34L593 29M697 104L593 109" />
+              <path d="M597 22L482 69M597 116L482 69M593 29L480 43M593 109L480 95" />
+              <path d="M484 36L392 56M484 102L392 82M480 43L384 61M480 95L384 77" />
+
+              {/* Port & Starboard Shroud Webbing from Mastheads to Hull Channels */}
+              <path d="M482 69L472 41M482 69L482 41M482 69L492 41" />
+              <path d="M482 69L472 97M482 69L482 97M482 69L492 97" />
+              <path d="M594 69L582 41M594 69L590 41M594 69L598 41M594 69L606 41" />
+              <path d="M594 69L582 97M594 69L590 97M594 69L598 97M594 69L606 97" />
+              <path d="M698 69L688 42M698 69L696 42M698 69L704 42M698 69L710 42" />
+              <path d="M698 69L688 96M698 69L696 96M698 69L704 96M698 69L710 96" />
+            </g>
+
+            {/* Three Masts: Stacked Yardarms & Fighting Tops */}
+            {/* Mizzen Mast (x=482) */}
+            <g stroke="#564e42" strokeWidth=".55">
+              <rect x="476" y="63" width="12" height="12" rx="3" fill="#cfc5b2" />
+              <rect x="483" y="36" width="2.6" height="66" rx="1.2" fill="url(#sf-spar)" />
+              <rect x="479" y="43" width="2.2" height="52" rx="1" fill="url(#sf-spar)" />
+              <rect x="475" y="49" width="1.8" height="40" rx=".9" fill="url(#sf-spar)" />
+              <circle cx="481" cy="69" r="3.2" fill="#4f483d" />
+            </g>
+
+            {/* Main Mast (x=594, Tallest & Widest) */}
+            <g stroke="#564e42" strokeWidth=".55">
+              <rect x="587" y="62" width="14" height="14" rx="3.5" fill="#cfc5b2" />
+              <rect x="596" y="22" width="3" height="94" rx="1.4" fill="url(#sf-spar)" />
+              <rect x="592" y="29" width="2.5" height="80" rx="1.2" fill="url(#sf-spar)" />
+              <rect x="588" y="36" width="2.1" height="66" rx="1" fill="url(#sf-spar)" />
+              <rect x="585" y="43" width="1.8" height="52" rx=".9" fill="url(#sf-spar)" />
+              <circle cx="593" cy="69" r="3.8" fill="#4f483d" />
+            </g>
+
+            {/* Fore Mast (x=698) */}
+            <g stroke="#564e42" strokeWidth=".55">
+              <rect x="691" y="62.5" width="13" height="13" rx="3.2" fill="#cfc5b2" />
+              <rect x="700" y="26" width="2.8" height="86" rx="1.3" fill="url(#sf-spar)" />
+              <rect x="696" y="34" width="2.3" height="70" rx="1.1" fill="url(#sf-spar)" />
+              <rect x="692" y="42" width="1.9" height="54" rx=".9" fill="url(#sf-spar)" />
+              <circle cx="697" cy="69" r="3.4" fill="#4f483d" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
       {/* Authorized Partnerships & Dealerships Section */}
       <div id="partners">
         <PartnersWallSection />
