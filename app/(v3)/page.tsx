@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { HeroPeekProvider } from "@/components/home/HeroPeekContext";
-import HeroVideo from "@/components/home/HeroVideo";
+import { HeroThemeProvider } from "@/components/home/HeroThemeContext";
+import HeroVideoOriginal from "@/components/home/HeroVideoOriginal";
 import AboutPeekCard from "@/components/home/AboutPeekCard";
 import HomeSections from "@/components/home/HomeSections";
 
@@ -39,13 +40,15 @@ export default function HomePage() {
   });
 
   return (
-    <HeroPeekProvider>
-      <div className="home-hero-flow">
-        <HeroVideo />
-        <AboutPeekCard>
-          <HomeSections />
-        </AboutPeekCard>
-      </div>
-    </HeroPeekProvider>
+    <HeroThemeProvider theme="before">
+      <HeroPeekProvider>
+        <div className="home-hero-flow" data-hero-theme="before">
+          <HeroVideoOriginal />
+          <AboutPeekCard>
+            <HomeSections />
+          </AboutPeekCard>
+        </div>
+      </HeroPeekProvider>
+    </HeroThemeProvider>
   );
 }

@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import CardGrid from "@/components/v3/CardGrid";
 import { Reveal } from "@/components/v3/motion/Reveal";
-import EyebrowPill from "@/components/v3/EyebrowPill";
-import ServiceCards from "@/components/home/ServiceCards";
+import AboutCrimsonBackdrop from "@/components/home/AboutCrimsonBackdrop";
+import ServicesSectionShowcase from "@/components/home/ServicesSectionShowcase";
 import HomeCtaCard from "@/components/home/HomeCtaCard";
 import PartnersWallSection from "@/components/partners/PartnersWallSection";
 
@@ -12,8 +12,9 @@ export default function HomeSections() {
   return (
     <div className="content-wrapper">
       {/* About Us Section */}
-      <section id="about" className="content-section about-cover-section">
-        <div className="section-container">
+      <section id="about" className="content-section about-cover-section overflow-hidden">
+        <AboutCrimsonBackdrop />
+        <div className="section-container relative z-[2]">
           <Reveal>
             <div className="section-header">
               <span className="section-eyebrow">About Texas Technical Services</span>
@@ -198,34 +199,9 @@ export default function HomeSections() {
         </svg>
       </div>
 
-      {/* Services / Features Section */}
-      <section id="services" className="content-section">
-        <div className="section-container">
-          <Reveal>
-            <div className="section-header">
-              <span className="section-eyebrow">Core Engineering Disciplines</span>
-              <h2 className="section-title">
-                What Services Do We Offer for Industrial Automation and Flow Measurement?
-              </h2>
-              <p className="section-subtitle">
-                Engineered modular skid packages, telemetric process automation, and full-spectrum
-                calibration systems ensuring operational continuity and fiscal compliance across
-                Kuwait and the GCC.
-              </p>
-            </div>
-          </Reveal>
 
-          <ServiceCards />
-
-          <Reveal delay={0.1}>
-            <div style={{ textAlign: "center", marginTop: "36px" }}>
-              <Link href="/services/" className="btn btn-primary">
-                Explore All 60+ Services &rarr;
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      {/* Services / Features Section (Demo Switcher: Before vs After) */}
+      <ServicesSectionShowcase />
 
       {/* Section Divider between Services and Industries */}
       <div className="section-divider section-divider--pipes" aria-hidden="true">
