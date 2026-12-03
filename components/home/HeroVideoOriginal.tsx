@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { useHeroPeek } from "./HeroPeekContext";
 
-export const AUTO_RESTART_MS = 6000;
+export const AUTO_RESTART_MS = 3000;
 const RESTART_FADE_S = 0.6;
 
 export interface HeroVideoOriginalProps {

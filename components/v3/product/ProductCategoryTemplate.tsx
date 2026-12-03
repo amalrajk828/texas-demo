@@ -18,6 +18,7 @@ import { productsListingFaq } from "@/lib/pageFaqData";
 import type { ProductCategoryData } from "@/lib/product-categories";
 import type { Product } from "@/lib/products";
 import ProductStackShowcase from "./ProductStackShowcase";
+import FlowMeterVideoCard from "./FlowMeterVideoCard";
 import LiquidFlowMetersCatalog from "./LiquidFlowMetersCatalog";
 import ProductCatalogShowcase from "./ProductCatalogShowcase";
 import {
@@ -80,6 +81,8 @@ export default function ProductCategoryTemplate({
         }
         secondaryCta={{ label: "Request Technical Datasheet", href: "/contacts/" }}
       />
+
+      {isFlowMetersRoot && <FlowMeterVideoCard />}
 
       {/* ── 2. Sub-Categories (if available) ── */}
       {hasSubcategories && (
