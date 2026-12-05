@@ -23,7 +23,7 @@ interface NetworkInformationLike {
 }
 
 const MOBILE_MEDIA_QUERY = "(max-width: 767px) and (orientation: portrait)";
-const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop-before.mp4?v=8";
+const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop-before.mp4?v=9";
 const MOBILE_VIDEO_SRC = "/videos/texas-hero-mobile.mp4?v=3";
 const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg?v=5";
 const MOBILE_POSTER_SRC = "/videos/texas-hero-mobile-poster.jpg?v=2";
