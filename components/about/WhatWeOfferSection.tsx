@@ -22,7 +22,7 @@ const SERVICES = [
     num: "01",
     title: "Flow Measurement & Control System Solutions",
     href: "/service/flow-measurement-solutions/",
-    video: "/videos/flow-measurement.mp4",
+    video: "/videos/flow-meters-showcase.mp4",
     image: "/videos/flow-measurement.jpg",
     alt: "Flow measurement and custody transfer metering system calibration",
   },
@@ -184,7 +184,7 @@ export default function WhatWeOfferSection() {
         v.classList.toggle("wwo-act", k === i);
         if (k === i) {
           const pr = v.play();
-          if (pr && pr.catch) pr.catch(() => {});
+          if (pr && pr.catch) pr.catch(() => { });
         } else {
           v.pause();
         }
@@ -313,13 +313,14 @@ export default function WhatWeOfferSection() {
       ref={containerRef}
       className={`wwo-wrapper ${isPlain ? "wwo-plain" : ""}`}
     >
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         .wwo-wrapper {
           --wwo-bg: #ffffff;
           --wwo-ink: #1a1a1a;
           --wwo-sub: #5a5754;
           --wwo-maroon: #8b2e2e;
-          --wwo-card: #DCDCD9;
+          --wwo-card: #ffffff;
           --wwo-tint: #f6ebea;
           position: relative;
         }
@@ -373,9 +374,9 @@ export default function WhatWeOfferSection() {
         .wwo-deck {
           position: absolute;
           left: 50%;
-          top: clamp(270px, 36svh, 320px);
+          top: clamp(360px, 46svh, 405px);
           width: min(1320px, 96vw);
-          height: max(260px, calc(100svh - clamp(270px, 36svh, 320px) - 36px));
+          height: max(260px, calc(100svh - clamp(360px, 46svh, 405px) - 24px));
           transform: translateX(-50%);
           z-index: 20;
         }
@@ -385,9 +386,17 @@ export default function WhatWeOfferSection() {
           height: 100%;
           width: calc((100% - 40px) / 3);
           left: calc(var(--i) * ((100% - 40px) / 3 + 20px));
-          background: var(--wwo-card);
+          background-color: var(--card-glass-bg-color);
+          background-image: var(--card-glass-bg-image);
+          background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+          background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+          backdrop-filter: var(--card-glass-blur);
+          -webkit-backdrop-filter: var(--card-glass-blur);
+          border: 1px solid var(--card-glass-border-color);
+          border-bottom: 2.5px solid var(--card-glass-border-bottom-color);
           border-radius: 26px !important;
-          box-shadow: 0 18px 40px rgba(0, 0, 0, .10);
+          box-shadow: var(--card-glass-shadow);
+          box-sizing: border-box;
           will-change: transform, opacity;
           pointer-events: none;
           transition: background-color .25s ease;
@@ -448,7 +457,13 @@ export default function WhatWeOfferSection() {
           right: 0;
           bottom: 0;
           height: 184px;
-          background: inherit;
+          background-color: var(--card-glass-bg-color);
+          background-image:
+            var(--card-glass-grain),
+            radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.42) 0%, transparent 55%),
+            linear-gradient(180deg, #e1e8ed 0%, #dce4ea 100%);
+          background-repeat: repeat, no-repeat, no-repeat;
+          background-size: 200px 200px, 100% 100%, 100% 100%;
           border-radius: 26px 26px 0 0;
           -webkit-mask-image: radial-gradient(circle 34px at calc(100% - 56px) 0, transparent 33.5px, #000 34px);
           mask-image: radial-gradient(circle 34px at calc(100% - 56px) 0, transparent 33.5px, #000 34px);
@@ -456,6 +471,10 @@ export default function WhatWeOfferSection() {
           mask: radial-gradient(circle 34px at calc(100% - 56px) 0, transparent 33.5px, #000 34px);
           pointer-events: none;
           z-index: 2;
+        }
+        .wwo-card.wwo-on .wwo-panelbg,
+        .wwo-card.wwo-on .panelbg {
+          background: var(--wwo-tint);
         }
         .go,
         .wwo-go {

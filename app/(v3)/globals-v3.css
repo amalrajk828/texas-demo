@@ -1341,12 +1341,18 @@ input[type="submit"].btn-primary:hover,
   height: 380px;
   display: flex;
   align-items: stretch;
-  background: #DCDCD9;
-  border: 1px solid #C8C8C5;
+  background-color: var(--card-glass-bg-color);
+  background-image: var(--card-glass-bg-image);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+  backdrop-filter: var(--card-glass-blur);
+  -webkit-backdrop-filter: var(--card-glass-blur);
+  border: 1px solid var(--card-glass-border-color);
+  border-bottom: 2.5px solid var(--card-glass-border-bottom-color);
   border-radius: 60px;
   padding: 6px;
   text-align: left;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.03), 0 20px 50px -25px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--card-glass-shadow), 0 20px 50px -25px rgba(0, 0, 0, 0.25);
   transition: transform 0.7s cubic-bezier(0.22, 0.8, 0.2, 1), opacity 0.5s ease, filter 0.5s ease;
   opacity: 0;
   pointer-events: none;
@@ -1357,6 +1363,7 @@ input[type="submit"].btn-primary:hover,
 :is(.dark *) .overview-card,
 .dark .overview-card {
   background: #222120;
+  border-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 20px 50px -25px rgba(0, 0, 0, 0.6);
 }
 
@@ -2608,6 +2615,71 @@ input[type="submit"].btn-primary:hover,
   letter-spacing: 0.09em;
   color: #5d5d5d;
   text-transform: uppercase;
+}
+
+/* ── About Us Page: Static Frosted Slate Glass Surfaces (matching home .card-glass) ── */
+.about-us-page .stat-card,
+.about-us-page [aria-label="Testimonials"],
+.about-us-page [aria-label="Certificates Carousel"] div.rounded-\[14px\],
+.about-us-page details.rounded-2xl,
+.about-us-page section .rounded-\[28px\][class~="bg-white"] {
+  background-color: var(--card-glass-bg-color);
+  background-image: var(--card-glass-bg-image);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+  backdrop-filter: var(--card-glass-blur);
+  -webkit-backdrop-filter: var(--card-glass-blur);
+  border: 1px solid var(--card-glass-border-color);
+  border-bottom: 2.5px solid var(--card-glass-border-bottom-color);
+  box-shadow: var(--card-glass-shadow);
+}
+
+.about-us-page .stat-card {
+  transform-origin: top center;
+  will-change: transform;
+  transition: box-shadow 0.3s ease;
+}
+
+.about-us-page .stat-card:hover {
+  box-shadow:
+    inset 0 3.5px 1.5px rgba(255, 255, 255, 0.90),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.78),
+    inset -1.5px 0 1px rgba(255, 255, 255, 0.78),
+    inset 0 -2px 3px rgba(130, 150, 165, 0.25),
+    0 24px 44px -16px rgba(0, 0, 0, 0.26);
+}
+
+.about-us-page .stat-card:hover,
+.about-us-page .stat-card[data-swing="true"] {
+  animation: cert-hanging-swing 0.9s ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-us-page .stat-card,
+  .about-us-page .stat-card:hover,
+  .about-us-page .stat-card[data-swing="true"] {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+.about-us-page [aria-label="Testimonials"] {
+  border-top: 3px solid #9b2c2c;
+}
+
+.about-us-page [aria-label="Testimonials"] > div > .overflow-hidden.rounded-2xl {
+  background-color: rgba(203, 213, 223, 0.72);
+  border-color: var(--card-glass-border-color);
+}
+
+.about-us-page [aria-label="Certificates Carousel"] .rounded-\[8px\] {
+  background-color: transparent;
+}
+
+.about-us-page details.rounded-2xl[open] {
+  border-color: rgba(231, 33, 43, 0.25);
+  box-shadow: var(--card-glass-shadow), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
 

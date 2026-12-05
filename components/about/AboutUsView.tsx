@@ -162,6 +162,7 @@ function StatCard({
   });
 
   const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion) return;
     const el = e.currentTarget;
     if (!el.getAttribute("data-swing")) {
       el.setAttribute("data-swing", "true");
@@ -169,12 +170,13 @@ function StatCard({
   };
 
   const handleAnimationEnd = (e: React.AnimationEvent<HTMLDivElement>) => {
-    if (e.animationName === "tss-swing") {
+    if (e.animationName === "cert-hanging-swing" || e.animationName === "tss-swing") {
       e.currentTarget.removeAttribute("data-swing");
     }
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (reducedMotion) return;
     const el = e.currentTarget;
     if (!el.getAttribute("data-swing")) {
       el.setAttribute("data-swing", "true");
