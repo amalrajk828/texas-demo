@@ -16,7 +16,7 @@ export default function HomeDemoPage() {
     as: "image",
     media: "(max-width: 767px) and (orientation: portrait)",
   });
-  preload("/videos/texas-hero-desktop-poster.jpg?v=5", {
+  preload("/videos/texas-hero-desktop-poster.jpg?v=6", {
     as: "image",
     media: "(min-width: 768px), (orientation: landscape)",
   });

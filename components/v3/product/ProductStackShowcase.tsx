@@ -1964,34 +1964,34 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
         }
 
         /* Responsive styles */
+        @media (max-width: 1024px) {
+          .flow-dock {
+            display: none !important;
+          }
+          .flow-panel {
+            width: min(920px, calc(100vw - 96px));
+            margin-left: calc(min(920px, calc(100vw - 96px)) / -2);
+            height: min(620px, 64vh);
+            margin-top: calc(min(620px, 64vh) / -2 - 10px);
+          }
+        }
+
         @media (max-width: 900px) {
           :root, .flow-track {
             --nav-h: 80px;
           }
-          .flow-dock {
-            left: 12px;
-            padding: 6px;
-            gap: 6px;
-            border-radius: 16px;
-          }
-          .flow-dock button {
-            width: 38px;
-            height: 38px;
-          }
-          .flow-dock button::after {
-            display: none;
-          }
           .flow-panel {
-            width: calc(100vw - 84px);
-            margin-left: calc((100vw - 84px) / -2 + 26px);
-            height: 72vh;
-            margin-top: -37vh;
+            width: min(640px, calc(100vw - 48px));
+            margin-left: calc(min(640px, calc(100vw - 48px)) / -2);
+            height: min(640px, 70vh);
+            margin-top: calc(min(640px, 70vh) / -2);
           }
           .flow-card {
             grid-template-columns: 1fr;
             grid-template-rows: auto auto 1fr auto;
-            padding: 26px 22px 22px;
+            padding: 28px 28px 26px;
             column-gap: 0;
+            row-gap: 12px;
           }
           .flow-card h2 {
             grid-column: 1;
@@ -2022,10 +2022,10 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           }
           .flow-thumbs {
             justify-content: flex-start;
-            gap: 8px;
+            gap: 10px;
           }
           .flow-thumb {
-            max-width: 100px;
+            max-width: 160px;
           }
           .flow-bar {
             display: none !important;
@@ -2099,22 +2099,14 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
             perspective-origin: initial;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            gap: 110px;
-            padding: 16px 0 110px;
+            align-items: center;
+            gap: 80px;
+            padding: 16px 16px 96px;
           }
           .flow-chrome {
             position: absolute;
             inset: 0;
             display: block;
-          }
-          .flow-dock {
-            position: sticky;
-            top: 210px;
-            left: auto;
-            margin-left: 12px;
-            width: fit-content;
-            transform: none;
           }
           .flow-panel {
             position: sticky;
@@ -2122,9 +2114,10 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
             left: auto;
             right: auto;
             bottom: auto;
-            width: calc(100vw - 84px);
-            margin-left: 68px;
-            margin-right: 16px;
+            width: 100%;
+            max-width: 540px;
+            margin-left: auto;
+            margin-right: auto;
             height: auto;
             min-height: 0;
             margin-top: 0;
@@ -2138,16 +2131,16 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           }
           .flow-card {
             width: 100%;
-            aspect-ratio: 1 / 1;
+            aspect-ratio: auto;
             height: auto;
             min-height: auto;
-            overflow: visible;
+            overflow: hidden;
             display: grid;
             grid-template-columns: 1fr;
             grid-template-rows: auto auto auto auto;
             row-gap: 16px;
             align-content: start;
-            padding: 20px 18px;
+            padding: 24px 20px 22px;
           }
           .flow-card h2 {
             grid-column: 1;

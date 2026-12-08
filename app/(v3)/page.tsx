@@ -34,9 +34,14 @@ export default function HomePage() {
     as: "image",
     media: "(max-width: 767px) and (orientation: portrait)",
   });
-  preload("/videos/texas-hero-desktop-poster.jpg?v=5", {
+  preload("/videos/texas-hero-ipad-poster.jpg?v=2", {
     as: "image",
-    media: "(min-width: 768px), (orientation: landscape)",
+    media: "(min-width: 768px) and (max-width: 1366px) and (max-aspect-ratio: 29/20)",
+  });
+  preload("/videos/texas-hero-desktop-poster.jpg?v=6", {
+    as: "image",
+    media:
+      "(orientation: landscape) and (max-width: 767px), (min-width: 768px) and (min-aspect-ratio: 3/2), (min-width: 1367px)",
   });
 
   return (
