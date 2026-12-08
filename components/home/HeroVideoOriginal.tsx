@@ -28,11 +28,11 @@ const MOBILE_MEDIA_QUERY = "(max-width: 767px) and (orientation: portrait)";
 const TABLET_MEDIA_QUERY =
   "(min-width: 768px) and (max-width: 1366px) and (max-aspect-ratio: 29/20)";
 const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop-before.mp4?v=10";
-const TABLET_VIDEO_SRC = "/videos/texas-hero-ipad.mp4?v=2";
-const MOBILE_VIDEO_SRC = "/videos/texas-hero-mobile.mp4?v=3";
+const TABLET_VIDEO_SRC = "/videos/texas-hero-ipad.mp4?v=3";
+const MOBILE_VIDEO_SRC = "/videos/texas-hero-mobile.mp4?v=4";
 const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg?v=6";
-const TABLET_POSTER_SRC = "/videos/texas-hero-ipad-poster.jpg?v=2";
-const MOBILE_POSTER_SRC = "/videos/texas-hero-mobile-poster.jpg?v=2";
+const TABLET_POSTER_SRC = "/videos/texas-hero-ipad-poster.jpg?v=3";
+const MOBILE_POSTER_SRC = "/videos/texas-hero-mobile-poster.jpg?v=3";
 
 const DATA_SAVER_PEEK_DELAY_MS = 2000;
 const FALLBACK_PEEK_DELAY_MS = 3000;

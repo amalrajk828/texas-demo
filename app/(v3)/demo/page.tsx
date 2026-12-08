@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomeDemoPage() {
-  preload("/videos/texas-hero-mobile-poster.jpg?v=2", {
+  preload("/videos/texas-hero-mobile-poster.jpg?v=3", {
     as: "image",
     media: "(max-width: 767px) and (orientation: portrait)",
   });
