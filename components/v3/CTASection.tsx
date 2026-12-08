@@ -2,6 +2,7 @@ import React from "react";
 import Container from "./Container";
 import Button from "./Button";
 import EyebrowPill from "./EyebrowPill";
+import CtaCornerPeel from "./CtaCornerPeel";
 
 interface CTASectionProps {
   eyebrow?: string;
@@ -46,16 +47,15 @@ export default function CTASection({
     <section className={`py-16 sm:py-24 bg-[#ffffff] ${className}`}>
       <Container>
         <div
-          className={`relative rounded-[28px] overflow-hidden p-8 sm:p-12 lg:p-16 text-center ${
-            isCrimson
-              ? "bg-[#6b191b] text-white shadow-[0_24px_50px_rgba(107,25,27,0.3)]"
-              : isDark
+          className={`relative rounded-[28px] overflow-hidden p-8 sm:p-12 lg:p-16 text-center ${isCrimson
+            ? "bg-[#6b191b] text-white shadow-[0_24px_50px_rgba(107,25,27,0.3)]"
+            : isDark
               ? "bg-[#181818] text-white shadow-[0_24px_50px_rgba(0,0,0,0.25)]"
-              : "bg-white border border-black/[0.08] text-[#1a1a1a] shadow-[0_24px_50px_rgba(0,0,0,0.07)]"
-          }`}
+              : "cta-peel-card cta-peel-host text-[#1a1a1a]"
+            }`}
         >
           {/* Subtle ambient lighting highlight for dark/crimson only */}
-          {!isWhite && (
+          {!isWhite ? (
             <div
               className="absolute inset-0 pointer-events-none opacity-20"
               style={{
@@ -63,9 +63,11 @@ export default function CTASection({
                   "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.7) 0%, transparent 70%)",
               }}
             />
+          ) : (
+            <CtaCornerPeel />
           )}
 
-          <div className="relative z-10 max-w-[760px] mx-auto">
+          <div className="relative z-20 max-w-[760px] mx-auto">
             {eyebrow && (
               <div className="flex justify-center mb-5">
                 {isWhite ? (
@@ -74,11 +76,10 @@ export default function CTASection({
                   </EyebrowPill>
                 ) : (
                   <span
-                    className={`inline-block px-3.5 py-1 rounded-full text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.08em] ${
-                      isCrimson
-                        ? "bg-white/15 text-white border border-white/20"
-                        : "bg-[rgba(138,48,47,0.2)] text-[#ff6b6e] border border-[var(--brand-action,#8a302f)]/40"
-                    }`}
+                    className={`inline-block px-3.5 py-1 rounded-full text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.08em] ${isCrimson
+                      ? "bg-white/15 text-white border border-white/20"
+                      : "bg-[rgba(138,48,47,0.2)] text-[#ff6b6e] border border-[var(--brand-action,#8a302f)]/40"
+                      }`}
                   >
                     {eyebrow}
                   </span>
@@ -92,9 +93,8 @@ export default function CTASection({
 
             {resolvedDescription && (
               <p
-                className={`text-[15px] sm:text-[17px] leading-[1.65] max-w-[620px] mx-auto mb-9 ${
-                  isCrimson ? "text-white/85" : isDark ? "text-white/70" : "text-[#595956]"
-                }`}
+                className={`text-[15px] sm:text-[17px] leading-[1.65] max-w-[620px] mx-auto mb-9 ${isCrimson ? "text-white/85" : isDark ? "text-white/70" : "text-[#595956]"
+                  }`}
               >
                 {resolvedDescription}
               </p>

@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import EyebrowPill from "@/components/v3/EyebrowPill";
+import CtaCornerPeel from "@/components/v3/CtaCornerPeel";
 import PeelButton from "./PeelButton";
 
 export default function HomeCtaCard() {
@@ -69,7 +70,7 @@ export default function HomeCtaCard() {
     <div className="cta-tilt-wrapper" style={{ perspective: "1200px" }}>
       <motion.div
         ref={cardRef}
-        className="cta-box"
+        className="cta-box cta-peel-host"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
@@ -79,9 +80,10 @@ export default function HomeCtaCard() {
           willChange: "transform",
         }}
       >
-        {/* Decorative clip layer for curved top line and shine sweep (no overflow:hidden on parent) */}
+        {/* Decorative clip layer for curved top line, corner peel, and shine sweep */}
         <div className="card-clip" aria-hidden="true">
           <div className="shine-sweep" />
+          <CtaCornerPeel size="compact" />
         </div>
 
         {/* 3D layered content with depth */}

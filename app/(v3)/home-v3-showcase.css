@@ -901,7 +901,7 @@
   }
 }
 
-/* Tablet portrait using landscape desktop video crops horizontal edges: reveal HTML tagline cleanly */
+/* Tablet portrait: keep HTML tagline hidden when tablet video plays, and crop to fit full-bleed */
 @media (min-width: 768px) and (max-aspect-ratio: 11/10) {
   .hero-video-overlay.is-visible {
     background: linear-gradient(
@@ -912,17 +912,6 @@
       rgba(6, 10, 16, 0.04) 84%,
       rgba(6, 10, 16, 0.08) 100%
     );
-  }
-
-  .hero-video-overlay:not(.is-fallback) .hero-video-tagline {
-    position: static;
-    width: auto;
-    height: auto;
-    padding: 0;
-    margin: 0 0 10px 0;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
   }
 }
 

@@ -10,12 +10,14 @@ const RESTART_FADE_S = 0.6;
 
 export interface HeroVideoOriginalProps {
   desktopSrc?: string;
+  tabletSrc?: string;
   mobileSrc?: string;
   desktopPoster?: string;
+  tabletPoster?: string;
   mobilePoster?: string;
 }
 
-type VideoMode = "desktop" | "mobile";
+type VideoMode = "desktop" | "tablet" | "mobile";
 
 interface NetworkInformationLike {
   saveData?: boolean;
@@ -23,9 +25,13 @@ interface NetworkInformationLike {
 }
 
 const MOBILE_MEDIA_QUERY = "(max-width: 767px) and (orientation: portrait)";
-const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop-before.mp4?v=9";
+const TABLET_MEDIA_QUERY =
+  "(min-width: 768px) and (max-width: 1366px) and (max-aspect-ratio: 29/20)";
+const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop-before.mp4?v=10";
+const TABLET_VIDEO_SRC = "/videos/texas-hero-ipad.mp4?v=2";
 const MOBILE_VIDEO_SRC = "/videos/texas-hero-mobile.mp4?v=3";
-const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg?v=5";
+const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg?v=6";
+const TABLET_POSTER_SRC = "/videos/texas-hero-ipad-poster.jpg?v=2";
 const MOBILE_POSTER_SRC = "/videos/texas-hero-mobile-poster.jpg?v=2";
 
 const DATA_SAVER_PEEK_DELAY_MS = 2000;
@@ -46,11 +52,22 @@ function isConstrainedConnection(): boolean {
   return effective === "2g" || effective === "slow-2g";
 }
 
-const subscribeMobile = (cb: () => void) => {
-  const mq = window.matchMedia(MOBILE_MEDIA_QUERY);
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
+const subscribeVideoMode = (cb: () => void) => {
+  const mobileMq = window.matchMedia(MOBILE_MEDIA_QUERY);
+  const tabletMq = window.matchMedia(TABLET_MEDIA_QUERY);
+  mobileMq.addEventListener("change", cb);
+  tabletMq.addEventListener("change", cb);
+  return () => {
+    mobileMq.removeEventListener("change", cb);
+    tabletMq.removeEventListener("change", cb);
+  };
 };
+
+function resolveVideoMode(): VideoMode {
+  if (window.matchMedia(MOBILE_MEDIA_QUERY).matches) return "mobile";
+  if (window.matchMedia(TABLET_MEDIA_QUERY).matches) return "tablet";
+  return "desktop";
+}
 
 const subscribeVisibility = (cb: () => void) => {
   document.addEventListener("visibilitychange", cb);
@@ -78,8 +95,10 @@ const ctaActionsVariants: Variants = {
 
 export default function HeroVideoOriginal({
   desktopSrc = DESKTOP_VIDEO_SRC,
+  tabletSrc = TABLET_VIDEO_SRC,
   mobileSrc = MOBILE_VIDEO_SRC,
   desktopPoster = DESKTOP_POSTER_SRC,
+  tabletPoster = TABLET_POSTER_SRC,
   mobilePoster = MOBILE_POSTER_SRC,
 }: HeroVideoOriginalProps) {
   const {
@@ -105,8 +124,8 @@ export default function HeroVideoOriginal({
   const fillLastTickRef = useRef<number | null>(null);
 
   const mode = useSyncExternalStore<VideoMode | null>(
-    subscribeMobile,
-    () => (window.matchMedia(MOBILE_MEDIA_QUERY).matches ? "mobile" : "desktop"),
+    subscribeVideoMode,
+    resolveVideoMode,
     () => null,
   );
   const isDataSaver = useSyncExternalStore(
@@ -358,8 +377,16 @@ export default function HeroVideoOriginal({
     }
   };
 
-  const activeSrc = mode === "mobile" ? mobileSrc : mode === "desktop" ? desktopSrc : undefined;
-  const activePoster = mode === "mobile" ? mobilePoster : desktopPoster;
+  const activeSrc =
+    mode === "mobile"
+      ? mobileSrc
+      : mode === "tablet"
+        ? tabletSrc
+        : mode === "desktop"
+          ? desktopSrc
+          : undefined;
+  const activePoster =
+    mode === "mobile" ? mobilePoster : mode === "tablet" ? tabletPoster : desktopPoster;
   const activePreload = mode === "mobile" ? "metadata" : "auto";
   const ctaAnimateState = heroCtaVisible ? "visible" : "hidden";
 
@@ -376,6 +403,7 @@ export default function HeroVideoOriginal({
     >
       <picture className="hero-video-poster-picture">
         <source media={MOBILE_MEDIA_QUERY} srcSet={mobilePoster} />
+        <source media={TABLET_MEDIA_QUERY} srcSet={tabletPoster} />
         <img
           src={desktopPoster}
           alt="Texas Technical Services — Complete Automation, Metering, Instrumentation, and Digitalization Solutions"
