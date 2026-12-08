@@ -927,7 +927,16 @@
 
 /* Tablet portrait: keep HTML tagline hidden when tablet video plays, and crop to fit full-bleed */
 @media (min-width: 768px) and (max-aspect-ratio: 11/10) {
-  .hero-video-overlay.is-visible {
+  .hero-video-overlay.is-visible:not(.is-fallback) {
+    background: linear-gradient(
+      to top,
+      rgba(6, 10, 16, 0.80) 0%,
+      rgba(6, 10, 16, 0.42) 22%,
+      rgba(6, 10, 16, 0.0) 35%
+    );
+  }
+
+  .hero-video-overlay.is-visible.is-fallback {
     background: linear-gradient(
       to top,
       rgba(6, 10, 16, 0.92) 0%,
@@ -971,6 +980,51 @@
     padding: 10px 18px;
     font-size: 12.5px;
   }
+}
+
+/* Mobile & iPad end-slate alignment: center restart bar in the gap above the baked-in tagline */
+.hero-video-section[data-video-mode="tablet"] .hero-video-overlay:not(.is-fallback) .hero-video-content {
+  top: 0;
+  bottom: 0;
+  justify-content: flex-end;
+  padding-bottom: 20svh;
+  padding-bottom: 20dvh;
+}
+
+.hero-video-section[data-video-mode="tablet"] .hero-video-overlay:not(.is-fallback) .hero-restart-track {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 0.155 * max(100svh, 75vw));
+  top: calc(50% + 0.155 * max(100dvh, 75vw));
+  transform: translateX(-50%);
+  width: min(72vw, 0.42 * max(100svh, 75vw));
+  width: min(72vw, 0.42 * max(100dvh, 75vw));
+  margin: 0;
+}
+
+@media (min-width: 768px) and (max-aspect-ratio: 11/10) {
+  .hero-video-section[data-video-mode="tablet"] .hero-video-overlay:not(.is-fallback) .hero-video-content {
+    padding-bottom: 21.5svh;
+    padding-bottom: 21.5dvh;
+  }
+}
+
+.hero-video-section[data-video-mode="mobile"] .hero-video-overlay:not(.is-fallback) .hero-video-content {
+  top: 0;
+  bottom: 0;
+  justify-content: flex-end;
+  padding-bottom: 21.5svh;
+  padding-bottom: 21.5dvh;
+}
+
+.hero-video-section[data-video-mode="mobile"] .hero-video-overlay:not(.is-fallback) .hero-restart-track {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 0.155 * max(100svh, 177.78vw));
+  top: calc(50% + 0.155 * max(100dvh, 177.78vw));
+  transform: translateX(-50%);
+  width: min(74vw, 320px);
+  margin: 0;
 }
 
 /* ==========================================================================

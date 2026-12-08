@@ -30,11 +30,11 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  preload("/videos/texas-hero-mobile-poster.jpg?v=2", {
+  preload("/videos/texas-hero-mobile-poster.jpg?v=3", {
     as: "image",
     media: "(max-width: 767px) and (orientation: portrait)",
   });
-  preload("/videos/texas-hero-ipad-poster.jpg?v=2", {
+  preload("/videos/texas-hero-ipad-poster.jpg?v=3", {
     as: "image",
     media: "(min-width: 768px) and (max-width: 1366px) and (max-aspect-ratio: 29/20)",
   });
