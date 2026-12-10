@@ -45,6 +45,8 @@ export default function GlassNavbar({
   const navRef = useRef<HTMLElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const lastScrollY = useRef(0);
+  const lastPointerTypeRef = useRef<string>("mouse");
+  const pendingFocusLabelRef = useRef<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   // Active route matching logic
@@ -181,8 +183,9 @@ export default function GlassNavbar({
   }, [mobileOpen, activeDropdown]);
 
   // Hover grace period handlers for desktop dropdowns (~150ms delay)
-  const handleDropdownEnter = (label: string) => {
-    if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(hover: hover)").matches) {
+  const handleDropdownEnter = (label: string, pointerType?: string) => {
+    if (pointerType === "touch") return;
+    if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(any-hover: hover)").matches) {
       return;
     }
     if (timeoutRef.current) {
@@ -203,6 +206,40 @@ export default function GlassNavbar({
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setActiveDropdown((prev) => (prev === label ? null : label));
   };
+
+  // Ensure keyboard ArrowDown reliably moves focus into the animated dropdown once mounted
+  useEffect(() => {
+    const targetLabel = pendingFocusLabelRef.current;
+    if (!targetLabel || activeDropdown !== targetLabel) return;
+
+    let cancelled = false;
+    let rafId = 0;
+    let attempts = 0;
+
+    const tryFocus = () => {
+      if (cancelled) return;
+      const firstFocusable = navRef.current?.querySelector<HTMLElement>(
+        "[data-nav-dd=\"true\"] a, [data-nav-dd=\"true\"] button"
+      );
+      if (firstFocusable) {
+        pendingFocusLabelRef.current = null;
+        firstFocusable.focus();
+        return;
+      }
+      if (attempts < 10) {
+        attempts += 1;
+        rafId = window.requestAnimationFrame(tryFocus);
+      } else {
+        pendingFocusLabelRef.current = null;
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tryFocus);
+    return () => {
+      cancelled = true;
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [activeDropdown]);
 
   // Scroll listener: single boolean toggle wrapped in requestAnimationFrame
   useEffect(() => {
@@ -311,10 +348,17 @@ export default function GlassNavbar({
                 <div
                   key={item.id}
                   className={`relative flex items-center rounded-full shrink-0 ${active ? "active" : ""}`}
-                  onMouseEnter={() => {
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "touch") return;
                     setHoveredId(item.id);
-                    if (hasChildren) handleDropdownEnter(item.label);
+                    if (hasChildren) handleDropdownEnter(item.label, e.pointerType);
                     else if (activeDropdown) setActiveDropdown(null);
+                  }}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setHoveredId((prev) => (prev === item.id ? null : prev));
+                      setActiveDropdown((prev) => (prev === item.label ? null : prev));
+                    }
                   }}
                 >
                   {/* Active sliding pill indicator — aibqs-style brand gradient */}
@@ -352,13 +396,16 @@ export default function GlassNavbar({
                   {/* Top-level clickable label */}
                   <Link
                     href={item.href}
+                    onPointerDown={(e) => {
+                      lastPointerTypeRef.current = e.pointerType;
+                    }}
                     onClick={(e) => {
-                      if (
-                        hasChildren &&
-                        typeof window !== "undefined" &&
-                        window.matchMedia &&
-                        window.matchMedia("(hover: none)").matches
-                      ) {
+                      const isTouchInteraction =
+                        lastPointerTypeRef.current === "touch" ||
+                        (typeof window !== "undefined" &&
+                          window.matchMedia &&
+                          window.matchMedia("(any-hover: none)").matches);
+                      if (hasChildren && isTouchInteraction) {
                         if (!isDropdownOpen) {
                           e.preventDefault();
                           handleDropdownToggle(item.label);
@@ -371,9 +418,17 @@ export default function GlassNavbar({
                     onKeyDown={(e) => {
                       if (hasChildren && (e.key === "ArrowDown" || e.key === " ")) {
                         e.preventDefault();
+                        if (timeoutRef.current) {
+                          clearTimeout(timeoutRef.current);
+                          timeoutRef.current = null;
+                        }
+                        if (e.key === "ArrowDown") {
+                          pendingFocusLabelRef.current = item.label;
+                        }
                         setActiveDropdown(item.label);
                       } else if (e.key === "Escape") {
                         e.preventDefault();
+                        pendingFocusLabelRef.current = null;
                         setActiveDropdown(null);
                       }
                     }}
@@ -405,9 +460,19 @@ export default function GlassNavbar({
                       onKeyDown={(e) => {
                         if (e.key === "ArrowDown" || e.key === " " || e.key === "Enter") {
                           e.preventDefault();
-                          handleDropdownToggle(item.label);
+                          if (timeoutRef.current) {
+                            clearTimeout(timeoutRef.current);
+                            timeoutRef.current = null;
+                          }
+                          if (e.key === "ArrowDown") {
+                            pendingFocusLabelRef.current = item.label;
+                            setActiveDropdown(item.label);
+                          } else {
+                            handleDropdownToggle(item.label);
+                          }
                         } else if (e.key === "Escape") {
                           e.preventDefault();
+                          pendingFocusLabelRef.current = null;
                           setActiveDropdown(null);
                         }
                       }}
@@ -446,7 +511,7 @@ export default function GlassNavbar({
                           item={item}
                           pathname={pathname}
                           onClose={() => setActiveDropdown(null)}
-                          onMouseEnter={() => handleDropdownEnter(item.label)}
+                          onMouseEnter={() => handleDropdownEnter(item.label, "mouse")}
                           onMouseLeave={handleDropdownLeave}
                           prefersReducedMotion={prefersReducedMotion}
                         />
@@ -491,7 +556,7 @@ export default function GlassNavbar({
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-glass-panel"
-            className="flex lg:hidden w-10 h-10 rounded-full items-center justify-center bg-black/[0.04] hover:bg-black/[0.08] active:scale-95 transition-all outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B0000]"
+            className="tap-target-44 flex lg:hidden w-10 h-10 rounded-full items-center justify-center bg-black/[0.04] hover:bg-black/[0.08] active:scale-95 transition-all outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B0000]"
           >
             <div className="w-5 h-4 flex flex-col justify-between items-center pointer-events-none">
               <span

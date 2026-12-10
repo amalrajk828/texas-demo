@@ -32,6 +32,7 @@ export default function FolderCard({
 }: FolderCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const lastPointerTypeRef = useRef<string>("mouse");
 
   // Touch and click-outside management for mobile devices
   useEffect(() => {
@@ -76,9 +77,15 @@ export default function FolderCard({
           setIsOpen(false);
         }
       }}
+      onPointerDown={(e) => {
+        lastPointerTypeRef.current = e.pointerType;
+      }}
       onClick={(e) => {
-        // Support touch-only devices without hover
-        if (typeof window !== "undefined" && window.matchMedia("(hover: none)").matches) {
+        // Support touch taps or non-hover devices without breaking hybrid touchscreen mouse clicks
+        const isTouchInteraction =
+          lastPointerTypeRef.current === "touch" ||
+          (typeof window !== "undefined" && window.matchMedia("(any-hover: none)").matches);
+        if (isTouchInteraction) {
           const target = e.target as HTMLElement;
           // If clicking an explicit link or chip link, let default navigation proceed
           if (target.closest("a")) return;

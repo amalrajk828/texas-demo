@@ -44,10 +44,19 @@ export default function KeywordPreview({
 
   useEffect(() => {
     setMounted(true);
-    const touch = window.matchMedia("(hover: none)").matches || "ontouchstart" in window;
-    setIsTouchDevice(touch);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setPrefersReduced(reduced);
+    const mqTouch = window.matchMedia("(any-hover: none)");
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMedia = () => {
+      setIsTouchDevice(mqTouch.matches);
+      setPrefersReduced(mqReduced.matches);
+    };
+    updateMedia();
+    mqTouch.addEventListener("change", updateMedia);
+    mqReduced.addEventListener("change", updateMedia);
+    return () => {
+      mqTouch.removeEventListener("change", updateMedia);
+      mqReduced.removeEventListener("change", updateMedia);
+    };
   }, []);
 
   // Calculate position centered above pill with caret, flipping below if constrained
@@ -185,16 +194,16 @@ export default function KeywordPreview({
   }, [isOpen, closePreview]);
 
   // Desktop Hover Handlers with 80ms intent delay & 120ms close grace
-  const handlePointerEnter = () => {
-    if (isTouchDevice) return;
+  const handlePointerEnter = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch" || isTouchDevice) return;
     if (closeTimer.current) clearTimeout(closeTimer.current);
     openTimer.current = setTimeout(() => {
       openPreview();
     }, 80);
   };
 
-  const handlePointerLeave = () => {
-    if (isTouchDevice) return;
+  const handlePointerLeave = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch" || isTouchDevice) return;
     if (openTimer.current) clearTimeout(openTimer.current);
     closePreview(120);
   };

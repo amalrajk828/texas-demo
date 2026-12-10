@@ -141,10 +141,15 @@
   box-shadow: 0 6px 18px #6b191b18;
 }
 
-.primaryButton:hover {
+.primaryButton:hover,
+.primaryButton:focus-visible {
   background: #852023;
   box-shadow: 0 9px 22px #6b191b28;
   transform: translateY(-2px);
+}
+
+.primaryButton:active {
+  transform: scale(0.98);
 }
 
 .secondaryButton {
@@ -153,9 +158,14 @@
   border: 1px solid #6e706c40;
 }
 
-.secondaryButton:hover {
+.secondaryButton:hover,
+.secondaryButton:focus-visible {
   background: #ffffffb3;
   transform: translateY(-2px);
+}
+
+.secondaryButton:active {
+  transform: scale(0.98);
 }
 
 .hero a:focus-visible, .hero button:focus-visible {
@@ -275,7 +285,8 @@
   letter-spacing: -.035em;
 }
 
-.imageCaption a:hover {
+.imageCaption a:hover,
+.imageCaption a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
@@ -324,10 +335,15 @@
   background: linear-gradient(#ffffff50, transparent);
 }
 
-.discipline:hover {
+.discipline:hover,
+.discipline:focus-visible {
   color: #6b191b;
   border-color: #6b191b80;
   background: #ffffff30;
+}
+
+.discipline:active {
+  background: #ffffff50;
 }
 
 .visualFooter {
@@ -618,6 +634,16 @@
 @media (prefers-reduced-motion: reduce) {
   .hero *, .hero *::before, .hero *::after {
     animation: none !important;
-    transition: none !important;
+    transition-property: color, background-color, background, border-color, box-shadow, opacity, text-decoration-color !important;
+    transition-duration: 120ms !important;
+  }
+
+  .primaryButton:hover,
+  .primaryButton:focus-visible,
+  .primaryButton:active,
+  .secondaryButton:hover,
+  .secondaryButton:focus-visible,
+  .secondaryButton:active {
+    transform: none !important;
   }
 }

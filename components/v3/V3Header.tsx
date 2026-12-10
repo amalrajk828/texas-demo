@@ -79,7 +79,7 @@ export default function Header() {
 
   const handleMouseEnter = (label: string) => {
     if (mobileOpen) return;
-    if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(hover: hover)").matches) {
+    if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(any-hover: hover)").matches) {
       return;
     }
     if (dropdownTimeoutRef.current) {
@@ -389,9 +389,9 @@ export default function Header() {
                   key={item.id}
                   className="nav-item-wrapper"
                   style={{ position: "relative" }}
-                  onMouseEnter={() => {
-                    if (mobileOpen) return;
-                    if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(hover: hover)").matches) {
+                  onPointerEnter={(e) => {
+                    if (mobileOpen || e.pointerType === "touch") return;
+                    if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(any-hover: hover)").matches) {
                       return;
                     }
                     if (hasChildren) handleMouseEnter(item.label);
@@ -400,6 +400,11 @@ export default function Header() {
                   onMouseLeave={() => {
                     if (mobileOpen) return;
                     if (hasChildren) handleMouseLeave();
+                  }}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setActiveDropdown((prev) => (prev === item.label ? null : prev));
+                    }
                   }}
                 >
                   <div className="nav-item-header" style={{ display: "flex", alignItems: "center", gap: "4px" }}>
@@ -410,9 +415,9 @@ export default function Header() {
                       ref={(el) => {
                         linkRefs.current[item.id] = el;
                       }}
-                      onMouseEnter={() => {
-                        if (mobileOpen) return;
-                        if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(hover: hover)").matches) return;
+                      onPointerEnter={(e) => {
+                        if (mobileOpen || e.pointerType === "touch") return;
+                        if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(any-hover: hover)").matches) return;
                         handleItemHover(item);
                       }}
                       onFocus={() => {

@@ -68,7 +68,7 @@ export default function WhatWeOfferSection() {
       : [];
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const fine = window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;
     const plain = reduce || window.innerWidth < 760;
 
     setIsPlain(plain);
@@ -203,13 +203,15 @@ export default function WhatWeOfferSection() {
       });
     }
 
-    const mouseEnterHandlers: ((e: MouseEvent) => void)[] = [];
-    const mouseMoveHandlers: ((e: MouseEvent) => void)[] = [];
+    const mouseEnterHandlers: ((e: PointerEvent) => void)[] = [];
+    const mouseMoveHandlers: ((e: PointerEvent) => void)[] = [];
     const mouseLeaveHandlers: (() => void)[] = [];
+    const focusHandlers: (() => void)[] = [];
+    const blurHandlers: (() => void)[] = [];
 
     cardEls.forEach((c, i) => {
-      const onEnter = (e: MouseEvent) => {
-        if (!live) return;
+      const onEnter = (e: PointerEvent) => {
+        if (!live || e.pointerType === "touch") return;
         mx = e.clientX;
         my = e.clientY;
         if (pop < 0.05) {
@@ -218,21 +220,35 @@ export default function WhatWeOfferSection() {
         }
         enter(i);
       };
-      const onMove = (e: MouseEvent) => {
+      const onMove = (e: PointerEvent) => {
+        if (e.pointerType === "touch") return;
         mx = e.clientX;
         my = e.clientY;
       };
       const onLeave = () => {
         leave();
       };
+      const onFocus = () => {
+        cardEls.forEach((card, k) => {
+          card.classList.toggle("wwo-on", k === i);
+        });
+        deck?.setAttribute("data-hover", "1");
+      };
+      const onBlur = () => {
+        leave();
+      };
 
       mouseEnterHandlers[i] = onEnter;
       mouseMoveHandlers[i] = onMove;
       mouseLeaveHandlers[i] = onLeave;
+      focusHandlers[i] = onFocus;
+      blurHandlers[i] = onBlur;
 
-      c.addEventListener("mouseenter", onEnter);
-      c.addEventListener("mousemove", onMove);
-      c.addEventListener("mouseleave", onLeave);
+      c.addEventListener("pointerenter", onEnter);
+      c.addEventListener("pointermove", onMove);
+      c.addEventListener("pointerleave", onLeave);
+      c.addEventListener("focus", onFocus);
+      c.addEventListener("blur", onBlur);
     });
 
     function previewFrame() {
@@ -286,7 +302,7 @@ export default function WhatWeOfferSection() {
         window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         window.innerWidth < 760;
       setIsPlain(newPlain);
-      setIsTouch(!window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+      setIsTouch(!window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches);
       if (!newPlain) {
         readTarget();
         render(cur);
@@ -300,9 +316,11 @@ export default function WhatWeOfferSection() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       cardEls.forEach((c, i) => {
-        c.removeEventListener("mouseenter", mouseEnterHandlers[i]);
-        c.removeEventListener("mousemove", mouseMoveHandlers[i]);
-        c.removeEventListener("mouseleave", mouseLeaveHandlers[i]);
+        c.removeEventListener("pointerenter", mouseEnterHandlers[i]);
+        c.removeEventListener("pointermove", mouseMoveHandlers[i]);
+        c.removeEventListener("pointerleave", mouseLeaveHandlers[i]);
+        c.removeEventListener("focus", focusHandlers[i]);
+        c.removeEventListener("blur", blurHandlers[i]);
       });
       vidEls.forEach((v) => v.pause());
     };
@@ -569,7 +587,7 @@ export default function WhatWeOfferSection() {
         .wwo-card-video-strip {
           display: none;
         }
-        @media (hover: hover) and (pointer: fine) {
+        @media (any-hover: hover) and (any-pointer: fine) {
           .wwo-card-video-strip {
             display: none !important;
           }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ServicePage } from "@/components/v3/service";
+import { RedesignedServiceTemplate } from "@/components/v3/service";
 import { getServiceData, getAllServiceSlugs } from "@/lib/services";
 
 type Props = {
@@ -24,5 +24,5 @@ export default async function ServiceDynamicPage({ params }: Props) {
   if (!data) {
     notFound();
   }
-  return <ServicePage data={data} />;
+  return <RedesignedServiceTemplate data={data} />;
 }

@@ -37,7 +37,7 @@ export default function Header() {
 
   const handleMouseEnter = (label: string) => {
     if (mobileOpen) return;
-    if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(hover: hover)").matches) {
+    if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(any-hover: hover)").matches) {
       return;
     }
     if (dropdownTimeoutRef.current) {
@@ -109,14 +109,19 @@ export default function Header() {
                 key={item.id}
                 className="nav-item-wrapper"
                 style={{ position: "relative" }}
-                onMouseEnter={() => {
-                  if (mobileOpen) return;
-                  if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(hover: hover)").matches) return;
+                onPointerEnter={(e) => {
+                  if (mobileOpen || e.pointerType === "touch") return;
+                  if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(any-hover: hover)").matches) return;
                   if (hasChildren) handleMouseEnter(item.label);
                 }}
                 onMouseLeave={() => {
                   if (mobileOpen) return;
                   if (hasChildren) handleMouseLeave();
+                }}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                    setActiveDropdown(null);
+                  }
                 }}
               >
                 <div className="nav-item-header" style={{ display: "flex", alignItems: "center", gap: "4px" }}>

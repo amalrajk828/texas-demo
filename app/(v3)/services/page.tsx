@@ -5,16 +5,17 @@ import {
   Section,
   Container,
   SectionHeading,
+  PageHero,
+  CTASection,
 } from "@/components/v3";
 import ServicesAllGrid from "@/components/service/ServicesAllGrid";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
+import HangingStatCards from "@/components/v3/service/HangingStatCards";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { ServiceJsonLd } from "@/components/schema/ServiceJsonLd";
 import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
 import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
 import { servicesListingFaq } from "@/lib/pageFaqData";
-import ServiceHero from "@/components/v3/service/ServiceHero";
-import ServiceCta from "@/components/v3/service/ServiceCta";
 
 export const metadata: Metadata = {
   title: "Industrial Services in Kuwait & UAE",
@@ -106,17 +107,22 @@ export default function ServicesPage() {
         areaServed={["Kuwait", "UAE", "Saudi Arabia", "Bahrain", "Qatar", "Oman"]}
       />
 
-      {/* ── 1. Page Hero ── */}
-      <ServiceHero
+      {/* ── 1. Page Hero (Product Category PageHero Design + Hanging Slate Stats) ── */}
+      <PageHero
         title="Industrial Engineering Services in Kuwait & UAE"
         subtitle="Turnkey flow measurement skids, certified NDT inspections, and advanced PLC/SCADA industrial process automation for energy and heavy manufacturing sectors across the GCC."
         category="Full Engineering Spectrum"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
         primaryCta={{ label: "Discuss Your Project", href: "/contacts/" }}
         secondaryCta={{ label: "Explore Our Services", href: "#all-services" }}
-        stats={STATS}
-        listing
+        flatBg={true}
+        className="!pb-8 sm:!pb-10"
       />
+      <section aria-label="Service highlights" className="w-full bg-[#ffffff] pb-10 sm:pb-12">
+        <Container>
+          <HangingStatCards stats={STATS} className="!mb-0" />
+        </Container>
+      </section>
 
       {/* ── 2. ISO Certification Trust Strip ── */}
       <div className="py-6 border-y border-black/[0.06] bg-white">
@@ -172,8 +178,9 @@ export default function ServicesPage() {
 
       <FaqPageJsonLd items={servicesListingFaq} />
 
-      {/* ── 5. CTA Section ── */}
-      <ServiceCta
+      {/* ── 5. CTA Section (Signature Corner Peel) ── */}
+      <CTASection
+        variant="white"
         eyebrow="Tender & Proposal Inquiries"
         title="Ready to Discuss Your Project Specifications?"
         description="Speak directly with our engineering department in Kuwait and Dubai for technical sizing, commercial proposals, and tender specifications."

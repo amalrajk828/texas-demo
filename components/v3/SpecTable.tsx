@@ -40,8 +40,8 @@ export default function SpecTable({
           {caption}
         </div>
       )}
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse text-[14px]">
+      <div className="overflow-x-auto focus-within:ring-2 focus-within:ring-[#8a302f]/20">
+        <table className="tts-data-table w-full text-left border-collapse text-[14px]">
           <thead>
             <tr className="border-none" style={{ backgroundColor: "var(--brand-action, #8a302f)" }}>
               <th
@@ -70,7 +70,7 @@ export default function SpecTable({
             {rows.map((row, idx) => (
               <tr
                 key={idx}
-                className="hover:bg-black/[0.02] transition-colors"
+                className="transition-colors duration-200 hover:bg-[#8a302f]/[0.045] focus-within:bg-[#8a302f]/[0.055]"
               >
                 <td className="py-3.5 px-6 font-semibold text-[#1a1a1a]">
                   {row.parameter || row.label}

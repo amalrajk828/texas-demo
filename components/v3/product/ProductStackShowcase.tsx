@@ -1326,35 +1326,29 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           width: 20px;
           height: 20px;
         }
-        .flow-dock button:hover {
-          transform: scale(1.08);
+        @media (any-hover: hover) {
+          .flow-dock button:hover {
+            transform: scale(1.08);
+          }
+
+          .flow-dock button:hover::after {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+          }
         }
-        .flow-dock button.on {
-          background: #171717;
-          color: #ffffff;
+
+        .flow-dock button:focus-visible {
+          outline: 2px solid #8a302f;
+          outline-offset: 2px;
         }
-        .flow-dock button::after {
-          content: attr(data-tip);
-          position: absolute;
-          left: 58px;
-          top: 50%;
-          transform: translateY(-50%) translateX(-6px);
-          background: #171717;
-          color: #ffffff;
-          font-size: 11px;
-          font-weight: 600;
-          font-family: var(--font-body, "Inter", sans-serif);
-          padding: 6px 10px;
-          border-radius: 8px;
-          white-space: nowrap;
-          opacity: 0;
-          pointer-events: none;
-          transition: all 0.2s;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-        .flow-dock button:hover::after {
+
+        .flow-dock button:focus-visible::after {
           opacity: 1;
           transform: translateY(-50%) translateX(0);
+        }
+
+        .flow-dock button:active {
+          transform: scale(0.95);
         }
 
         .flow-bar {
@@ -1395,9 +1389,14 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           box-shadow: 0 8px 16px -4px rgba(139, 30, 30, 0.4);
           transition: transform 0.2s, box-shadow 0.2s;
         }
-        .flow-bar a:hover {
+        .flow-bar a:hover,
+        .flow-bar a:focus-visible {
           transform: translateY(-1px);
           box-shadow: 0 12px 20px -4px rgba(139, 30, 30, 0.5);
+        }
+
+        .flow-bar a:active {
+          transform: scale(0.98);
         }
         .flow-bar a svg {
           width: 14px;
@@ -1651,9 +1650,13 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           transition: transform 0.2s, box-shadow 0.2s;
           font-family: var(--font-body, "Inter", sans-serif);
         }
-        .flow-btn:hover {
+        .flow-btn:hover,
+        .flow-btn:focus-visible {
           transform: translateY(-2px);
           box-shadow: 0 16px 28px -10px rgba(0, 0, 0, 0.55);
+        }
+        .flow-btn:active {
+          transform: scale(0.98);
         }
         .flow-btn svg {
           width: 12px;
@@ -1675,7 +1678,7 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           background: rgba(0, 0, 0, 0.3);
           border: 3px solid rgba(255, 255, 255, 0.92);
           box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.6);
-          transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.2, 1);
+          transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.25s ease;
         }
         .flow-thumb:nth-child(1) {
           transform: rotate(-2.5deg);
@@ -1686,8 +1689,10 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
         .flow-thumb:nth-child(3) {
           transform: rotate(3deg);
         }
-        .flow-thumb:hover {
-          transform: translateY(-8px) rotate(0deg) scale(1.05);
+        @media (any-hover: hover) {
+          .flow-thumb:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.05);
+          }
         }
 
         /* ---------- CLOSING "TRUSTED" SECTION (EXTENDED, MIN-HEIGHT, SEAMLESS) ---------- */
@@ -1770,9 +1775,13 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           transition: transform 0.2s, box-shadow 0.2s;
           font-family: var(--font-body, "Inter", sans-serif);
         }
-        .flow-cta-red:hover {
+        .flow-cta-red:hover,
+        .flow-cta-red:focus-visible {
           transform: translateY(-2px);
           box-shadow: 0 18px 34px -8px rgba(139, 30, 30, 0.55);
+        }
+        .flow-cta-red:active {
+          transform: scale(0.98);
         }
         .flow-cta-white {
           display: inline-flex;
@@ -1792,9 +1801,13 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
           font-family: var(--font-body, "Inter", sans-serif);
         }
-        .flow-cta-white:hover {
+        .flow-cta-white:hover,
+        .flow-cta-white:focus-visible {
           transform: translateY(-2px);
           border-color: #a31b1b;
+        }
+        .flow-cta-white:active {
+          transform: scale(0.98);
         }
 
         /* ---------- Stat Cards Fan (At least 56px gap from buttons, full visibility) ---------- */
@@ -1953,13 +1966,14 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
           line-height: 1.1;
         }
 
-        /* Reduced motion preference */
+        /* Reduced motion preference: keep non-motion shadow/border highlight */
         @media (prefers-reduced-motion: reduce) {
           .flow-fan-card:hover,
           .flow-fan-card:focus-visible,
           .flow-fan-card.active-tap {
             animation: none !important;
-            transform: translateY(-24px) rotate(0deg) scale(1.06) !important;
+            transform: rotate(var(--rot, 0deg)) !important;
+            box-shadow: 0 28px 50px -14px rgba(0, 0, 0, 0.35), 0 0 0 2px #8a302f;
           }
         }
 
@@ -2215,7 +2229,8 @@ export default function ProductStackShowcase({ config }: ProductStackShowcasePro
 
         @media (prefers-reduced-motion: reduce) {
           .flow-thumb {
-            transition: none;
+            transition-property: box-shadow, opacity, border-color;
+            transition-duration: 120ms;
           }
           .flow-panel {
             transform: none !important;
