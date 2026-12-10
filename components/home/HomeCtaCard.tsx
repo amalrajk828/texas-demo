@@ -28,23 +28,24 @@ export default function HomeCtaCard() {
 
   useEffect(() => {
     const checkMedia = () => {
-      const isTouch =
-        window.matchMedia("(hover: none)").matches ||
-        window.matchMedia("(pointer: coarse)").matches;
+      const hasFinePointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;
       const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setIsTouchOrReducedMotion(isTouch || isReduced);
+      setIsTouchOrReducedMotion(!hasFinePointer || isReduced);
     };
 
     checkMedia();
 
-    const mqlHover = window.matchMedia("(hover: none)");
+    const mqlHover = window.matchMedia("(any-hover: hover)");
+    const mqlPointer = window.matchMedia("(any-pointer: fine)");
     const mqlReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     mqlHover.addEventListener("change", checkMedia);
+    mqlPointer.addEventListener("change", checkMedia);
     mqlReduced.addEventListener("change", checkMedia);
 
     return () => {
       mqlHover.removeEventListener("change", checkMedia);
+      mqlPointer.removeEventListener("change", checkMedia);
       mqlReduced.removeEventListener("change", checkMedia);
     };
   }, []);

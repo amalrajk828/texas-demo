@@ -129,7 +129,8 @@
   text-decoration: none;
 }
 
-.btn:hover {
+.btn:hover,
+.btn:focus-visible {
   background: var(--btn-primary-bg-hover);
   transform: translateY(-2px);
   box-shadow: var(--btn-primary-shadow);
@@ -137,7 +138,9 @@
 }
 
 .btn:hover svg,
-.btn:hover span.arrow {
+.btn:focus-visible svg,
+.btn:hover span.arrow,
+.btn:focus-visible span.arrow {
   transform: translateX(4px);
 }
 
@@ -158,7 +161,8 @@
   font-weight: 600;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-primary:focus-visible {
   background: var(--btn-primary-bg-hover);
   transform: translateY(-2px);
   box-shadow: var(--btn-primary-shadow);
@@ -340,7 +344,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .nav-indicator {
-    transition: none !important;
+    transition: opacity 120ms ease !important;
   }
 }
 
@@ -357,7 +361,8 @@
   margin-left: 6px;
 }
 
-.nav-cta-btn:hover {
+.nav-cta-btn:hover,
+.nav-cta-btn:focus-visible {
   background: var(--btn-primary-bg-hover);
   transform: translateY(-2px);
   box-shadow: var(--btn-primary-shadow);
@@ -600,7 +605,8 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
   background: #ffffff;
   border-color: rgba(0, 0, 0, 0.22);
   color: var(--accent);
@@ -1102,15 +1108,15 @@
       rotate var(--card-transition-duration) var(--card-transition-ease),
       border-color var(--card-transition-duration) var(--card-transition-ease),
       box-shadow var(--card-transition-duration) var(--card-transition-ease);
-    will-change: scale, rotate, border-color, box-shadow;
   }
 
-  @media (hover: hover) and (pointer: fine) {
+  @media (any-hover: hover) and (any-pointer: fine) {
     .card-interactive:hover {
       scale: var(--card-scale-hover);
       border-color: var(--card-border-hover) !important;
       box-shadow: var(--card-shadow-hover) !important;
       z-index: 10;
+      will-change: transform, scale;
     }
   }
 
@@ -1140,7 +1146,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .card-interactive {
-      transition: none !important;
+      transition: border-color 120ms ease, box-shadow 120ms ease !important;
       scale: 1 !important;
       rotate: 0deg !important;
     }
@@ -1150,7 +1156,6 @@
     .card-interactive:focus-visible {
       scale: 1 !important;
       rotate: 0deg !important;
-      transition: none !important;
     }
   }
 
@@ -1525,11 +1530,23 @@
     flex: 1 1 auto !important;
     box-sizing: border-box !important;
     cursor: pointer !important;
-    will-change: transform, box-shadow;
   }
 
-  .card-wave-hover:hover,
-  .glass-hover-card:hover {
+  @media (any-hover: hover) {
+    .card-wave-hover:hover,
+    .glass-hover-card:hover {
+      transform: translateY(-8px) !important;
+      border-color: rgba(0, 0, 0, 0.12) !important;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.06) !important;
+      z-index: 10 !important;
+      will-change: transform;
+    }
+  }
+
+  .card-wave-hover:focus-visible,
+  .card-wave-hover:focus-within,
+  .glass-hover-card:focus-visible,
+  .glass-hover-card:focus-within {
     transform: translateY(-8px) !important;
     border-color: rgba(0, 0, 0, 0.12) !important;
     box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.06) !important;
@@ -1615,16 +1632,15 @@
     text-align: left !important;
   }
 
-  /* Wave / Water-Fill Hover Effect: Rising rotating liquid mechanism using #DCDCD9, #E6E6E3, and #D0D0CD */
+  /* Wave / Water-Fill Hover Effect: GPU-composited rising rotating liquid using #DCDCD9, #E6E6E3, and #D0D0CD */
   .card-wave-hover::after,
   .glass-hover-card::after {
     content: "" !important;
     position: absolute !important;
-    height: 96px !important;
-    width: 96px !important;
-    bottom: -38px !important;
-    right: -140px !important;
-    /* fully outside the card at rest, so it is never visible */
+    width: 760px !important;
+    height: 760px !important;
+    right: calc(50% - 380px) !important;
+    bottom: calc(50% - 380px) !important;
     border-radius: 30% !important;
     background: linear-gradient(135deg,
         rgba(220, 220, 217, 0.95) 0%,
@@ -1639,20 +1655,23 @@
       inset 0 2px 6px rgba(240, 240, 238, 0.95),
       inset 0 -6px 18px rgba(190, 190, 185, 0.40),
       0 8px 24px rgba(160, 160, 155, 0.25) !important;
+    opacity: 0 !important;
+    translate: 240px 260px;
+    scale: 0.14;
     animation: spin 1.8s linear infinite !important;
-    transition: all 1.2s linear !important;
+    animation-play-state: paused !important;
+    transition: opacity 0.25s ease, translate 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
     z-index: 0 !important;
     pointer-events: none !important;
   }
 
-  @media (hover: hover) {
-
+  @media (any-hover: hover) {
     .card-wave-hover:hover::after,
     .glass-hover-card:hover::after {
-      width: 760px !important;
-      height: 760px !important;
-      right: calc(50% - 380px) !important;
-      bottom: calc(50% - 380px) !important;
+      opacity: 1 !important;
+      translate: 0px 0px;
+      scale: 1;
+      animation-play-state: running !important;
     }
   }
 
@@ -1660,10 +1679,10 @@
   .card-wave-hover:active::after,
   .glass-hover-card:focus-within::after,
   .glass-hover-card:active::after {
-    width: 760px !important;
-    height: 760px !important;
-    right: calc(50% - 380px) !important;
-    bottom: calc(50% - 380px) !important;
+    opacity: 1 !important;
+    translate: 0px 0px;
+    scale: 1;
+    animation-play-state: running !important;
   }
 
   @keyframes spin {
@@ -1688,17 +1707,20 @@
     }
   }
 
-  /* Respect prefers-reduced-motion: remove spin and use a plain 0.2s fade */
+  /* Respect prefers-reduced-motion: remove spin and use a plain 120ms fade */
   @media (prefers-reduced-motion: reduce) {
 
     .card-wave-hover::after,
     .glass-hover-card::after {
       animation: none !important;
-      transition: opacity 0.2s ease !important;
+      animation-play-state: paused !important;
+      transition: opacity 0.12s ease !important;
       right: 0 !important;
       bottom: 0 !important;
       width: 100% !important;
       height: 100% !important;
+      translate: none !important;
+      scale: 1 !important;
       border-radius: inherit !important;
       opacity: 0 !important;
       background: var(--card-hover-wave, #DCDCD9) !important;
@@ -1715,6 +1737,8 @@
       height: 100% !important;
       right: 0 !important;
       bottom: 0 !important;
+      translate: none !important;
+      scale: 1 !important;
     }
   }
 
@@ -1843,11 +1867,19 @@
           border: var(--card-glass-wave-border) !important;
           box-shadow: var(--card-glass-wave-shadow) !important;
           opacity: 0 !important;
-          transition: opacity 0.2s ease, width 1.2s linear, height 1.2s linear, right 1.2s linear, bottom 1.2s linear !important;
+          width: var(--card-glass-wave-size) !important;
+          height: var(--card-glass-wave-size) !important;
+          right: calc(50% - (var(--card-glass-wave-size) / 2)) !important;
+          bottom: calc(50% - (var(--card-glass-wave-size) / 2)) !important;
+          translate: 240px 260px;
+          scale: 0.14;
+          animation: spin 1.8s linear infinite !important;
+          animation-play-state: paused !important;
+          transition: opacity 0.2s ease, translate 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
         }
 
-        /* Desktop pointer hover */
-        @media (hover: hover) {
+        /* Desktop pointer hover (supports hybrid touchscreen laptops) */
+        @media (any-hover: hover) {
 
           .card-glass:hover,
           .card-wave-hover.card-glass:hover {
@@ -1861,15 +1893,14 @@
           .card-glass:hover::after,
           .card-wave-hover.card-glass:hover::after {
             opacity: 1 !important;
-            width: var(--card-glass-wave-size) !important;
-            height: var(--card-glass-wave-size) !important;
-            right: calc(50% - (var(--card-glass-wave-size) / 2)) !important;
-            bottom: calc(50% - (var(--card-glass-wave-size) / 2)) !important;
+            translate: 0px 0px;
+            scale: 1;
+            animation-play-state: running !important;
           }
         }
 
-        /* Prevent sticky :hover state on touch devices after tapping */
-        @media (hover: none) {
+        /* Prevent sticky :hover state on pure-touch devices after tapping */
+        @media (any-hover: none) {
 
           .card-glass:hover,
           .card-wave-hover.card-glass:hover {
@@ -1883,14 +1914,13 @@
           .card-glass:hover::after,
           .card-wave-hover.card-glass:hover::after {
             opacity: 0 !important;
-            width: 96px !important;
-            height: 96px !important;
-            right: -140px !important;
-            bottom: -38px !important;
+            translate: 240px 260px;
+            scale: 0.14;
+            animation-play-state: paused !important;
           }
         }
 
-        /* Active press / keyboard focus-visible states (placed after hover:none reset so touch taps show cleanly without sticking) */
+        /* Active press / keyboard focus-visible states (placed after any-hover:none reset so touch taps show cleanly without sticking) */
         .card-glass:active,
         .card-wave-hover.card-glass:active,
         .card-glass:focus-visible,
@@ -1911,17 +1941,16 @@
         .card-glass:has(:focus-visible)::after,
         .card-wave-hover.card-glass:has(:focus-visible)::after {
           opacity: 1 !important;
-          width: var(--card-glass-wave-size) !important;
-          height: var(--card-glass-wave-size) !important;
-          right: calc(50% - (var(--card-glass-wave-size) / 2)) !important;
-          bottom: calc(50% - (var(--card-glass-wave-size) / 2)) !important;
+          translate: 0px 0px;
+          scale: 1;
+          animation-play-state: running !important;
         }
 
-        @media (hover: none) {
+        @media (any-hover: none) {
 
           .card-glass:active::after,
           .card-wave-hover.card-glass:active::after {
-            transition: opacity 0.16s ease, width 0.35s ease-out, height 0.35s ease-out, right 0.35s ease-out, bottom 0.35s ease-out !important;
+            transition: opacity 0.16s ease, translate 0.35s ease-out, scale 0.35s ease-out !important;
           }
         }
 
@@ -1929,7 +1958,7 @@
 
           .card-glass,
           .card-wave-hover.card-glass {
-            transition: box-shadow 0.2s ease, border-color 0.2s ease !important;
+            transition: box-shadow 0.12s ease, border-color 0.12s ease !important;
           }
 
           .card-glass:hover,
@@ -1950,8 +1979,10 @@
             height: 100% !important;
             right: 0 !important;
             bottom: 0 !important;
+            translate: none !important;
+            scale: 1 !important;
             border-radius: inherit !important;
-            transition: opacity 0.2s ease !important;
+            transition: opacity 0.12s ease !important;
           }
         }
 
@@ -2103,7 +2134,7 @@
           transition: color 0.6s ease !important;
         }
 
-        @media (hover: hover) and (pointer: fine) {
+        @media (any-hover: hover) and (any-pointer: fine) {
 
           .service-card:hover .service-card-title,
           .service-static-card:hover .service-card-title {
@@ -2240,7 +2271,7 @@
           text-align: center !important;
         }
 
-        @media (hover: hover) and (pointer: fine) {
+        @media (any-hover: hover) and (any-pointer: fine) {
 
           .industry-card:hover .industry-title,
           .glass-hover-card:hover .industry-title {
@@ -2609,7 +2640,7 @@
         }
 
         /* Text colors stay crisp dark on hover/focus */
-        @media (hover: hover) and (pointer: fine) {
+        @media (any-hover: hover) and (any-pointer: fine) {
 
           .blog-card:hover .blog-title,
           .glass-hover-card:hover .blog-title {
@@ -2716,11 +2747,15 @@
           z-index: 1 !important;
         }
 
-        /* On card hover, play keyframes sh02 once */
-        @media (hover: hover) and (pointer: fine) {
+        /* On card hover / focus-within, play keyframes sh02 once */
+        @media (any-hover: hover) and (any-pointer: fine) {
           .cta-box:hover .card-clip .shine-sweep {
             animation: sh02 0.9s linear !important;
           }
+        }
+
+        .cta-box:focus-within .card-clip .shine-sweep {
+          animation: sh02 0.9s linear !important;
         }
 
         @keyframes sh02 {
@@ -2976,7 +3011,7 @@
           }
         }
 
-        @media (hover: none) {
+        @media (any-hover: none) {
           .cta-box .card-clip .shine-sweep {
             animation: none !important;
             display: none !important;
@@ -3043,7 +3078,8 @@
           padding: 4px 16px;
         }
 
-        .v2-partners-marquee:hover .v2-partners-track {
+        .v2-partners-marquee:hover .v2-partners-track,
+        .v2-partners-marquee:focus-within .v2-partners-track {
           animation-play-state: paused;
         }
 
@@ -3076,7 +3112,8 @@
           transition: transform 0.3s ease;
         }
 
-        .v2-partner-logo:hover img {
+        .v2-partner-logo:hover img,
+        .v2-partner-logo:focus-visible img {
           transform: scale(1.08);
         }
 
@@ -3095,7 +3132,8 @@
           transition: color 0.2s ease;
         }
 
-        .v2-sublink:hover {
+        .v2-sublink:hover,
+        .v2-sublink:focus-visible {
           color: var(--accent);
         }
 
@@ -3119,7 +3157,8 @@
           user-select: none;
         }
 
-        .v2-ticker-row:hover .v2-ticker-content {
+        .v2-ticker-row:hover .v2-ticker-content,
+        .v2-ticker-row:focus-within .v2-ticker-content {
           animation-play-state: paused;
         }
 
@@ -3228,7 +3267,8 @@
           transition: all 0.25s ease;
         }
 
-        .v2-cta-btn:hover {
+        .v2-cta-btn:hover,
+        .v2-cta-btn:focus-visible {
           background: #f8f8f8;
           transform: translateY(-2px);
           box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
@@ -3239,7 +3279,8 @@
           transition: transform 0.2s ease;
         }
 
-        .v2-cta-btn:hover .arrow {
+        .v2-cta-btn:hover .arrow,
+        .v2-cta-btn:focus-visible .arrow {
           transform: translateX(3px);
         }
 
@@ -3359,8 +3400,9 @@
           transition: color 0.2s ease;
         }
 
-        /* Individual card hover effects */
-        .social-split-btn.linkedin:hover {
+        /* Individual card hover & focus-visible effects */
+        .social-split-btn.linkedin:hover,
+        .social-split-btn.linkedin:focus-visible {
           color: #0A66C2 !important;
           border-color: rgba(10, 102, 194, 0.5) !important;
           background: rgba(10, 102, 194, 0.08) !important;
@@ -3368,7 +3410,8 @@
           box-shadow: 0 4px 14px rgba(10, 102, 194, 0.16);
         }
 
-        .social-split-btn.facebook:hover {
+        .social-split-btn.facebook:hover,
+        .social-split-btn.facebook:focus-visible {
           color: #1877F2 !important;
           border-color: rgba(24, 119, 242, 0.5) !important;
           background: rgba(24, 119, 242, 0.08) !important;
@@ -3376,7 +3419,8 @@
           box-shadow: 0 4px 14px rgba(24, 119, 242, 0.16);
         }
 
-        .social-split-btn.instagram:hover {
+        .social-split-btn.instagram:hover,
+        .social-split-btn.instagram:focus-visible {
           color: #E1306C !important;
           border-color: rgba(225, 48, 108, 0.5) !important;
           background: rgba(225, 48, 108, 0.08) !important;
@@ -3437,7 +3481,8 @@
           transition: color 0.2s ease;
         }
 
-        .v2-contact-link:hover {
+        .v2-contact-link:hover,
+        .v2-contact-link:focus-visible {
           color: var(--accent);
         }
 
@@ -3455,7 +3500,8 @@
           transition: color 0.2s ease;
         }
 
-        .v2-phones a:hover {
+        .v2-phones a:hover,
+        .v2-phones a:focus-visible {
           color: var(--accent);
         }
 
@@ -3534,7 +3580,8 @@
           display: inline-block;
         }
 
-        .v2-col-list a:hover {
+        .v2-col-list a:hover,
+        .v2-col-list a:focus-visible {
           color: #ffffff;
           transform: translateX(3px);
         }
@@ -3561,7 +3608,8 @@
           transition: transform 0.25s ease;
         }
 
-        .v2-cert-logo:hover {
+        .v2-cert-logo:hover,
+        .v2-cert-logo:focus-visible {
           transform: scale(1.08);
         }
 
@@ -3623,7 +3671,8 @@
           transition: color 0.2s ease;
         }
 
-        .v2-top-btn:hover {
+        .v2-top-btn:hover,
+        .v2-top-btn:focus-visible {
           color: var(--accent);
         }
 
@@ -4838,7 +4887,8 @@
   transition: color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
 }
 
-.hero-scale-link:hover {
+.hero-scale-link:hover,
+.hero-scale-link:focus-visible {
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.75);
 }
@@ -4848,7 +4898,8 @@
   border-color: rgba(155, 26, 26, 0.75);
 }
 
-.hero-scale-link-primary:hover {
+.hero-scale-link-primary:hover,
+.hero-scale-link-primary:focus-visible {
   color: #ffffff;
   border-color: #e7212b;
 }
@@ -5157,7 +5208,8 @@
   border-bottom-color: rgba(26, 26, 26, 0.25);
 }
 
-.hero-scale-track.is-light .hero-scale-link:hover {
+.hero-scale-track.is-light .hero-scale-link:hover,
+.hero-scale-track.is-light .hero-scale-link:focus-visible {
   color: #111318;
   border-bottom-color: #111318;
 }
@@ -5167,7 +5219,8 @@
   border-bottom-color: rgba(138, 48, 47, 0.45);
 }
 
-.hero-scale-track.is-light .hero-scale-link-primary:hover {
+.hero-scale-track.is-light .hero-scale-link-primary:hover,
+.hero-scale-track.is-light .hero-scale-link-primary:focus-visible {
   color: #6b191b;
   border-bottom-color: #6b191b;
 }
@@ -5356,7 +5409,8 @@
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.hero-marquee-expand-btn:hover {
+.hero-marquee-expand-btn:hover,
+.hero-marquee-expand-btn:focus-visible {
   background: rgba(138, 48, 47, 0.95);
   border-color: rgba(255, 255, 255, 0.55);
 }
@@ -5561,7 +5615,8 @@
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.hero-marquee-link:hover {
+.hero-marquee-link:hover,
+.hero-marquee-link:focus-visible {
   color: #111318;
   border-bottom-color: #111318;
 }
@@ -5571,7 +5626,8 @@
   border-bottom-color: rgba(138, 48, 47, 0.48);
 }
 
-.hero-marquee-link-primary:hover {
+.hero-marquee-link-primary:hover,
+.hero-marquee-link-primary:focus-visible {
   color: #6b191b;
   border-bottom-color: #6b191b;
 }
@@ -5592,7 +5648,8 @@
   transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
-.hero-marquee-ctrl-btn:hover {
+.hero-marquee-ctrl-btn:hover,
+.hero-marquee-ctrl-btn:focus-visible {
   background: #ffffff;
 }
 
@@ -5602,7 +5659,8 @@
   color: #ffffff;
 }
 
-.hero-marquee-ctrl-btn-solid:hover {
+.hero-marquee-ctrl-btn-solid:hover,
+.hero-marquee-ctrl-btn-solid:focus-visible {
   background: #8a302f;
   transform: scale(1.04);
 }
@@ -6105,7 +6163,8 @@
   transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
 }
 
-.hero-crimson-secondary-btn:hover {
+.hero-crimson-secondary-btn:hover,
+.hero-crimson-secondary-btn:focus-visible {
   transform: translateY(-2px);
   border-color: rgba(138, 48, 47, 0.4);
   background: #ffffff;
@@ -6170,7 +6229,8 @@
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.hero-crimson-scroll-hint:hover {
+.hero-crimson-scroll-hint:hover,
+.hero-crimson-scroll-hint:focus-visible {
   color: #6b191b;
   transform: translateY(2px);
 }
@@ -6426,7 +6486,8 @@
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.hero-crimson-story-link-primary:hover {
+.hero-crimson-story-link-primary:hover,
+.hero-crimson-story-link-primary:focus-visible {
   color: #ffffff;
   border-bottom-color: #e7212b;
 }
@@ -6445,7 +6506,8 @@
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.hero-crimson-story-link:hover {
+.hero-crimson-story-link:hover,
+.hero-crimson-story-link:focus-visible {
   color: #ffffff;
   border-bottom-color: #ffffff;
 }
@@ -6496,7 +6558,8 @@
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.hero-crimson-story-arrow-btn:hover {
+.hero-crimson-story-arrow-btn:hover,
+.hero-crimson-story-arrow-btn:focus-visible {
   border-color: rgba(255, 255, 255, 0.45);
   color: #ffffff;
 }

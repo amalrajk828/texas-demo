@@ -2,11 +2,22 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "../../components/ui/liquid-glass-nav.css";
+@import "../(v3)/interactions.css";
 
 @source "../../components";
 @source ".";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant hover {
+  @media (any-hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &:focus-visible {
+    @slot;
+  }
+}
 
 @theme inline {
   /* shadcn tokens — kept for compatibility */
@@ -198,9 +209,18 @@ body,
 @media (prefers-reduced-motion: reduce) {
   .fade-up, .fade-up.visible { opacity: 1; animation: none; }
   .ticker-track { animation: none; }
+  .neumorphic-card-dark,
+  .clean-white-card,
+  .neumorphic-item-soft {
+    transition-property: color, background-color, border-color, box-shadow, opacity !important;
+    transition-duration: 120ms !important;
+  }
   .neumorphic-card-dark:hover,
+  .neumorphic-card-dark:focus-visible,
   .clean-white-card:hover,
-  .neumorphic-item-soft:hover { transform: none !important; }
+  .clean-white-card:focus-visible,
+  .neumorphic-item-soft:hover,
+  .neumorphic-item-soft:focus-visible { transform: none !important; }
 }
 
 /* Mobile performance: replace expensive backdrop-blur with solid backgrounds */
@@ -401,8 +421,25 @@ a, button, [role="button"], label, select,
   border-bottom: 1px solid #f1f5f9;
 }
 
-.blog-content table tbody tr:hover {
-  background: #f8fafc;
+.blog-content table tbody tr {
+  transition: background-color 200ms ease;
+}
+
+.blog-content table tbody tr > td {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+@media (any-hover: hover) {
+  .blog-content table tbody tr:hover > td {
+    background: rgba(138, 48, 47, 0.045);
+  }
+  .blog-content table tbody tr:hover > td:first-child {
+    color: #6b191b;
+  }
+}
+
+.blog-content table tbody tr:focus-within > td {
+  background: rgba(138, 48, 47, 0.055);
 }
 
 .blog-content table td:first-child {

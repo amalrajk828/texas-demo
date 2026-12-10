@@ -57,9 +57,16 @@
     0 30px 44px -22px rgba(26, 5, 5, 0.32);
 }
 
-/* Hover: lift reflection + pointer-light (aibqs: :hover on .liquid-nav) */
-.liquid-nav:hover .liquid-nav-reflection { opacity: 0.72; }
-.liquid-nav:hover .liquid-nav-pointer-light { opacity: 0.9; }
+/* Hover & focus-within: lift reflection + pointer-light */
+@media (any-hover: hover) {
+  .liquid-nav:hover .liquid-nav-reflection {
+    opacity: 0.72;
+    will-change: transform;
+  }
+  .liquid-nav:hover .liquid-nav-pointer-light { opacity: 0.9; }
+}
+
+.liquid-nav:focus-within .liquid-nav-reflection { opacity: 0.72; }
 
 /* 2. Clipped Decorative Backdrop */
 .liquid-nav-backdrop {
@@ -142,7 +149,6 @@
   );
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
   inset: -60% -25%;
-  will-change: transform;
 }
 
 /* Layer 5: Pointer Light — cursor-tracking radial (aibqs: ellipse 170px 62px) */
@@ -158,7 +164,7 @@
   transition: opacity 0.35s;
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (any-hover: none) and (any-pointer: coarse) {
   .liquid-nav-pointer-light {
     display: none !important;
     opacity: 0 !important;
@@ -253,14 +259,17 @@
 }
 
 .navbar-cta-btn:hover,
+.navbar-cta-btn:focus-visible,
 .nav-cta-btn:hover,
-.nav-cta-shiny:hover {
+.nav-cta-btn:focus-visible,
+.nav-cta-shiny:hover,
+.nav-cta-shiny:focus-visible {
   background: var(--btn-primary-bg-hover) !important;
   box-shadow: var(--btn-primary-shadow) !important;
   color: #ffffff !important;
 }
 
-/* Prefers Reduced Motion */
+/* Prefers Reduced Motion: remove movement while keeping color/opacity/shadow transitions */
 @media (prefers-reduced-motion: reduce) {
   .liquid-nav,
   .liquid-nav-surface,
@@ -269,7 +278,8 @@
   .navbar-cta-btn,
   .nav-cta-btn,
   .nav-cta-shiny {
-    transition: none !important;
+    transition-property: color, background-color, background, border-color, box-shadow, opacity !important;
+    transition-duration: 120ms !important;
     transform: none !important;
     -webkit-transform: none !important;
     animation: none !important;

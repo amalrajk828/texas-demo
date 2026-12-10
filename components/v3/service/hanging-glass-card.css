@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Hanging Frosted Slate-Glass Cards (scoped to redesigned service pages)
+   Matches About / Homepage StatCard frosted slate plaque aesthetic without
+   altering shared or global stylesheets.
+   Uses existing --card-glass-* custom properties (home-v3-showcase.css) and
+   @keyframes cert-hanging-swing (globals-v3.css) with local fallbacks.
+   ========================================================================== */
+
+.service-hanging-card {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+  background-color: var(--card-glass-bg-color, #dce4ea);
+  background-image: var(
+    --card-glass-bg-image,
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.72) 0%, transparent 55%),
+    radial-gradient(circle at 75% 65%, rgba(255, 255, 255, 0.42) 0%, transparent 50%),
+    linear-gradient(180deg, #e7edf1 0%, #dce4ea 100%)
+  );
+  border: 1px solid var(--card-glass-border-color, rgba(155, 172, 184, 0.75));
+  border-bottom-color: var(--card-glass-border-bottom-color, rgba(125, 144, 158, 0.85));
+  box-shadow: var(
+    --card-glass-shadow,
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 2px rgba(100, 120, 138, 0.18),
+    0 10px 22px -6px rgba(15, 23, 42, 0.14)
+  );
+  transform-origin: top center;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+@media (any-hover: hover) {
+  .service-hanging-card:hover {
+    border-top-color: rgba(138, 48, 47, 0.45);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.92),
+      inset 0 -1px 2px rgba(100, 120, 138, 0.22),
+      0 18px 34px -8px rgba(15, 23, 42, 0.2),
+      0 0 0 1px rgba(138, 48, 47, 0.14);
+    animation: cert-hanging-swing 0.9s ease-in-out;
+  }
+}
+
+.service-hanging-card:focus-within,
+a:focus-visible .service-hanging-card {
+  border-top-color: rgba(138, 48, 47, 0.45);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 2px rgba(100, 120, 138, 0.22),
+    0 18px 34px -8px rgba(15, 23, 42, 0.2),
+    0 0 0 1px rgba(138, 48, 47, 0.14);
+  animation: cert-hanging-swing 0.9s ease-in-out;
+}
+
+.service-hanging-card:active {
+  transform: scale(0.985);
+}
+
+/* White JPEG/PNG partner emblem integration over cool frosted slate glass */
+.service-hanging-card-logo {
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-hanging-card,
+  .service-hanging-card:hover,
+  .service-hanging-card:focus-within,
+  .service-hanging-card:active,
+  a:focus-visible .service-hanging-card {
+    animation: none !important;
+    transform: none !important;
+    transition: box-shadow 120ms ease, border-color 120ms ease !important;
+  }
+}

@@ -1,0 +1,348 @@
+/* ==========================================================================
+   Centralized Hover, Focus & Active Interaction Layer
+   ==========================================================================
+   Single source of truth for cross-browser / hybrid-input interactions:
+   - Supports mouse, trackpad, hybrid touchscreen laptops (any-hover: hover),
+     pure touch devices (any-hover: none), keyboard (:focus-visible / :focus-within),
+     and reduced-motion / low-power preferences without wiping visual feedback.
+   ========================================================================== */
+
+:root {
+  --hover-lift: -6px;
+  --hover-lift-sm: -2px;
+  --hover-lift-card: -8px;
+  --hover-scale: 1.02;
+  --hover-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.14), 0 6px 14px -4px rgba(15, 23, 42, 0.06);
+  --hover-shadow-sm: 0 10px 22px -6px rgba(15, 23, 42, 0.12);
+  --hover-border: rgba(138, 48, 47, 0.35);
+  --hover-duration: 250ms;
+  --hover-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --focus-ring-color: #8a302f;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--focus-ring-color);
+  --active-scale: 0.98;
+  --reduced-duration: 120ms;
+}
+
+/* ── 1. Shared Interactive Primitives ── */
+.interactive-card {
+  --hover-ty: 0px;
+  --hover-rot: 0deg;
+  --hover-sc: 1;
+  cursor: pointer;
+  transform: translate3d(0, var(--hover-ty), 0) rotate(var(--hover-rot)) scale(var(--hover-sc));
+  transition:
+    transform var(--hover-duration) var(--hover-ease),
+    box-shadow var(--hover-duration) var(--hover-ease),
+    border-color var(--hover-duration) var(--hover-ease),
+    background-color var(--hover-duration) var(--hover-ease),
+    color var(--hover-duration) var(--hover-ease);
+}
+
+.interactive-lift {
+  --hover-ty: 0px;
+  transform: translate3d(0, var(--hover-ty), 0);
+  transition:
+    transform var(--hover-duration) var(--hover-ease),
+    box-shadow var(--hover-duration) var(--hover-ease),
+    border-color var(--hover-duration) var(--hover-ease),
+    background-color var(--hover-duration) var(--hover-ease),
+    color var(--hover-duration) var(--hover-ease);
+}
+
+@media (any-hover: hover) {
+  .interactive-card:hover {
+    --hover-ty: var(--hover-lift);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--hover-border);
+    will-change: transform;
+  }
+
+  .interactive-lift:hover {
+    --hover-ty: var(--hover-lift-sm);
+    will-change: transform;
+  }
+}
+
+.interactive-card:focus-visible,
+.interactive-card:focus-within {
+  --hover-ty: var(--hover-lift);
+  box-shadow: var(--hover-shadow);
+  border-color: var(--hover-border);
+  will-change: transform;
+}
+
+.interactive-lift:focus-visible {
+  --hover-ty: var(--hover-lift-sm);
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 3px;
+}
+
+.interactive-card:active {
+  --hover-sc: var(--active-scale);
+}
+
+.interactive-lift:active {
+  transform: scale(var(--active-scale));
+}
+
+/* ── 2. Accessible Cursor & Focus-Visible Affordances ── */
+a[href],
+button:not(:disabled),
+summary,
+[role="button"]:not([aria-disabled="true"]),
+.mountain-card,
+.cap-card-link,
+.faq-card-trigger,
+.service-process-card,
+.overview-feature-card,
+.glass-card-clickable,
+.folder-stretched-link {
+  cursor: pointer;
+}
+
+/* Keep focus ring sharp across mouse, touch, and keyboard navigation */
+.btn-primary:focus-visible,
+.cta-button:focus-visible,
+.hero-btn-primary:focus-visible,
+.section-btn:focus-visible,
+button.btn-primary:focus-visible,
+a.btn-primary:focus-visible,
+input[type="submit"].btn-primary:focus-visible,
+.btn:focus-visible,
+.btn-secondary:focus-visible,
+.overview-cta:focus-visible,
+.overview-arrow:focus-visible,
+.overview-more:focus-visible,
+.v2-cta-btn:focus-visible,
+.v2-top-btn:focus-visible,
+.v2-contact-link:focus-visible,
+.v2-phones a:focus-visible,
+.v2-col-list a:focus-visible,
+.v2-partner-logo:focus-visible,
+.social-split-btn:focus-visible,
+.hero-scale-link:focus-visible,
+.hero-marquee-link:focus-visible,
+.hero-marquee-ctrl-btn:focus-visible,
+.hero-marquee-expand-btn:focus-visible,
+.hero-crimson-secondary-btn:focus-visible,
+.hero-crimson-scroll-hint:focus-visible,
+.hero-crimson-story-link:focus-visible,
+.hero-crimson-story-link-primary:focus-visible,
+.hero-crimson-story-arrow-btn:focus-visible,
+.hero-video-btn-primary:focus-visible,
+.hero-video-btn-secondary:focus-visible,
+.nav-link:focus-visible,
+.liquid-filter-btn:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 3px;
+}
+
+/* Expand hit area to at least 44x44 without changing rendered button size */
+.tap-target-44 {
+  position: relative;
+}
+.tap-target-44::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+/* ── 3. Centralized Data Table Row Hover & Focus States ── */
+.tts-data-table,
+.specs-table {
+  border-collapse: collapse;
+}
+
+.tts-data-table tbody tr,
+.specs-table tbody tr {
+  transition: background-color var(--hover-duration) var(--hover-ease);
+}
+
+.tts-data-table tbody tr > td,
+.specs-table tbody tr > td,
+.blog-content table tbody tr > td {
+  transition: background-color var(--hover-duration) var(--hover-ease), color var(--hover-duration) var(--hover-ease);
+}
+
+@media (any-hover: hover) {
+  .tts-data-table tbody tr:hover > td,
+  .specs-table tbody tr:hover > td,
+  .blog-content table tbody tr:hover > td {
+    background-color: rgba(138, 48, 47, 0.045) !important;
+  }
+
+  .tts-data-table tbody tr:hover > td:first-child,
+  .specs-table tbody tr:hover > td:first-child,
+  .blog-content table tbody tr:hover > td:first-child {
+    color: #6b191b;
+  }
+}
+
+.tts-data-table tbody tr:focus-within > td,
+.specs-table tbody tr:focus-within > td,
+.blog-content table tbody tr:focus-within > td {
+  background-color: rgba(138, 48, 47, 0.055) !important;
+}
+
+/* ── 4. Active / Tap Feedback for Pure-Touch Devices ── */
+.btn:active,
+.btn-primary:active,
+.btn-secondary:active,
+.cta-button:active,
+.hero-btn-primary:active,
+.hero-video-btn-primary:active,
+.hero-video-btn-secondary:active,
+.overview-more:active,
+.v2-cta-btn:active,
+.hero-marquee-ctrl-btn:active,
+.hero-crimson-secondary-btn:active,
+.liquid-filter-btn:active {
+  transform: scale(var(--active-scale));
+}
+
+.faq-card-trigger:active {
+  background-color: rgba(138, 48, 47, 0.035);
+}
+
+@media (any-hover: none) {
+  /* Prevent sticky :hover states after tapping on touch-only phones/tablets */
+  .mountain-card:hover,
+  .mountain-card.in:hover,
+  .mountain-card--industry.in:hover,
+  .cap-card--pinned:hover,
+  .cap-card-link:hover .cap-card--pinned,
+  .service-process-card:hover,
+  .overview-feature-card:hover,
+  .about-service-card:hover,
+  .glass-card:hover,
+  .group:hover .glass-card,
+  .card-wave-hover:hover,
+  .glass-hover-card:hover,
+  .faq-card:hover,
+  .service-hanging-card:hover {
+    transform: none !important;
+  }
+
+  .v2-col-list a:hover {
+    transform: none;
+  }
+}
+
+/* ── 5. Cross-Browser Backdrop-Filter Fallbacks ── */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .nav-dropdown-card,
+  .nav-dd-panel,
+  .hero-marquee-tray,
+  .hero-marquee-ctrl-btn,
+  .hero-crimson-secondary-btn,
+  .hero-crimson-story-arrow-btn,
+  .faq-card {
+    background-color: rgba(255, 255, 255, 0.96);
+  }
+}
+
+/* ── 6. Reduced Motion (Disable Movement ONLY; Keep Color/Shadow/Border Feedback) ── */
+@media (prefers-reduced-motion: reduce) {
+  .interactive-card,
+  .interactive-lift,
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .cta-button,
+  .hero-btn-primary,
+  .section-btn,
+  .nav-cta-btn,
+  .navbar-cta-btn,
+  .nav-dropdown-item,
+  .overview-cta,
+  .overview-more,
+  .overview-arrow,
+  .social-split-btn,
+  .v2-cta-btn,
+  .v2-col-list a,
+  .v2-partner-logo img,
+  .kw-pill,
+  .hero-scale-link,
+  .hero-marquee-link,
+  .hero-marquee-ctrl-btn,
+  .hero-crimson-secondary-btn,
+  .hero-crimson-story-arrow-btn,
+  .mountain-card,
+  .mountain-shot img,
+  .mountain-go,
+  .liquid-filter-btn,
+  .flow-dock button,
+  .flow-bar a,
+  .flow-btn,
+  .flow-thumb,
+  .flow-cta-red,
+  .flow-cta-white,
+  .flow-fan-card {
+    transition-property: color, background-color, background, border-color, box-shadow, opacity, text-decoration-color !important;
+    transition-duration: var(--reduced-duration) !important;
+    transition-timing-function: ease !important;
+  }
+
+  .interactive-card:hover,
+  .interactive-card:focus-visible,
+  .interactive-card:focus-within,
+  .interactive-card:active,
+  .interactive-lift:hover,
+  .interactive-lift:focus-visible,
+  .interactive-lift:active,
+  .btn:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .nav-cta-btn:hover,
+  .nav-dropdown-item:hover,
+  .nav-dropdown-item:focus-visible,
+  .overview-cta:hover,
+  .overview-more:hover i,
+  .social-split-btn:hover,
+  .social-split-btn:focus-visible,
+  .social-split-btn:active,
+  .v2-cta-btn:hover,
+  .v2-cta-btn:focus-visible,
+  .v2-cta-btn:hover .arrow,
+  .v2-col-list a:hover,
+  .v2-col-list a:focus-visible,
+  .v2-partner-logo:hover img,
+  .kw-pill:hover,
+  .kw-pill:focus-visible,
+  .hero-marquee-ctrl-btn-solid:hover,
+  .hero-crimson-secondary-btn:hover,
+  .hero-crimson-scroll-hint:hover,
+  .mountain-card:hover,
+  .mountain-card.in:hover,
+  .mountain-card:focus-visible,
+  .mountain-card:hover .mountain-go,
+  .mountain-card:focus-visible .mountain-go,
+  .liquid-filter-btn:hover,
+  .flow-dock button:hover,
+  .flow-bar a:hover,
+  .flow-btn:hover,
+  .flow-thumb:hover,
+  .flow-cta-red:hover,
+  .flow-cta-white:hover,
+  .flow-fan-card:hover,
+  .flow-fan-card:focus-visible {
+    transform: none !important;
+    scale: 1 !important;
+  }
+
+  .overview-arrow:hover,
+  .overview-arrow:focus-visible {
+    transform: translateY(-50%) !important;
+  }
+
+  .flow-fan-card {
+    transform: rotate(var(--rot, 0deg)) !important;
+  }
+
+  .mountain-card:hover .mountain-shot img,
+  .mountain-card:focus-visible .mountain-shot img,
+  .mountain-card:hover .mountain-shot.is-cutout img.cutout-img,
+  .mountain-card:focus-visible .mountain-shot.is-cutout img.cutout-img {
+    transform: translate(-50%, -50%) !important;
+  }
+}

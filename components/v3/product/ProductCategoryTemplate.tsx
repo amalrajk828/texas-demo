@@ -9,6 +9,7 @@ import {
   CTASection,
   ImageCard,
   CardGrid,
+  Button,
 } from "@/components/v3";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
@@ -74,15 +75,36 @@ export default function ProductCategoryTemplate({
             ? `${data.subcategories.length} Specialized Branches Available`
             : `${products.length} Models & Configurations Available`
         }
+        className={isFlowMetersRoot ? "!pt-[96px] sm:!pt-[104px] !pb-4 sm:!pb-5" : ""}
         primaryCta={
-          hasSubcategories
+          isFlowMetersRoot
+            ? undefined
+            : hasSubcategories
             ? { label: "Browse Categories", href: "#sub-categories" }
             : { label: "Browse Equipment", href: "#product-models" }
         }
-        secondaryCta={{ label: "Request Technical Datasheet", href: "/contacts/" }}
+        secondaryCta={
+          isFlowMetersRoot
+            ? undefined
+            : { label: "Request Technical Datasheet", href: "/contacts/" }
+        }
       />
 
-      {isFlowMetersRoot && <FlowMeterVideoCard />}
+      {isFlowMetersRoot && (
+        <FlowMeterVideoCard
+          fitAboveFold
+          bottomActions={
+            <>
+              <Button href="#sub-categories" variant="primary" showArrow>
+                Browse Categories
+              </Button>
+              <Button href="/contacts/" variant="outline">
+                Request Technical Datasheet
+              </Button>
+            </>
+          }
+        />
+      )}
 
       {/* ── 2. Sub-Categories (if available) ── */}
       {hasSubcategories && (

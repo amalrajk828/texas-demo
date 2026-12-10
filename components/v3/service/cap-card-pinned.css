@@ -1,0 +1,418 @@
+/* ==========================================================================
+   Pinned-Note Capability Cards (.cap-card--pinned)
+   Scoped exclusively to the Capabilities section on RedesignedServiceTemplate.
+   Features ruled paper background (26px pitch), generous white top header band
+   housing a pure-CSS 3D isometric push pin (#8a302f) + ambient glow, unified
+   frosted slate-glass textured inner panel, subtle tilt, and mobile zigzag path.
+   ========================================================================== */
+
+/* Light grey-white notebook ruled-line background strictly for capabilities section */
+.cap-section--pinned {
+  background-color: #f7f8fa !important;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 25px,
+    rgba(15, 23, 42, 0.055) 25px,
+    rgba(15, 23, 42, 0.055) 26px
+  );
+  overflow-x: clip;
+}
+
+/* Unified Frosted Slate-Glass Surface + Brand Crimson (#8a302f) Pin & Accents */
+.cap-card-grid > :nth-child(5n + 1) .cap-card--pinned,
+.cap-card-grid > :nth-child(5n + 2) .cap-card--pinned,
+.cap-card-grid > :nth-child(5n + 3) .cap-card--pinned,
+.cap-card-grid > :nth-child(5n + 4) .cap-card--pinned,
+.cap-card-grid > :nth-child(5n + 5) .cap-card--pinned,
+.cap-card--pinned[data-palette="0"],
+.cap-card--pinned[data-palette="1"],
+.cap-card--pinned[data-palette="2"],
+.cap-card--pinned[data-palette="3"],
+.cap-card--pinned[data-palette="4"] {
+  --tint: var(--card-glass-bg-color, #dce4ea);
+  --tint-border: var(--card-glass-border-color, rgba(155, 172, 184, 0.75));
+  --tint-border-bottom: var(--card-glass-border-bottom-color, rgba(125, 144, 158, 0.85));
+  --accent: #8a302f;
+  --accent-deep: #6b191b;
+  --accent-text: #8a302f;
+  --pin-glow: rgba(138, 48, 47, 0.36);
+}
+
+/* Alternating pinned-note tilt */
+.cap-card-grid > :nth-child(4n + 1) .cap-card--pinned {
+  --card-tilt-mobile: -2.8deg;
+  --card-tilt-desktop: -1.35deg;
+}
+
+.cap-card-grid > :nth-child(4n + 2) .cap-card--pinned {
+  --card-tilt-mobile: 2.4deg;
+  --card-tilt-desktop: 1.15deg;
+}
+
+.cap-card-grid > :nth-child(4n + 3) .cap-card--pinned {
+  --card-tilt-mobile: -1.5deg;
+  --card-tilt-desktop: -0.9deg;
+}
+
+.cap-card-grid > :nth-child(4n + 4) .cap-card--pinned {
+  --card-tilt-mobile: 2.8deg;
+  --card-tilt-desktop: 1.35deg;
+}
+
+/* Grid & Mobile Zigzag Container */
+.cap-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 12px;
+}
+
+.cap-card-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile-only zigzag stagger (up to 767px) */
+@media (max-width: 767px) {
+  .cap-card-item {
+    width: 82%;
+    position: relative;
+  }
+
+  .cap-card-item:nth-child(odd) {
+    margin-left: 2%;
+    margin-right: auto;
+  }
+
+  .cap-card-item:nth-child(even) {
+    margin-left: auto;
+    margin-right: 2%;
+  }
+
+  /* Slight scatter overlap without reaching preceding card's text */
+  .cap-card-item + .cap-card-item {
+    margin-top: -10px;
+  }
+
+  .cap-card-connector {
+    position: relative;
+    display: block;
+    width: 112px;
+    height: 44px;
+    margin: -4px auto 8px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .cap-card-item:nth-child(even) .cap-card-connector {
+    transform: scaleX(-1);
+  }
+
+  .cap-card-item:last-child .cap-card-connector {
+    display: none;
+  }
+}
+
+/* Tidy responsive tablet (2-col) and desktop (3-col) grid */
+@media (min-width: 768px) {
+  .cap-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 28px;
+    align-items: stretch;
+  }
+
+  .cap-card-connector {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cap-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 32px;
+  }
+
+  .cap-card-grid.cap-card-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 900px;
+    margin-inline: auto;
+  }
+}
+
+/* White outer frame with taller top margin framing the 3D push pin */
+.cap-card--pinned {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 40px 12px 12px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow:
+    0 16px 34px rgba(15, 23, 42, 0.11),
+    0 3px 8px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --cap-ty: 0px;
+  --cap-rot: var(--card-tilt-mobile, -2deg);
+  --cap-scale: 1;
+  transform: translateY(var(--cap-ty)) rotate(var(--cap-rot)) scale(var(--cap-scale));
+  transform-origin: 50% 10%;
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .cap-card--pinned {
+    --cap-rot: var(--card-tilt-desktop, -1deg);
+  }
+}
+
+/* Full-card focus ring in accent color */
+.cap-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  border-radius: 22px;
+}
+
+.cap-card-link:focus-visible {
+  outline: none;
+}
+
+.cap-card-link:focus-visible .cap-card--pinned,
+.cap-card--pinned:focus-visible,
+.cap-card--pinned:focus-within {
+  --cap-ty: -6px;
+  --cap-rot: 0deg;
+  box-shadow:
+    0 0 0 3px var(--accent-text, #6b191b),
+    0 18px 36px rgba(15, 23, 42, 0.14);
+  z-index: 12;
+}
+
+/* Hover lift + straighten tilt + deeper diffuse shadow (supports hybrid touchscreen laptops) */
+@media (any-hover: hover) {
+  .cap-card-link:hover .cap-card--pinned,
+  .cap-card--pinned:hover {
+    --cap-ty: -6px;
+    --cap-rot: 0deg;
+    box-shadow:
+      0 26px 50px rgba(15, 23, 42, 0.16),
+      0 8px 18px rgba(15, 23, 42, 0.08);
+    z-index: 12;
+  }
+}
+
+.cap-card-link:active .cap-card--pinned,
+.cap-card--pinned:active {
+  --cap-scale: 0.985;
+}
+
+/* Inner frosted slate-glass textured panel matching reference glass grain surface */
+.cap-card-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-color: var(--tint, #dce4ea);
+  background-image: var(
+    --card-glass-bg-image,
+    url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.72) 0%, transparent 55%),
+    radial-gradient(circle at 75% 65%, rgba(255, 255, 255, 0.42) 0%, transparent 50%),
+    linear-gradient(180deg, #E7EDF1 0%, #DCE4EA 100%)
+  );
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+  border: 1px solid var(--tint-border, rgba(155, 172, 184, 0.75));
+  border-bottom-color: var(--tint-border-bottom, rgba(125, 144, 158, 0.85));
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.92),
+    inset 1px 0 1px rgba(255, 255, 255, 0.72),
+    inset -1px 0 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1.5px 2px rgba(130, 150, 165, 0.22);
+  border-radius: 14px;
+  padding: 20px 20px 18px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .cap-card-panel {
+    padding: 22px 22px 20px;
+  }
+}
+
+/* Pure CSS 3D Sculpted Push Pin (#8a302f) inside top white header space + ambient glow */
+.cap-pin {
+  position: absolute;
+  top: 10px;
+  left: 54%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 20px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 25;
+  /* Lower circular plastic flange + 3D rim thickness + crimson shadow glow */
+  background: radial-gradient(
+    circle at 38% 36%,
+    rgba(255, 255, 255, 0.42) 0%,
+    var(--accent, #8a302f) 45%,
+    var(--accent-deep, #6b191b) 100%
+  );
+  box-shadow:
+    0 2px 0 var(--accent-deep, #6b191b),
+    6px 9px 16px var(--pin-glow, rgba(138, 48, 47, 0.36)),
+    3px 5px 7px rgba(15, 23, 42, 0.24);
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 250ms ease;
+}
+
+/* Pin short tapered waist/neck + needle shadow */
+.cap-pin::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: -4px;
+  width: 14px;
+  height: 15px;
+  border-radius: 45% 45% 48% 48%;
+  transform: rotate(-18deg);
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--accent, #8a302f) 85%, #ffffff) 0%,
+    var(--accent, #8a302f) 55%,
+    var(--accent-deep, #6b191b) 100%
+  );
+  box-shadow: 1px 2px 3px rgba(15, 23, 42, 0.22);
+}
+
+/* Top flat-domed glossy tack cap angled slightly upper-left toward viewer */
+.cap-pin::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -8px;
+  width: 17px;
+  height: 14px;
+  border-radius: 50%;
+  transform: rotate(-10deg);
+  background: radial-gradient(
+    ellipse at 35% 30%,
+    rgba(255, 255, 255, 0.72) 0%,
+    color-mix(in srgb, var(--accent, #8a302f) 88%, #ffffff) 32%,
+    var(--accent, #8a302f) 72%,
+    var(--accent-deep, #6b191b) 100%
+  );
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.62),
+    0 2px 3px rgba(15, 23, 42, 0.28);
+}
+
+@media (any-hover: hover) {
+  .cap-card-link:hover .cap-pin,
+  .cap-card--pinned:hover .cap-pin {
+    transform: translateX(-50%) translateY(-3px) scale(1.06);
+    box-shadow:
+      0 3px 0 var(--accent-deep, #6b191b),
+      8px 13px 20px var(--pin-glow, rgba(138, 48, 47, 0.42)),
+      4px 7px 10px rgba(15, 23, 42, 0.28);
+  }
+}
+
+.cap-card-link:focus-visible .cap-pin,
+.cap-card--pinned:focus-within .cap-pin {
+  transform: translateX(-50%) translateY(-3px) scale(1.06);
+  box-shadow:
+    0 3px 0 var(--accent-deep, #6b191b),
+    8px 13px 20px var(--pin-glow, rgba(138, 48, 47, 0.42)),
+    4px 7px 10px rgba(15, 23, 42, 0.28);
+}
+
+/* Inner panel header controls */
+.cap-pinned-num {
+  font-family: var(--font-heading, "Sora", sans-serif);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent-text, #8a302f);
+}
+
+.cap-pinned-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  color: var(--accent-text, #8a302f);
+}
+
+.cap-pinned-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--accent-text, #8a302f);
+  transition: transform 240ms ease, background 240ms ease, color 240ms ease;
+}
+
+@media (any-hover: hover) {
+  .cap-card-link:hover .cap-pinned-arrow,
+  .cap-card--pinned:hover .cap-pinned-arrow {
+    background: var(--accent-text, #8a302f);
+    color: #ffffff;
+    transform: rotate(45deg);
+  }
+}
+
+.cap-card-link:focus-visible .cap-pinned-arrow,
+.cap-card--pinned:focus-within .cap-pinned-arrow {
+  background: var(--accent-text, #8a302f);
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-card--pinned,
+  .cap-pin,
+  .cap-pinned-arrow,
+  .cap-pinned-chevron {
+    transition-property: color, background-color, background, border-color, box-shadow, opacity !important;
+    transition-duration: 120ms !important;
+  }
+
+  .cap-card--pinned,
+  .cap-card-link:hover .cap-card--pinned,
+  .cap-card--pinned:hover,
+  .cap-card-link:focus-visible .cap-card--pinned,
+  .cap-card--pinned:focus-within,
+  .cap-card-link:active .cap-card--pinned,
+  .cap-card--pinned:active,
+  .cap-pinned-arrow,
+  .cap-card-link:hover .cap-pinned-arrow,
+  .cap-card-link:focus-visible .cap-pinned-arrow,
+  .cap-pinned-chevron {
+    transform: none !important;
+  }
+
+  .cap-pin,
+  .cap-card-link:hover .cap-pin,
+  .cap-card-link:focus-visible .cap-pin {
+    transform: translateX(-50%) !important;
+  }
+}

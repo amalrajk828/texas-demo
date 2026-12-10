@@ -1,5 +1,17 @@
-// Existing service photography for registry entries without a hero image.
+import rawRegistry from "./registry-data.json";
+
+interface RegistryImageEntry {
+  heroImage?: { src: string; alt?: string; fit?: "cover" | "contain" };
+  overview?: { image?: { src: string; alt?: string; fit?: "cover" | "contain" } };
+}
+
+const registryImages = rawRegistry as Record<string, RegistryImageEntry>;
+
+// Existing service photography for registry entries and core service slugs.
 const serviceImages: Record<string, string> = {
+  "flow-measurement-solutions": "calibration.jpg",
+  "inspection-testing": "Non-Destructive-Testing-NDT.jpg.webp",
+  "industrial-automation": "automation.jpg",
   "audits-and-specialized-consultancy": "audits-1500x750-1.jpeg",
   "bend-test": "Three_point_flexural_test-scaled.jpg",
   "commissioning-and-after-sales-support": "commissioning.png",
@@ -32,5 +44,17 @@ const serviceImages: Record<string, string> = {
 
 export function getServiceHeroImage(slug: string, title: string) {
   const file = serviceImages[slug];
-  return file ? { src: `/images/services/${file}`, alt: `${title} engineering services` } : undefined;
+  if (file) {
+    return { src: `/images/services/${file}`, alt: `${title} engineering services` };
+  }
+  const entry = registryImages[slug];
+  const regImg = entry?.heroImage || entry?.overview?.image;
+  if (regImg?.src) {
+    return {
+      src: regImg.src,
+      alt: regImg.alt || `${title} engineering services`,
+      fit: regImg.fit,
+    };
+  }
+  return undefined;
 }

@@ -233,8 +233,20 @@ export default function ProductCatalogShowcase({
           user-select: none;
         }
 
-        .liquid-filter-btn:hover {
+        @media (any-hover: hover) {
+          .liquid-filter-btn:hover {
+            background: #ffffff;
+          }
+        }
+
+        .liquid-filter-btn:focus-visible {
           background: #ffffff;
+          outline: 2px solid #8a302f;
+          outline-offset: 2px;
+        }
+
+        .liquid-filter-btn:active {
+          transform: scale(0.97);
         }
 
         .liquid-filter-btn.on {
@@ -274,18 +286,33 @@ export default function ProductCatalogShowcase({
           text-decoration: none;
           color: inherit;
           box-sizing: border-box;
-          will-change: transform, opacity, box-shadow;
+          cursor: pointer;
         }
 
         .mountain-card.in {
           opacity: 1;
           transform: none;
-          transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, opacity 0.7s ease;
+          transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, border-color 0.3s ease, opacity 0.7s ease;
         }
 
-        .mountain-card.in:hover {
+        @media (any-hover: hover) {
+          .mountain-card.in:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.45), 0 12px 26px -12px rgba(0, 0, 0, 0.2);
+            will-change: transform;
+          }
+        }
+
+        .mountain-card.in:focus-visible,
+        .mountain-card.in:focus-within {
           transform: translateY(-8px);
           box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.45), 0 12px 26px -12px rgba(0, 0, 0, 0.2);
+          outline: 2px solid #8a302f;
+          outline-offset: 4px;
+        }
+
+        .mountain-card.in:active {
+          transform: scale(0.985);
         }
 
         /* ── Shot Block (Top of Card) ── */
@@ -323,7 +350,14 @@ export default function ProductCatalogShowcase({
           transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.2, 1);
         }
 
-        .mountain-card:hover .mountain-shot img {
+        @media (any-hover: hover) {
+          .mountain-card:hover .mountain-shot img {
+            transform: translate(-50%, -50%) scale(1.07);
+          }
+        }
+
+        .mountain-card:focus-visible .mountain-shot img,
+        .mountain-card:focus-within .mountain-shot img {
           transform: translate(-50%, -50%) scale(1.07);
         }
 
@@ -349,7 +383,16 @@ export default function ProductCatalogShowcase({
           height: 15px;
         }
 
-        .mountain-card:hover .mountain-go {
+        @media (any-hover: hover) {
+          .mountain-card:hover .mountain-go {
+            background: #171717;
+            color: #ffffff;
+            transform: rotate(45deg);
+          }
+        }
+
+        .mountain-card:focus-visible .mountain-go,
+        .mountain-card:focus-within .mountain-go {
           background: #171717;
           color: #ffffff;
           transform: rotate(45deg);
@@ -420,6 +463,32 @@ export default function ProductCatalogShowcase({
 
           .mountain-say {
             font-size: 20px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .mountain-card,
+          .mountain-card.in,
+          .mountain-card.in:hover,
+          .mountain-card.in:focus-visible,
+          .mountain-card.in:active,
+          .liquid-filter-btn,
+          .liquid-filter-btn:active {
+            opacity: 1 !important;
+            transform: none !important;
+            transition-property: color, background-color, border-color, box-shadow, opacity !important;
+            transition-duration: 120ms !important;
+          }
+          .mountain-go {
+            transition-property: color, background-color, box-shadow !important;
+            transition-duration: 120ms !important;
+            transform: none !important;
+          }
+          .mountain-shot img,
+          .mountain-card:hover .mountain-shot img,
+          .mountain-card:focus-visible .mountain-shot img {
+            transform: translate(-50%, -50%) scale(1) !important;
+            transition: none !important;
           }
         }
       `,

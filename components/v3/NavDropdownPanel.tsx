@@ -94,8 +94,11 @@ export default function NavDropdownPanel({
   return (
     <div
       ref={wrapperRef}
+      data-nav-dd="true"
       className="nav-dd nav-dd-wrapper"
-      onMouseEnter={onMouseEnter}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "touch") onMouseEnter?.();
+      }}
       onMouseLeave={onMouseLeave}
     >
       <motion.div
@@ -129,7 +132,7 @@ export default function NavDropdownPanel({
             <div key={gIdx} className="nav-dd-col nav-dd__col">
               {/* Optional group heading */}
               {groupName && (
-                <div className="text-[11px] uppercase tracking-[0.14em] font-bold text-[#8a302f] px-3 pb-2 pt-1 select-none min-w-0">
+                <div className="text-[11px] uppercase tracking-[0.14em] font-bold bg-[#8a302f] text-[#ffffff] px-3 py-1.5 rounded-[8px] mb-1 select-none min-w-0">
                   {groupName}
                 </div>
               )}

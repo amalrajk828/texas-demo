@@ -16,13 +16,13 @@
   border-radius: 48px;
   padding: 8px 8px 0;
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
-  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, opacity 0.5s ease;
+  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, border-color 0.3s ease, opacity 0.5s ease;
   opacity: 1;
   text-decoration: none;
   color: inherit;
   box-sizing: border-box;
-  will-change: transform, box-shadow;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .mountain-card.in {
@@ -30,9 +30,50 @@
   transform: none;
 }
 
-.mountain-card:hover {
+@media (any-hover: hover) {
+  .mountain-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.35), 0 12px 26px -12px rgba(0, 0, 0, 0.16);
+    will-change: transform;
+  }
+
+  .mountain-card:hover .mountain-shot img,
+  .mountain-card:hover .mountain-shot.is-cutout img.cutout-img,
+  .mountain-card:hover .mountain-shot img.cutout-img {
+    transform: translate(-50%, -50%) scale(1.06) !important;
+  }
+
+  .mountain-card:hover .mountain-go {
+    background: #171717;
+    color: #ffffff;
+    transform: rotate(45deg);
+  }
+}
+
+.mountain-card:focus-visible,
+.mountain-card:focus-within {
   transform: translateY(-8px);
   box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.35), 0 12px 26px -12px rgba(0, 0, 0, 0.16);
+}
+
+.mountain-card:focus-visible .mountain-shot img,
+.mountain-card:focus-within .mountain-shot img,
+.mountain-card:focus-visible .mountain-shot.is-cutout img.cutout-img,
+.mountain-card:focus-within .mountain-shot.is-cutout img.cutout-img,
+.mountain-card:focus-visible .mountain-shot img.cutout-img,
+.mountain-card:focus-within .mountain-shot img.cutout-img {
+  transform: translate(-50%, -50%) scale(1.06) !important;
+}
+
+.mountain-card:focus-visible .mountain-go,
+.mountain-card:focus-within .mountain-go {
+  background: #171717;
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+.mountain-card:active {
+  transform: scale(0.985);
 }
 
 /* ── Image Shot Area ── */
@@ -79,11 +120,7 @@
   z-index: 1 !important;
 }
 
-.mountain-card:hover .mountain-shot img,
-.mountain-card:hover .mountain-shot.is-cutout img.cutout-img,
-.mountain-card:hover .mountain-shot img.cutout-img {
-  transform: translate(-50%, -50%) scale(1.06) !important;
-}
+/* Image hover rule moved into @media (any-hover: hover) and :focus-visible above */
 
 /* ── 38px Round Arrow Button (Top-Right) ── */
 .mountain-go {
@@ -119,11 +156,7 @@
   display: block;
 }
 
-.mountain-card:hover .mountain-go {
-  background: #171717;
-  color: #ffffff;
-  transform: rotate(45deg);
-}
+/* Arrow hover rule moved into @media (any-hover: hover) and :focus-visible above */
 
 /* ── Text Content Block ── */
 .mountain-txt {
@@ -212,7 +245,15 @@
   transform: none;
 }
 
-.mountain-card--industry.in:hover {
+@media (any-hover: hover) {
+  .mountain-card--industry.in:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.35), 0 12px 26px -12px rgba(0, 0, 0, 0.16);
+  }
+}
+
+.mountain-card--industry.in:focus-visible,
+.mountain-card--industry.in:focus-within {
   transform: translateY(-8px);
   box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.35), 0 12px 26px -12px rgba(0, 0, 0, 0.16);
 }
@@ -240,7 +281,14 @@
   z-index: 1 !important;
 }
 
-.mountain-card:hover .mountain-shot.is-cover img.cover-img {
+@media (any-hover: hover) {
+  .mountain-card:hover .mountain-shot.is-cover img.cover-img {
+    transform: scale(1.06) !important;
+  }
+}
+
+.mountain-card:focus-visible .mountain-shot.is-cover img.cover-img,
+.mountain-card:focus-within .mountain-shot.is-cover img.cover-img {
   transform: scale(1.06) !important;
 }
 
@@ -289,14 +337,27 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mountain-card,
+  .mountain-card.in,
   .mountain-card--industry,
   .mountain-card--industry.in {
     opacity: 1 !important;
     transform: none !important;
+    transition-property: color, background-color, border-color, box-shadow, opacity !important;
+    transition-duration: 120ms !important;
+  }
+  .mountain-card .mountain-go,
+  .mountain-card--industry .mountain-go {
+    transition-property: color, background-color, box-shadow, opacity !important;
+    transition-duration: 120ms !important;
+    transform: none !important;
+  }
+  .mountain-card .mountain-shot img,
+  .mountain-card--industry .mountain-shot.is-cover img.cover-img {
     transition: none !important;
   }
-  .mountain-card--industry .mountain-shot.is-cover img.cover-img,
-  .mountain-card--industry .mountain-go {
-    transition: none !important;
+  .mountain-card:hover .mountain-shot.is-cover img.cover-img,
+  .mountain-card:focus-visible .mountain-shot.is-cover img.cover-img {
+    transform: scale(1) !important;
   }
 }

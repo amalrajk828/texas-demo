@@ -146,24 +146,61 @@ export default function CategoryMountainGrid({ categories }: CategoryMountainGri
           border-radius: 48px;
           padding: 8px 8px 0;
           box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
-          transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s;
+          transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, border-color 0.3s ease;
           opacity: 0;
           transform: translateY(26px);
           text-decoration: none;
           color: inherit;
           box-sizing: border-box;
-          will-change: transform, opacity, box-shadow;
+          cursor: pointer;
         }
 
         .mountain-card.in {
           opacity: 1;
           transform: none;
-          transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, opacity 0.7s ease;
+          transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, border-color 0.3s ease, opacity 0.7s ease;
         }
 
-        .mountain-card.in:hover {
+        @media (any-hover: hover) {
+          .mountain-card.in:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.45), 0 12px 26px -12px rgba(0, 0, 0, 0.2);
+            will-change: transform;
+          }
+
+          .mountain-card:hover .mountain-shot img {
+            transform: translate(-50%, -50%) scale(1.07);
+          }
+
+          .mountain-card:hover .mountain-go {
+            background: #171717;
+            color: #ffffff;
+            transform: rotate(45deg);
+          }
+        }
+
+        .mountain-card.in:focus-visible,
+        .mountain-card.in:focus-within {
           transform: translateY(-8px);
           box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.45), 0 12px 26px -12px rgba(0, 0, 0, 0.2);
+          outline: 2px solid #8a302f;
+          outline-offset: 4px;
+        }
+
+        .mountain-card:focus-visible .mountain-shot img,
+        .mountain-card:focus-within .mountain-shot img {
+          transform: translate(-50%, -50%) scale(1.07);
+        }
+
+        .mountain-card:focus-visible .mountain-go,
+        .mountain-card:focus-within .mountain-go {
+          background: #171717;
+          color: #ffffff;
+          transform: rotate(45deg);
+        }
+
+        .mountain-card:active {
+          transform: scale(0.985);
         }
 
         .mountain-shot {
@@ -199,10 +236,6 @@ export default function CategoryMountainGrid({ categories }: CategoryMountainGri
           transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.2, 1);
         }
 
-        .mountain-card:hover .mountain-shot img {
-          transform: translate(-50%, -50%) scale(1.07);
-        }
-
         .mountain-go {
           position: absolute;
           top: 16px;
@@ -224,10 +257,28 @@ export default function CategoryMountainGrid({ categories }: CategoryMountainGri
           height: 15px;
         }
 
-        .mountain-card:hover .mountain-go {
-          background: #171717;
-          color: #ffffff;
-          transform: rotate(45deg);
+        @media (prefers-reduced-motion: reduce) {
+          .mountain-card,
+          .mountain-card.in,
+          .mountain-card.in:hover,
+          .mountain-card.in:focus-visible,
+          .mountain-card:active {
+            opacity: 1 !important;
+            transform: none !important;
+            transition-property: color, background-color, border-color, box-shadow, opacity !important;
+            transition-duration: 120ms !important;
+          }
+          .mountain-card .mountain-go {
+            transition-property: color, background-color, box-shadow !important;
+            transition-duration: 120ms !important;
+            transform: none !important;
+          }
+          .mountain-card .mountain-shot img,
+          .mountain-card:hover .mountain-shot img,
+          .mountain-card:focus-visible .mountain-shot img {
+            transform: translate(-50%, -50%) scale(1) !important;
+            transition: none !important;
+          }
         }
 
         .mountain-txt {

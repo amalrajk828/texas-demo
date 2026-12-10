@@ -2,12 +2,23 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "../../components/ui/liquid-glass-nav.css";
+@import "./interactions.css";
 
 /* Tell Tailwind v4 to scan all components and app pages */
 @source "../../components";
 @source ".";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant hover {
+  @media (any-hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &:focus-visible {
+    @slot;
+  }
+}
 
 @theme inline {
   --color-v3-studio: #ffffff;
@@ -223,14 +234,30 @@ input[type="submit"].btn-primary:hover,
   z-index: 1;
 }
 
-.glass-card:hover,
-.group:hover .glass-card {
+@media (any-hover: hover) {
+  .glass-card:hover,
+  .group:hover .glass-card {
+    transform: translateY(-6px);
+    box-shadow: var(--card-ring, 0 0 0 0 transparent), var(--card-shadow-hover, 0 30px 48px -12px rgba(0, 0, 0, 0.22));
+  }
+
+  .glass-card:hover::before,
+  .group:hover .glass-card::before {
+    transform: scale(1.04) translate(3px, -3px);
+    opacity: calc(var(--card-specular-opacity, 0.45) + 0.15);
+  }
+}
+
+.glass-card:focus-visible,
+.glass-card:focus-within,
+.group:focus-within .glass-card {
   transform: translateY(-6px);
   box-shadow: var(--card-ring, 0 0 0 0 transparent), var(--card-shadow-hover, 0 30px 48px -12px rgba(0, 0, 0, 0.22));
 }
 
-.glass-card:hover::before,
-.group:hover .glass-card::before {
+.glass-card:focus-visible::before,
+.glass-card:focus-within::before,
+.group:focus-within .glass-card::before {
   transform: scale(1.04) translate(3px, -3px);
   opacity: calc(var(--card-specular-opacity, 0.45) + 0.15);
 }
@@ -256,13 +283,24 @@ input[type="submit"].btn-primary:hover,
 
 @media (prefers-reduced-motion: reduce) {
   .glass-card,
+  .glass-card::before {
+    transition-property: color, background-color, border-color, box-shadow, opacity !important;
+    transition-duration: 120ms !important;
+  }
+
+  .glass-card,
   .glass-card:hover,
   .group:hover .glass-card,
+  .glass-card:focus-visible,
+  .glass-card:focus-within,
+  .group:focus-within .glass-card,
   .glass-card::before,
   .glass-card:hover::before,
-  .group:hover .glass-card::before {
+  .group:hover .glass-card::before,
+  .glass-card:focus-visible::before,
+  .glass-card:focus-within::before,
+  .group:focus-within .glass-card::before {
     transform: none !important;
-    transition: none !important;
   }
 }
 
@@ -721,21 +759,34 @@ input[type="submit"].btn-primary:hover,
   border: none !important;
   box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.25);
   transform-origin: top center;
-  will-change: transform;
   cursor: default;
   transition: box-shadow 0.3s ease;
 }
 
-.cert-hanging-card:hover {
+@media (any-hover: hover) {
+  .cert-hanging-card:hover {
+    box-shadow: 0 24px 44px -16px rgba(0, 0, 0, 0.32);
+    will-change: transform;
+  }
+}
+
+.cert-hanging-wrapper:focus-within .cert-hanging-card {
   box-shadow: 0 24px 44px -16px rgba(0, 0, 0, 0.32);
+  will-change: transform;
 }
 
 .cert-hanging-card.load-swing {
   animation: cert-hanging-swing 0.9s ease-in-out var(--cert-delay, 0ms) 1 both;
 }
 
-.cert-hanging-card[data-swing="true"],
-.cert-hanging-wrapper:hover .cert-hanging-card {
+@media (any-hover: hover) {
+  .cert-hanging-card[data-swing="true"],
+  .cert-hanging-wrapper:hover .cert-hanging-card {
+    animation: cert-hanging-swing 0.9s ease-in-out forwards;
+  }
+}
+
+.cert-hanging-wrapper:focus-within .cert-hanging-card {
   animation: cert-hanging-swing 0.9s ease-in-out forwards;
 }
 
@@ -756,9 +807,11 @@ input[type="submit"].btn-primary:hover,
   .cert-hanging-card,
   .cert-hanging-card.load-swing,
   .cert-hanging-card[data-swing="true"],
-  .cert-hanging-wrapper:hover .cert-hanging-card {
+  .cert-hanging-wrapper:hover .cert-hanging-card,
+  .cert-hanging-wrapper:focus-within .cert-hanging-card {
     animation: none !important;
     transform: none !important;
+    transition: box-shadow 120ms ease !important;
   }
 }
 
@@ -799,13 +852,49 @@ input[type="submit"].btn-primary:hover,
   align-items: center;
   transform: translateY(0);
   transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
-  will-change: transform;
 }
 
-.service-process-card:hover {
+@media (any-hover: hover) {
+  .service-process-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+    border-color: rgba(138, 48, 47, 0.25) !important;
+    will-change: transform;
+  }
+
+  .service-process-card:hover .process-card-top-bar {
+    transform: scaleX(1);
+  }
+
+  .service-process-card:hover .process-card-num {
+    opacity: 1;
+  }
+
+  .service-process-card:hover .process-card-divider {
+    width: 64px;
+  }
+}
+
+.service-process-card:focus-visible,
+.service-process-card:focus-within {
   transform: translateY(-4px) !important;
   box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03) !important;
   border-color: rgba(138, 48, 47, 0.25) !important;
+}
+
+.service-process-card:focus-visible .process-card-top-bar,
+.service-process-card:focus-within .process-card-top-bar {
+  transform: scaleX(1);
+}
+
+.service-process-card:focus-visible .process-card-num,
+.service-process-card:focus-within .process-card-num {
+  opacity: 1;
+}
+
+.service-process-card:focus-visible .process-card-divider,
+.service-process-card:focus-within .process-card-divider {
+  width: 64px;
 }
 
 /* Thin 3px top accent bar */
@@ -822,19 +911,11 @@ input[type="submit"].btn-primary:hover,
   z-index: 10;
 }
 
-.service-process-card:hover .process-card-top-bar {
-  transform: scaleX(1);
-}
-
 /* Watermark Number: 45% opacity default, 100% on hover */
 .service-process-card .process-card-num {
   color: #8a302f;
   opacity: 0.45;
   transition: opacity 300ms ease;
-}
-
-.service-process-card:hover .process-card-num {
-  opacity: 1;
 }
 
 /* Bottom Divider Line: 38px -> 64px on hover */
@@ -847,17 +928,19 @@ input[type="submit"].btn-primary:hover,
   transition: width 300ms ease;
 }
 
-.service-process-card:hover .process-card-divider {
-  width: 64px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .service-process-card,
   .service-process-card:hover,
+  .service-process-card:focus-visible,
+  .service-process-card:focus-within,
   .service-process-card .process-card-top-bar,
   .service-process-card .process-card-divider {
     transform: none !important;
-    transition: opacity 200ms ease, color 200ms ease, border-color 200ms ease !important;
+    transition: opacity 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease !important;
+  }
+
+  .service-process-card .process-card-divider {
+    width: 38px !important;
   }
 }
 
@@ -921,9 +1004,18 @@ input[type="submit"].btn-primary:hover,
   }
 }
 
-/* 4. Hover Effect */
-.glass-card:hover,
-.about-service-card:hover {
+/* 4. Hover & Focus-Within Effect */
+@media (any-hover: hover) {
+  .glass-card:hover,
+  .about-service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 60px rgba(120, 30, 40, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+    border-color: rgba(255, 255, 255, 0.95);
+  }
+}
+
+.about-service-card:focus-within {
   transform: translateY(-6px);
   box-shadow: 0 28px 60px rgba(120, 30, 40, 0.16),
               inset 0 1px 0 rgba(255, 255, 255, 1);
@@ -959,7 +1051,8 @@ input[type="submit"].btn-primary:hover,
   transition: opacity 0.35s ease;
 }
 
-.about-service-card:hover .about-service-card-glow {
+.about-service-card:hover .about-service-card-glow,
+.about-service-card:focus-within .about-service-card-glow {
   opacity: 1;
 }
 
@@ -982,7 +1075,9 @@ input[type="submit"].btn-primary:hover,
 }
 
 .about-service-card:hover .about-service-icon-badge,
-.glass-card:hover .glass-icon-box {
+.about-service-card:focus-within .about-service-icon-badge,
+.glass-card:hover .glass-icon-box,
+.glass-card:focus-within .glass-icon-box {
   transform: scale(1.05);
   box-shadow: inset 0 1px 0 #ffffff, 0 8px 20px rgba(120, 30, 40, 0.12);
 }
@@ -1014,7 +1109,8 @@ input[type="submit"].btn-primary:hover,
   transition: width 0.35s ease;
 }
 
-.about-service-card:hover .about-service-accent-line {
+.about-service-card:hover .about-service-accent-line,
+.about-service-card:focus-within .about-service-accent-line {
   width: 56px;
 }
 
@@ -1094,7 +1190,8 @@ input[type="submit"].btn-primary:hover,
   transition: width 0.35s ease;
 }
 
-.about-service-link-btn:hover .about-service-link-text::after {
+.about-service-link-btn:hover .about-service-link-text::after,
+.about-service-link-btn:focus-visible .about-service-link-text::after {
   width: 100%;
 }
 
@@ -1117,7 +1214,9 @@ input[type="submit"].btn-primary:hover,
 }
 
 .about-service-link-btn:hover .about-service-arrow-circle,
-.glass-btn:hover {
+.about-service-link-btn:focus-visible .about-service-arrow-circle,
+.glass-btn:hover,
+.glass-btn:focus-visible {
   background: rgba(255, 255, 255, 0.85);
   box-shadow: 0 8px 22px rgba(120, 30, 40, 0.16), inset 0 1px 0 #fff;
   transform: scale(1.06);
@@ -1137,21 +1236,48 @@ input[type="submit"].btn-primary:hover,
   border-radius: 9999px;
 }
 
-/* Reduced motion support */
+/* Reduced motion support: remove movement while keeping color/shadow/opacity feedback */
 @media (prefers-reduced-motion: reduce) {
   .glass-card,
-  .glass-card:hover,
   .about-service-card,
-  .about-service-card:hover,
   .glass-icon-box,
   .about-service-icon-badge,
-  .about-service-accent-line,
-  .about-service-link-text::after,
   .glass-btn,
   .about-service-arrow-circle,
-  .about-service-card-glow {
+  .about-service-card-glow,
+  .about-service-link-text {
+    transition-property: color, background-color, border-color, box-shadow, opacity !important;
+    transition-duration: 120ms !important;
+  }
+
+  .glass-card,
+  .glass-card:hover,
+  .glass-card:focus-within,
+  .about-service-card,
+  .about-service-card:hover,
+  .about-service-card:focus-within,
+  .glass-icon-box,
+  .about-service-icon-badge,
+  .about-service-card:hover .about-service-icon-badge,
+  .about-service-card:focus-within .about-service-icon-badge,
+  .glass-card:hover .glass-icon-box,
+  .glass-card:focus-within .glass-icon-box,
+  .glass-btn,
+  .glass-btn:hover,
+  .glass-btn:focus-visible,
+  .about-service-arrow-circle,
+  .about-service-link-btn:hover .about-service-arrow-circle,
+  .about-service-link-btn:focus-visible .about-service-arrow-circle {
     transform: none !important;
+  }
+
+  .about-service-accent-line {
     transition: none !important;
+    width: 32px !important;
+  }
+
+  .about-service-link-text::after {
+    transition: opacity 120ms ease !important;
   }
 }
 
@@ -1569,7 +1695,8 @@ input[type="submit"].btn-primary:hover,
   color: #ffffff;
 }
 
-.overview-more:hover {
+.overview-more:hover,
+.overview-more:focus-visible {
   color: #8b1e1e;
 }
 
@@ -1587,7 +1714,8 @@ input[type="submit"].btn-primary:hover,
   transition: background 0.2s, transform 0.2s;
 }
 
-.overview-more:hover i {
+.overview-more:hover i,
+.overview-more:focus-visible i {
   background: #8b1e1e;
   transform: translateX(2px);
 }
@@ -1644,7 +1772,8 @@ input[type="submit"].btn-primary:hover,
   transition: transform 0.2s, background-color 0.2s;
 }
 
-.overview-arrow:hover {
+.overview-arrow:hover,
+.overview-arrow:focus-visible {
   transform: translateY(-50%) scale(1.08);
   background: #8b1e1e;
 }
@@ -1707,7 +1836,8 @@ input[type="submit"].btn-primary:hover,
   outline: none;
 }
 
-.overview-cta:hover {
+.overview-cta:hover,
+.overview-cta:focus-visible {
   transform: translateY(-2px);
   box-shadow: 0 18px 32px -8px rgba(139, 30, 30, 0.6);
   filter: brightness(1.06);
@@ -2073,11 +2203,19 @@ input[type="submit"].btn-primary:hover,
 
 /* Feature cards */
 .overview-feature-card {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
 }
 
-.overview-feature-card:hover {
+@media (any-hover: hover) {
+  .overview-feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12);
+    will-change: transform;
+  }
+}
+
+.overview-feature-card:focus-visible,
+.overview-feature-card:focus-within {
   transform: translateY(-4px);
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12);
 }
@@ -2119,9 +2257,11 @@ input[type="submit"].btn-primary:hover,
   .overview-feature-card {
     transform: none !important;
     opacity: 1 !important;
-    transition: none !important;
+    transition: box-shadow 120ms ease, border-color 120ms ease !important;
   }
-  .overview-feature-card:hover {
+  .overview-feature-card:hover,
+  .overview-feature-card:focus-visible,
+  .overview-feature-card:focus-within {
     transform: none !important;
   }
 }
@@ -2635,21 +2775,28 @@ input[type="submit"].btn-primary:hover,
 
 .about-us-page .stat-card {
   transform-origin: top center;
-  will-change: transform;
   transition: box-shadow 0.3s ease;
 }
 
-.about-us-page .stat-card:hover {
-  box-shadow:
-    inset 0 3.5px 1.5px rgba(255, 255, 255, 0.90),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-    inset 1.5px 0 1px rgba(255, 255, 255, 0.78),
-    inset -1.5px 0 1px rgba(255, 255, 255, 0.78),
-    inset 0 -2px 3px rgba(130, 150, 165, 0.25),
-    0 24px 44px -16px rgba(0, 0, 0, 0.26);
+@media (any-hover: hover) {
+  .about-us-page .stat-card:hover {
+    box-shadow:
+      inset 0 3.5px 1.5px rgba(255, 255, 255, 0.90),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+      inset 1.5px 0 1px rgba(255, 255, 255, 0.78),
+      inset -1.5px 0 1px rgba(255, 255, 255, 0.78),
+      inset 0 -2px 3px rgba(130, 150, 165, 0.25),
+      0 24px 44px -16px rgba(0, 0, 0, 0.26);
+    will-change: transform;
+  }
+
+  .about-us-page .stat-card:hover,
+  .about-us-page .stat-card[data-swing="true"] {
+    animation: cert-hanging-swing 0.9s ease-in-out forwards;
+  }
 }
 
-.about-us-page .stat-card:hover,
+.about-us-page .stat-card:focus-within,
 .about-us-page .stat-card[data-swing="true"] {
   animation: cert-hanging-swing 0.9s ease-in-out forwards;
 }
@@ -2657,9 +2804,11 @@ input[type="submit"].btn-primary:hover,
 @media (prefers-reduced-motion: reduce) {
   .about-us-page .stat-card,
   .about-us-page .stat-card:hover,
+  .about-us-page .stat-card:focus-within,
   .about-us-page .stat-card[data-swing="true"] {
     animation: none !important;
     transform: none !important;
+    transition: box-shadow 120ms ease !important;
   }
 }
 
@@ -2707,7 +2856,16 @@ input[type="submit"].btn-primary:hover,
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 
-.faq-card:hover {
+@media (any-hover: hover) {
+  .faq-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--card-glass-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px rgba(15, 23, 42, 0.08)),
+      0 14px 28px -6px rgba(15, 23, 42, 0.16);
+  }
+}
+
+.faq-card:has(.faq-card-trigger:focus-visible) {
   transform: translateY(-2px);
   box-shadow:
     var(--card-glass-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px rgba(15, 23, 42, 0.08)),
@@ -2834,10 +2992,12 @@ input[type="submit"].btn-primary:hover,
   .faq-card-badge,
   .faq-card-chevron,
   .faq-card-panel {
-    transition: none;
+    transition-property: color, background-color, border-color, box-shadow, opacity !important;
+    transition-duration: 120ms !important;
   }
 
-  .faq-card:hover {
+  .faq-card:hover,
+  .faq-card:has(.faq-card-trigger:focus-visible) {
     transform: none;
   }
 }
@@ -2900,19 +3060,25 @@ input[type="submit"].btn-primary:hover,
   }
 }
 
-@media (hover: hover) {
+@media (any-hover: hover) {
   .cta-peel-host:hover .cta-peel-corner {
     transform: scale(1.08);
   }
 }
 
+.cta-peel-host:focus-within .cta-peel-corner {
+  transform: scale(1.06);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cta-peel-corner {
-    transition: none;
+    transition: opacity 120ms ease;
   }
 
-  .cta-peel-host:hover .cta-peel-corner {
+  .cta-peel-host:hover .cta-peel-corner,
+  .cta-peel-host:focus-within .cta-peel-corner {
     transform: scale(1);
+    opacity: 0.94;
   }
 }
 

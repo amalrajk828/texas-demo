@@ -44,7 +44,7 @@ export default function WhatsAppButton() {
 
   return (
     <div
-      className={`fixed z-[999] transition-all duration-500 ${
+      className={`fixed z-[999] transition-all duration-500 motion-reduce:transition-opacity ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
       }`}
       style={{
@@ -52,21 +52,13 @@ export default function WhatsAppButton() {
         right: "max(1.5rem, env(safe-area-inset-right, 1.5rem))",
       }}
     >
-      {/* Tooltip */}
-      <div className="absolute bottom-full right-0 mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-        <div className="bg-white text-gray-800 text-sm font-medium px-3 py-2 rounded-lg shadow-lg whitespace-nowrap border border-gray-100">
-          Chat with us on WhatsApp
-          <div className="absolute top-full right-5 -mt-1 w-2 h-2 bg-white border-r border-b border-gray-100 rotate-45" />
-        </div>
-      </div>
-
-      {/* Button */}
+      {/* Button (placed first with `peer` so sibling hover/focus-visible controls tooltip without widening hit area) */}
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
-        className="group flex items-center justify-center w-14 h-14 rounded-full shadow-lg hover:shadow-2xl hover:scale-110 transition-all duration-200"
+        className="peer flex items-center justify-center w-14 h-14 rounded-full shadow-lg hover:shadow-2xl hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 transition-all duration-200 motion-reduce:hover:scale-100 motion-reduce:transition-[box-shadow,background-color]"
       >
         <svg
           viewBox="0 0 175.216 175.552"
@@ -97,6 +89,14 @@ export default function WhatsAppButton() {
           />
         </svg>
       </a>
+
+      {/* Tooltip */}
+      <div className="absolute bottom-full right-0 mb-3 opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100 transition-opacity duration-200 pointer-events-none">
+        <div className="bg-white text-gray-800 text-sm font-medium px-3 py-2 rounded-lg shadow-lg whitespace-nowrap border border-gray-100">
+          Chat with us on WhatsApp
+          <div className="absolute top-full right-5 -mt-1 w-2 h-2 bg-white border-r border-b border-gray-100 rotate-45" />
+        </div>
+      </div>
     </div>
   );
 }

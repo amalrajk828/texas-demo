@@ -350,7 +350,7 @@ export default function HeroTrailmarkCarousel() {
                 type="button"
                 onClick={prevSlide}
                 aria-label="Previous engineering showcase"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0b0f17]/75 text-white/80 backdrop-blur-md transition-colors hover:border-white/40 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+                className="tap-target-44 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0b0f17]/75 text-white/80 backdrop-blur-md transition-colors hover:border-white/40 hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-white"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -358,7 +358,7 @@ export default function HeroTrailmarkCarousel() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next engineering showcase"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0b0f17]/75 text-white/80 backdrop-blur-md transition-colors hover:border-white/40 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+                className="tap-target-44 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0b0f17]/75 text-white/80 backdrop-blur-md transition-colors hover:border-white/40 hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-white"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
