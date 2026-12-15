@@ -62,6 +62,7 @@ export default function ClientsRibbonHero({ clients }: { clients: RibbonClient[]
       const vw = document.documentElement.clientWidth || window.innerWidth || 1440;
       const vh = window.innerHeight || 900;
       const isMobile = vw < 700;
+      const isTablet = vw >= 700 && vw < 1024;
       const cols = isMobile ? 2 : 4;
       const rows = Math.ceil(total / cols);
       const sc = cl(vw / 1350, 0.5, 1);
@@ -69,9 +70,9 @@ export default function ClientsRibbonHero({ clients }: { clients: RibbonClient[]
       // Keep all cards parked completely off-screen left at scroll = 0 (first card enters only once scrolling begins)
       const restShift = -((vw / (2 * sc) + 270) / S);
 
-      // Clear floating GlassNavbar (~84px) + one clean space before ROSTER OF EXCELLENCE
-      const startTopPx = isMobile ? 114 : 132;
-      const headToCardsPx = isMobile ? 202 : 174;
+      // Clear floating GlassNavbar (~84px) + clean space before ROSTER OF EXCELLENCE across mobile/tablet/desktop
+      const startTopPx = isMobile ? 110 : isTablet ? 124 : 132;
+      const headToCardsPx = isMobile ? 216 : isTablet ? 190 : 174;
       const cardHalfH = 89;
 
       const headY0 = startTopPx - vh / 2;
@@ -180,10 +181,10 @@ export default function ClientsRibbonHero({ clients }: { clients: RibbonClient[]
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.08em] bg-[rgba(138,48,47,0.08)] text-[#8a302f] border border-[rgba(138,48,47,0.25)] mb-3">
             Roster of Excellence
           </span>
-          <h2 className="font-heading text-[24px] sm:text-[32px] lg:text-[40px] font-extrabold tracking-[-0.025em] text-[#1a1a1a] leading-tight">
+          <h2 className="font-heading text-[22px] sm:text-[30px] lg:text-[40px] font-extrabold tracking-[-0.025em] text-[#1a1a1a] leading-tight text-balance">
             46+ Enduring Client Partnerships
           </h2>
-          <p className="mt-2 text-[13.5px] sm:text-[15px] text-[#595956] max-w-[600px] leading-relaxed">
+          <p className="mt-2 text-[13px] sm:text-[14.5px] text-[#595956] max-w-[580px] leading-relaxed text-balance">
             We serve the most demanding energy, infrastructure, and manufacturing operators across Kuwait, UAE, and the wider GCC region.
           </p>
         </div>
