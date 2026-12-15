@@ -87,7 +87,7 @@ export default function TestimonialsSection({ tone = "white" }: TestimonialsSect
           {testimonials.map((t, i) => (
             <div
               key={t.name}
-              className={`group rounded-[24px] bg-[#DCDCD9] border border-[#C8C8C5] p-7 sm:p-8 flex flex-col justify-between h-full shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.08)] hover:-translate-y-1.5 transition-all duration-300 fade-up d${i + 2}`}
+              className={`card-glass-interactive group rounded-[24px] p-7 sm:p-8 flex flex-col justify-between h-full hover:-translate-y-1.5 transition-all duration-300 fade-up d${i + 2}`}
             >
               <div className="flex flex-col flex-1">
                 {/* Horizontal row of stars */}
@@ -103,11 +103,11 @@ export default function TestimonialsSection({ tone = "white" }: TestimonialsSect
               </div>
 
               {/* Author block pinned to bottom */}
-              <div className="flex items-center gap-3.5 pt-5 mt-auto border-t border-black/[0.08] w-full">
+              <div className="flex items-center gap-3.5 pt-5 mt-auto border-t border-slate-400/30 w-full">
                 <TestimonialAvatar name={t.name} src={t.avatar} />
                 <div className="min-w-0">
                   <p className="text-[#1a1c20] font-bold text-sm leading-tight truncate">{t.name}</p>
-                  <p className="text-[#5f6670] text-xs mt-0.5 truncate">{t.role}</p>
+                  <p className="text-[#475569] text-xs mt-0.5 truncate">{t.role}</p>
                 </div>
               </div>
             </div>

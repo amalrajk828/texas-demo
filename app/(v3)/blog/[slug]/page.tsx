@@ -125,57 +125,56 @@ export default async function BlogArticlePage({ params }: PageProps) {
       {faqItems.length > 0 && <FaqPageJsonLd items={faqItems} />}
       <SpeakableJsonLd headline={article.title} />
 
-      {/* ══ ARTICLE HEADER / HERO (V3 style, no breadcrumb in hero) ══ */}
-      <section className="relative bg-[#0b0f19] text-white pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+      {/* ══ ARTICLE HEADER / HERO (Light V3 style matching PageHero) ══ */}
+      <section className="relative bg-[#ffffff] text-[#1a1a1a] pt-28 pb-16 lg:pt-36 lg:pb-20 border-b border-black/[0.06] overflow-hidden">
         <div
-          className="absolute inset-0 pointer-events-none opacity-20"
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none opacity-80"
           style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)",
-            backgroundSize: "32px 32px",
+            background:
+              "radial-gradient(ellipse at 50% 0%, rgba(138, 48, 47, 0.04) 0%, rgba(255, 255, 255, 0) 68%)",
           }}
         />
-        <div className="absolute top-0 right-0 w-[600px] h-[500px] bg-[radial-gradient(ellipse_at_top_right,rgba(107,26,31,0.25),transparent_70%)] pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#6b1a1f] text-white">
+          <div className="flex flex-wrap items-center gap-3 mb-6">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase bg-[rgba(138,48,47,0.08)] text-[#8a302f] border border-[rgba(138,48,47,0.25)]">
               {article.category}
             </span>
-            <span className="text-white/40 text-[13px]">•</span>
-            <div className="flex items-center gap-1.5 text-[13px] text-white/60">
-              <Calendar className="w-3.5 h-3.5 text-[#0891b2]" />
+            <span className="text-black/30 text-[13px]">•</span>
+            <div className="flex items-center gap-1.5 text-[13px] text-[#595956]">
+              <Calendar className="w-3.5 h-3.5 text-[#8a302f]" />
               <span>{article.date}</span>
             </div>
-            <span className="text-white/40 text-[13px]">•</span>
-            <div className="flex items-center gap-1.5 text-[13px] text-white/60">
-              <Clock className="w-3.5 h-3.5 text-[#0891b2]" />
+            <span className="text-black/30 text-[13px]">•</span>
+            <div className="flex items-center gap-1.5 text-[13px] text-[#595956]">
+              <Clock className="w-3.5 h-3.5 text-[#8a302f]" />
               <span>{article.readTime}</span>
             </div>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.18] mb-6">
+          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] text-[#1a1a1a] leading-[1.12] mb-6">
             {article.title}
           </h1>
 
-          <p className="text-white/70 text-base sm:text-lg leading-relaxed max-w-3xl">
+          <p className="text-[#595956] text-base sm:text-lg leading-relaxed max-w-3xl">
             {article.description}
           </p>
 
-          <div className="mt-8 pt-8 border-t border-white/[0.1] flex items-center justify-between">
+          <div className="mt-8 pt-8 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-white font-bold text-sm">
+              <div className="w-10 h-10 rounded-full bg-[rgba(138,48,47,0.08)] border border-[rgba(138,48,47,0.25)] flex items-center justify-center text-[#8a302f] font-bold text-xs tracking-wider">
                 TTS
               </div>
               <div>
-                <div className="text-[13px] font-bold text-white">Texas Technical Services</div>
-                <div className="text-[11px] text-white/50">Engineering Knowledge Hub · Kuwait &amp; UAE</div>
+                <div className="text-[13px] font-bold text-[#1a1a1a]">Texas Technical Services</div>
+                <div className="text-[11.5px] text-[#595956]">Engineering Knowledge Hub · Kuwait &amp; UAE</div>
               </div>
             </div>
 
             <Link
               href="/blog/"
-              className="inline-flex items-center gap-2 text-[13px] font-semibold text-white/70 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/[0.08] shadow-xs text-[13px] font-semibold text-[#1a1a1a] hover:border-[#8a302f]/40 hover:text-[#8a302f] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>All Articles</span>
@@ -276,7 +275,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
         <section className="py-20 lg:py-24 bg-white border-t border-black/[0.04]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="text-[12px] font-bold tracking-[0.2em] text-[#0891b2] uppercase block mb-2">
+              <span className="text-[12px] font-bold tracking-[0.2em] text-[#8a302f] uppercase block mb-2">
                 Continue Reading
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#0f172a] tracking-tight">

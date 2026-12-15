@@ -67,7 +67,7 @@ export default function Button({
     const { href, ...rest } = props as ButtonAsLink;
     return (
       <Link href={href} className={combinedClasses} {...rest}>
-        <span>{children}</span>
+        <span className="inline-flex items-center justify-center">{children}</span>
         {displayArrow && <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />}
       </Link>
     );
@@ -75,7 +75,7 @@ export default function Button({
 
   return (
     <button className={combinedClasses} {...(props as ButtonAsButton)}>
-      <span>{children}</span>
+      <span className="inline-flex items-center justify-center">{children}</span>
       {displayArrow && <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />}
     </button>
   );

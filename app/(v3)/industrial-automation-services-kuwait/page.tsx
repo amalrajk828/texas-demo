@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MapPin, Cpu, Thermometer, ShieldCheck, ChevronRight } from "lucide-react";
+import { ArrowRight, Cpu, Thermometer, ShieldCheck, ChevronRight } from "lucide-react";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { ServiceJsonLd } from "@/components/schema/ServiceJsonLd";
 import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
 import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
 import PageFaqSection from "@/components/PageFaqSection";
 import CardGrid from "@/components/v3/CardGrid";
+import { PageHero, CTASection } from "@/components/v3";
 
 export const metadata: Metadata = {
   title: "Industrial Automation Services Kuwait | PLC, SCADA & Flow Measurement",
@@ -120,74 +121,32 @@ export default function IndustrialAutomationKuwaitPage() {
       <FaqPageJsonLd items={faqItems} />
       <SpeakableJsonLd headline="Industrial Automation Services Kuwait — PLC, SCADA & Flow Measurement" />
 
-      {/* ══ HERO (V3 style, no breadcrumb in hero) ══════════════ */}
-      <section className="relative bg-[#0b0f19] text-white pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)",
-            backgroundSize: "32px 32px",
-          }}
-        />
-        <div className="absolute top-0 right-0 w-[600px] h-[500px] bg-[radial-gradient(ellipse_at_top_right,rgba(107,26,31,0.25),transparent_70%)] pointer-events-none" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/[0.12] mb-6 backdrop-blur-sm">
-            <MapPin className="w-4 h-4 text-[#0891b2]" />
-            <span className="text-[12px] font-bold tracking-[0.2em] text-[#0891b2] uppercase">
-              Kuwait — Headquarters &amp; Operations
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] max-w-4xl mb-6">
+      {/* ══ HERO (Light V3 PageHero) ═══════════════════════════════ */}
+      <PageHero
+        eyebrow="Kuwait — Headquarters & Operations"
+        title={
+          <>
             Industrial Automation &amp; Engineering{" "}
-            <span className="text-[#0891b2]">Services in Kuwait</span>
-          </h1>
-
-          <p className="text-white/70 text-base sm:text-lg max-w-2xl leading-relaxed mb-10">
-            Headquartered in Fahaheel, Kuwait — providing multi-brand PLC programming, SCADA integration, custody transfer flow metering, and inspection services across Ahmadi, Shuaiba, and the GCC.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 mb-16">
-            <Link
-              href="/contacts/"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#6b1a1f] text-white font-semibold text-[14px] hover:bg-[#852127] transition-colors shadow-lg shadow-[#6b1a1f]/20"
-            >
-              <span>Consult Our Kuwait Engineers</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/services/"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white/[0.06] text-white font-semibold text-[14px] border border-white/[0.12] hover:bg-white/[0.1] transition-colors"
-            >
-              <span>Browse All Services</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-10 border-t border-white/[0.1]">
-            {[
-              { num: "Fahaheel", label: "Kuwait Corporate HQ" },
-              { num: "KOC / KNPC", label: "Approved Frameworks" },
-              { num: "ISO 9001", label: "Certified Operations" },
-              { num: "24/7", label: "Field Technical Support" },
-            ].map((stat) => (
-              <div key={stat.label} className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                <p className="text-2xl font-bold text-white leading-none">{stat.num}</p>
-                <p className="text-[12px] text-white/50 mt-1.5">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            <span className="text-[#8a302f]">Services in Kuwait</span>
+          </>
+        }
+        description="Headquartered in Fahaheel, Kuwait — providing multi-brand PLC programming, SCADA integration, custody transfer flow metering, and inspection services across Ahmadi, Shuaiba, and the GCC."
+        primaryCta={{ label: "Consult Our Kuwait Engineers", href: "/contacts/" }}
+        secondaryCta={{ label: "Browse All Services", href: "/services/" }}
+        stats={[
+          { value: "Fahaheel", label: "Kuwait Corporate HQ" },
+          { value: "KOC / KNPC", label: "Approved Frameworks" },
+          { value: "ISO 9001", label: "Certified Operations" },
+          { value: "24/7", label: "Field Technical Support" },
+        ]}
+      />
 
       {/* ══ SECTION 1 (White): Services in Kuwait ═════════════════ */}
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
             <div>
-              <span className="text-[12px] font-bold tracking-[0.2em] text-[#0891b2] uppercase block mb-3">
+              <span className="text-[12px] font-bold tracking-[0.2em] text-[#8a302f] uppercase block mb-3">
                 Local Expertise
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#0f172a] tracking-tight">
@@ -241,7 +200,7 @@ export default function IndustrialAutomationKuwaitPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
             <div className="lg:col-span-5">
-              <span className="text-[12px] font-bold tracking-[0.2em] text-[#0891b2] uppercase block mb-3">
+              <span className="text-[12px] font-bold tracking-[0.2em] text-[#8a302f] uppercase block mb-3">
                 Proven Capabilities
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#0f172a] tracking-tight mb-4">
@@ -271,7 +230,7 @@ export default function IndustrialAutomationKuwaitPage() {
           {/* Process steps */}
           <div>
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-[12px] font-bold tracking-[0.2em] text-[#0891b2] uppercase block mb-2">
+              <span className="text-[12px] font-bold tracking-[0.2em] text-[#8a302f] uppercase block mb-2">
                 Proven Methodology
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#0f172a] tracking-tight">
@@ -301,7 +260,7 @@ export default function IndustrialAutomationKuwaitPage() {
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="mb-16">
-            <span className="text-[12px] font-bold tracking-[0.2em] text-[#0891b2] uppercase block mb-3">
+            <span className="text-[12px] font-bold tracking-[0.2em] text-[#8a302f] uppercase block mb-3">
               Sector Specialization
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#0f172a] tracking-tight mb-4">
@@ -327,7 +286,7 @@ export default function IndustrialAutomationKuwaitPage() {
           <div className="rounded-[28px] border border-black/[0.06] bg-[#DCDCD9] p-8 lg:p-10 overflow-hidden">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
-                <span className="text-[11px] font-bold tracking-widest text-[#0891b2] uppercase block">Corporate Headquarters</span>
+                <span className="text-[11px] font-bold tracking-widest text-[#8a302f] uppercase block">Corporate Headquarters</span>
                 <h3 className="text-xl font-bold text-[#0f172a] mt-1">Kuwait Operations &amp; Engineering Center</h3>
                 <p className="text-[14px] text-[#64748b]">Munira Tower, 9th Floor — Makkah Street, Block 7, Fahaheel, Kuwait</p>
               </div>
@@ -367,31 +326,13 @@ export default function IndustrialAutomationKuwaitPage() {
       </section>
 
       {/* ══ SECTION 5: CTA ════════════════════════════════════════ */}
-      <section className="py-20 bg-[#0b0f19] text-white text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Need Industrial Automation Services in Kuwait?
-          </h2>
-          <p className="text-white/70 text-base max-w-xl mx-auto mb-8">
-            Speak directly with our Fahaheel engineering team for PLC programming, SCADA development, or flow calibration inquiries.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/contacts/"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#6b1a1f] text-white font-semibold text-[14px] hover:bg-[#852127] transition-colors"
-            >
-              <span>Contact Kuwait Team</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/services/"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white/[0.08] text-white font-semibold text-[14px] border border-white/[0.12] hover:bg-white/[0.12] transition-colors"
-            >
-              <span>Explore All Solutions</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CTASection
+        eyebrow=""
+        title="Need Industrial Automation Services in Kuwait?"
+        description="Speak directly with our Fahaheel engineering team for PLC programming, SCADA development, or flow calibration inquiries."
+        primaryCta={{ label: "Contact Kuwait Team", href: "/contacts/" }}
+        secondaryCta={{ label: "Explore All Solutions", href: "/services/" }}
+      />
     </div>
   );
 }
