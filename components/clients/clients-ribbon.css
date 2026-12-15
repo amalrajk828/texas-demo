@@ -128,7 +128,6 @@
   width: 280px;
   height: 178px;
   margin: -89px 0 0 -140px;
-  will-change: transform;
   pointer-events: auto;
   text-decoration: none;
 }
@@ -330,6 +329,8 @@
     height: 178px;
     margin: 0;
     transform: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
   }
 
   .clients-snake-cap,

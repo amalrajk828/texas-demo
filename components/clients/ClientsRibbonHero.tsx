@@ -45,6 +45,7 @@ export default function ClientsRibbonHero({ clients }: { clients: RibbonClient[]
     const COL_W = 300;
 
     let layoutState = {
+      vw: 1440,
       vh: 900,
       cols: 4,
       rows: Math.ceil(total / 4),
@@ -82,18 +83,17 @@ export default function ClientsRibbonHero({ clients }: { clients: RibbonClient[]
       const sw = vh * 1.4;
       const mo = vh * 0.8;
       const ls = dist * sc;
-      layoutState = { vh, cols, rows, sc, dist, sw, mo, ls, y0, headY0, restShift };
+      layoutState = { vw, vh, cols, rows, sc, dist, sw, mo, ls, y0, headY0, restShift };
       wrap.style.height = `${Math.round(vh * 1.2 + sw + mo + ls)}px`;
     };
 
     computeLayout();
-    window.addEventListener("resize", computeLayout);
 
     let rafId = 0;
-    const frame = (now: number) => {
+    const renderFrame = (now: number) => {
       const rect = wrap.getBoundingClientRect();
       const px = Math.max(0, -rect.top);
-      const { vh, cols, sc, dist, sw, mo, ls, y0, headY0, restShift } = layoutState;
+      const { vw, vh, cols, sc, dist, sw, mo, ls, y0, headY0, restShift } = layoutState;
 
       // Scroll-only trigger: cards remain off-screen at px = 0 and immediately sweep in as the user scrolls
       const scrollT = cl(px / sw);
@@ -123,6 +123,9 @@ export default function ClientsRibbonHero({ clients }: { clients: RibbonClient[]
       if (capRef.current) capRef.current.style.opacity = heroChromeOpacity;
       if (hintRef.current) hintRef.current.style.opacity = heroChromeOpacity;
 
+      const visHalfW = vw / (2 * sc) + 260;
+      const visHalfH = vh / (2 * sc) + 240;
+
       for (let i = 0; i < total; i++) {
         const card = cardRefs.current[i];
         if (!card) continue;
@@ -139,19 +142,47 @@ export default function ClientsRibbonHero({ clients }: { clients: RibbonClient[]
         const gx = ((i % cols) - (cols - 1) / 2) * COL_W;
         const gy = y0 + Math.floor(i / cols) * ROW_H - u * dist;
 
-        card.style.transform = `translate3d(${lp(rx, gx, m).toFixed(2)}px, ${lp(ry, gy, m).toFixed(2)}px, ${lp(rz, 0, m).toFixed(2)}px) rotateY(${lp(rY, 0, m).toFixed(2)}deg) rotateZ(${lp(rZ, 0, m).toFixed(2)}deg)`;
+        const tx = lp(rx, gx, m);
+        const ty = lp(ry, gy, m);
+        const tz = lp(rz, 0, m);
+
+        if (tx < -visHalfW || tx > visHalfW || ty < -visHalfH || ty > visHalfH) {
+          card.style.visibility = "hidden";
+          card.style.pointerEvents = "none";
+        } else {
+          card.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) rotateY(${lp(rY, 0, m).toFixed(2)}deg) rotateZ(${lp(rZ, 0, m).toFixed(2)}deg)`;
+          card.style.visibility = "visible";
+          card.style.pointerEvents = "auto";
+        }
       }
 
-      frame(performance.now());
-    rafId = window.requestAnimationFrame(frame);
+      const needsAmbientLoop = px > 0 && rect.bottom > 0 && m < 0.999;
+      if (needsAmbientLoop) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      } else {
+        rafId = 0;
+      }
     };
 
-    frame(performance.now());
-    rafId = window.requestAnimationFrame(frame);
+    const scheduleRender = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const onResize = () => {
+      computeLayout();
+      scheduleRender();
+    };
+
+    renderFrame(performance.now());
+    window.addEventListener("scroll", scheduleRender, { passive: true });
+    window.addEventListener("resize", onResize);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", computeLayout);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleRender);
+      window.removeEventListener("resize", onResize);
     };
   }, [clients.length]);
 
@@ -228,7 +259,7 @@ export default function ClientsRibbonHero({ clients }: { clients: RibbonClient[]
                   rel="noopener noreferrer"
                   draggable={false}
                   className="clients-snake-slot"
-                  style={{ transform: "translate3d(-2400px, 0px, 0px)" }}
+                  style={{ transform: "translate3d(-2400px, 0px, 0px)", visibility: "hidden" }}
                 >
                   {cardInner}
                 </a>
@@ -239,7 +270,7 @@ export default function ClientsRibbonHero({ clients }: { clients: RibbonClient[]
                     cardRefs.current[i] = el;
                   }}
                   className="clients-snake-slot"
-                  style={{ transform: "translate3d(-2400px, 0px, 0px)" }}
+                  style={{ transform: "translate3d(-2400px, 0px, 0px)", visibility: "hidden" }}
                 >
                   {cardInner}
                 </div>
