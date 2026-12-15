@@ -1,0 +1,308 @@
+/* ── 3D Wave-to-Grid Unified Hero & Client Roster (Light V3 Theme) ── */
+.clients-snake-wrap {
+  position: relative;
+  height: 700vh;
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    ellipse 85% 45% at 50% 18%,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(247, 247, 246, 0.9) 65%,
+    rgba(242, 244, 246, 0.8) 100%
+  );
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.clients-snake-stage {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Held sticky inside .clients-snake-stage so it stays centered during the scroll wave, then transitions upward with the morph */
+.clients-snake-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h, 72px) + 16px) clamp(16px, 4vw, 56px) 56px;
+  text-align: center;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.clients-snake-eyebrow {
+  margin-bottom: 18px;
+}
+
+.clients-snake-bg {
+  margin: 0;
+  font-family: var(--font-heading, "Sora", sans-serif);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  font-size: clamp(38px, 8.4vw, 138px);
+  line-height: 0.95;
+  color: #1a1a1a;
+}
+
+.clients-snake-bg em {
+  font-style: normal;
+  color: var(--brand-action, #8a302f);
+  display: block;
+}
+
+.clients-snake-roster-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.clients-snake-view {
+  position: absolute;
+  inset: 0;
+  perspective: 1700px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.clients-snake-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Landscape client card matching our existing Roster of Excellence grid card theme */
+.clients-snake-slot {
+  position: absolute;
+  width: 280px;
+  height: 178px;
+  margin: -89px 0 0 -140px;
+  will-change: transform;
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+.clients-snake-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  box-shadow:
+    0 18px 40px -14px rgba(15, 23, 42, 0.14),
+    0 4px 12px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+@media (any-hover: hover) {
+  .clients-snake-slot:hover .clients-snake-card {
+    transform: translateY(-4px);
+    border-color: rgba(138, 48, 47, 0.28);
+    box-shadow:
+      0 22px 44px -12px rgba(15, 23, 42, 0.16),
+      0 6px 16px rgba(138, 48, 47, 0.08);
+  }
+
+  .clients-snake-slot:hover .clients-snake-title {
+    color: var(--brand-action, #8a302f);
+  }
+
+  .clients-snake-slot:hover .clients-snake-ext {
+    color: var(--brand-action, #8a302f);
+  }
+}
+
+.clients-snake-slot:focus-visible {
+  outline: 2px solid var(--brand-action, #8a302f);
+  outline-offset: 2px;
+  border-radius: 20px;
+}
+
+.clients-snake-ext {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 14px;
+  height: 14px;
+  color: rgba(0, 0, 0, 0.3);
+  transition: color 240ms ease;
+}
+
+.clients-snake-logo-wrap {
+  position: relative;
+  width: 148px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.clients-snake-logo-img {
+  max-width: 100%;
+  max-height: 60px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.clients-snake-title {
+  font-family: var(--font-heading, "Sora", sans-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1a1a1a;
+  width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 240ms ease;
+}
+
+.clients-snake-cap {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  max-width: 310px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #595956;
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+/* Lower bottom position & keep clear of floating WhatsApp FAB on bottom-right */
+.clients-snake-hint {
+  position: absolute;
+  right: clamp(108px, 9.5vw, 132px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.clients-snake-hint-line {
+  width: 34px;
+  height: 1.5px;
+  background: var(--brand-action, #8a302f);
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .clients-snake-cap {
+    display: none;
+  }
+
+  .clients-snake-hint {
+    left: 20px;
+    right: auto;
+    transform: none;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+    white-space: nowrap;
+  }
+}
+
+/* Reduced motion static fallback: show hero header + neat grid without continuous JS transforms */
+@media (prefers-reduced-motion: reduce) {
+  .clients-snake-wrap {
+    height: auto !important;
+    padding-top: calc(var(--nav-h, 72px) + 32px);
+    padding-bottom: 64px;
+  }
+
+  .clients-snake-hero-backdrop {
+    position: relative;
+    height: auto;
+    padding: 16px 20px 36px;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .clients-snake-stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .clients-snake-roster-head {
+    position: relative;
+    top: auto;
+    transform: none !important;
+    opacity: 1 !important;
+    margin-bottom: 32px;
+  }
+
+  .clients-snake-view {
+    position: relative;
+    perspective: none;
+  }
+
+  .clients-snake-ring {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: auto;
+    transform: none !important;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .clients-snake-slot {
+    position: relative;
+    width: 100%;
+    height: 178px;
+    margin: 0;
+    transform: none !important;
+  }
+
+  .clients-snake-cap,
+  .clients-snake-hint {
+    display: none;
+  }
+}
