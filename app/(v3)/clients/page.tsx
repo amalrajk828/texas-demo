@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ExternalLink } from "lucide-react";
 import {
-  PageHero,
   Section,
   Container,
   SectionHeading,
   CTASection,
-  CardGrid,
 } from "@/components/v3";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import TestimonialsSection from "@/components/clients/TestimonialsSection";
 import ClientsMarquee from "@/components/clients/ClientsMarquee";
+import ClientsRibbonHero from "@/components/clients/ClientsRibbonHero";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
 import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
@@ -127,76 +123,34 @@ export default function ClientsPage() {
       />
       <SpeakableJsonLd headline="Our Clients — Trusted by Kuwait & GCC Industry Leaders" />
 
-      {/* ── 1. Page Hero ── */}
-      <PageHero
-        title="Trusted by Industry Leaders Across the GCC"
-        subtitle="From national oil companies and government ministries to global EPC conglomerates, we provide trusted flow measurement, NDT inspection, and automation systems."
-        badge="Enterprise Trust"
-        stats={STATS}
-      />
+      {/* ── 1. Unified 3D Wave Hero -> 46+ Client Roster Grid ── */}
+      <ClientsRibbonHero clients={CLIENTS} />
+
+      {/* ── 1b. Enterprise Trust Stats ── */}
+      <section aria-label="Client trust metrics" className="bg-[#ffffff] py-8 sm:py-10 border-b border-black/[0.06]">
+        <Container>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-[960px] mx-auto">
+            {STATS.map((s) => (
+              <div
+                key={s.label}
+                className="bg-white/70 backdrop-blur-md border border-black/[0.06] rounded-[18px] p-4 sm:p-5 text-center shadow-[0_10px_30px_-10px_rgba(0,0,0,0.05)]"
+              >
+                <div className="font-heading text-[26px] sm:text-[32px] font-black text-[#8a302f] leading-none mb-1">
+                  {s.value}
+                </div>
+                <div className="text-[12px] sm:text-[13px] font-semibold text-[#1a1a1a] uppercase tracking-wider">
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       {/* ── 2. Clients Marquee ── */}
       <div className="py-6 border-b border-black/[0.06] bg-white overflow-hidden">
         <ClientsMarquee clients={CLIENTS} />
       </div>
-
-      {/* ── 3. Client Grid ── */}
-      <Section tone="grey">
-        <Container>
-          <SectionHeading
-            eyebrow="Roster of Excellence"
-            title="46+ Enduring Client Partnerships"
-            description="We serve the most demanding energy, infrastructure, and manufacturing operators across Kuwait, UAE, and the wider GCC region."
-            align="center"
-            className="mb-12 sm:mb-16"
-          />
-
-          <CardGrid max={6}>
-            {CLIENTS.map((client) => {
-              const cardContent = (
-                <div className="relative group rounded-[20px] bg-white p-5 sm:p-6 flex flex-col items-center justify-center text-center h-full min-h-[165px] flex-1 border border-black/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
-                  <div className="relative w-full h-[60px] max-w-[140px] flex items-center justify-center mb-3">
-                    <Image
-                      src={client.logo}
-                      alt={client.name}
-                      fill
-                      className="object-contain"
-                      sizes="140px"
-                      unoptimized
-                    />
-                  </div>
-                  <span className="font-heading text-[12px] sm:text-[12.5px] font-bold text-[#1a1a1a] line-clamp-2 leading-snug group-hover:text-[#8a302f] transition-colors mt-auto min-h-[calc(2*1.3em)] text-balance">
-                    {client.name}
-                  </span>
-                  {client.external && (
-                    <ExternalLink className="w-3.5 h-3.5 text-black/30 group-hover:text-[#8a302f] absolute top-3 right-3 transition-colors" />
-                  )}
-                </div>
-              );
-
-              return client.external ? (
-                <a
-                  key={client.name}
-                  href={client.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col h-full flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] rounded-[20px]"
-                >
-                  {cardContent}
-                </a>
-              ) : (
-                <Link
-                  key={client.name}
-                  href={client.url}
-                  className="flex flex-col h-full flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] rounded-[20px]"
-                >
-                  {cardContent}
-                </Link>
-              );
-            })}
-          </CardGrid>
-        </Container>
-      </Section>
 
       {/* ── 4. Testimonials Section ── */}
       <TestimonialsSection tone="white" />
