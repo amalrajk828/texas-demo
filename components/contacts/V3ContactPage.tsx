@@ -77,7 +77,7 @@ export default function V3ContactPage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       {/* ── Left: Frosted Glass Form Card ── */}
-      <div className="lg:col-span-7 bg-[#DCDCD9] border border-[#C8C8C5] rounded-[30px] p-6 sm:p-8 md:p-10 shadow-[0_20px_45px_rgba(0,0,0,0.06)] relative overflow-hidden">
+      <div className="lg:col-span-7 card-glass-static rounded-[30px] p-6 sm:p-8 md:p-10 relative overflow-hidden">
         <div className="relative z-10">
           <div className="mb-8">
             <span className="text-[12px] font-mono uppercase tracking-wider text-[#6b191b] font-bold">
@@ -226,7 +226,7 @@ export default function V3ContactPage() {
                   disabled={isSubmitting}
                   className="w-full sm:w-auto"
                 >
-                  <Send className="w-4 h-4 mr-2" />
+                  <Send className="w-4 h-4 mr-2 shrink-0" />
                   {isSubmitting ? "Transmitting..." : "Send Technical Inquiry"}
                 </Button>
               </div>
@@ -240,7 +240,7 @@ export default function V3ContactPage() {
         {offices.map((office, idx) => (
           <div
             key={idx}
-            className="rounded-[30px] bg-[#DCDCD9] p-6 sm:p-7 border border-[#C8C8C5] shadow-[0_15px_30px_rgba(0,0,0,0.04)]"
+            className="card-glass-static rounded-[30px] p-6 sm:p-7"
           >
             <div className="flex items-center gap-2 mb-3">
               <Building2 className="w-4 h-4 text-[#6b191b]" />

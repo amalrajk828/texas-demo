@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, MapPin, Gauge, ShieldCheck, Award } from "lucide-react";
+import { ArrowRight, Gauge, ShieldCheck, Award } from "lucide-react";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { ServiceJsonLd } from "@/components/schema/ServiceJsonLd";
 import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
 import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
 import PageFaqSection from "@/components/PageFaqSection";
 import CardGrid from "@/components/v3/CardGrid";
+import { PageHero, CTASection } from "@/components/v3";
 
 export const metadata: Metadata = {
   title: "Flow Meter Calibration Kuwait & GCC",
@@ -119,74 +120,35 @@ export default function FlowMeterCalibrationKuwaitPage() {
       <FaqPageJsonLd items={faqItems} />
       <SpeakableJsonLd headline="Flow Meter Calibration Kuwait & GCC — ISO 17025 Accredited" />
 
-      {/* ══ HERO (V3 style, no breadcrumb in hero) ══════════════ */}
-      <section className="relative bg-[#0b0f19] text-white pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)",
-            backgroundSize: "32px 32px",
-          }}
-        />
-        <div className="absolute top-0 right-0 w-[600px] h-[500px] bg-[radial-gradient(ellipse_at_top_right,rgba(107,26,31,0.25),transparent_70%)] pointer-events-none" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/[0.12] mb-6 backdrop-blur-sm">
-            <Gauge className="w-4 h-4 text-[#0891b2]" />
-            <span className="text-[12px] font-bold tracking-[0.2em] text-[#0891b2] uppercase">
-              ISO 17025 Accredited Metrology
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] max-w-4xl mb-6">
+      {/* ══ HERO (Light V3 PageHero) ═══════════════════════════════ */}
+      <PageHero
+        eyebrow="ISO 17025 Accredited Metrology"
+        title={
+          <>
             Flow Meter Calibration{" "}
-            <span className="text-[#0891b2]">Kuwait &amp; GCC</span>
-          </h1>
-
-          <p className="text-white/70 text-base sm:text-lg max-w-2xl leading-relaxed mb-10">
-            Certified calibration of Coriolis, ultrasonic, turbine, and positive displacement meters compliant with OIML R117, API MPMS Chapter 21, and AGA Report 11 across Kuwait and the Arabian Gulf.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 mb-16">
-            <Link
-              href="/contacts/"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#6b1a1f] text-white font-semibold text-[14px] hover:bg-[#852127] transition-colors shadow-lg shadow-[#6b1a1f]/20"
-            >
-              <span>Book Calibration Service</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/service/flow-measurement-solutions/"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white/[0.06] text-white font-semibold text-[14px] border border-white/[0.12] hover:bg-white/[0.1] transition-colors"
-            >
-              <span>Flow Measurement Hub</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-10 border-t border-white/[0.1]">
-            {[
-              { num: "ISO 17025", label: "Traceable Calibration" },
-              { num: "OIML R117", label: "Class 0.3 / 0.5 Custody" },
-              { num: "Mobile Rigs", label: "On-Site Prover Fleets" },
-              { num: "2-Week", label: "Emergency Turnaround" },
-            ].map((stat) => (
-              <div key={stat.label} className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                <p className="text-2xl font-bold text-white leading-none">{stat.num}</p>
-                <p className="text-[12px] text-white/50 mt-1.5">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            <span className="text-[#8a302f]">Kuwait &amp; GCC</span>
+          </>
+        }
+        description="Certified calibration of Coriolis, ultrasonic, turbine, and positive displacement meters compliant with OIML R117, API MPMS Chapter 21, and AGA Report 11 across Kuwait and the Arabian Gulf."
+        primaryCta={{ label: "Book Calibration Service", href: "/contacts/" }}
+        secondaryCta={{
+          label: "Flow Measurement Hub",
+          href: "/service/flow-measurement-solutions/",
+        }}
+        stats={[
+          { value: "ISO 17025", label: "Traceable Calibration" },
+          { value: "OIML R117", label: "Class 0.3 / 0.5 Custody" },
+          { value: "Mobile Rigs", label: "On-Site Prover Fleets" },
+          { value: "2-Week", label: "Emergency Turnaround" },
+        ]}
+      />
 
       {/* ══ SECTION 1 (White): 3 Calibration Services ═════════════ */}
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
             <div>
-              <span className="text-[12px] font-bold tracking-[0.2em] text-[#0891b2] uppercase block mb-3">
+              <span className="text-[12px] font-bold tracking-[0.2em] text-[#8a302f] uppercase block mb-3">
                 Precision Standards
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#0f172a] tracking-tight">
@@ -240,7 +202,7 @@ export default function FlowMeterCalibrationKuwaitPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
-              <span className="text-[12px] font-bold tracking-[0.2em] text-[#0891b2] uppercase block mb-3">
+              <span className="text-[12px] font-bold tracking-[0.2em] text-[#8a302f] uppercase block mb-3">
                 Laboratory &amp; Field
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#0f172a] tracking-tight mb-4">
@@ -281,31 +243,16 @@ export default function FlowMeterCalibrationKuwaitPage() {
       </section>
 
       {/* ══ SECTION 4: CTA ════════════════════════════════════════ */}
-      <section className="py-20 bg-[#0b0f19] text-white text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Schedule Flow Meter Calibration in Kuwait or GCC
-          </h2>
-          <p className="text-white/70 text-base max-w-xl mx-auto mb-8">
-            Speak with our metrology laboratory engineers to arrange on-site prover mobilization or laboratory calibration.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/contacts/"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#6b1a1f] text-white font-semibold text-[14px] hover:bg-[#852127] transition-colors"
-            >
-              <span>Contact Metrology Team</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/service/flow-measurement-solutions/"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white/[0.08] text-white font-semibold text-[14px] border border-white/[0.12] hover:bg-white/[0.12] transition-colors"
-            >
-              <span>Flow Services</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CTASection
+        eyebrow=""
+        title="Schedule Flow Meter Calibration in Kuwait or GCC"
+        description="Speak with our metrology laboratory engineers to arrange on-site prover mobilization or laboratory calibration."
+        primaryCta={{ label: "Contact Metrology Team", href: "/contacts/" }}
+        secondaryCta={{
+          label: "Flow Services",
+          href: "/service/flow-measurement-solutions/",
+        }}
+      />
     </div>
   );
 }

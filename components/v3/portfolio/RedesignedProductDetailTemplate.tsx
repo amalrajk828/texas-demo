@@ -328,22 +328,31 @@ export default function RedesignedProductDetailTemplate({
               description="Proprietary design features engineered to optimize flow metrology, minimize maintenance, and secure continuous plant uptime."
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+            <div className="flex flex-wrap justify-center items-stretch gap-6 mt-10">
               {product.keyFeatures.map((feat, idx) => {
                 const IconComponent = (feat.iconName && ICON_MAP[feat.iconName]) || Gauge;
+                const featureCount = product.keyFeatures?.length ?? 0;
+                const colSizing =
+                  featureCount === 1
+                    ? "w-full max-w-[360px]"
+                    : featureCount === 2
+                    ? "w-full sm:w-[calc((100%-24px)/2)] max-w-[360px]"
+                    : featureCount === 3
+                    ? "w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] max-w-[360px]"
+                    : "w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] max-w-[340px]";
                 return (
                   <div
                     key={idx}
-                    className="rounded-[28px] bg-white p-7 border border-black/[0.06] shadow-[0_15px_30px_rgba(0,0,0,0.03)] flex flex-col justify-between h-full transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+                    className={`${colSizing} aspect-square rounded-[28px] bg-white p-6 border border-black/[0.06] shadow-[0_15px_30px_rgba(0,0,0,0.03)] flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:-translate-y-1`}
                   >
                     <div>
-                      <div className="w-12 h-12 rounded-[16px] bg-[#8a302f]/[0.08] text-[#8a302f] flex items-center justify-center mb-5">
-                        <IconComponent className="w-6 h-6" />
+                      <div className="w-11 h-11 rounded-[14px] bg-[#8a302f]/[0.08] text-[#8a302f] flex items-center justify-center mb-4">
+                        <IconComponent className="w-5 h-5" />
                       </div>
-                      <h3 className="font-heading text-[18px] font-bold text-[#1a1c20] mb-3 leading-snug">
+                      <h3 className="font-heading text-[17.5px] font-bold text-[#1a1c20] mb-2.5 leading-snug">
                         {feat.title}
                       </h3>
-                      <p className="text-[13.5px] text-[#4b5563] leading-relaxed">
+                      <p className="text-[13px] text-[#4b5563] leading-[1.55]">
                         {feat.description}
                       </p>
                     </div>

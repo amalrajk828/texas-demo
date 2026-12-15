@@ -118,7 +118,7 @@ export default function SolutionsPage() {
       <section className="py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-[12px] font-bold tracking-[0.2em] text-[#0891b2] uppercase block mb-3">
+            <span className="text-[12px] font-bold tracking-[0.2em] text-[#8a302f] uppercase block mb-3">
               Engineered for Enterprise Performance
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f172a]">
@@ -150,7 +150,7 @@ export default function SolutionsPage() {
                     <h3 className="text-2xl font-bold text-[#0f172a] group-hover:text-[#6b1a1f] transition-colors mb-1">
                       {s.name}
                     </h3>
-                    <p className="text-[13px] font-semibold text-[#0891b2] uppercase tracking-wider mb-4">
+                    <p className="text-[13px] font-semibold text-[#8a302f] uppercase tracking-wider mb-4">
                       {s.tagline}
                     </p>
                     <p className="text-[15px] text-[#475569] leading-relaxed mb-6">

@@ -104,7 +104,7 @@ export default function BlogPageContent({ allPosts }: Props) {
 
             <Link
               href={`/blog/${featured.slug}/`}
-              className="group block rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-gray-100"
+              className="blog-featured-card group block rounded-2xl overflow-hidden transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2"
             >
               <div className="grid grid-cols-1 lg:grid-cols-2">
                 {/* Image */}
@@ -124,16 +124,16 @@ export default function BlogPageContent({ allPosts }: Props) {
                 </div>
 
                 {/* Content */}
-                <div className="flex flex-col justify-between p-8 sm:p-10 bg-white">
+                <div className="flex flex-col justify-between p-8 sm:p-10">
                   <div>
                     <h2 className="text-[#1a1a1a] text-2xl sm:text-[1.85rem] font-black leading-tight mb-4 group-hover:text-[#8a302f] transition-colors duration-300">
                       {featured.title}
                     </h2>
-                    <p className="text-[#595956] text-[14.5px] leading-[1.8] line-clamp-4 mb-6">
+                    <p className="text-[#334155] text-[14.5px] leading-[1.8] line-clamp-4 mb-6">
                       {featured.description}
                     </p>
-                    <hr className="border-gray-100 mb-5" />
-                    <div className="flex flex-wrap items-center gap-4 text-[12px] text-gray-500 font-medium">
+                    <hr className="border-slate-400/30 mb-5" />
+                    <div className="flex flex-wrap items-center gap-4 text-[12px] text-[#475569] font-medium">
                       <span className="flex items-center gap-1.5 text-[#1a1a1a] font-bold uppercase tracking-wide text-[11px]">
                         <User className="w-3.5 h-3.5" />
                         TTS Editorial
@@ -201,11 +201,10 @@ export default function BlogPageContent({ allPosts }: Props) {
                 key={cat}
                 id={`filter-${cat.toLowerCase().replace(/\s+/g, "-")}`}
                 onClick={() => handleFilterChange(cat)}
-                className={`px-4 py-2 rounded-full text-[12.5px] font-semibold transition-all duration-200 border ${
-                  activeFilter === cat
-                    ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
-                    : "bg-white text-[#1a1c20] border-black/[0.08] hover:border-[#8a302f] hover:text-[#8a302f]"
-                }`}
+                className={`px-4 py-2 rounded-full text-[12.5px] font-semibold transition-all duration-200 border ${activeFilter === cat
+                  ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
+                  : "bg-white text-[#1a1c20] border-black/[0.08] hover:border-[#8a302f] hover:text-[#8a302f]"
+                  }`}
               >
                 {cat}
               </button>
