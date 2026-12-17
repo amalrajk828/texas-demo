@@ -109,13 +109,13 @@ export function pose(
 
     // Active or past card (d >= 0)
     // At d = 0: flat & bright
-    // As d increases: tips back away (+rotateX), shrinks slightly, and darkens
+    // As d increases: tips back away (+rotateX), shrinks slightly, and subtly shades for depth
     const pastD = Math.min(d, 4);
     const y = -pastD * 18; // shifts upward slightly
     const rotateX = Math.min(22, d * 13); // tilts backwards
     const scale = Math.max(0.76, 1 - d * 0.06);
-    const opacity = Math.max(0.12, 1 - d * 0.22);
-    const brightness = Math.max(0.25, 1 - d * 0.25);
+    const opacity = Math.max(0.18, 1 - d * 0.2);
+    const brightness = Math.max(0.86, 1 - d * 0.06);
 
     return {
         y,
@@ -327,8 +327,6 @@ export function TiltStackScroll({
                 >
                     {cards.map((card, idx) => {
                         const hasImage = Boolean(card.image);
-                        const THEME_CYCLE = ["red", "navy", "orange", "green", "purple", "teal"] as const;
-                        const cardTheme = card.theme || THEME_CYCLE[idx % THEME_CYCLE.length];
 
                         return (
                             <div
@@ -343,10 +341,9 @@ export function TiltStackScroll({
                                     willChange: "transform, opacity, filter",
                                 }}
                             >
-                                {/* ── Card Box (Scoped Palette Design matching Products/Analyzers Cards) ── */}
+                                {/* ── Card Box (Unified Frosted Slate-Blue Glass Texture) ── */}
                                 <div
-                                    className={`capability-card--solid capability-card--${cardTheme} relative w-full h-full text-white select-none ${hasImage ? "has-bg-image" : ""}`}
-                                    data-theme={cardTheme}
+                                    className={`capability-card--solid relative w-full h-full select-none ${hasImage ? "has-bg-image text-white" : "text-[#1a1a1a]"}`}
                                 >
                                     {/* Soft Radial Highlight in top-left (matching Products card .flow-card::before) */}
                                     <div className="capability-card-highlight" aria-hidden="true" />
@@ -442,98 +439,55 @@ export function TiltStackScroll({
 
             <style>{`
         /* ==========================================================================
-           Core Capabilities Palette Card (.capability-card--solid)
-           Scoped palette design matching Products & Analyzers cards
+           Core Capabilities Unified Frosted Slate-Blue Texture (.capability-card--solid)
+           Matches the site's shared --card-glass-* frosted slate-blue texture
            ========================================================================== */
-        :root, .tss-deck {
-          --card-red: #a11d1d;
-          --card-navy: #1f2c4b;
-          --card-orange: var(--card-03-color, #1F6F6B);
-          --card-green: #1b4d3e;
-          --card-purple: #3e2752;
-          --card-teal: #1d4354;
-        }
-
         .capability-card--solid {
-          --card-color: var(--card-red, #a11d1d);
-          background-color: var(--card-color);
-          color: #ffffff;
+          background-color: var(--card-glass-bg-color, #dce4ea);
+          background-image: var(--card-glass-bg-image, linear-gradient(180deg, #e7edf1 0%, #dce4ea 100%));
+          background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+          background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+          backdrop-filter: var(--card-glass-blur, blur(18px));
+          -webkit-backdrop-filter: var(--card-glass-blur, blur(18px));
+          border: 1px solid var(--card-glass-border-color, rgba(155, 172, 184, 0.75));
+          border-bottom: 2.5px solid var(--card-glass-border-bottom-color, rgba(125, 144, 158, 0.85));
+          box-shadow:
+            var(--card-glass-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px rgba(15, 23, 42, 0.08)),
+            0 28px 60px -24px rgba(15, 23, 42, 0.22);
+          color: #1a1a1a;
           padding: 40px 46px 36px;
           display: grid;
           grid-template-columns: 1.15fr 1fr;
           grid-template-rows: auto 1fr auto;
           column-gap: 36px;
-          box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.45), 0 2px 0 rgba(255, 255, 255, 0.18) inset;
           overflow: hidden;
           height: 100%;
           border-radius: 22px;
           position: relative;
           box-sizing: border-box;
-          transition: background-color 0.35s ease;
+          transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        /* ── Slide Theme Mappings (derived via single --card-color variable) ── */
-        .capability-card--solid[data-theme="red"],
-        .capability-card--red {
-          --card-color: var(--card-red, #a11d1d);
-        }
-
-        .capability-card--solid[data-theme="navy"],
-        .capability-card--navy {
-          --card-color: var(--card-navy, #1f2c4b);
-        }
-
-        .capability-card--solid[data-theme="orange"],
-        .capability-card--orange {
-          --card-color: var(--card-03-color, #1F6F6B);
-          background-color: var(--card-color);
-          background-image: var(--card-03-bg, linear-gradient(135deg, #2E8A85 0%, var(--card-color) 35%, #175A57 100%));
-          box-shadow: 0 40px 80px -30px var(--card-03-shadow, rgba(15, 63, 61, 0.30)), 0 2px 0 var(--card-03-border-top, rgba(255, 255, 255, 0.18)) inset;
-        }
-
-        .capability-card--solid[data-theme="orange"] .capability-card-tag,
-        .capability-card--orange .capability-card-tag,
-        .capability-card--solid[data-theme="orange"] .capability-card-icon,
-        .capability-card--orange .capability-card-icon {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.35);
-        }
-
-        .capability-card--solid[data-theme="green"],
-        .capability-card--green {
-          --card-color: var(--card-green, #1b4d3e);
-        }
-
-        .capability-card--solid[data-theme="purple"],
-        .capability-card--purple {
-          --card-color: var(--card-purple, #3e2752);
-        }
-
-        .capability-card--solid[data-theme="teal"],
-        .capability-card--teal {
-          --card-color: var(--card-teal, #1d4354);
-        }
-
-        /* Very soft lighter highlight toward top-left (exact replica of .flow-card::before) */
+        /* Specular highlight toward top-left */
         .capability-card-highlight {
           position: absolute;
           inset: 0;
           border-radius: inherit;
           pointer-events: none;
-          background: radial-gradient(90% 70% at 15% 0%, rgba(255, 255, 255, 0.14), transparent 60%);
+          background: radial-gradient(90% 70% at 15% 0%, rgba(255, 255, 255, 0.5), transparent 60%);
           z-index: 1;
         }
 
-        /* Slide Number in top-right (matching Products card .flow-num) */
+        /* Slide Number in top-right */
         .capability-card-num {
           grid-column: 2;
           grid-row: 1;
           justify-self: end;
           font-family: var(--font-heading, "Sora", sans-serif);
           font-size: 15px;
-          font-weight: 500;
+          font-weight: 600;
           letter-spacing: 0.02em;
-          color: rgba(255, 255, 255, 0.70);
+          color: #8a302f;
           z-index: 2;
           line-height: 1;
         }
@@ -548,40 +502,39 @@ export function TiltStackScroll({
           max-width: 520px;
         }
 
-        /* Small uppercase label / kicker (~70% white) */
+        /* Small uppercase label / kicker */
         .capability-card-kicker {
           font-family: var(--font-heading, "Sora", sans-serif);
           font-size: 11px;
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.14em;
-          color: rgba(255, 255, 255, 0.70);
+          color: #8a302f;
           margin-bottom: 8px;
         }
 
-        /* Heading: bold white, same font size, weight, line-height as Products card */
+        /* Heading: dark high-contrast ink */
         .capability-card-title {
           font-family: var(--font-heading, "Sora", sans-serif);
           font-weight: 700;
           font-size: clamp(24px, 2.7vw, 36px);
           letter-spacing: -0.03em;
           line-height: 1.1;
-          color: #ffffff;
+          color: #1a1a1a;
           margin: 0;
         }
 
-        /* Description: white at ~85% opacity, matching Products card paragraph */
+        /* Description: muted slate-charcoal with WCAG AA contrast */
         .capability-card-desc {
           font-family: var(--font-body, "Inter", sans-serif);
           font-size: clamp(13px, 1.05vw, 14.5px);
           line-height: 1.65;
-          opacity: 0.85;
-          color: #ffffff;
+          color: #424852;
           margin-top: 14px;
           margin-bottom: 0;
         }
 
-        /* Bottom-Left Meta: matching Products card .flow-meta */
+        /* Bottom-Left Meta */
         .capability-card-meta {
           grid-column: 1;
           grid-row: 3;
@@ -594,7 +547,7 @@ export function TiltStackScroll({
           display: block;
           font-size: 13px;
           font-weight: 700;
-          color: #ffffff;
+          color: #1a1a1a;
           font-family: var(--font-heading, "Sora", sans-serif);
           text-transform: uppercase;
           letter-spacing: 0.04em;
@@ -603,12 +556,12 @@ export function TiltStackScroll({
         .capability-card-meta-sub {
           display: block;
           font-size: 11px;
-          color: rgba(255, 255, 255, 0.70);
+          color: #595956;
           font-family: var(--font-body, "Inter", sans-serif);
           margin-top: 2px;
         }
 
-        /* Bottom-Right Action Area: tags and translucent icon box */
+        /* Bottom-Right Action Area: tags and crisp frosted icon box */
         .capability-card-action {
           grid-column: 2;
           grid-row: 2 / 4;
@@ -628,7 +581,7 @@ export function TiltStackScroll({
           max-width: 380px;
         }
 
-        /* Tags: translucent white pills (rgba(255,255,255,0.15)) with white text and thin light border */
+        /* Tags: frosted white pills on light slate-blue texture */
         .capability-card-tag {
           display: inline-flex;
           align-items: center;
@@ -636,50 +589,63 @@ export function TiltStackScroll({
           padding: 6px 12px;
           border-radius: 9999px;
           font-size: 11.5px;
-          font-weight: 500;
-          background: rgba(255, 255, 255, 0.15);
+          font-weight: 600;
+          background: rgba(255, 255, 255, 0.72);
           backdrop-filter: blur(8px);
           -webkit-backdrop-filter: blur(8px);
-          border: 1px solid rgba(255, 255, 255, 0.22);
-          color: #ffffff;
+          border: 1px solid rgba(155, 172, 184, 0.65);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+          color: #1a1a1a;
           letter-spacing: 0.01em;
           transition: background 0.2s ease, border-color 0.2s ease;
         }
 
         .capability-card-tag:hover {
-          background: rgba(255, 255, 255, 0.22);
-          border-color: rgba(255, 255, 255, 0.35);
+          background: rgba(255, 255, 255, 0.92);
+          border-color: rgba(138, 48, 47, 0.4);
         }
 
         .capability-card-tag-dot {
           width: 5px;
           height: 5px;
           border-radius: 9999px;
-          background: rgba(255, 255, 255, 0.75);
+          background: #8a302f;
           flex-shrink: 0;
         }
 
-        /* Icon Box: translucent white background, white icon, same rounded corners as now (rounded-2xl) */
+        /* Icon Box: frosted white container with crimson icon */
         .capability-card-icon {
           width: 52px;
           height: 52px;
           border-radius: 16px;
-          background: rgba(255, 255, 255, 0.18);
+          background: rgba(255, 255, 255, 0.86);
           backdrop-filter: blur(10px);
           -webkit-backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.30);
-          color: #ffffff;
+          border: 1px solid rgba(138, 48, 47, 0.22);
+          color: #8a302f;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.25);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            0 8px 18px -4px rgba(15, 23, 42, 0.12);
           flex-shrink: 0;
         }
 
         .capability-card-icon svg {
           width: 24px;
           height: 24px;
-          stroke: #ffffff;
+          stroke: #8a302f;
+        }
+
+        /* Keep light ink overrides only when no background photo is active */
+        .capability-card--solid.has-bg-image .capability-card-num,
+        .capability-card--solid.has-bg-image .capability-card-kicker,
+        .capability-card--solid.has-bg-image .capability-card-title,
+        .capability-card--solid.has-bg-image .capability-card-desc,
+        .capability-card--solid.has-bg-image .capability-card-meta-label,
+        .capability-card--solid.has-bg-image .capability-card-meta-sub {
+          color: #ffffff;
         }
 
         /* Responsive: Tablet and Mobile adjustments */

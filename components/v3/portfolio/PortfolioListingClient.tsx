@@ -12,8 +12,8 @@ const categories = [
   "Gas Analyzer",
   "Industrial Sensors",
   "PLC",
-  "ICONICS",
-  "GOT",
+  "SCADA & HMI",
+  "HMI Panels",
   "Frequency Inverters (VFD)",
   "AC Servos",
   "Field Instruments",
@@ -75,8 +75,8 @@ export default function PortfolioListingClient() {
             imageSrc={product.image}
             title={product.name}
             subtitle={product.description}
-            meta={product.tag || product.category}
-            tag={product.tag || product.category || "View Specs"}
+            meta={product.category || product.tag}
+            tag={product.category || product.tag || "View Specs"}
             fit={product.fit}
           />
         ))}

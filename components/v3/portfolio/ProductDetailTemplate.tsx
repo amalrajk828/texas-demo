@@ -38,13 +38,12 @@ export default function ProductDetailTemplate({
   const faqs =
     product.faq && product.faq.length > 0
       ? product.faq
-      : genericProductFaq(product.name, product.brand, product.category);
+      : genericProductFaq(product.name, "Texas Technical Services", product.category);
 
   // Build SpecTable rows from models or bullet sections
-  const specRows: SpecRow[] = [];
-  if (product.brand) {
-    specRows.push({ parameter: "OEM Manufacturer", value: product.brand });
-  }
+  const specRows: SpecRow[] = [
+    { parameter: "System Provider", value: "Texas Technical Services" },
+  ];
   if (product.category) {
     specRows.push({ parameter: "Equipment Category", value: product.category });
   }
@@ -67,7 +66,7 @@ export default function ProductDetailTemplate({
       <ProductJsonLd
         name={product.name}
         description={product.paragraphs?.[0] || product.name}
-        brand={product.brand}
+        brand="Texas Technical Services"
         category={product.category}
         image={product.heroImage}
         url={`/portfolio/${product.slug}/`}
@@ -81,7 +80,7 @@ export default function ProductDetailTemplate({
             {/* Left: Product Info */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6b191b]/[0.08] text-[#6b191b] text-[12px] font-mono font-bold uppercase tracking-wider mb-4">
-                <span>{product.brand}</span>
+                <span>Texas Technical Services</span>
                 <span>·</span>
                 <span>{product.category}</span>
               </div>
@@ -140,7 +139,7 @@ export default function ProductDetailTemplate({
                   <div className="flex flex-col items-center justify-center text-[#9ca3af]">
                     <Layers className="w-16 h-16 stroke-[1.2] mb-3 text-[#6b191b]" />
                     <span className="text-[13px] font-mono uppercase tracking-wider font-semibold">
-                      {product.brand} Hardware
+                      Texas Technical Services Hardware
                     </span>
                   </div>
                 )}
@@ -175,20 +174,20 @@ export default function ProductDetailTemplate({
                 {product.bulletSections.map((sec, idx) => (
                   <div
                     key={idx}
-                    className="rounded-[28px] bg-white p-7 border border-black/[0.06] shadow-[0_15px_30px_rgba(0,0,0,0.04)] flex flex-col justify-between h-full flex-1"
+                    className="card-glass-static rounded-[28px] p-7 flex flex-col justify-between h-full flex-1"
                   >
                     <div>
-                      <div className="w-10 h-10 rounded-[12px] bg-[#6b191b]/[0.08] text-[#6b191b] flex items-center justify-center mb-4 font-bold text-[13px] font-mono">
+                      <div className="w-10 h-10 rounded-[12px] bg-white/85 border border-black/[0.06] text-[#6b191b] flex items-center justify-center mb-4 font-bold text-[13px] font-mono shadow-2xs">
                         0{idx + 1}
                       </div>
-                      <h3 className="font-heading text-[18px] font-bold text-[#1a1c20] mb-4 line-clamp-2 sm:min-h-[calc(2*1.3em)]">
+                      <h3 className="font-heading text-[18px] font-bold text-[#111827] mb-4 line-clamp-2 sm:min-h-[calc(2*1.3em)]">
                         {sec.heading}
                       </h3>
                       <ul className="space-y-2.5">
                         {sec.items.map((item, iIdx) => (
                           <li
                             key={iIdx}
-                            className="flex items-start gap-2.5 text-[13.5px] text-[#4b5563] leading-snug"
+                            className="flex items-start gap-2.5 text-[13.5px] text-[#1a1a1a] leading-snug"
                           >
                             <CheckCircle2 className="w-4 h-4 text-[#6b191b] shrink-0 mt-0.5" />
                             <span>{item}</span>
@@ -207,7 +206,7 @@ export default function ProductDetailTemplate({
                 {product.subBlocks.map((block) => (
                   <div
                     key={block.id}
-                    className="rounded-[30px] bg-[#ffffff] p-6 sm:p-8 lg:p-10 border border-[#e5e5e5] shadow-[0_4px_16px_rgba(0,0,0,0.04)] flex flex-col lg:flex-row gap-8 items-center"
+                    className="card-glass-static rounded-[30px] p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row gap-8 items-center"
                   >
                     {block.image && (
                       <div className="w-full lg:w-1/3 aspect-[4/3] relative rounded-[20px] overflow-hidden bg-white p-4 border border-black/[0.04] shrink-0">

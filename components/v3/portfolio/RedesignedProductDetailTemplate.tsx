@@ -30,6 +30,7 @@ import LiquidProductCard from "@/components/v3/product/LiquidProductCard";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { ProductJsonLd } from "@/components/schema/ProductJsonLd";
 import type { Product } from "@/lib/products";
+import { buildProductDetailBreadcrumbs } from "@/lib/product-hierarchy";
 
 export interface DetailGalleryImage {
   src: string;
@@ -106,14 +107,12 @@ export default function RedesignedProductDetailTemplate({
   const tintColor = product.tint || "#f3f3f3";
   const radialBg = `radial-gradient(circle at 50% 40%, ${tintColor} 0%, rgba(200, 210, 220, 0.35) 100%), linear-gradient(160deg, #b4bfca, #e4e9ee)`;
 
-  const breadcrumbs = [
-    { name: "Home", href: "/" },
-    { name: "Portfolio", href: "/portfolio/" },
-    ...(product.category
-      ? [{ name: product.category, href: product.parentPath || "/portfolio/" }]
-      : []),
-    { name: product.name, href: `/portfolio/${product.slug}/` },
-  ];
+  const breadcrumbs = buildProductDetailBreadcrumbs({
+    slug: product.slug,
+    name: product.name,
+    category: product.category,
+    parentPath: product.parentPath,
+  });
 
   const primaryDownload = product.downloads?.[0];
 
@@ -123,7 +122,7 @@ export default function RedesignedProductDetailTemplate({
       <ProductJsonLd
         name={product.name}
         description={product.shortDescription || product.name}
-        brand={product.brand}
+        brand="Texas Technical Services"
         category={product.category}
         image={currentImage.src}
         url={`/portfolio/${product.slug}/`}
@@ -288,23 +287,23 @@ export default function RedesignedProductDetailTemplate({
               {/* Right: Quick Facts Card */}
               {product.quickFacts && product.quickFacts.length > 0 && (
                 <div className="lg:col-span-5">
-                  <div className="rounded-[30px] bg-white p-7 border border-black/[0.08] shadow-[0_16px_32px_rgba(0,0,0,0.04)]">
-                    <div className="flex items-center gap-2 pb-4 mb-4 border-b border-black/[0.06]">
-                      <div className="w-8 h-8 rounded-[10px] bg-[#8a302f]/[0.08] flex items-center justify-center text-[#8a302f]">
+                  <div className="card-glass-static rounded-[30px] p-7">
+                    <div className="flex items-center gap-2 pb-4 mb-4 border-b border-black/[0.08]">
+                      <div className="w-8 h-8 rounded-[10px] bg-white/85 border border-black/[0.06] flex items-center justify-center text-[#8a302f] shadow-2xs">
                         <CheckCircle2 className="w-4 h-4" />
                       </div>
-                      <h3 className="font-heading text-[17px] font-bold text-[#1a1c20]">
+                      <h3 className="font-heading text-[17px] font-bold text-[#111827]">
                         Quick Specifications
                       </h3>
                     </div>
 
                     <dl className="space-y-3.5 text-[14px]">
                       {product.quickFacts.map((fact, idx) => (
-                        <div key={idx} className="flex justify-between items-center py-1 border-b border-black/[0.03]">
-                          <dt className="text-[#6b7280] font-mono text-[12.5px] uppercase tracking-wider">
+                        <div key={idx} className="flex justify-between items-center py-1 border-b border-black/[0.06] last:border-b-0">
+                          <dt className="text-[#374151] font-mono text-[12.5px] uppercase tracking-wider">
                             {fact.label}
                           </dt>
-                          <dd className="font-semibold text-[#1a1c20] text-right">
+                          <dd className="font-semibold text-[#111827] text-right">
                             {fact.value}
                           </dd>
                         </div>
@@ -343,16 +342,16 @@ export default function RedesignedProductDetailTemplate({
                 return (
                   <div
                     key={idx}
-                    className={`${colSizing} aspect-square rounded-[28px] bg-white p-6 border border-black/[0.06] shadow-[0_15px_30px_rgba(0,0,0,0.03)] flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:-translate-y-1`}
+                    className={`${colSizing} aspect-square card-glass-interactive rounded-[28px] p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1`}
                   >
                     <div>
-                      <div className="w-11 h-11 rounded-[14px] bg-[#8a302f]/[0.08] text-[#8a302f] flex items-center justify-center mb-4">
+                      <div className="w-11 h-11 rounded-[14px] bg-white/85 border border-black/[0.06] text-[#8a302f] flex items-center justify-center mb-4 shadow-2xs">
                         <IconComponent className="w-5 h-5" />
                       </div>
-                      <h3 className="font-heading text-[17.5px] font-bold text-[#1a1c20] mb-2.5 leading-snug">
+                      <h3 className="font-heading text-[17.5px] font-bold text-[#111827] mb-2.5 leading-snug">
                         {feat.title}
                       </h3>
-                      <p className="text-[13px] text-[#4b5563] leading-[1.55]">
+                      <p className="text-[13px] text-[#1a1a1a] leading-[1.55]">
                         {feat.description}
                       </p>
                     </div>
@@ -394,15 +393,15 @@ export default function RedesignedProductDetailTemplate({
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10">
                 {/* Process Applications */}
                 {product.applications && product.applications.length > 0 && (
-                  <div className="rounded-[30px] bg-white p-7 sm:p-8 border border-black/[0.06] shadow-xs">
-                    <div className="flex items-center gap-2 pb-4 mb-4 border-b border-black/[0.06]">
+                  <div className="card-glass-static rounded-[30px] p-7 sm:p-8">
+                    <div className="flex items-center gap-2 pb-4 mb-4 border-b border-black/[0.08]">
                       <span className="text-[12px] font-mono uppercase tracking-wider text-[#8a302f] font-bold">
                         Process Applications
                       </span>
                     </div>
                     <ul className="space-y-3">
                       {product.applications.map((app, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-[14px] text-[#374151]">
+                        <li key={idx} className="flex items-start gap-3 text-[14px] text-[#1a1a1a]">
                           <CheckCircle2 className="w-4 h-4 text-[#8a302f] shrink-0 mt-0.5" />
                           <span>{app}</span>
                         </li>
@@ -413,9 +412,9 @@ export default function RedesignedProductDetailTemplate({
 
                 {/* Target Industries */}
                 {product.industries && product.industries.length > 0 && (
-                  <div className="rounded-[30px] bg-white p-7 sm:p-8 border border-black/[0.06] shadow-xs flex flex-col justify-between">
+                  <div className="card-glass-static rounded-[30px] p-7 sm:p-8 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 pb-4 mb-4 border-b border-black/[0.06]">
+                      <div className="flex items-center gap-2 pb-4 mb-4 border-b border-black/[0.08]">
                         <span className="text-[12px] font-mono uppercase tracking-wider text-[#8a302f] font-bold">
                           Target Industries
                         </span>
@@ -424,7 +423,7 @@ export default function RedesignedProductDetailTemplate({
                         {product.industries.map((ind, idx) => (
                           <span
                             key={idx}
-                            className="px-4 py-2 rounded-full bg-[#f3f4f6] text-[#1f2937] text-[13px] font-medium border border-black/[0.04]"
+                            className="px-4 py-2 rounded-full bg-white/85 text-[#111827] text-[13px] font-medium border border-black/[0.08] shadow-2xs"
                           >
                             {ind}
                           </span>
@@ -432,7 +431,7 @@ export default function RedesignedProductDetailTemplate({
                       </div>
                     </div>
 
-                    <div className="mt-8 pt-4 border-t border-black/[0.05] text-[13px] text-[#6b7280]">
+                    <div className="mt-8 pt-4 border-t border-black/[0.08] text-[13px] text-[#374151]">
                       Certified for deployment across Kuwait, UAE, Saudi Arabia, and regional GCC facilities.
                     </div>
                   </div>
@@ -449,32 +448,32 @@ export default function RedesignedProductDetailTemplate({
             <SectionHeading
               eyebrow="Documentation"
               title="Technical Datasheets & Documentation"
-              description="Download verified manufacturer documentation, technical manuals, and dimensional drawings."
+              description="Download technical documentation, system specifications, and dimensional drawings."
             />
 
             <div className="space-y-4 mt-8">
               {product.downloads.map((dl, idx) => (
                 <div
                   key={idx}
-                  className="rounded-[24px] bg-white p-6 border border-black/[0.08] shadow-[0_12px_24px_rgba(0,0,0,0.03)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-200 hover:border-[#8a302f]/40"
+                  className="card-glass-interactive rounded-[24px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-200"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-[14px] bg-[#8a302f]/[0.08] text-[#8a302f] flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-[14px] bg-white/85 border border-black/[0.06] text-[#8a302f] flex items-center justify-center shrink-0 shadow-2xs">
                       <FileText className="w-6 h-6" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="font-heading text-[16px] font-bold text-[#1a1c20]">
+                        <span className="font-heading text-[16px] font-bold text-[#111827]">
                           {dl.title}
                         </span>
                         {dl.fileType && (
-                          <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-[#8a302f]/[0.1] text-[#8a302f]">
+                          <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-white/85 border border-[#8a302f]/20 text-[#8a302f]">
                             {dl.fileType}
                           </span>
                         )}
                       </div>
                       {dl.description && (
-                        <p className="text-[13px] text-[#6b7280]">
+                        <p className="text-[13px] text-[#374151]">
                           {dl.description}
                         </p>
                       )}

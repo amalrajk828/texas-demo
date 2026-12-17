@@ -25,6 +25,22 @@ import {
   Building2,
   Wind,
   Cable,
+  Gauge,
+  FlaskConical,
+  Droplets,
+  Wrench,
+  ShieldCheck,
+  Sparkles,
+  Settings,
+  Truck,
+  ShieldAlert,
+  Flame,
+  Filter,
+  SlidersHorizontal,
+  Boxes,
+  HardHat,
+  FileText,
+  Globe,
 } from "lucide-react";
 import {
   Container,
@@ -33,13 +49,60 @@ import {
   PageHero,
   SpecTable,
   CTASection,
-  CardGrid,
 } from "@/components/v3";
 import { FadeUp } from "@/components/v3/motion";
+import FolderCard from "@/components/v3/folder/FolderCard";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import ServiceProcessSteps from "@/components/v3/service/ServiceProcessSteps";
-import ServiceIndustriesServed from "@/components/v3/service/ServiceIndustriesServed";
 import type { SolutionPageData } from "@/lib/solutions-data";
+
+const LIVE_INDUSTRY_SLUGS = new Set([
+  "oil-gas",
+  "refinery",
+  "petrochemicals",
+  "lng",
+  "power-plant",
+  "water-treatment",
+  "cement",
+  "metal-steel",
+]);
+
+const INDUSTRY_ROUTE_FALLBACK: Record<string, string> = {
+  pipelines: "/industries/oil-gas/",
+  terminals: "/industries/oil-gas/",
+  "terminals-depots": "/industries/oil-gas/",
+  "aviation-fuel": "/industries/refinery/",
+  airports: "/industries/refinery/",
+  refineries: "/industries/refinery/",
+  refining: "/industries/refinery/",
+  "power-plants": "/industries/power-plant/",
+  power: "/industries/power-plant/",
+  water: "/industries/water-treatment/",
+  utilities: "/industries/water-treatment/",
+  metals: "/industries/metal-steel/",
+  manufacturing: "/industries/metal-steel/",
+  "data-centers": "/industries/",
+  "security-public-safety": "/industries/",
+  "loading-facilities": "/industries/oil-gas/",
+  "control-rooms": "/industries/",
+  nocs: "/industries/",
+  "clean-rooms": "/industries/",
+  substations: "/industries/power-plant/",
+  offices: "/industries/",
+};
+
+function resolveIndustryHref(slug: string): string {
+  if (LIVE_INDUSTRY_SLUGS.has(slug)) return `/industries/${slug}/`;
+  return INDUSTRY_ROUTE_FALLBACK[slug] || "/industries/";
+}
+
+function getDefaultCapabilityLinkLabel(href: string): string {
+  if (href.startsWith("/service/")) return "View Service Details";
+  if (href.startsWith("/solutions/")) return "Explore Solution";
+  if (href.startsWith("/contacts")) return "Request Engineering Scope";
+  if (href.startsWith("/partners")) return "Explore Partner";
+  return "View Product Details";
+}
 
 const iconMap: Record<string, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
   Scale,
@@ -62,6 +125,22 @@ const iconMap: Record<string, React.ComponentType<{ className?: string; strokeWi
   Building2,
   Wind,
   Cable,
+  Gauge,
+  FlaskConical,
+  Droplets,
+  Wrench,
+  ShieldCheck,
+  Sparkles,
+  Settings,
+  Truck,
+  ShieldAlert,
+  Flame,
+  Filter,
+  SlidersHorizontal,
+  Boxes,
+  HardHat,
+  FileText,
+  Globe,
 };
 
 interface SolutionPageProps {
@@ -83,6 +162,8 @@ export default function SolutionPage({ data }: SolutionPageProps) {
     process,
     specifications,
     industriesServed,
+    partnerBanner,
+    engineeringNote,
     faq,
     ctaBanner,
   } = data;
@@ -275,51 +356,62 @@ export default function SolutionPage({ data }: SolutionPageProps) {
               description={capabilities.description}
             />
 
-            <CardGrid max={capabilities.columns === 2 ? 2 : 3}>
+            <div className="flex flex-wrap justify-center items-stretch gap-5">
               {capabilities.items.map((item, idx) => {
                 const ItemIcon = item.iconName ? iconMap[item.iconName] : undefined;
                 const isLink = Boolean(item.href);
+                const capCount = capabilities.items.length;
+                const useThreeCols =
+                  capCount === 3 || capCount === 5 || capCount === 6 || capCount === 9;
+                const colSizing =
+                  capCount === 1
+                    ? "w-full max-w-[340px]"
+                    : capCount === 2
+                    ? "w-full sm:w-[calc((100%-20px)/2)] max-w-[320px]"
+                    : useThreeCols
+                    ? "w-full sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] max-w-[310px]"
+                    : "w-full sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)] max-w-[310px]";
 
                 const cardInner = (
-                  <div className="glass-card service-capability-card group/card relative flex flex-col h-full flex-1 text-center items-center overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#8a302f]/40 hover:shadow-[0_20px_40px_-10px_rgba(138,48,47,0.16)]">
+                  <div className="card-glass-interactive group/card relative flex flex-col h-full flex-1 sm:aspect-square text-center items-center rounded-[24px] overflow-hidden transition-all duration-300 hover:-translate-y-1">
                     {/* Thin 3px #8a302f accent bar at the top of each card that animates on hover */}
                     <div className="absolute top-0 inset-x-0 h-[3px] bg-[#8a302f] transition-all duration-300 transform scale-x-0 group-hover/card:scale-x-100 origin-left z-10" />
 
-                    <div className="glass-layer flex flex-col h-full flex-1 w-full text-center items-center p-6 sm:p-7">
-                      <div className="w-full flex items-center justify-between mb-4">
+                    <div className="flex flex-col h-full flex-1 w-full text-center items-center p-5">
+                      <div className="w-full flex items-center justify-between mb-3 shrink-0">
                         {ItemIcon ? (
-                          <div className="w-11 h-11 rounded-xl bg-[#8a302f]/10 text-[#8a302f] flex items-center justify-center transition-all duration-300 group-hover/card:bg-[#8a302f] group-hover/card:text-white shadow-sm">
+                          <div className="w-10 h-10 rounded-[12px] bg-white/85 border border-black/[0.06] text-[#8a302f] flex items-center justify-center transition-all duration-300 group-hover/card:bg-[#8a302f] group-hover/card:text-white shadow-2xs">
                             <ItemIcon
-                              className="w-5 h-5 text-[#8a302f] group-hover/card:text-white transition-colors duration-300"
+                              className="w-4.5 h-4.5 text-[#8a302f] group-hover/card:text-white transition-colors duration-300"
                               strokeWidth={2}
                             />
                           </div>
                         ) : (
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#8a302f]">
+                          <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#8a302f]">
                             {item.category || `Capability ${String(idx + 1).padStart(2, "0")}`}
                           </span>
                         )}
-                        <span className="text-[13px] font-bold text-[#8a302f] font-mono tracking-wider">
+                        <span className="text-[12.5px] font-bold text-[#8a302f] font-mono tracking-wider">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                       </div>
 
-                      <div className="w-full flex-1 flex flex-col items-center text-center">
-                        <h3 className="font-heading text-[17px] sm:text-[18px] font-bold text-[#1a1c20] mb-2.5 leading-[1.3] line-clamp-2 min-h-[calc(2*1.3em)] text-balance transition-colors duration-200 group-hover/card:text-[#8a302f]">
+                      <div className="w-full flex-1 flex flex-col items-center justify-center text-center min-h-0">
+                        <h3 className="font-heading text-[15.5px] sm:text-[16px] font-bold text-[#111827] mb-2 leading-[1.28] line-clamp-2 text-balance transition-colors duration-200 group-hover/card:text-[#8a302f]">
                           {item.title}
                         </h3>
 
-                        <p className="text-[13.5px] sm:text-[14px] text-[#595956] leading-[1.65] flex-1 mb-5 line-clamp-6">
+                        <p className="text-[12.5px] sm:text-[13px] text-[#1a1a1a]/85 leading-[1.5] line-clamp-4">
                           {item.description}
                         </p>
                       </div>
 
                       {isLink && (
-                        <div className="mt-auto pt-4 border-t border-black/[0.06] w-full flex items-center justify-center gap-1.5 text-[13px] font-bold text-[#8a302f]">
-                          <span className="group-hover/card:underline underline-offset-4 decoration-[#8a302f]">
-                            View product details
+                        <div className="mt-3 pt-3 border-t border-black/[0.08] w-full flex items-center justify-center gap-1.5 text-[12.5px] font-bold text-[#8a302f] shrink-0">
+                          <span className="group-hover/card:underline underline-offset-4 decoration-[#8a302f] truncate">
+                            {item.linkLabel || getDefaultCapabilityLinkLabel(item.href!)}
                           </span>
-                          <ChevronRight className="w-4 h-4 text-[#8a302f] transition-transform duration-200 group-hover/card:translate-x-1.5" />
+                          <ChevronRight className="w-3.5 h-3.5 text-[#8a302f] transition-transform duration-200 group-hover/card:translate-x-1 shrink-0" />
                         </div>
                       )}
                     </div>
@@ -327,20 +419,20 @@ export default function SolutionPage({ data }: SolutionPageProps) {
                 );
 
                 return isLink ? (
-                  <Link key={item.title || idx} href={item.href!} className="group h-full flex flex-col flex-1">
+                  <Link key={item.title || idx} href={item.href!} className={`group flex flex-col ${colSizing}`}>
                     <FadeUp delay={idx * 0.05} className="h-full flex flex-col flex-1">
                       {cardInner}
                     </FadeUp>
                   </Link>
                 ) : (
-                  <div key={item.title || idx} className="group h-full flex flex-col flex-1">
+                  <div key={item.title || idx} className={`group flex flex-col ${colSizing}`}>
                     <FadeUp delay={idx * 0.05} className="h-full flex flex-col flex-1">
                       {cardInner}
                     </FadeUp>
                   </div>
                 );
               })}
-            </CardGrid>
+            </div>
           </Container>
         </Section>
       )}
@@ -354,7 +446,7 @@ export default function SolutionPage({ data }: SolutionPageProps) {
               title={process.title}
               description={process.description}
             />
-            <ServiceProcessSteps steps={process.steps} />
+            <ServiceProcessSteps steps={process.steps} variant="blue-glass" />
           </Container>
         </Section>
       )}
@@ -379,6 +471,49 @@ export default function SolutionPage({ data }: SolutionPageProps) {
         </Section>
       )}
 
+      {/* ── Partner / Parent Ecosystem Cross-Link (keeps brand pages linked under general solutions) ── */}
+      {(partnerBanner || engineeringNote) && (
+        <Section tone={getNextTone()}>
+          <Container>
+            <div className="max-w-[1040px] mx-auto space-y-6">
+              {partnerBanner && (
+                <FadeUp>
+                  <div className="card-glass-static rounded-[28px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div className="space-y-1.5 max-w-2xl">
+                      <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a302f]">
+                        {partnerBanner.badge}
+                      </span>
+                      <h3 className="text-[20px] sm:text-[22px] font-bold text-[#111827]">
+                        {partnerBanner.title}
+                      </h3>
+                      <p className="text-[14px] sm:text-[15px] text-[#1a1a1a]/85 leading-relaxed">
+                        {partnerBanner.description}
+                      </p>
+                    </div>
+                    <Link
+                      href={partnerBanner.href}
+                      className="btn-primary inline-flex items-center justify-center gap-2 text-white font-bold text-[13px] uppercase tracking-[0.04em] px-6 py-3.5 rounded-full shrink-0 transition-all duration-200"
+                    >
+                      <span>{partnerBanner.ctaLabel}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </FadeUp>
+              )}
+
+              {engineeringNote && (
+                <FadeUp delay={0.05}>
+                  <div className="rounded-[18px] border border-amber-500/25 bg-amber-50/70 px-6 py-4 flex items-start gap-3 text-[13.5px] text-[#52401a] leading-relaxed">
+                    <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+                    <p>{engineeringNote}</p>
+                  </div>
+                </FadeUp>
+              )}
+            </div>
+          </Container>
+        </Section>
+      )}
+
       {/* ── 6. Applications & Sectors Served ── */}
       {industriesServed && industriesServed.items.length > 0 && (
         <Section tone={getNextTone()}>
@@ -388,7 +523,42 @@ export default function SolutionPage({ data }: SolutionPageProps) {
               title={industriesServed.title}
               description={industriesServed.description}
             />
-            <ServiceIndustriesServed items={industriesServed.items} />
+            {(() => {
+              const displayedIndustries = industriesServed.items.slice(0, 8);
+              const indCount = displayedIndustries.length;
+              const indColSizing =
+                indCount === 1
+                  ? "w-full max-w-[340px]"
+                  : indCount === 2
+                  ? "w-full sm:w-[calc((100%-24px)/2)] max-w-[340px]"
+                  : indCount === 3
+                  ? "w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] max-w-[340px]"
+                  : "w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] max-w-[310px]";
+
+              return (
+                <div className="flex flex-wrap justify-center items-stretch gap-x-6 gap-y-12 pt-14 w-full max-w-[1280px] mx-auto">
+                  {displayedIndustries.map((ind, idx) => {
+                    const indHref = resolveIndustryHref(ind.slug);
+                    const links = [
+                      { label: `View ${ind.name}`, href: indHref },
+                      ...(ind.description ? [{ label: ind.description, href: indHref }] : []),
+                    ];
+                    return (
+                      <div key={`${ind.slug}-${idx}`} className={`flex flex-col ${indColSizing}`}>
+                        <FolderCard
+                          kind="SECTOR"
+                          title={ind.name}
+                          href={indHref}
+                          links={links}
+                          tone="light"
+                          appearDelay={idx * 90}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()}
           </Container>
         </Section>
       )}

@@ -1,26 +1,24 @@
-import type { ServicePageData } from "@/components/v3/service/types";
+import type {
+  SolutionCapabilityItem,
+  SolutionDataMap,
+  SolutionPageData,
+  SolutionPartnerBanner,
+} from "./solutions-types";
+import { METERING_SOLUTIONS_DATA } from "./solutions-pages-metering";
+import { ANALYZER_AUTOMATION_SOLUTIONS_DATA } from "./solutions-pages-analyzers-automation";
+import { PACKAGE_SOLUTIONS_DATA } from "./solutions-pages-packages";
 
-export interface SolutionCapabilityItem {
-  title: string;
-  category?: string;
-  description: string;
-  iconName?: string;
-  href?: string;
-}
-
-export interface SolutionPageData extends Omit<ServicePageData, "capabilities"> {
-  capabilities?: {
-    eyebrow?: string;
-    title: string;
-    description?: string;
-    columns?: 2 | 3 | 4;
-    items: SolutionCapabilityItem[];
-  };
-}
-
-export type SolutionDataMap = Record<string, SolutionPageData>;
+export type {
+  SolutionCapabilityItem,
+  SolutionDataMap,
+  SolutionPageData,
+  SolutionPartnerBanner,
+};
 
 export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
+  ...METERING_SOLUTIONS_DATA,
+  ...ANALYZER_AUTOMATION_SOLUTIONS_DATA,
+  ...PACKAGE_SOLUTIONS_DATA,
   texaflow: {
     slug: "texaflow",
     category: "Proprietary Custody Solution",
@@ -51,6 +49,7 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
       { value: "24/7", label: "Real-Time SCADA", note: "Fiscal Supervisory" },
       { value: "Bi-Directional", label: "Flow & Prover Control", note: "Multi-Product Support" },
     ],
+    industries: ["Oil & Gas", "Refinery", "LNG", "Pipelines", "Terminals & Depots", "Aviation Fuel", "Power Plant"],
     overview: {
       eyebrow: "Proprietary Fiscal Architecture",
       heading: "End-to-End Custody Transfer Measurement & Prover Automation",
@@ -92,6 +91,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "End-to-end custody transfer measurement with full integration across metering skids, flow computers, and supervisory systems — accurate fiscal measurement you can trust.",
           iconName: "Scale",
+          href: "/solutions/custody-fiscal-metering/",
+          linkLabel: "Explore Custody Systems",
         },
         {
           title: "Real-Time Flow Computer Integration",
@@ -99,6 +100,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Native integration with leading flow computer platforms (OMNI 4000/7000, SICK Flow-X) — real-time flow calculations, batch tracking, and historical data.",
           iconName: "Cpu",
+          href: "/portfolio/flow-computer/",
+          linkLabel: "View Flow Computers",
         },
         {
           title: "Automated Meter Proving Control",
@@ -106,6 +109,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Automated sphere, piston, and compact prover control logic — sequence management, repeat runs, and provability reports generated automatically.",
           iconName: "ClipboardCheck",
+          href: "/solutions/proving-calibration/",
+          linkLabel: "Proving Systems",
         },
         {
           title: "SCADA & Data Acquisition",
@@ -113,6 +118,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "High-performance SCADA visualization with real-time and historical trending, alarm management, and seamless integration with the enterprise layer.",
           iconName: "Server",
+          href: "/service/metering-control-system-integration/",
+          linkLabel: "Metering Integration",
         },
         {
           title: "Regulatory Compliance (API/OIML)",
@@ -120,6 +127,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Built-in compliance with API MPMS Chapter 4, OIML R117, and other international standards — auditable measurement integrity for every batch.",
           iconName: "FileCheck2",
+          href: "/service/audits-and-specialized-consultancy/",
+          linkLabel: "Fiscal Audit Service",
         },
         {
           title: "Multi-Product Handling",
@@ -127,6 +136,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Sophisticated product scheduling and segregation — switch between crude, refined products, and additives with no cross-contamination risk.",
           iconName: "GitBranch",
+          href: "/solutions/loading-automation/",
+          linkLabel: "Loading & Batching",
         },
         {
           title: "Advanced Reporting & Analytics",
@@ -134,6 +145,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Configurable reports for daily volume, mass balance, BSW, density, and shrinkage — exportable to ERP, customs, and refinery planning systems.",
           iconName: "BarChart3",
+          href: "/solutions/sampling-blending/",
+          linkLabel: "Sampling & BS&W",
         },
         {
           title: "Remote Monitoring & Control",
@@ -141,8 +154,18 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Secure remote access from any device — operators and managers can review custody data and authorize operations from anywhere.",
           iconName: "Wifi",
+          href: "/solutions/metering-control-upgrades/",
+          linkLabel: "Control Upgrades",
         },
       ],
+    },
+    partnerBanner: {
+      badge: "Complete Metering Ecosystem",
+      title: "Part of Our End-to-End Custody & Fiscal Metering Architecture",
+      description:
+        "Pair TEXAFLOW supervisory control with turnkey metering skids, fixed or mobile provers, and automatic sampling packages engineered by Texas Technical Services.",
+      href: "/solutions/custody-fiscal-metering/",
+      ctaLabel: "Explore Custody & Fiscal Metering",
     },
     specifications: {
       eyebrow: "Compliance & Engineering",
@@ -228,15 +251,21 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
       items: [
         {
           name: "Oil & Gas Terminals",
-          slug: "terminals",
+          slug: "oil-gas",
           description:
             "Crude oil export terminals, marine tanker loading jetties, and truck loading gantries requiring rapid batch turnaround.",
         },
         {
-          name: "Refineries",
-          slug: "refineries",
+          name: "Refinery",
+          slug: "refinery",
           description:
             "Unit-to-unit transfer, boundary battery-limit fiscal metering, and mass-balance reconciliation across refining complexes.",
+        },
+        {
+          name: "LNG Terminals",
+          slug: "lng",
+          description:
+            "Cryogenic LNG export loading arms, boil-off accounting, and custody transfer supervisory reporting.",
         },
         {
           name: "Pipeline Metering Stations",
@@ -245,20 +274,14 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
             "Mainline custody transfer stations with bi-directional batch tracking, leak detection integration, and automated proving.",
         },
         {
-          name: "Loading Facilities",
-          slug: "loading-facilities",
-          description:
-            "Automated multi-arm truck and rail car loading racks with preset flow computer synchronization and automated ticketing.",
-        },
-        {
-          name: "Power Plants",
-          slug: "power-plants",
+          name: "Power Plant",
+          slug: "power-plant",
           description:
             "High-pressure natural gas and fuel oil intake metering with gross heating value tracking for energy conversion billing.",
         },
         {
           name: "Aviation Fuel Depots",
-          slug: "airports",
+          slug: "aviation-fuel",
           description:
             "Airport hydrant systems and Jet-A1 storage facilities with strict filtration, density, and temperature compensation monitoring.",
         },
@@ -336,6 +359,7 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
       { value: "30%", label: "Energy Savings", note: "Smart Monitoring" },
       { value: "24/7", label: "AI Surveillance", note: "Continuous Critical Asset Monitoring" },
     ],
+    industries: ["Oil & Gas", "Refinery", "Petrochemicals", "Power Plant", "Cement", "Metal & Steel", "Manufacturing"],
     overview: {
       eyebrow: "AI-Driven Industrial Transformation",
       heading: "From Plant-Floor Sensor Streams to Autonomous Optimization",
@@ -375,6 +399,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "AI-driven algorithms that forecast equipment health and predict failures before they impact operations — vibration analysis, RUL prediction, and anomaly detection.",
           iconName: "Activity",
+          href: "/solutions/industrial-ai/",
+          linkLabel: "Industrial AI Overview",
         },
         {
           title: "Process Optimization",
@@ -382,6 +408,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Advanced machine learning models for real-time production tuning and operational efficiency — throughput maximization, digital twin, and smart control.",
           iconName: "TrendingUp",
+          href: "/predictive-maintenance-condition-monitoring-gcc/",
+          linkLabel: "Condition Monitoring GCC",
         },
         {
           title: "Smart Monitoring & ESG",
@@ -389,6 +417,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Holistic view of plant operations with intelligent alert systems, real-time energy analytics, and automated Scope 1 & 2 carbon footprint tracking.",
           iconName: "Shield",
+          href: "/solutions/cems/",
+          linkLabel: "Emissions & CEMS Solutions",
         },
         {
           title: "Deep Learning & Neural Networks",
@@ -396,6 +426,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Physics-informed neural networks (PINNs) and time-series transformers trained on multivariate industrial sensor streams to detect complex cross-system anomalies.",
           iconName: "Brain",
+          href: "/partners/space-ai/",
+          linkLabel: "Space AI Partnership",
         },
         {
           title: "Deterministic Edge Computing",
@@ -403,6 +435,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Sub-second edge inference running directly on ruggedized plant gateways for high-frequency vibration surveillance and closed-loop process safety.",
           iconName: "Cpu",
+          href: "/solutions/process-automation/",
+          linkLabel: "Process Automation",
         },
         {
           title: "Big Data & Historian Ingestion",
@@ -410,8 +444,18 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "High-throughput connectors for OSIsoft PI, ICONICS Hyper Historian, AVEVA, and industrial databases for fleet-wide model retraining and cross-site insights.",
           iconName: "Database",
+          href: "/solutions/system-integration/",
+          linkLabel: "Historian Integration",
         },
       ],
+    },
+    partnerBanner: {
+      badge: "Part of Automation & Digital",
+      title: "View Our General AI & Predictive Maintenance Solution",
+      description:
+        "See how Space AI integrates with our broader Industrial AI, Historian, and ESG Energy Intelligence framework across refineries and heavy industry.",
+      href: "/solutions/industrial-ai/",
+      ctaLabel: "View AI & Predictive Maintenance",
     },
     specifications: {
       eyebrow: "Technical Architecture",
@@ -496,34 +540,34 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
             "Multi-stage centrifugal compressor surveillance, pipeline leak modeling, and artificial lift pump failure prediction.",
         },
         {
-          name: "Refining & Petrochemicals",
-          slug: "refining",
+          name: "Refinery",
+          slug: "refinery",
           description:
             "Furnace efficiency optimization, distillation column flooding prevention, and heat exchanger fouling estimation.",
         },
         {
-          name: "Power Generation & Utilities",
-          slug: "power",
+          name: "Petrochemicals",
+          slug: "petrochemicals",
+          description:
+            "Cracked gas compression monitoring, polymer reactor quality prediction & autonomous parameter tuning.",
+        },
+        {
+          name: "Power Plant",
+          slug: "power-plant",
           description:
             "Gas turbine blade degradation modeling, boiler heat-rate optimization, and generator bearing vibration analysis.",
         },
         {
-          name: "Water & Desalination",
-          slug: "water",
+          name: "Cement",
+          slug: "cement",
           description:
-            "High-pressure reverse osmosis pump energy optimization, membrane fouling forecasting, and chemical dosing control.",
+            "Raw mill vibration monitoring, kiln shell thermal profile prediction, and clinker cooler stability.",
         },
         {
-          name: "Cement & Metals",
-          slug: "metals",
+          name: "Metal & Steel",
+          slug: "metal-steel",
           description:
-            "Raw mill vibration monitoring, kiln shell thermal profile prediction, and continuous casting quality forecasting.",
-        },
-        {
-          name: "Discrete & Automotive",
-          slug: "manufacturing",
-          description:
-            "Spindle health on CNC lines, robotic assembly cycle time optimization, and automated vision quality inspection.",
+            "Continuous casting quality forecasting, rolling stand drive vibration & blast furnace efficiency.",
         },
       ],
     },
@@ -599,6 +643,7 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
       { value: "MR-J5", label: "Motion Control", note: "AC Servo Systems" },
       { value: "ICONICS", label: "SCADA Systems", note: "Turnkey Integration" },
     ],
+    industries: ["Oil & Gas", "Refinery", "Power Plant", "Water Treatment", "Cement", "Metal & Steel", "Manufacturing"],
     overview: {
       eyebrow: "Authorized Systems Integrator",
       heading: "Turnkey Mitsubishi Electric Automation, Control & SCADA Integration",
@@ -667,6 +712,14 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           iconName: "Server",
         },
       ],
+    },
+    partnerBanner: {
+      badge: "Part of Process Plant Automation",
+      title: "Explore Our Vendor-Neutral Process Automation Practice",
+      description:
+        "See our platform-independent PLC, SCADA, VFD, HMI, and multi-vendor legacy upgrade capabilities alongside our authorized Mitsubishi Electric integration.",
+      href: "/solutions/process-automation/",
+      ctaLabel: "View Process Plant Automation",
     },
     specifications: {
       eyebrow: "Hardware Architecture",
@@ -763,28 +816,28 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
             "High-speed assembly lines, automated packaging machinery, robotic cell control, and material handling.",
         },
         {
-          name: "Power & Utilities",
-          slug: "power",
+          name: "Power Plant",
+          slug: "power-plant",
           description:
             "Turbine auxiliary control, electrical substation SCADA, water treatment, and balance-of-plant automation.",
         },
         {
-          name: "Water & Wastewater",
-          slug: "water",
+          name: "Water Treatment",
+          slug: "water-treatment",
           description:
             "Pumping station control, desalination plant sequencing, biological treatment, and flow distribution networks.",
         },
         {
-          name: "Cement & Metals",
+          name: "Cement",
           slug: "cement",
           description:
-            "Raw material grinding mill drives, rotary kiln automation, and heavy metallurgical handling machinery.",
+            "Raw material grinding mill drives, rotary kiln automation, and continuous material batching.",
         },
         {
-          name: "Food & Beverage",
-          slug: "food-beverage",
+          name: "Metal & Steel",
+          slug: "metal-steel",
           description:
-            "Hygienic bottling and filling lines, clean-in-place (CIP) automation, packaging, and vision inspection.",
+            "Rolling line drives, furnace loop control, and heavy metallurgical handling machinery.",
         },
       ],
     },
@@ -860,6 +913,7 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
       { value: "1M+", label: "Sq. Ft. Installed", note: "Heavy-Duty Flooring" },
       { value: "GREENGUARD", label: "Gold Certified", note: "Low Chemical Emissions" },
     ],
+    industries: ["Oil & Gas", "Power Plant", "Utilities", "Data Centers", "Aviation Fuel", "Security & Public Safety"],
     overview: {
       eyebrow: "Modular Access Flooring",
       heading: "High-Density Calcium Sulphate Raised Flooring for Mission-Critical Spaces",
@@ -901,6 +955,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "High load capacity supporting heavy server racks, optimized underfloor airflow efficiency with perforated cooling panels, and electrostatic discharge protection.",
           iconName: "Server",
+          href: "/solutions/turnkey-control-rooms/",
+          linkLabel: "Turnkey Control Rooms",
         },
         {
           title: "Control Room Systems",
@@ -908,6 +964,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Vibration control providing a stable platform for operator consoles, organized underfloor cable management routing, and high fire-resistance standards.",
           iconName: "Factory",
+          href: "/products/control-room-interior-and-console/",
+          linkLabel: "Control Room Consoles",
         },
         {
           title: "Office & Technical Areas",
@@ -915,6 +973,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Flexible layouts for easy workspace reconfiguration, dust-free hygienic finishes for clean rooms and laboratories, and premium aesthetic options.",
           iconName: "Building2",
+          href: "/solutions/analyzer-shelters/",
+          linkLabel: "Technical Houses & Labs",
         },
         {
           title: "Pedestal & Substructure Systems",
@@ -922,6 +982,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Reinforced zinc-plated steel pedestals with vibration-damped gaskets and bolted stringer grid frameworks engineered for seismic stability and height adjustment.",
           iconName: "Layers",
+          href: "/partners/pws-floor-solutions/",
+          linkLabel: "PWS Floor Partner",
         },
         {
           title: "Perforated Airflow Tiles",
@@ -929,6 +991,8 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Precision perforated steel tiles with adjustable airflow dampers (20% to 65% open area) engineered to deliver targeted cold-aisle air directly to high-density racks.",
           iconName: "Wind",
+          href: "/solutions/turnkey-control-rooms/",
+          linkLabel: "Room HVAC & Airflow",
         },
         {
           title: "Cable Management & Service Boxes",
@@ -936,8 +1000,18 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
           description:
             "Integrated airtight brush grommets, pop-up floor electrical service boxes, and data raceway channels to keep plenums clean, organized, and pressure-balanced.",
           iconName: "Cable",
+          href: "/service/inspection-testing/",
+          linkLabel: "Site Inspection & QA",
         },
       ],
+    },
+    partnerBanner: {
+      badge: "Part of Turnkey Control Rooms",
+      title: "Need Full ISO 11064 Control Room Interiors, Consoles & AV/KVM?",
+      description:
+        "PWS raised access flooring integrates cleanly into our complete Turnkey Control Rooms solution including ergonomic studies, consoles, lighting, video walls, and precision HVAC.",
+      href: "/solutions/turnkey-control-rooms/",
+      ctaLabel: "View Turnkey Control Rooms",
     },
     specifications: {
       eyebrow: "Quality & Testing",

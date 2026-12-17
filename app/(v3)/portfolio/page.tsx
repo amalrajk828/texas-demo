@@ -16,7 +16,7 @@ import { productsListingFaq } from "@/lib/pageFaqData";
 export const metadata: Metadata = {
   title: "Product Portfolio — Flow Meters, Analyzers & Automation",
   description:
-    "Explore our complete lineup of industrial automation hardware, software, and sensors from SICK, Mitsubishi Electric, Faure Herman, and ICONICS.",
+    "Explore our complete portfolio of custody transfer flow meters, analytical CEMS systems, process control hardware, SCADA software, and industrial sensors engineered by Texas Technical Services.",
   keywords: [
     "industrial products",
     "automation hardware",
@@ -60,9 +60,9 @@ export default function PortfolioPage() {
       {/* ── 1. Page Hero ── */}
       <PageHero
         title="Comprehensive Equipment Portfolio"
-        subtitle="Explore our certified lineup of fiscal custody flow meters, continuous emissions monitoring systems, Mitsubishi PLCs, and intelligent industrial sensors."
+        subtitle="Explore our certified lineup of fiscal custody flow meters, continuous emissions monitoring systems, programmable logic controllers, and intelligent industrial sensors."
         category="Hardware & Instrumentation"
-        badgeText="Authorized OEM Integration"
+        badgeText="Texas Technical Services Portfolio"
         primaryCta={{ label: "Browse Catalog", href: "#catalog" }}
         secondaryCta={{ label: "Contact Engineering Team", href: "/contacts/" }}
       />

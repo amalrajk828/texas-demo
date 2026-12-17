@@ -7,16 +7,16 @@ import ProductCard, { CARD_TINT_PALETTE, type CardTint } from "./ProductCard";
 export { CARD_TINT_PALETTE, type CardTint };
 
 const PRODUCT_RADIAL_TINTS: Record<string, string> = {
-  "helical-tzn": "#f3f3f3",
+  "helical-tzn": "#ffffff",
   "fh83-neo": "#ffffff",
-  "heliflu-cta": "#fefefe",
+  "heliflu-cta": "#ffffff",
   "minisonic": "#ffffff",
-  "uf-801p": "#080a0a",
-  "minisonic-ii-portable": "#080a0a",
-  "uf-811": "#fefefe",
+  "uf-801p": "#ffffff",
+  "minisonic-ii-portable": "#ffffff",
+  "uf-811": "#ffffff",
   "uf-821": "#ffffff",
   "uf-831": "#ffffff",
-  "uf-841": "#fefefe",
+  "uf-841": "#ffffff",
 };
 
 export interface LiquidProductCardProps {
@@ -45,13 +45,12 @@ export default function LiquidProductCard({
     : "";
   const statement = product.statement || fallbackStatement;
 
-  const tint =
-    product.tint || CARD_TINT_PALETTE[index % CARD_TINT_PALETTE.length];
+  const tint = CARD_TINT_PALETTE[0];
   const imageSrc =
     product.image || product.heroImage || "/placeholder.png";
   const href = `/portfolio/${product.slug}/`;
   const radialColor = PRODUCT_RADIAL_TINTS[product.slug] || "#ffffff";
-  const dataTags = [product.brand || product.tag, product.series, product.category]
+  const dataTags = [product.category, product.series]
     .filter(Boolean)
     .join("|");
 

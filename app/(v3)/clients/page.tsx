@@ -6,6 +6,7 @@ import {
   CTASection,
 } from "@/components/v3";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
+import HangingStatCards from "@/components/v3/service/HangingStatCards";
 import TestimonialsSection from "@/components/clients/TestimonialsSection";
 import ClientsMarquee from "@/components/clients/ClientsMarquee";
 import ClientsRibbonHero from "@/components/clients/ClientsRibbonHero";
@@ -129,21 +130,7 @@ export default function ClientsPage() {
       {/* ── 1b. Enterprise Trust Stats ── */}
       <section aria-label="Client trust metrics" className="bg-[#ffffff] py-8 sm:py-10 border-b border-black/[0.06]">
         <Container>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-[960px] mx-auto">
-            {STATS.map((s) => (
-              <div
-                key={s.label}
-                className="bg-white/70 backdrop-blur-md border border-black/[0.06] rounded-[18px] p-4 sm:p-5 text-center shadow-[0_10px_30px_-10px_rgba(0,0,0,0.05)]"
-              >
-                <div className="font-heading text-[26px] sm:text-[32px] font-black text-[#8a302f] leading-none mb-1">
-                  {s.value}
-                </div>
-                <div className="text-[12px] sm:text-[13px] font-semibold text-[#1a1a1a] uppercase tracking-wider">
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </div>
+          <HangingStatCards stats={STATS} className="!mb-0" />
         </Container>
       </section>
 

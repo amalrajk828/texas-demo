@@ -26,30 +26,7 @@ export async function generateStaticParams() {
   return getAllProductSlugs().map((slug) => ({ slug }));
 }
 
-function extractBrand(tag?: string, existingBrand?: string): string {
-  if (existingBrand && existingBrand !== "Texas Technical Services") {
-    return existingBrand;
-  }
-  if (!tag) return existingBrand || "Texas Technical Services";
-  const tagLower = tag.toLowerCase();
-  if (tagLower.includes("mitsubishi")) return "Mitsubishi Electric";
-  if (tagLower.includes("sick")) return "SICK";
-  if (tagLower.includes("faure herman")) return "Faure Herman";
-  if (tagLower.includes("iconics")) return "ICONICS";
-  if (tagLower.includes("siemens")) return "Siemens";
-  if (tagLower.includes("schneider")) return "Schneider Electric";
-  if (tagLower.includes("omron")) return "Omron";
-  if (tagLower.includes("abb")) return "ABB";
-  if (tagLower.includes("rockwell") || tagLower.includes("allen-bradley")) return "Rockwell Automation";
-  if (tagLower.includes("yokogawa")) return "Yokogawa";
-  if (tagLower.includes("emerson")) return "Emerson";
-  if (tagLower.includes("honeywell")) return "Honeywell";
-  if (tagLower.includes("krohne")) return "Krohne";
-  if (tagLower.includes("endress")) return "Endress+Hauser";
-  
-  const cleaned = tag.replace(/\s+(PLC|HMI|VFD|Field Instruments|Industrial Sensors|SCADA & HMI|Solutions)$/i, "").trim();
-  return cleaned || existingBrand || "Texas Technical Services";
-}
+const BRAND_UMBRELLA = "Texas Technical Services";
 
 function buildRedesignedProductData(
   slug: string,
@@ -57,11 +34,15 @@ function buildRedesignedProductData(
   richDetail?: RedesignedProductData
 ): RedesignedProductData {
   if (richDetail) {
-    return richDetail;
+    return {
+      ...richDetail,
+      brand: BRAND_UMBRELLA,
+      badge: `${BRAND_UMBRELLA} · ${richDetail.category}`,
+    };
   }
 
   const p = product as Record<string, any>;
-  const brand = extractBrand(p.tag, p.brand);
+  const brand = BRAND_UMBRELLA;
   const category = p.category || "Industrial Hardware";
   const heroImage =
     p.image ||
@@ -123,7 +104,7 @@ function buildRedesignedProductData(
 
   // Build specifications table (guaranteed at least 4-7 rows, never 2 rows!)
   const specifications: SpecRow[] = [
-    { parameter: "OEM Manufacturer", value: brand },
+    { parameter: "System Provider", value: BRAND_UMBRELLA },
     { parameter: "Equipment Category", value: category },
     { parameter: "Series / Model", value: p.series || p.label || p.name },
   ];
@@ -165,7 +146,7 @@ function buildRedesignedProductData(
     p.description ||
     p.paragraphs?.[0] ||
     (p.statement ? p.statement.replace(/<[^>]+>/g, "") : null) ||
-    `${p.name} from ${brand} delivers precision ${category} engineered for mission-critical industrial applications.`;
+    `${p.name} engineered under ${BRAND_UMBRELLA} delivers precision ${category} performance for mission-critical industrial applications.`;
 
   const longDescription =
     p.paragraphs && p.paragraphs.length > 1
@@ -184,7 +165,7 @@ function buildRedesignedProductData(
     name: p.name,
     brand,
     category,
-    badge: `${brand} · ${category}`,
+    badge: `${BRAND_UMBRELLA} · ${category}`,
     parentPath: p.parentPath || "/portfolio/",
     shortDescription,
     longDescription,
@@ -198,7 +179,7 @@ function buildRedesignedProductData(
       },
     ],
     quickFacts: [
-      { label: "OEM Manufacturer", value: brand },
+      { label: "System Provider", value: BRAND_UMBRELLA },
       { label: "Equipment Category", value: category },
       { label: "Series / Model", value: p.series || p.label || p.name },
       { label: "Target Sector", value: "Industrial, Oil & Gas, Utilities" },
@@ -214,7 +195,7 @@ function buildRedesignedProductData(
             title: `${p.name} Technical Datasheet`,
             fileType: "PDF",
             url: downloadUrl,
-            description: "Official manufacturer documentation and specifications.",
+            description: "Official technical specifications and engineering documentation.",
           },
         ]
       : undefined,
@@ -233,12 +214,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const p = product as Record<string, any>;
   const richDetail = productDetailsMap[slug];
-  const brand = richDetail?.brand || extractBrand(p.tag, p.brand);
+  const category = richDetail?.category || p.category || "Industrial Equipment";
   const desc =
     richDetail?.shortDescription ||
     p.description ||
     p.paragraphs?.[0] ||
-    `${p.name} from ${brand} — precision ${p.category} for industrial applications.`;
+    `${p.name} — precision ${p.category} engineered by ${BRAND_UMBRELLA} for industrial applications.`;
   const heroImg =
     richDetail?.heroImage ||
     p.image ||
@@ -247,12 +228,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       : "/og-default.png");
 
   return {
-    title: `${p.name} — ${brand} | Texas Technical Services`,
+    title: `${p.name} — ${category} | ${BRAND_UMBRELLA}`,
     description: desc,
     keywords: [
       p.name,
-      brand,
-      p.category,
+      category,
+      BRAND_UMBRELLA,
       "industrial automation Kuwait",
       "flow measurement GCC",
     ],
@@ -260,7 +241,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: `/portfolio/${slug}/`,
     },
     openGraph: {
-      title: `${p.name} — ${brand}`,
+      title: `${p.name} — ${category}`,
       description: desc,
       url: `/portfolio/${slug}/`,
       images: [
@@ -274,7 +255,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: `${p.name} — ${brand}`,
+      title: `${p.name} — ${category}`,
       description: desc,
       images: [heroImg],
     },

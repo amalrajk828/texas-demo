@@ -17,8 +17,12 @@
     radial-gradient(circle at 75% 65%, rgba(255, 255, 255, 0.42) 0%, transparent 50%),
     linear-gradient(180deg, #e7edf1 0%, #dce4ea 100%)
   );
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+  backdrop-filter: var(--card-glass-blur, blur(18px));
+  -webkit-backdrop-filter: var(--card-glass-blur, blur(18px));
   border: 1px solid var(--card-glass-border-color, rgba(155, 172, 184, 0.75));
-  border-bottom-color: var(--card-glass-border-bottom-color, rgba(125, 144, 158, 0.85));
+  border-bottom: 2.5px solid var(--card-glass-border-bottom-color, rgba(125, 144, 158, 0.85));
   box-shadow: var(
     --card-glass-shadow,
     inset 0 1px 1px rgba(255, 255, 255, 0.85),
@@ -37,7 +41,6 @@
       inset 0 -1px 2px rgba(100, 120, 138, 0.22),
       0 18px 34px -8px rgba(15, 23, 42, 0.2),
       0 0 0 1px rgba(138, 48, 47, 0.14);
-    animation: cert-hanging-swing 0.9s ease-in-out;
   }
 }
 
@@ -49,16 +52,29 @@ a:focus-visible .service-hanging-card {
     inset 0 -1px 2px rgba(100, 120, 138, 0.22),
     0 18px 34px -8px rgba(15, 23, 42, 0.2),
     0 0 0 1px rgba(138, 48, 47, 0.14);
-  animation: cert-hanging-swing 0.9s ease-in-out;
 }
 
 .service-hanging-card:active {
   transform: scale(0.985);
 }
 
-/* White JPEG/PNG partner emblem integration over cool frosted slate glass */
+/* White JPEG/PNG partner emblem integration over cool frosted slate glass.
+   Hover scale lives directly on the <img> (not a wrapper div) so no intermediate
+   stacking context isolates mix-blend-mode: multiply and exposes a white box. */
 .service-hanging-card-logo {
   mix-blend-mode: multiply;
+  transition: transform 0.3s ease;
+}
+
+@media (any-hover: hover) {
+  .service-hanging-card:hover .service-hanging-card-logo {
+    transform: scale(1.05);
+  }
+}
+
+.service-hanging-card:focus-within .service-hanging-card-logo,
+a:focus-visible .service-hanging-card .service-hanging-card-logo {
+  transform: scale(1.05);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -70,5 +86,13 @@ a:focus-visible .service-hanging-card {
     animation: none !important;
     transform: none !important;
     transition: box-shadow 120ms ease, border-color 120ms ease !important;
+  }
+
+  .service-hanging-card-logo,
+  .service-hanging-card:hover .service-hanging-card-logo,
+  .service-hanging-card:focus-within .service-hanging-card-logo,
+  a:focus-visible .service-hanging-card .service-hanging-card-logo {
+    transform: none !important;
+    transition: none !important;
   }
 }

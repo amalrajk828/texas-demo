@@ -16,7 +16,9 @@ export function BreadcrumbJsonLd({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, i) => {
-      const href = item.href.endsWith("/") ? item.href : `${item.href}/`;
+      const [rawPath, rawHash] = item.href.split("#");
+      const normPath = rawPath.endsWith("/") ? rawPath : `${rawPath}/`;
+      const href = rawHash !== undefined ? `${normPath}#${rawHash}` : normPath;
       const isLast = i === items.length - 1;
       return {
         "@type": "ListItem",

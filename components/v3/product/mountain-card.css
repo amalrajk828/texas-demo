@@ -83,7 +83,7 @@
   height: 262px;
   border-radius: 40px;
   overflow: hidden;
-  background: linear-gradient(160deg, var(--t1, #b4bfca), var(--t2, #e4e9ee));
+  background: linear-gradient(160deg, var(--t1, #c9c1ad), var(--t2, #efebdf));
   box-sizing: border-box;
   flex-shrink: 0;
 }
@@ -179,11 +179,11 @@
 .mountain-say {
   margin-top: 9px;
   font-family: var(--font-body, "Inter", system-ui, sans-serif);
-  font-size: clamp(20px, 1.9vw, 24px);
+  font-size: clamp(13.5px, 1.05vw, 14.5px);
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
-  color: #737373;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: #171717;
 }
 
 .mountain-say b,
@@ -218,7 +218,7 @@
     padding: 20px 20px 26px;
   }
   .mountain-say {
-    font-size: 19px;
+    font-size: 13.5px;
   }
 }
 
@@ -293,8 +293,10 @@
 }
 
 .mountain-card--industry .mountain-say {
-  font-size: clamp(21px, 1.85vw, 25px);
-  line-height: 1.25;
+  font-size: clamp(13.5px, 1.05vw, 14.5px);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: #171717;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -303,7 +305,7 @@
 
 .mountain-card--industry .mountain-say b,
 .mountain-card--industry .mountain-say strong {
-  color: #1a1a1a;
+  color: #171717;
   font-weight: 600;
 }
 
@@ -332,7 +334,7 @@
     max-height: 40px;
   }
   .mountain-card--industry .mountain-say {
-    font-size: 20px;
+    font-size: 13.5px;
   }
 }
 

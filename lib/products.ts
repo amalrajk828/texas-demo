@@ -50,10 +50,10 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "cems-solutions",
     name: "CEMS Solutions",
     category: "CEMS",
-    brand: "SICK",
+    brand: "Texas Technical Services",
     heroImage: "/cems.png",
     paragraphs: [
-      "SICK has developed CEMS solutions tailored specifically for emission measurement purposes. These analyzers are designed to accurately measure emissions in various settings, such as power plants, industrial facilities, and ships.",
+      "Our Continuous Emissions Monitoring Systems (CEMS) are engineered specifically for emission measurement across industrial stacks. These analyzers accurately measure and report regulated pollutants in power plants, refineries, and marine facilities.",
       "The CEMS solutions are equipped to measure pollutants and reference quantities, while also enabling data processing in compliance with the applicable national and international regulations.",
     ],
     models: [
@@ -67,10 +67,10 @@ const PRODUCTS: Record<string, ProductData> = {
     ],
     detailHref: "#",
     faq: [
-      { q: "What is a CEMS solution?", a: "A Continuous Emissions Monitoring System (CEMS) measures and reports pollutants such as SO₂, NOₓ, CO, and particulates from industrial stacks. SICK CEMS solutions from Texas Technical Services help power plants, refineries, and factories in Kuwait and the GCC meet environmental regulations with continuous, reliable emissions data." },
+      { q: "What is a CEMS solution?", a: "A Continuous Emissions Monitoring System (CEMS) measures and reports pollutants such as SO₂, NOₓ, CO, and particulates from industrial stacks. CEMS packages engineered by Texas Technical Services help power plants, refineries, and factories in Kuwait and the GCC meet environmental regulations with continuous, reliable emissions data." },
       { q: "Which industries require CEMS?", a: "CEMS is required in power generation, oil & gas, refineries, petrochemicals, cement, and waste-to-energy plants where continuous emissions monitoring is mandated by environmental regulators." },
-      { q: "Do you provide CEMS installation and commissioning?", a: "Yes. We supply, install, commission, and maintain SICK CEMS analyzers including extractive and in-situ systems, ensuring they are calibrated, validated, and integrated with plant DCS or SCADA." },
-      { q: "What CEMS analyzer models do you supply?", a: "We supply SICK MCS200HW, MCS100FT, MARSIC280, MARSIC300, PowerCEMS50, and PowerCEMS100 solutions, along with shelters and complete turnkey CEMS packages." },
+      { q: "Do you provide CEMS installation and commissioning?", a: "Yes. We supply, install, commission, and maintain complete CEMS analyzer packages including extractive and in-situ systems, ensuring they are calibrated, validated, and integrated with plant DCS or SCADA." },
+      { q: "What CEMS analyzer models do you supply?", a: "We supply MCS200HW, MCS100FT, MARSIC280, MARSIC300, PowerCEMS50, and PowerCEMS100 analyzer systems, along with integrated shelters and complete turnkey CEMS packages." },
       { q: "How do you ensure CEMS compliance with local regulations?", a: "We configure CEMS systems according to applicable national environmental permits, EU directives, and US EPA standards, providing documentation, calibration records, and validation support for compliance reporting." },
     ],
   },
@@ -79,10 +79,10 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "flow-metering-skid",
     name: "Flow Metering Skid",
     category: "Metering Skid",
-    brand: "SICK · FLOWSKID",
+    brand: "Texas Technical Services · FLOWSKID",
     heroImage: "/flow_metering_skid.jpg",
     paragraphs: [
-      "FLOWSKID flow metering systems are the full gas flow metering system offering from SICK. They are provided by SICK as a turnkey solution for custody transfer applications. The systems are flexible in design and provide highly accurate measurement data.",
+      "FLOWSKID flow metering systems provide a complete turnkey gas flow metering solution engineered for custody transfer applications. Each skid is flexible in design and delivers highly accurate, repeatable measurement data.",
       "With the ultrasonic gas flow meters FLOWSIC600 or FLOWSIC600-XT as the heart of the FLOWSKID600 and FLOWSKID600-compact, the reliability of the systems can be assured. They are manufactured according to ISO standards and with care to the highest quality using the latest DIN, ANSI, and ASME standards. This means the systems will fulfill local regulations and requirements.",
     ],
     bulletSections: [
@@ -91,7 +91,7 @@ const PRODUCTS: Record<string, ProductData> = {
         items: [
           "Complete calibration is possible",
           "Customization of instrumentation including gas analyzer, gas chromatograph, and supervisory computer",
-          "Seamless integration with the flow computer Flow-X from SICK",
+          "Seamless integration with the Flow-X custody transfer flow computer",
           "Available from Class 150 to Class 2500",
           "Modular design",
         ],
@@ -102,7 +102,7 @@ const PRODUCTS: Record<string, ProductData> = {
           "Low unaccountable gas and operating costs",
           "Modularity in selecting the metering skid",
           "Flexibility in designing the flow metering system",
-          "As solution provider SICK takes responsibility for the project, reducing efforts for the customer during project execution",
+          "Single-source project engineering responsibility, reducing coordination effort during project execution",
           "At all times, the customer is in close control of the project with dedicated project management",
           "Reduced shipping costs and efforts for FLOWSKID600-compact",
         ],
@@ -119,8 +119,8 @@ const PRODUCTS: Record<string, ProductData> = {
       },
     ],
     gallery: [
-      { src: "/gas_metering_skid.png", alt: "Gas metering skid assembly — SICK FLOWSKID" },
-      { src: "/flow_run.png", alt: "Flow run component — SICK FLOWSKID" },
+      { src: "/gas_metering_skid.png", alt: "Gas metering skid assembly — FLOWSKID turnkey system" },
+      { src: "/flow_run.png", alt: "Flow run component — FLOWSKID metering skid" },
     ],
     models: ["FLOWSKID600", "FLOWSKID600-compact"],
     detailHref: "https://www.sick.com/in/en/system-solutions/flow-metering-systems/flowskid/c/g472153",
@@ -128,7 +128,7 @@ const PRODUCTS: Record<string, ProductData> = {
       { q: "What is a flow metering skid?", a: "A flow metering skid is a pre-engineered, factory-tested package containing flow meters, flow computers, valves, piping, instruments, and analyzers mounted on a steel frame. It is used for custody transfer and process metering in oil & gas applications." },
       { q: "Why choose a skid-mounted metering system?", a: "Skid-mounted systems reduce site installation time, improve quality control through factory testing, simplify maintenance access, and provide a compact, standardized metering solution for refineries and gas pipelines." },
       { q: "What standards do FLOWSKID systems meet?", a: "FLOWSKID systems are manufactured according to ISO, DIN, ANSI, and ASME standards, and are designed to meet fiscal metering and custody transfer requirements in Kuwait and the GCC." },
-      { q: "Can you integrate a gas chromatograph into a metering skid?", a: "Yes. FLOWSKID systems can be integrated with gas chromatographs, gas analyzers, and SICK Flow-X flow computers for complete energy measurement and fiscal metering." },
+      { q: "Can you integrate a gas chromatograph into a metering skid?", a: "Yes. FLOWSKID systems can be integrated with gas chromatographs, gas analyzers, and Flow-X flow computers for complete energy measurement and fiscal metering." },
       { q: "Do you deliver turnkey metering skids in Kuwait?", a: "Yes. We design, procure, assemble, test, deliver, install, and commission turnkey metering skids for clients across Kuwait and the GCC." },
     ],
   },
@@ -137,7 +137,7 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "ultrasonic-liquid-flow-meter",
     name: "Ultrasonic Liquid Flow Meter",
     category: "Flow Meter",
-    brand: "Faure Herman · FH Sonic",
+    brand: "Texas Technical Services · FH Sonic",
     tagline: "THE ULTRASONIC FLOWMETER FOR CUSTODY TRANSFER",
     heroImage: "/ultrasonic_liquid_flow_meter.png",
     paragraphs: [
@@ -148,11 +148,11 @@ const PRODUCTS: Record<string, ProductData> = {
     models: ["FH Sonic", "FH83NEO"],
     detailHref: "#",
     faq: [
-      { q: "What is an ultrasonic liquid flow meter?", a: "The Faure Herman FH Sonic is a high-performance ultrasonic liquid flow meter that uses transit-time measurement to accurately measure liquid volume flow for custody transfer and process applications." },
+      { q: "What is an ultrasonic liquid flow meter?", a: "The FH Sonic is a high-performance ultrasonic liquid flow meter that uses multi-path transit-time measurement to accurately measure liquid volume flow for custody transfer and process applications." },
       { q: "How many measuring paths does the FH Sonic have?", a: "The standard FH Sonic integrates up to five parallel measuring paths arranged asymmetrically to optimize flow profile evaluation, plus a sixth embedded path dedicated to diagnostics." },
       { q: "What liquids can the FH Sonic measure?", a: "The FH Sonic is suitable for crude oil, refined products, chemicals, and other hydrocarbon and industrial liquids where high accuracy and custody transfer reliability are required." },
       { q: "Is the FH Sonic suitable for custody transfer?", a: "Yes. The FH Sonic is designed for custody transfer measurement and complies with applicable international standards for accuracy, repeatability, and fiscal metering." },
-      { q: "Do you provide calibration support for ultrasonic liquid flow meters?", a: "Yes. We provide installation, commissioning, calibration, and validation support for Faure Herman ultrasonic liquid flow meters through our Kuwait and Dubai facilities." },
+      { q: "Do you provide calibration support for ultrasonic liquid flow meters?", a: "Yes. We provide installation, commissioning, calibration, and validation support for ultrasonic liquid flow meters through our Kuwait and Dubai facilities." },
     ],
   },
 
@@ -160,7 +160,7 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "ultrasonic-gas-flow-meter",
     name: "Ultrasonic Gas Flow Meter",
     category: "Flow Meter",
-    brand: "Faure Herman · FH83NEO",
+    brand: "Texas Technical Services · FH83NEO",
     tagline: "FULL-BORE PRECISION GAS FLOW MEASUREMENT",
     heroImage: "/ultrasonic_gas_flow_meter.jpg",
     paragraphs: [
@@ -170,7 +170,7 @@ const PRODUCTS: Record<string, ProductData> = {
     models: ["FH83NEO"],
     detailHref: "#",
     faq: [
-      { q: "What is an ultrasonic gas flow meter?", a: "The Faure Herman FH83NEO is a full-bore ultrasonic gas flow meter that measures gas flow velocity without pressure drop. It is designed for high-performance gas measurement in oil & gas production, transmission, and distribution." },
+      { q: "What is an ultrasonic gas flow meter?", a: "The FH83NEO is a multi-path ultrasonic flow meter that measures flow velocity accurately without pressure drop, designed for demanding hydrocarbon production, transmission, and distribution applications." },
       { q: "Does the FH83NEO cause pressure drop?", a: "No. Because it is a full-bore ultrasonic meter, the FH83NEO has no obstruction and creates virtually no pressure drop, reducing energy loss and operating cost." },
       { q: "What gas applications suit the FH83NEO?", a: "The FH83NEO is suitable for natural gas, process gas, LNG boil-off gas, and other gas measurement applications requiring high accuracy and long-term stability." },
       { q: "How does ultrasonic gas metering reduce maintenance?", a: "Ultrasonic gas meters have no moving parts, which significantly reduces wear, maintenance intervals, and calibration frequency compared to mechanical meters." },
@@ -182,7 +182,7 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "helical-turbine-meter",
     name: "Helical Turbine Meter",
     category: "Flow Meter",
-    brand: "Faure Herman · Heliflu",
+    brand: "Texas Technical Services · Helical Turbine",
     tagline: "THE LEADING METER FOR CUSTODY TRANSFER",
     heroImage: "/helical_turbine_meter.png",
     paragraphs: [
@@ -192,7 +192,7 @@ const PRODUCTS: Record<string, ProductData> = {
     models: ["TZN", "TGM", "TLM"],
     detailHref: "#",
     faq: [
-      { q: "What is a helical turbine meter?", a: "A helical turbine meter, such as the Faure Herman Heliflu TZN, is a positive-displacement-type turbine meter designed for high-accuracy liquid measurement from light LPG to heavy crude oils." },
+      { q: "What is a helical turbine meter?", a: "A helical turbine meter, such as the Heliflu TZN series, is a high-precision turbine meter using a balanced helical rotor designed for accurate liquid measurement from light LPG to heavy crude oils." },
       { q: "What makes helical turbine meters suitable for custody transfer?", a: "Helical turbine meters offer high accuracy, wide flow range, robust construction, and proven performance in fiscal metering applications, making them ideal for custody transfer of liquids." },
       { q: "Which products can the Heliflu TZN measure?", a: "The Heliflu TZN can measure a wide range of products including crude oil, refined products, LPG, and other industrial liquids across varying viscosities and densities." },
       { q: "Do helical turbine meters require frequent maintenance?", a: "Helical turbine meters are designed for long service life with minimal maintenance. We also supply genuine spare parts and field service support across the GCC." },
@@ -204,7 +204,7 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "flare-meter",
     name: "Flare Meter",
     category: "Flow Meter",
-    brand: "SICK",
+    brand: "Texas Technical Services",
     heroImage: "/flare_meter.png",
     fit: "cover",
     paragraphs: [
@@ -227,12 +227,12 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "custody-transfer-gas-flow-meter",
     name: "Custody Transfer Gas Flow Meter",
     category: "Flow Meter",
-    brand: "SICK",
+    brand: "Texas Technical Services",
     tagline: "Exact gas quantity detection – for precise billing",
     heroImage: "/custody_transfer_gas_flow_meter.png",
     paragraphs: [
       "Every day, gas flows in great quantities through pipelines, often changing owners. Exact gas quantity measurement is of the utmost importance here, as even very small measurement errors could result in substantial economic loss.",
-      "SICK offers gas flow meters which are absolutely accurate and rugged at the same time — especially for custody transfer, where reliability and precision are non-negotiable.",
+      "Engineered ultrasonic gas flow meters that are both highly accurate and rugged — especially for custody transfer service, where reliability and precision are non-negotiable.",
     ],
     models: ["FLOWSIC600-XT", "FLOWSIC600", "FLOWSIC500"],
     detailHref: "https://www.sick.com/in/en/flow-measurement-technology/gas-flow-meters/flowsic600-xt/c/g349351",
@@ -242,12 +242,12 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "non-custody-transfer-gas-flow-meter",
     name: "Non-Custody Transfer Gas Flow Meter",
     category: "Flow Meter",
-    brand: "SICK",
+    brand: "Texas Technical Services",
     tagline: "Reliable flow measurement of gaseous media",
     heroImage: "/non_custody_transfer_gas_flow_meter.jpg",
     paragraphs: [
       "Whether for volume flow measurement, mass flow measurement or flow velocity measurement — the measuring tasks for determining gas flow are very diverse. On top of this, there are often rough ambient conditions in challenging areas such as flare gas measurement, tunnel monitoring or emission monitoring.",
-      "The ultrasonic gas flow measuring devices from SICK are up to any challenge. In compliance with valid norms and standards, they reliably measure a wide range of gases and are specifically aligned to the special requirements of the respective industry.",
+      "Industrial ultrasonic flare and gas flow meters built for extreme process conditions. In compliance with environmental and metrological standards, they reliably measure a wide range of gases tailored to specific industry requirements.",
     ],
     models: [
       "FLOWSIC300 · FTMg",
@@ -260,10 +260,10 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "clamp-on-meter",
     name: "Clamp ON Meter",
     category: "Flow Meter",
-    brand: "Ultraflux · Minisonic P",
+    brand: "Texas Technical Services · Ultrasonic Clamp-On",
     heroImage: "/clamp_on_meter.png",
     paragraphs: [
-      'Ultraflux reinvents the Minisonic P portable ultrasonic flowmeter on the principle of “transit time”. This field device allows the measurement of the flow of water of variable qualities, of various petroleum products or of fluids coming from the processes of the food & beverage or chemical industry.',
+      'The Minisonic P portable ultrasonic flowmeter operates on the proven “transit time” principle. This compact field instrument measures water of varying qualities, petroleum products, and process fluids across chemical and industrial facilities.',
       "Thanks to a specific and efficient signal processing, this portable flowmeter offers high performance measurement capabilities, adapting to the conditions of each site.",
     ],
     models: [
@@ -286,11 +286,11 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "master-meter",
     name: "Master Meter",
     category: "Flow Metering",
-    brand: "Faure Herman",
-    intro: "Discover the Ultimate Compact Solution with Faure Herman Master Meter!",
+    brand: "Texas Technical Services",
+    intro: "Discover the Ultimate Compact Proving Solution with Our Precision Master Meter!",
     heroImage: "/master_meter.jpg",
     paragraphs: [
-      "Experience the convenience of a complete flow measurement solution with Faure Herman Master Meter. Our innovative offering combines a flow conditioner, upstream and downstream spools, and the Master Meter itself, providing a compact and efficient alternative to larger provers.",
+      "Experience a compact, complete field proving solution with our Precision Master Meter. This mobile assembly combines an integrated flow conditioner, calibrated upstream and downstream spools, and a precision master meter as an efficient alternative to stationary provers.",
     ],
     models: ["TZN"],
   },
@@ -299,26 +299,26 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "flow-computer",
     name: "Flow Computer",
     category: "Flow Computer",
-    brand: "OMNI · SICK",
+    brand: "Texas Technical Services · Flow Computers",
     intro:
-      '"Turn to OMNI – the most recognized and trusted brand of custody flow computers for oil and gas measurement."',
+      '"Precision custody transfer flow computers engineered for the most demanding liquid and gas fiscal measurement applications."',
     heroImage: "/flow_computer.png",
     paragraphs: [],
     subBlocks: [
       {
         id: "omni",
-        heading: "4000/7000 SERIES OMNI Flow Computer",
+        heading: "4000/7000 SERIES Custody Flow Computer",
         tagline:
           "Reducing Uncertainty and Increasing Reliability for Fiscal and Custody Transfer Flow Metering",
         paragraphs: [
-          "When transferring high value oil and gas, you want the lowest levels of uncertainty and increased reliability to ensure revenue streams for all involved parties are not impaired. Even minuscule errors can translate into a huge financial impact over time. You need a flow computer that can capture large amounts of data from gas chromatographs, meters, prover, density measurement instruments, sampler systems, flow, temperature and pressure measurement systems, and other third-party equipment in real-time, using the latest security protocols, and operating in compliance to all global compliance and standards organizations, to calculate the precise flow rate. With the Series 4000/7000 flow computer, OMNI delivers a highly secure, powerful, and flexible solution for flow measurement.",
+          "When transferring high-value oil and gas, you need minimal measurement uncertainty and continuous reliability so revenue streams for all parties remain protected. You need a flow computer that acquires real-time telemetry from gas chromatographs, meters, provers, densitometers, sampler systems, and process transmitters using hardened security protocols in compliance with global metrological standards. The Series 4000/7000 custody flow computer delivers a highly secure, powerful, and flexible computation platform.",
         ],
         subHeading: "Verifiable factory programming and traceable field configurability",
         subParagraphs: [
-          "The OMNI Series 4000/7000 flow computer delivers reliable, and fully traceable measurement of gas and liquid applications. As the most secure flow computer available, the 4000/7000 is ideal for custody transfer and fiscal measurement applications.",
-          "The Series 4000/7000, just like every OMNI built in the last 25+ years, is factory-programmed and user-configurable. OMNI provides secure factory programming, testing, and verification, so only field configuration is required to install, operate, and maintain the OMNI 4000/7000.",
-          "With full traceability from factory to operation, the OMNI 4000/7000 is the only flow computer to have received WELMEC WG7.2, issue 6, extension D approval. This means that if a discrepancy occurs, it can be traced back to the exact moment a change was made. This, combined with the large storage capacity of the Series 4000/7000, makes reconciliation much easier.",
-          "The new OMNI Series 4000/7000 flow computer combines decades of metering experience, verifiable factory programming, and traceable field configurability to ensure that it is the only choice when a reliable, secure, and fully traceable flow computer is needed.",
+          "The Series 4000/7000 flow computer delivers reliable, fully traceable measurement for gas and liquid applications, ideal for custody transfer and fiscal metering operations.",
+          "Built on over 25 years of fiscal metering architecture, the Series 4000/7000 is factory-programmed, pre-tested, and user-configurable — requiring only streamlined field parameterization to commission, operate, and maintain.",
+          "With full traceability from configuration to field operation, the Series 4000/7000 meets WELMEC WG7.2 Issue 6 Extension D validation requirements. Any parameter event is timestamped in tamper-resistant memory alongside high-capacity historical archives for streamlined reconciliation.",
+          "The Series 4000/7000 flow computer combines decades of metering expertise, verifiable factory configuration, and traceable auditability for mission-critical fiscal metering stations.",
         ],
         bulletSections: [
           {
@@ -335,13 +335,13 @@ const PRODUCTS: Record<string, ProductData> = {
           },
         ],
         image: "/omni_flow_computer.png",
-        imageAlt: "OMNI 4000/7000 Series Flow Computer",
+        imageAlt: "4000/7000 Series Custody Flow Computer",
         detailHref: "https://omniflow.com/",
       },
       {
         id: "flow-x",
         heading: "Flow-X",
-        tagline: "The ideal flow computer for gas metering with SICK ultrasonic gas meters",
+        tagline: "High-precision flow computer engineered for multi-run gas and liquid metering stations",
         paragraphs: [
           "The Flow-X flow computer provides gas volume conversion, event logging, parameter logging, and reports using state-of-the-art technology. Identical modules are combined in different housings, offering a multi-stream version Flow-X/P for 1 – 4 measuring distances with a local touch screen, or the version Flow-X/S for smaller installations with one measuring distance.",
           "Each module combines high-precision measurement technology, fast digital signal processing, abundant processing power, versatile data communication, and high storage capacity in a fully equipped flow computer. The Flow-X flow computer meets the requirements of even the most demanding applications and is the ideal partner for custody transfer gas metering solutions in installations with FLOWSIC600 ultrasonic gas flow meters.",
@@ -384,18 +384,18 @@ const PRODUCTS: Record<string, ProductData> = {
           },
         ],
         image: "/flow_x.png",
-        imageAlt: "SICK Flow-X Flow Computer",
+        imageAlt: "FLOW-X Custody Flow Computer",
         detailHref: "#",
         downloadHref: "https://texastechserv.com/wp-content/uploads/2023/09/product_information_flow_x_flow_computers_en_im0056611.pdf",
       },
     ],
-    models: ["OMNI 7000", "OMNI 6000", "OMNI 4000", "FLOW-X"],
+    models: ["4000 Series", "6000 Series", "7000 Series", "FLOW-X"],
     detailHrefs: ["https://omniflow.com/", "https://omniflow.com/4000-7000-flow-computers"],
     faq: [
       { q: "What is a flow computer?", a: "A flow computer is a specialized computing device that calculates flow rates, totals, and quality parameters from flow meters, pressure, temperature, and gas composition inputs. It is essential for custody transfer and fiscal metering in oil & gas applications." },
-      { q: "Which flow computer brands do you supply?", a: "We supply OMNI Series 4000/7000 flow computers and SICK Flow-X flow computers for liquid and gas custody transfer applications." },
-      { q: "What standards do OMNI flow computers comply with?", a: "OMNI flow computers comply with API MPMS, AGA reports, ISO standards, and have received WELMEC WG7.2 approval for traceability and fiscal measurement security." },
-      { q: "Can a flow computer integrate with ultrasonic gas meters?", a: "Yes. The SICK Flow-X is specifically designed to integrate with FLOWSIC600 ultrasonic gas meters for custody transfer gas metering systems." },
+      { q: "Which flow computer systems do you supply?", a: "We supply Panel-Mount 4000/7000 Series flow computers and Modular FLOW-X flow computers for liquid and gas custody transfer applications." },
+      { q: "What standards do 4000/7000 Series flow computers comply with?", a: "Our custody flow computers comply with API MPMS, AGA reports, and ISO standards, with WELMEC WG7.2 validation for traceability and fiscal measurement security." },
+      { q: "Can a flow computer integrate with ultrasonic gas meters?", a: "Yes. Our modular FLOW-X flow computer integrates directly with FLOWSIC600 ultrasonic gas meters and supervisory control skids for custody transfer gas metering." },
       { q: "Do you provide flow computer configuration and commissioning?", a: "Yes. We configure, install, commission, and calibrate flow computers to ensure accurate, traceable, and compliant fiscal measurement operations." },
     ],
   },
@@ -404,11 +404,11 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "gas-analyzers",
     name: "Gas Analyzers",
     category: "Gas Analyzer",
-    brand: "SICK",
+    brand: "Texas Technical Services",
     heroImage: "/gas_analyzer.png",
     paragraphs: [
-      "SICK provides a diverse selection of gas analyzers, utilizing powerful measurement principles. These analyzers encompass both in-situ and extractive measurement technologies, making them suitable for equipping entire facilities.",
-      "Thanks to this versatility, SICK can offer solutions tailored to various systems and tackle complex measurement tasks effectively.",
+      "We provide a diverse portfolio of gas analyzers utilizing optical, IR, UV, and electrochemical principles — spanning both in-situ and extractive measurement architectures for complete plant coverage.",
+      "This architectural versatility enables tailored gas analysis systems engineered to handle demanding process and emissions measurement tasks reliably.",
     ],
     models: [
       "GM32",
@@ -424,7 +424,7 @@ const PRODUCTS: Record<string, ProductData> = {
     faq: [
       { q: "What are gas analyzers used for?", a: "Gas analyzers measure the concentration of gases such as O₂, CO, CO₂, NOₓ, SO₂, and hydrocarbons in process streams, stacks, and emissions points. They are used for process control, safety, and environmental compliance." },
       { q: "What is the difference between in-situ and extractive gas analyzers?", a: "In-situ analyzers measure gas directly in the process duct or stack, while extractive analyzers draw a gas sample through a probe and conditioning system to an analyzer cabinet. The best choice depends on application temperature, pressure, dust load, and measurement requirements." },
-      { q: "Which gas analyzer models do you supply?", a: "We supply SICK gas analyzers including GM32, GM35, GM700, ZIRKOR100, GM901, ZIRKOR200, and ZIRKOR302 for a wide range of in-situ and extractive applications." },
+      { q: "Which gas analyzer models do you supply?", a: "We supply in-situ and extractive gas analyzers including GM32, GM35, GM700, ZIRKOR100, GM901, ZIRKOR200, and ZIRKOR302 for diverse process and emissions applications." },
       { q: "Are gas analyzers used in CEMS?", a: "Yes. Gas analyzers are a core component of Continuous Emissions Monitoring Systems (CEMS) for measuring pollutants and demonstrating environmental compliance." },
       { q: "Do you provide commissioning and maintenance for gas analyzers?", a: "Yes. We install, commission, calibrate, and maintain gas analyzers for clients across the GCC, including integration with CEMS and plant DCS/SCADA systems." },
     ],
@@ -434,12 +434,12 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "extractive-gas-analyzers",
     name: "Extractive Gas Analyzers",
     category: "Gas Analyzer",
-    brand: "SICK",
+    brand: "Texas Technical Services",
     tagline: "Reliable gas analysis — even under harsh process conditions",
     heroImage: "/extractive_gas_analyzer.jpg",
     paragraphs: [
-      "Extractive gas analyzers from SICK can be used in a large number of applications. The extractive measurement technology extracts a partial gas flow from the gas duct, conditions the extracted gas and feeds it to an analyzer module under constant conditions.",
-      "All the measurement technology that SICK offers — from gas sampling and conditioning right through to the numerous analyzer modules — is specifically tailored to the measuring task concerned.",
+      "Extractive gas analyzers serve a wide variety of industrial process and emissions applications by drawing a representative sample stream from the duct, conditioning it, and feeding it to precision analyzer modules under controlled conditions.",
+      "Every measurement subsystem — from heated sampling probes and sample gas conditioning to multi-component analyzer modules — is tailored to the target gas stream and site application.",
     ],
     models: [
       "SIDOR",
@@ -456,10 +456,10 @@ const PRODUCTS: Record<string, ProductData> = {
     slug: "dust-analyzer",
     name: "Dust Analyzer",
     category: "Gas Analyzer",
-    brand: "SICK",
+    brand: "Texas Technical Services",
     heroImage: "/dust_analyzer.png",
     paragraphs: [
-      "SICK is setting new standards in dust measurement with its rugged and low-maintenance measuring devices for detecting and monitoring dust concentrations. All dust measuring devices are easy to integrate into existing applications — and offer straightforward installation and commissioning along with user-friendly operation.",
+      "Engineered optical dust monitors deliver rugged, low-maintenance detection and monitoring of particulate concentrations, offering straightforward installation, fast commissioning, and intuitive operation.",
     ],
     models: [
       "DUSTHUNTER T100",
@@ -492,8 +492,8 @@ export type Product = {
   category:
     | "Industrial Sensors"
     | "PLC"
-    | "ICONICS"
-    | "GOT"
+    | "SCADA & HMI"
+    | "HMI Panels"
     | "Frequency Inverters (VFD)"
     | "AC Servos"
     | "Custody Metering Solutions"
@@ -549,9 +549,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/Radar Sensors.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "The advantages of radar over other sensor technologies lie in its ruggedness. Radar sensors can reliably detect objects within their range, regardless of harsh environmental conditions, and can even analyze or provide the speed of the object. As a result, radar sensors in the SICK portfolio are commonly used in ports and industrial mining sites to prevent collisions, especially in adverse weather conditions or polluted environments. They are essential for collision prevention and distance measurement in large and mobile systems like gantry cranes, ship-to-shore cranes in ports, and booms of open pit excavators and dump trucks in the mining industry.",
+      "The advantages of radar over other sensor technologies lie in its ruggedness. Radar sensors can reliably detect objects within their range, regardless of harsh environmental conditions, and can even analyze or provide the speed of the object. As a result, industrial radar sensors are commonly used in ports and industrial mining sites to prevent collisions, especially in adverse weather conditions or polluted environments. They are essential for collision prevention and distance measurement in large and mobile systems like gantry cranes, ship-to-shore cranes in ports, and booms of open pit excavators and dump trucks in the mining industry.",
     keyApplications: [
       "Collision prevention in ports and ship-to-shore cranes",
       "Distance measurement in gantry cranes and mobile systems",
@@ -588,9 +588,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/Photoelectric Sensors.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK offers an extensive selection of photoelectric sensors that stand out with their precise optics and cutting-edge technology, resulting in market-leading solutions enriched with sensor intelligence. With the incorporation of the latest SIRIC® and LED technologies, these sensors guarantee exceptional operational reliability, even in the presence of potential interference factors. Furthermore, the supplementary sensor information proves valuable in streamlining contemporary production processes. This comprehensive range of photoelectric sensors finds widespread usage in automation applications across the globe.",
+      "We supply an extensive selection of industrial photoelectric sensors that stand out with their precise optics and cutting-edge technology, resulting in market-leading solutions enriched with sensor intelligence. With the incorporation of the latest SIRIC® and LED technologies, these sensors guarantee exceptional operational reliability, even in the presence of potential interference factors. Furthermore, the supplementary sensor information proves valuable in streamlining contemporary production processes. This comprehensive range of photoelectric sensors finds widespread usage in automation applications across the globe.",
     keyApplications: [
       "Object detection on conveyor and production lines",
       "Presence and absence detection in packaging machines",
@@ -627,7 +627,7 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/3.-SAFETY-LIGHT-BEAM-SENSORS.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
       "Safety light-beam sensors provide reliable personnel and access protection for industrial machinery and hazardous zones. Designed to detect the interruption of a light beam between emitter and receiver, they trigger an immediate safety response when a person or object enters a protected area. Certified to international safety standards, these sensors are trusted in machine guarding and industrial safety applications worldwide.",
     keyApplications: [
@@ -663,7 +663,7 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/4.-SAFETY-LIGHT-CURTAIN.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
       "Safety light curtains offer dependable and budget-friendly access protection for hazardous points and areas. Depending on the specific variant, they can incorporate various machine functions or be customized through safe control solutions. The range encompasses both compact and robust designs, catering to diverse ambient conditions with exceptional durability.",
     keyApplications: [
@@ -702,7 +702,7 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/5.SAFETY-DISTANCE-SENSOR.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
       "Safety distance sensors provide non-contact, reliable detection of personnel and objects in hazardous zones, triggering safety responses when the defined protection field is breached. Designed for integration into safety control systems, they offer certified protection for industrial machinery and automated equipment without the need for physical guards.",
     keyApplications: [
@@ -737,9 +737,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/6.SAFETY-LASER-SENSOR.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "Safety laser scanners from SICK provide 2D area monitoring for personnel protection, access guarding, and mobile robot navigation. Using laser technology, they scan a defined protection zone and trigger a safety response when a person or object is detected within the field. Certified to IEC 61496 and ISO 13849, they are trusted globally for machine and vehicle safety.",
+      "Industrial safety laser scanners provide 2D area monitoring for personnel protection, access guarding, and mobile robot navigation. Using laser technology, they scan a defined protection zone and trigger a safety response when a person or object is detected within the field. Certified to IEC 61496 and ISO 13849, they are trusted globally for machine and vehicle safety.",
     keyApplications: [
       "Personnel protection around industrial machinery",
       "AGV and mobile robot navigation safety zones",
@@ -774,9 +774,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/7.-SAFETY-SENSOR-CAMERA.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "Safety camera sensors from SICK use vision-based technology to monitor defined safety zones and detect the presence of personnel or objects. They provide intelligent area protection with high-resolution imaging, enabling flexible and configurable safety applications. Certified to international safety standards, they are suited for complex machine guarding scenarios.",
+      "Industrial safety camera sensors use vision-based technology to monitor defined safety zones and detect the presence of personnel or objects. They provide intelligent area protection with high-resolution imaging, enabling flexible and configurable safety applications. Certified to international safety standards, they are suited for complex machine guarding scenarios.",
     keyApplications: [
       "Intelligent area monitoring for complex machine layouts",
       "Personnel detection in collaborative robot work cells",
@@ -809,9 +809,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/8.RFID_.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK RFID systems provide reliable identification, tracking, and data management for industrial automation and logistics applications. Operating across HF and UHF frequency ranges, SICK RFID readers and tags enable contactless data capture at high speeds and over varying distances. They integrate seamlessly into production lines, conveyor systems, and warehouse management applications.",
+      "Industrial RFID systems provide reliable identification, tracking, and data management for industrial automation and logistics applications. Operating across HF and UHF frequency ranges, industrial RFID readers and tags enable contactless data capture at high speeds and over varying distances. They integrate seamlessly into production lines, conveyor systems, and warehouse management applications.",
     keyApplications: [
       "Work-in-progress tracking on production lines",
       "Tool and asset identification in manufacturing",
@@ -846,9 +846,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/Non-Contact Motion.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "Non-contact motion sensors from SICK provide wear-free, precise measurement of speed, distance, and position without physical contact with the moving object. Using technologies such as laser Doppler, ultrasonic, or inductive sensing, they deliver reliable measurements on conveyors, drives, and web-handling systems, even in dirty or demanding industrial environments.",
+      "Non-contact optical motion sensors provide wear-free, precise measurement of speed, distance, and position without physical contact with the moving object. Using technologies such as laser Doppler, ultrasonic, or inductive sensing, they deliver reliable measurements on conveyors, drives, and web-handling systems, even in dirty or demanding industrial environments.",
     keyApplications: [
       "Speed and length measurement on conveyors and webs",
       "Position detection on moving machinery and drives",
@@ -881,9 +881,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/10.-MOTION-FEEDBACK-SENSOR.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "Motor feedback systems from SICK provide high-resolution position and speed data directly from the motor shaft to the servo drive. Supporting standard interfaces such as HIPERFACE®, HIPERFACE DSL®, and EnDat, these systems enable precise closed-loop motion control for servo and torque motors. They are designed for demanding applications requiring high accuracy, dynamic response, and reliable operation.",
+      "Precision motor feedback systems provide high-resolution position and speed data directly from the motor shaft to the servo drive. Supporting standard interfaces such as HIPERFACE®, HIPERFACE DSL®, and EnDat, these systems enable precise closed-loop motion control for servo and torque motors. They are designed for demanding applications requiring high accuracy, dynamic response, and reliable operation.",
     keyApplications: [
       "Closed-loop control for servo and torque motors",
       "Precision positioning in CNC and machine tool axes",
@@ -916,9 +916,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/11.MOBILE-HANDHELD-SCANNER.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK mobile handheld scanners are rugged, portable barcode and data matrix readers designed for industrial warehouse, logistics, and production environments. With ergonomic designs and wireless connectivity options, they enable flexible data capture for inventory management, goods receiving, order picking, and traceability applications.",
+      "Industrial mobile handheld scanners are rugged, portable barcode and data matrix readers designed for industrial warehouse, logistics, and production environments. With ergonomic designs and wireless connectivity options, they enable flexible data capture for inventory management, goods receiving, order picking, and traceability applications.",
     keyApplications: [
       "Goods receiving and inventory management in warehouses",
       "Order picking and dispatch verification",
@@ -952,9 +952,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/12.MAGNETIC-SENSOR.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK magnetic sensors detect the position of the piston inside pneumatic and hydraulic cylinders without direct contact. Available in T-slot and band mounting configurations, they are compact, reliable, and easy to install on standard cylinder profiles. Their robust design ensures long service life in demanding industrial automation environments.",
+      "Magnetic cylinder sensors detect the position of the piston inside pneumatic and hydraulic cylinders without direct contact. Available in T-slot and band mounting configurations, they are compact, reliable, and easy to install on standard cylinder profiles. Their robust design ensures long service life in demanding industrial automation environments.",
     keyApplications: [
       "Pneumatic cylinder piston position detection",
       "Hydraulic actuator end-position sensing",
@@ -987,9 +987,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/INDUCTIVE-SAFETY-SWITCH.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK inductive proximity sensors provide reliable non-contact detection of metallic objects in industrial automation applications. Available in a wide range of housing sizes, sensing ranges, and output configurations, they are designed for robust performance in harsh industrial environments, including high-temperature, high-pressure, and chemically aggressive conditions.",
+      "Inductive proximity sensors provide reliable non-contact detection of metallic objects in industrial automation applications. Available in a wide range of housing sizes, sensing ranges, and output configurations, they are designed for robust performance in harsh industrial environments, including high-temperature, high-pressure, and chemically aggressive conditions.",
     keyApplications: [
       "Metal part presence and position detection",
       "End-of-stroke detection on cylinders and actuators",
@@ -1025,9 +1025,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/IMAGE-BASED-CODE-READER.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK image-based code readers use camera technology to reliably read 1D barcodes, 2D codes, QR codes, and data matrix codes at high speeds on production and logistics lines. With integrated illumination and decoding intelligence, they provide robust reading performance even on damaged, poorly printed, or direct part-marked codes.",
+      "Industrial image-based code readers use camera technology to reliably read 1D barcodes, 2D codes, QR codes, and data matrix codes at high speeds on production and logistics lines. With integrated illumination and decoding intelligence, they provide robust reading performance even on damaged, poorly printed, or direct part-marked codes.",
     keyApplications: [
       "High-speed barcode and 2D code reading on conveyor lines",
       "Direct part marking (DPM) reading on metal and plastic parts",
@@ -1061,9 +1061,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/GLARE-SENSOR.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK glare sensors are specialized photoelectric sensors designed for reliable detection of shiny, reflective, and transparent materials where standard sensors may struggle. Using polarized light technology, they suppress unwanted reflections and provide stable switching signals on highly reflective surfaces such as glass, foil, and polished metals.",
+      "Specialized glare sensors are specialized photoelectric sensors designed for reliable detection of shiny, reflective, and transparent materials where standard sensors may struggle. Using polarized light technology, they suppress unwanted reflections and provide stable switching signals on highly reflective surfaces such as glass, foil, and polished metals.",
     keyApplications: [
       "Detection of glass bottles, jars, and containers",
       "Foil and transparent film detection on packaging lines",
@@ -1096,9 +1096,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/FORK-TYPE-SENSOR.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK fork sensors (also known as slotted optical sensors or fork light barriers) integrate the emitter and receiver into a single U-shaped housing, eliminating the need for alignment during installation. They provide reliable detection of small parts, labels, edges, and registration marks on high-speed conveyor, packaging, and printing lines.",
+      "Optical fork sensors (also known as slotted optical sensors or fork light barriers) integrate the emitter and receiver into a single U-shaped housing, eliminating the need for alignment during installation. They provide reliable detection of small parts, labels, edges, and registration marks on high-speed conveyor, packaging, and printing lines.",
     keyApplications: [
       "Label and mark detection on packaging machines",
       "Edge detection and registration on printing lines",
@@ -1131,9 +1131,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/BARCODE-SCANNER.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK fixed mount barcode scanners are designed for automated, high-throughput identification of 1D barcodes on production, logistics, and conveyor lines. With laser and LED scanning technologies, they deliver fast and reliable read performance at varying distances and speeds, integrating seamlessly into automated sorting, routing, and traceability systems.",
+      "Industrial fixed mount barcode scanners are designed for automated, high-throughput identification of 1D barcodes on production, logistics, and conveyor lines. With laser and LED scanning technologies, they deliver fast and reliable read performance at varying distances and speeds, integrating seamlessly into automated sorting, routing, and traceability systems.",
     keyApplications: [
       "Automated barcode reading on conveyor sorting lines",
       "Parcel and pallet identification in logistics centers",
@@ -1167,9 +1167,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/FIBER-OPTICAL-SENSOR.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "In cases of limited installation space or when detecting small objects, fiber-optic sensors present the optimal solution. For more demanding requirements, such as extended sensing range, temperature resistance, material durability, or flexible mounting, the intelligent fusion of sensors and fiber-optic cables offers the perfect solution. With a variety of fiber-optic cables featuring application-specific optical heads, SICK ensures that all needs are catered to.",
+      "In cases of limited installation space or when detecting small objects, fiber-optic sensors present the optimal solution. For more demanding requirements, such as extended sensing range, temperature resistance, material durability, or flexible mounting, the intelligent fusion of sensors and fiber-optic cables offers the perfect solution. With a variety of fiber-optic cables featuring application-specific optical heads, Texas Technical Services ensures every sensing requirement is addressed.",
     keyApplications: [
       "Small object detection in confined installation spaces",
       "High-temperature environment sensing applications",
@@ -1204,9 +1204,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/ENCODER-SENSOR.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK encoders provide precise measurement of angular position, rotational speed, and linear displacement in industrial drive and automation systems. Available as incremental and absolute variants, with solid shaft and hollow shaft designs, SICK encoders are engineered for reliable performance in harsh conditions including high vibration, temperature extremes, and demanding industrial environments.",
+      "Industrial encoders provide precise measurement of angular position, rotational speed, and linear displacement in industrial drive and automation systems. Available as incremental and absolute variants, with solid shaft and hollow shaft designs, industrial encoders are engineered for reliable performance in harsh conditions including high vibration, temperature extremes, and demanding industrial environments.",
     keyApplications: [
       "Angular position and speed feedback on motors and drives",
       "Conveyor belt speed and length measurement",
@@ -1241,9 +1241,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/DISTANCE-SENSOR1.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK distance sensors provide precise, non-contact measurement of distance, position, and displacement in industrial automation applications. Using laser, ultrasonic, or time-of-flight technologies, they deliver reliable measurements across a wide range of distances and target surfaces, from millimeter-precise positioning to long-range detection in logistics and cranes.",
+      "Laser and ultrasonic distance sensors provide precise, non-contact measurement of distance, position, and displacement in industrial automation applications. Using laser, ultrasonic, or time-of-flight technologies, they deliver reliable measurements across a wide range of distances and target surfaces, from millimeter-precise positioning to long-range detection in logistics and cranes.",
     keyApplications: [
       "Precise positioning of machine axes and actuators",
       "Level measurement in tanks, silos, and hoppers",
@@ -1278,9 +1278,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/CYLINDER-SENSOR.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK cylinder sensors detect the end positions of pneumatic cylinder pistons, providing reliable feedback for machine and process control systems. Available in T-slot, C-slot, and band mounting versions to fit standard cylinder profiles, they are compact, easy to install, and designed for long service life in continuous industrial automation environments.",
+      "Pneumatic cylinder sensors detect the end positions of pneumatic cylinder pistons, providing reliable feedback for machine and process control systems. Available in T-slot, C-slot, and band mounting versions to fit standard cylinder profiles, they are compact, easy to install, and designed for long service life in continuous industrial automation environments.",
     keyApplications: [
       "End-position detection on pneumatic cylinders",
       "Piston position feedback for automated handling machines",
@@ -1313,9 +1313,9 @@ export const products: Product[] = [
     category: "Industrial Sensors",
     parentPath: "/products/sensors",
     image: "/images/sensors/CONTRAST-SENSOR.png",
-    tag: "SICK Industrial Sensors",
+    tag: "Industrial Sensors",
     description:
-      "SICK contrast sensors detect differences in brightness and color on printed marks, registration marks, and labels at high speeds. Using RGB LED or white light technology, they provide reliable switching signals on a wide variety of print and packaging materials, making them essential for registration control, label detection, and print mark sensing in high-speed production.",
+      "High-speed contrast sensors detect differences in brightness and color on printed marks, registration marks, and labels at high speeds. Using RGB LED or white light technology, they provide reliable switching signals on a wide variety of print and packaging materials, making them essential for registration control, label detection, and print mark sensing in high-speed production.",
     keyApplications: [
       "Registration mark detection on printing and packaging lines",
       "Label gap and splice detection on labeling machines",
@@ -1350,9 +1350,9 @@ export const products: Product[] = [
     category: "PLC",
     parentPath: "/products/plc",
     image: "/images/plc/MELSEC-iQ-R-Series.png",
-    tag: "Mitsubishi Electric PLC",
+    tag: "PLC & Controller Systems",
     description:
-      "The MELSEC iQ-R Series is Mitsubishi Electric's next-generation modular PLC platform designed for advanced and large-scale industrial automation. It delivers high-speed, high-performance control while improving productivity, engineering efficiency, and system availability. With a scalable modular architecture and a wide range of compatible modules, the iQ-R Series supports logic, process, motion, and information control within a unified system. It is ideally suited as a core controller for mission-critical industrial and oil & gas applications.",
+      "The MELSEC iQ-R Series is a next-generation modular PAC/PLC automation platform designed for advanced and large-scale industrial automation. It delivers high-speed, high-performance control while improving productivity, engineering efficiency, and system availability. With a scalable modular architecture and a wide range of compatible modules, the iQ-R Series supports logic, process, motion, and information control within a unified system. It is ideally suited as a core controller for mission-critical industrial and oil & gas applications.",
     keyApplications: [
       "Oil & gas production facilities and gathering stations",
       "Refineries and petrochemical process units",
@@ -1390,9 +1390,9 @@ export const products: Product[] = [
     category: "PLC",
     parentPath: "/products/plc",
     image: "/images/plc/MELSEC-Q-Series-.webp",
-    tag: "Mitsubishi Electric PLC",
+    tag: "PLC & Controller Systems",
     description:
-      "The MELSEC-Q Series is a Mitsubishi Electric modular PLC platform designed for medium to large-scale industrial automation systems. It offers reliable and stable control performance with a flexible, expandable architecture to suit a wide range of applications. With its proven hardware design and extensive module lineup, the MELSEC-Q Series supports logic, process, and motion control, making it a dependable choice for long-term industrial and oil & gas operations.",
+      "The MELSEC-Q Series is a modular PLC automation platform designed for medium to large-scale industrial automation systems. It offers reliable and stable control performance with a flexible, expandable architecture to suit a wide range of applications. With its proven hardware design and extensive module lineup, the MELSEC-Q Series supports logic, process, and motion control, making it a dependable choice for long-term industrial and oil & gas operations.",
     keyApplications: [
       "Oil & gas production and processing facilities",
       "Refineries and petrochemical units",
@@ -1428,9 +1428,9 @@ export const products: Product[] = [
     category: "PLC",
     parentPath: "/products/plc",
     image: "/images/plc/FX5U.png",
-    tag: "Mitsubishi Electric PLC",
+    tag: "PLC & Controller Systems",
     description:
-      "The FX5U is a compact, high-performance PLC from the iQ-F Series by Mitsubishi Electric, designed for efficient control of machines, packages, and auxiliary systems. It combines high-speed processing, built-in I/O, and integrated motion and communication functions in a space-saving design. The FX5U supports system expansion and networking, making it suitable for factory automation and package-based applications within industrial and oil & gas facilities, typically interfaced to higher-level PLC or DCS systems.",
+      "The FX5U is a compact, high-performance PLC from the iQ-F Series, designed for efficient control of machines, packages, and auxiliary systems. It combines high-speed processing, built-in I/O, and integrated motion and communication functions in a space-saving design. The FX5U supports system expansion and networking, making it suitable for factory automation and package-based applications within industrial and oil & gas facilities, typically interfaced to higher-level PLC or DCS systems.",
     keyApplications: [
       "Package units and skid-mounted systems (pump skids, dosing skids, lube oil skids)",
       "Auxiliary and utility systems in oil & gas facilities",
@@ -1452,7 +1452,7 @@ export const products: Product[] = [
       "Manufacturing Plants and Factories",
       "Food & Beverage Processing",
       "Packaging and Material Handling",
-      "OEM Machine Builders",
+      "Machine Builders & Equipment Packagers",
     ],
         label: "FX5U",
     statement: "Compact <b>iQ&#8209;F series PLC</b> with integrated Ethernet, analog, and motion control.",
@@ -1466,12 +1466,12 @@ export const products: Product[] = [
     category: "PLC",
     parentPath: "/products/plc",
     image: "/images/plc/FX5UJ.png",
-    tag: "Mitsubishi Electric PLC",
+    tag: "PLC & Controller Systems",
     description:
-      "The FX5UJ is a compact PLC from the iQ-F Series by Mitsubishi Electric, equipped as standard with an SD memory card slot, built-in USB (Mini-B) connector, and built-in Ethernet port. It includes built-in functions such as positioning control and high-speed counters, allowing multiple control functions to be integrated into a single unit. By condensing these functions, the FX5UJ improves ease of use, system flexibility, and overall efficiency for machine and package automation applications.",
+      "The FX5UJ is a compact PLC from the iQ-F Series, equipped as standard with an SD memory card slot, built-in USB (Mini-B) connector, and built-in Ethernet port. It includes built-in functions such as positioning control and high-speed counters, allowing multiple control functions to be integrated into a single unit. By condensing these functions, the FX5UJ improves ease of use, system flexibility, and overall efficiency for machine and package automation applications.",
     keyApplications: [
       "Simple package units and auxiliary skids",
-      "Cost-sensitive OEM machines",
+      "Cost-sensitive machinery and equipment",
       "Basic pump, fan, and utility panels",
       "Simple material handling and conveyors",
       "Standalone local control panels",
@@ -1487,7 +1487,7 @@ export const products: Product[] = [
     industries: [
       "Oil & Gas (auxiliary and non-critical packages)",
       "Manufacturing Plants and Factories",
-      "OEM Machine Builders",
+      "Machine Builders & Equipment Packagers",
       "Packaging and Light Industry",
       "Utilities and Auxiliary Systems",
     ],
@@ -1503,12 +1503,12 @@ export const products: Product[] = [
     category: "PLC",
     parentPath: "/products/plc",
     image: "/images/plc/FX5S.jpg",
-    tag: "Mitsubishi Electric PLC",
+    tag: "PLC & Controller Systems",
     description:
-      "The FX5S is a PLC from the iQ-F Series by Mitsubishi Electric, standard equipped with a built-in USB (Mini-B) connector and built-in Ethernet port. It features a compact design while condensing high basic performance, including positioning and IoT-related functions, along with ease of use. These features facilitate simple and efficient configuration of user systems, making the FX5S suitable for basic and compact automation applications.",
+      "The FX5S is a PLC from the iQ-F Series, standard equipped with a built-in USB (Mini-B) connector and built-in Ethernet port. It features a compact design while condensing high basic performance, including positioning and IoT-related functions, along with ease of use. These features facilitate simple and efficient configuration of user systems, making the FX5S suitable for basic and compact automation applications.",
     keyApplications: [
       "Basic machine control and simple automation systems",
-      "Small OEM machines and standardized equipment",
+      "Compact machinery and standardized equipment",
       "Basic pump, fan, and utility control panels",
       "Simple material handling and conveyor systems",
       "Standalone control applications",
@@ -1522,7 +1522,7 @@ export const products: Product[] = [
     ],
     industries: [
       "Manufacturing Plants and Factories",
-      "OEM Machine Builders",
+      "Machine Builders & Equipment Packagers",
       "Packaging and Light Industry",
       "Utilities and Auxiliary Systems",
       "General Industrial Applications",
@@ -1538,12 +1538,12 @@ export const products: Product[] = [
   {
     slug: "genesis64",
     name: "GENESIS64",
-    category: "ICONICS",
+    category: "SCADA & HMI",
     parentPath: "/products/iconics",
     image: "/images/iconics/GENESIS64.webp",
-    tag: "ICONICS SCADA & HMI",
+    tag: "SCADA & IIoT Supervision",
     description:
-      "GENESIS64 is a 64-bit, web-enabled SCADA and HMI software suite from ICONICS, designed for real-time visualization, monitoring, and control of industrial processes. Built on a modern, scalable architecture, GENESIS64 provides advanced analytics, alarm management, historical data logging, and analytics. It supports seamless integration with PLCs, DCS, and field devices, making it suitable for industrial, infrastructure, and energy applications.",
+      "GENESIS64 is an enterprise 64-bit, web-enabled SCADA and HMI software suite designed for real-time visualization, monitoring, and control of industrial processes. Built on a modern, scalable architecture, GENESIS64 provides advanced analytics, alarm management, historical data logging, and analytics. It supports seamless integration with PLCs, DCS, and field devices, making it suitable for industrial, infrastructure, and energy applications.",
     keyApplications: [
       "Oil & gas production facilities and refineries",
       "Power generation, water, and utility plants",
@@ -1577,12 +1577,12 @@ export const products: Product[] = [
   {
     slug: "got2000series",
     name: "GOT2000 Series",
-    category: "GOT",
+    category: "HMI Panels",
     parentPath: "/products/got",
     image: "/images/got/GOT2000-Series.png",
-    tag: "Mitsubishi Electric HMI",
+    tag: "Graphic HMI Panels",
     description:
-      "The GOT2000 Series is a high-performance graphic operation terminal (HMI) from Mitsubishi Electric, designed to enhance operability, visualization, and monitoring in industrial automation systems. It offers high-resolution displays, advanced graphics, and intuitive touch operation, enabling efficient interaction between operators and control systems. With strong connectivity and compatibility with Mitsubishi PLCs and other controllers, the GOT2000 Series supports improved productivity, reduced downtime, and easier system operation.",
+      "The GOT2000 Series is a high-performance graphic operation terminal (HMI) engineered to enhance operability, visualization, and monitoring in industrial automation systems. It offers high-resolution displays, advanced graphics, and intuitive touch operation, enabling efficient interaction between operators and control systems. With broad connectivity and protocol compatibility across modular PLCs and industrial controllers, the GOT2000 Series supports improved productivity, reduced downtime, and easier system operation.",
     variants: [
       "GT27 Advanced",
       "GT25 Superior Performance Intermediate",
@@ -1601,7 +1601,7 @@ export const products: Product[] = [
       "High-resolution, wide-screen displays for clear visualization",
       "Fast and responsive touch operation",
       "Advanced graphics, alarms, and trend display",
-      "Seamless connectivity with Mitsubishi PLCs (iQ-R, Q, FX Series)",
+      "Seamless connectivity with iQ-R, Q, and FX Series programmable controllers",
       "Supports multiple communication protocols",
       "Robust industrial design for harsh environments",
     ],
@@ -1626,9 +1626,9 @@ export const products: Product[] = [
     category: "Frequency Inverters (VFD)",
     parentPath: "/products/frequency-inverter-vfd",
     image: "/images/frequency-inverters/FR-E800.webp",
-    tag: "Mitsubishi Electric VFD",
+    tag: "Frequency Inverters (VFD)",
     description:
-      "The FR-E800-E Series is Mitsubishi Electric's advanced compact frequency inverter with dedicated Ethernet communication, designed for high-efficiency motor control in general-purpose, pump, and fan applications. It delivers vector control performance, high-speed stability, built-in safety, and seamless Ethernet network integration for modern industrial and HVAC utility drives.",
+      "The FR-E800-E Series is an advanced compact variable frequency drive with dedicated Ethernet communication, designed for high-efficiency motor control in general-purpose, pump, and fan applications. It delivers vector control performance, high-speed stability, built-in safety, and seamless Ethernet network integration for modern industrial and HVAC utility drives.",
     keyApplications: [
       "Pumps for water supply, wastewater, and desalination systems",
       "HVAC fans, blowers, AHUs, and cooling towers",
@@ -1650,7 +1650,7 @@ export const products: Product[] = [
       "Water, Wastewater & Desalination Facilities",
       "Oil & Gas and Petrochemical Utility Systems",
       "Power Generation Auxiliary Systems",
-      "OEM Machine Builders and Skid Manufacturers",
+      "Machine Builders and Skid Manufacturers",
     ],
         label: "FR-E800-E",
     statement: "Compact <b>variable frequency drive</b> with dual Ethernet ports and predictive maintenance.",
@@ -1664,9 +1664,9 @@ export const products: Product[] = [
     category: "Frequency Inverters (VFD)",
     parentPath: "/products/frequency-inverter-vfd",
     image: "/images/frequency-inverters/CS80.webp",
-    tag: "Mitsubishi Electric VFD",
+    tag: "Frequency Inverters (VFD)",
     description:
-      "The FR-CS80 Series is a compact and smart frequency inverter (VFD) from Mitsubishi Electric, offering general-purpose magnetic flux vector motor control in one of the industry's smallest compact bodies. The design focuses on space-saving installation, ease of use, and reliable performance for a wide range of industrial applications.",
+      "The FR-CS80 Series is a compact, smart variable frequency drive (VFD) offering general-purpose magnetic flux vector motor control in one of the industry's smallest compact bodies. The design focuses on space-saving installation, ease of use, and reliable performance for a wide range of industrial applications.",
     keyApplications: [
       "Speed control of pumps and compressors in oil & gas facilities",
       "Fan and blower motor control for utility systems",
@@ -1680,7 +1680,7 @@ export const products: Product[] = [
       "General-purpose vector motor control",
       "Reduced wiring and faster installation",
       "Reliable continuous-duty operation",
-      "Flexible expansion with Mitsubishi options",
+      "Flexible expansion with plug-in I/O and communication options",
       "Easy operation and maintenance",
     ],
     industries: [
@@ -1702,15 +1702,15 @@ export const products: Product[] = [
     category: "Frequency Inverters (VFD)",
     parentPath: "/products/frequency-inverter-vfd",
     image: "/images/frequency-inverters/FR-E800.webp",
-    tag: "Mitsubishi Electric VFD",
+    tag: "Frequency Inverters (VFD)",
     description:
-      "The FR-D700 Series from Mitsubishi Electric is a compact, general-purpose frequency inverter designed for simple, reliable, and cost-efficient motor speed control. Featuring a space-saving design, easy operation, and stable performance, the FR-D700 Series is well suited for basic industrial drive applications. It provides an economical solution for factories, utilities, and auxiliary systems where simplicity, reliability, and low total cost are key requirements.",
+      "The FR-D700 Series is a compact, general-purpose frequency inverter designed for simple, reliable, and cost-efficient motor speed control. Featuring a space-saving design, easy operation, and stable performance, the FR-D700 Series is well suited for basic industrial drive applications. It provides an economical solution for factories, utilities, and auxiliary systems where simplicity, reliability, and low total cost are key requirements.",
     keyApplications: [
       "Speed control of pumps, fans, and blowers",
       "Conveyor and material handling motor control",
       "Utility and auxiliary motor systems",
       "Basic machines and production equipment",
-      "OEM packages and local drive panels",
+      "Skid packages and local drive panels",
     ],
     keyBenefits: [
       "Simple and easy setup and operation with built-in controls",
@@ -1739,9 +1739,9 @@ export const products: Product[] = [
     category: "Frequency Inverters (VFD)",
     parentPath: "/products/frequency-inverter-vfd",
     image: "/images/frequency-inverters/FR-E800-2.webp",
-    tag: "Mitsubishi Electric VFD",
+    tag: "Frequency Inverters (VFD)",
     description:
-      "The FR-E800 Series is Mitsubishi Electric's advanced compact frequency inverter designed for high-efficiency motor control in general-purpose, pump, and fan applications. It delivers vector control performance, high-speed stability, built-in safety, and Ethernet connectivity in a space-saving design, making it ideal for modern HVAC systems, water treatment plants, and industrial utility drives.",
+      "The FR-E800 Series is an advanced compact variable frequency drive designed for high-efficiency motor control in general-purpose, pump, and fan applications. It delivers vector control performance, high-speed stability, built-in safety, and Ethernet connectivity in a space-saving design, making it ideal for modern HVAC systems, water treatment plants, and industrial utility drives.",
     keyApplications: [
       "Pumps for water supply, wastewater, and desalination systems",
       "HVAC fans, blowers, AHUs, and cooling towers",
@@ -1763,7 +1763,7 @@ export const products: Product[] = [
       "Water, Wastewater & Desalination Facilities",
       "Oil & Gas and Petrochemical Utility Systems",
       "Power Generation Auxiliary Systems",
-      "OEM Machine Builders and Skid Manufacturers",
+      "Machine Builders and Skid Manufacturers",
     ],
         label: "FR-E800",
     statement: "All&#8209;in&#8209;one <b>multi&#8209;network variable speed drive</b> with functional safety and AI diagnostics.",
@@ -1777,9 +1777,9 @@ export const products: Product[] = [
     category: "Frequency Inverters (VFD)",
     parentPath: "/products/frequency-inverter-vfd",
     image: "/images/frequency-inverters/FR-E800-2.webp",
-    tag: "Mitsubishi Electric VFD",
+    tag: "Frequency Inverters (VFD)",
     description:
-      "The FR-E800-SCE Series is Mitsubishi Electric's advanced compact frequency inverter with Ethernet Safety Communication, designed for applications requiring both high-efficiency motor control and integrated functional safety. It supports Safety over EtherNet/IP and delivers vector control performance, high-speed stability, and built-in safety functions in a space-saving design.",
+      "The FR-E800-SCE Series is an advanced compact variable frequency drive with Ethernet Safety Communication, designed for applications requiring both high-efficiency motor control and integrated functional safety. It supports Safety over EtherNet/IP and delivers vector control performance, high-speed stability, and built-in safety functions in a space-saving design.",
     keyApplications: [
       "Pumps for water supply, wastewater, and desalination systems",
       "HVAC fans, blowers, AHUs, and cooling towers",
@@ -1801,7 +1801,7 @@ export const products: Product[] = [
       "Water, Wastewater & Desalination Facilities",
       "Oil & Gas and Petrochemical Utility Systems",
       "Power Generation Auxiliary Systems",
-      "OEM Machine Builders and Skid Manufacturers",
+      "Machine Builders and Skid Manufacturers",
     ],
         label: "FR-E800-SCE",
     statement: "Ethernet <b>safety communication inverter</b> supporting CIP Safety and PROFIsafe protocols.",
@@ -1815,9 +1815,9 @@ export const products: Product[] = [
     category: "Frequency Inverters (VFD)",
     parentPath: "/products/frequency-inverter-vfd",
     image: "/images/frequency-inverters/FR-F800.webp",
-    tag: "Mitsubishi Electric VFD",
+    tag: "Frequency Inverters (VFD)",
     description:
-      "The FR-F800 Series is Mitsubishi Electric's high-performance energy-saving inverter designed specifically for pump, fan, and HVAC applications. It combines advanced vector control, high efficiency, built-in energy optimization, and robust industrial design, making it ideal for large HVAC plants, water treatment facilities, and oil & gas utility systems. The FR-F800 is optimized for continuous-duty, high-reliability operation in demanding environments.",
+      "The FR-F800 Series is a high-performance energy-saving variable frequency drive engineered specifically for pump, fan, and HVAC applications. It combines advanced vector control, high efficiency, built-in energy optimization, and robust industrial design, making it ideal for large HVAC plants, water treatment facilities, and oil & gas utility systems. The FR-F800 is optimized for continuous-duty, high-reliability operation in demanding environments.",
     keyApplications: [
       "Large pumps in water, wastewater, and desalination plants",
       "HVAC systems (chillers, cooling towers, AHUs, and ventilation fans)",
@@ -1853,7 +1853,7 @@ export const products: Product[] = [
     category: "Frequency Inverters (VFD)",
     parentPath: "/products/frequency-inverter-vfd",
     image: "/images/frequency-inverters/FR-F800.webp",
-    tag: "Mitsubishi Electric VFD",
+    tag: "Frequency Inverters (VFD)",
     description:
       "The FR-F800-E Series is an energy-optimized pump and fan inverter with built-in Ethernet and BACnet/IP, designed for direct integration into HVAC, BMS, and utility networks. It delivers high-efficiency pump and fan control with seamless connectivity to building management and industrial automation systems.",
     keyApplications: [
@@ -1891,7 +1891,7 @@ export const products: Product[] = [
     category: "Frequency Inverters (VFD)",
     parentPath: "/products/frequency-inverter-vfd",
     image: "/images/frequency-inverters/FR-F800.webp",
-    tag: "Mitsubishi Electric VFD",
+    tag: "Frequency Inverters (VFD)",
     description:
       "The FR-F846-E2 is the IP55 stand-alone version of the proven FR-F800 series, designed for installation outside control panels in demanding industrial and HVAC environments. Its IP55 enclosure rating allows direct field mounting, eliminating the need for an additional control panel enclosure in many applications.",
     keyApplications: [
@@ -1930,9 +1930,9 @@ export const products: Product[] = [
     category: "Frequency Inverters (VFD)",
     parentPath: "/products/frequency-inverter-vfd",
     image: "/images/frequency-inverters/FR-A800.webp",
-    tag: "Mitsubishi Electric VFD",
+    tag: "Frequency Inverters (VFD)",
     description:
-      "The FR-A800-E Series is Mitsubishi Electric's high-performance industrial inverter with built-in 100 Mbit Ethernet TCP/IP, enabling advanced remote monitoring, parameter adjustment, and seamless integration into modern networked control systems. It delivers servo-like vector control, high torque, and fast dynamic response for demanding applications such as cranes, hoists, conveyors, and heavy industrial machinery.",
+      "The FR-A800-E Series is a high-performance industrial frequency inverter with built-in 100 Mbit Ethernet TCP/IP, enabling advanced remote monitoring, parameter adjustment, and seamless integration into modern networked control systems. It delivers servo-like vector control, high torque, and fast dynamic response for demanding applications such as cranes, hoists, conveyors, and heavy industrial machinery.",
     keyApplications: [
       "Cranes, hoists, and elevators",
       "Heavy conveyors and material handling systems",
@@ -1968,7 +1968,7 @@ export const products: Product[] = [
     category: "Frequency Inverters (VFD)",
     parentPath: "/products/frequency-inverter-vfd",
     image: "/images/frequency-inverters/FR-A800.webp",
-    tag: "Mitsubishi Electric VFD",
+    tag: "Frequency Inverters (VFD)",
     description:
       "The FR-A741 Regenerative Inverter is a compact, high-performance frequency inverter designed for hoist drives and high-powered machines where motor torque is used for regenerative braking. It features a built-in regenerative converter that feeds braking energy back into the power supply instead of dissipating it as heat, providing an energy-efficient and low-heat solution for lifting, lowering, and overhauling load applications.",
     keyApplications: [
@@ -2008,27 +2008,27 @@ export const products: Product[] = [
     category: "AC Servos",
     parentPath: "/products/acservos",
     image: "/images/acservos/MR-JE-Servo-Amplifier.webp",
-    tag: "Mitsubishi Electric AC Servo",
+    tag: "AC Servos & Motion",
     series: "MELSERVO-JE Series",
     description:
-      "The MR-JE Series is Mitsubishi Electric's compact and cost-effective AC servo drive platform designed for basic positioning, speed, and torque control in small to mid-size machines. It provides reliable servo performance in a simple, easy-to-integrate design, making it ideal for OEM equipment and light automation systems.",
+      "The MR-JE Series is a compact, cost-effective AC servo drive platform designed for basic positioning, speed, and torque control in small to mid-size machines. It provides reliable servo performance in a simple, easy-to-integrate design, making it ideal for packaged machinery and light automation systems.",
     keyApplications: [
       "Indexing tables and feeders",
       "Packaging and labeling machines",
       "Conveyors and transfer systems",
       "Simple pick-and-place units",
       "Printing and textile machinery",
-      "General OEM automation equipment",
+      "General automation machinery",
     ],
     keyBenefits: [
       "Compact AC servo solution for simple motion and positioning tasks",
       "High-resolution encoder support for smooth and accurate control",
-      "Easy setup and tuning using Mitsubishi MR Configurator software",
+      "Fast setup, auto-tuning, and diagnostics via integrated servo commissioning software",
       "Ethernet and CC-Link IE Field Basic (MR-JE-C models) for PLC connectivity",
-      "Cost-effective and reliable design for OEM and light industrial use",
+      "Cost-effective and reliable design for machinery and light industrial use",
     ],
     industries: [
-      "OEM machine builders",
+      "Industrial machine builders",
       "Packaging and food processing plants",
       "Electronics and light manufacturing",
       "Printing and textile industries",
@@ -2046,17 +2046,17 @@ export const products: Product[] = [
     category: "AC Servos",
     parentPath: "/products/acservos",
     image: "/images/acservos/mr_j5_lineup_2.webp",
-    tag: "Mitsubishi Electric AC Servo",
+    tag: "AC Servos & Motion",
     series: "MELSERVO-JE Series",
     description:
-      "The HG-KN Series is Mitsubishi Electric's compact AC servo motor range designed for high-response, precise motion control in small to medium-size machines. These motors are optimized for use with MR-JE and MR-J4 servo amplifiers, delivering smooth motion, high speed, and accurate positioning in a space-saving design.",
+      "The HG-KN Series is a compact AC servo motor range designed for high-response, precise motion control in small to medium-size machines. These motors are optimized for use with MR-JE and MR-J4 servo amplifiers, delivering smooth motion, high speed, and accurate positioning in a space-saving design.",
     keyApplications: [
       "Packaging and labeling machines",
       "Pick-and-place and small robotics",
       "Indexing tables and feeders",
       "Conveyors and material handling",
       "Printing and textile machines",
-      "General OEM automation equipment",
+      "General automation machinery",
     ],
     keyBenefits: [
       "Compact, high-speed AC servo motors for precise positioning",
@@ -2066,7 +2066,7 @@ export const products: Product[] = [
       "Direct compatibility with MR-JE and MR-J4 servo drives",
     ],
     industries: [
-      "OEM machine builders",
+      "Industrial machine builders",
       "Packaging and food processing plants",
       "Electronics and assembly lines",
       "Printing and textile industries",
@@ -2084,17 +2084,17 @@ export const products: Product[] = [
     category: "AC Servos",
     parentPath: "/products/acservos",
     image: "/images/acservos/mr_j5_lineup_2.webp",
-    tag: "Mitsubishi Electric AC Servo",
+    tag: "AC Servos & Motion",
     series: "MELSERVO-JE Series",
     description:
-      "The HG-SN Series is Mitsubishi Electric's medium-capacity AC servo motor range designed for high-torque, high-accuracy motion control in industrial and OEM machinery. These motors are optimized for use with MR-JE servo amplifiers, delivering stable speed, strong torque, and precise positioning in a robust industrial design.",
+      "The HG-SN Series is a medium-capacity AC servo motor range designed for high-torque, high-accuracy motion control in industrial and packaged machinery. These motors are optimized for use with MR-JE servo amplifiers, delivering stable speed, strong torque, and precise positioning in a robust industrial design.",
     keyApplications: [
       "Packaging and material handling machines",
       "Indexing tables and rotary axes",
       "Printing, converting, and textile machinery",
       "Pick-and-place and assembly systems",
       "Light to medium industrial automation equipment",
-      "OEM production and process machines",
+      "Automated production and process machines",
     ],
     keyBenefits: [
       "High-torque AC servo motors for smooth and stable motion",
@@ -2104,7 +2104,7 @@ export const products: Product[] = [
       "Oil-sealed and wedged shaft options for long service life in industrial environments",
     ],
     industries: [
-      "OEM machine builders",
+      "Industrial machine builders",
       "Packaging and converting industries",
       "Electronics and assembly lines",
       "Textile and printing plants",
@@ -2122,17 +2122,17 @@ export const products: Product[] = [
     category: "AC Servos",
     parentPath: "/products/acservos",
     image: "/images/acservos/mr_jet_lineup_1.webp",
-    tag: "Mitsubishi Electric AC Servo",
+    tag: "AC Servos & Motion",
     series: "MELSERVO-JET Series",
     description:
-      "The MR-JET Series is Mitsubishi Electric's EtherCAT-based servo drive platform designed for high-speed, synchronized, multi-axis motion control in modern automation systems. It provides real-time networked motion, advanced control modes, and compact hardware, making it ideal for packaging lines, robotics, conveyors, and coordinated machine axes. MR-JET covers a power range of 100 W to 1 kW and supports EtherCAT, CC-Link IE Field Basic, and CC-Link IE Field TSN depending on model.",
+      "The MR-JET Series is an EtherCAT-based AC servo drive platform designed for high-speed, synchronized, multi-axis motion control in modern automation systems. It provides real-time networked motion, advanced control modes, and compact hardware, making it ideal for packaging lines, robotics, conveyors, and coordinated machine axes. MR-JET covers a power range of 100 W to 1 kW and supports EtherCAT, CC-Link IE Field Basic, and CC-Link IE Field TSN depending on model.",
     keyApplications: [
       "Multi-axis packaging and filling machines",
       "Pick-and-place and small robotics",
       "Synchronized conveyors and indexing systems",
       "Electronic cam and cut-to-length machines",
       "Assembly and inspection equipment",
-      "OEM machines requiring real-time motion control",
+      "Multi-axis machines requiring real-time motion control",
     ],
     keyBenefits: [
       "EtherCAT and CC-Link IE Field TSN support for real-time synchronized motion",
@@ -2142,7 +2142,7 @@ export const products: Product[] = [
       "Supports HG-KNS and HG-SNS servo motors from 100 W up to 3 kW in matched sets",
     ],
     industries: [
-      "OEM machine builders",
+      "Industrial machine builders",
       "Packaging and converting industries",
       "Electronics and assembly lines",
       "Automation system integrators",
@@ -2159,17 +2159,17 @@ export const products: Product[] = [
     category: "AC Servos",
     parentPath: "/products/acservos",
     image: "/images/acservos/MR-JET_SERVO_MOTOR.webp",
-    tag: "Mitsubishi Electric AC Servo",
+    tag: "AC Servos & Motion",
     series: "MELSERVO-JET Series",
     description:
-      "The HG-KNS Series is Mitsubishi Electric's compact, high-response AC servo motor range designed specifically for EtherCAT-based MR-JET servo systems. These motors deliver fast acceleration, smooth motion, and precise positioning, making them ideal for high-speed, multi-axis OEM machines.",
+      "The HG-KNS Series is a compact, high-response AC servo motor range built for high-speed EtherCAT-based MR-JET servo systems. These motors deliver fast acceleration, smooth motion, and precise positioning, making them ideal for high-speed, multi-axis automation machines.",
     keyApplications: [
       "High-speed packaging and labeling machines",
       "Pick-and-place and small robotics",
       "Indexing tables and rotary axes",
       "Synchronized conveyors",
       "Cut-to-length and electronic cam machines",
-      "OEM automation and assembly equipment",
+      "Automated assembly and production equipment",
     ],
     keyBenefits: [
       "Optimized for MR-JET EtherCAT servo drives for synchronized motion control",
@@ -2179,7 +2179,7 @@ export const products: Product[] = [
       "Compact, low-inertia design for dynamic and precise motion",
     ],
     industries: [
-      "OEM machine builders",
+      "Industrial machine builders",
       "Packaging and converting industries",
       "Electronics and assembly lines",
       "Automation system integrators",
@@ -2196,17 +2196,17 @@ export const products: Product[] = [
     category: "AC Servos",
     parentPath: "/products/acservos",
     image: "/images/acservos/MR-JET_SERVO_MOTOR.webp",
-    tag: "Mitsubishi Electric AC Servo",
+    tag: "AC Servos & Motion",
     series: "MELSERVO-JET Series",
     description:
-      "The HG-SNS Series is Mitsubishi Electric's medium- to high-capacity AC servo motor range developed for EtherCAT-based MR-JET servo systems. It provides high torque, smooth speed control, and precise positioning, making it ideal for synchronized multi-axis industrial machines.",
+      "The HG-SNS Series is a medium- to high-capacity AC servo motor range built for high-speed EtherCAT-based MR-JET servo systems. It provides high torque, smooth speed control, and precise positioning, making it ideal for synchronized multi-axis industrial machines.",
     keyApplications: [
       "High-speed packaging and filling lines",
       "Synchronized conveyors and indexing systems",
       "Pick-and-place and assembly machines",
       "Printing, converting, and labeling equipment",
       "Cut-to-length and electronic cam machines",
-      "OEM production and automation machinery",
+      "High-speed production and automation machinery",
     ],
     keyBenefits: [
       "High-torque servo motors optimized for MR-JET EtherCAT drives",
@@ -2216,7 +2216,7 @@ export const products: Product[] = [
       "Stable speed and torque for synchronized multi-axis operation",
     ],
     industries: [
-      "OEM machine builders",
+      "Industrial machine builders",
       "Packaging and converting industries",
       "Electronics and assembly lines",
       "Printing and labeling plants",
@@ -2236,9 +2236,9 @@ export const products: Product[] = [
     category: "Custody Metering Solutions",
     parentPath: "/products/custody-metering-solutions",
     image: "/images/flow_metering_skid/1.png",
-    tag: "FLOWSKID · SICK",
+    tag: "Turnkey Metering Skid",
     description:
-      "FLOWSKID flow metering systems are the full gas flow metering system offering from SICK, provided as a reliable turnkey solution for fiscal metering. Each skid is engineered and pre-assembled to deliver accurate, repeatable, and fully compliant custody transfer measurement for natural gas and process gas applications — reducing on-site integration effort, minimizing project risk, and accelerating commissioning.",
+      "FLOWSKID flow metering systems provide a complete turnkey gas metering solution engineered for fiscal custody transfer applications. Each skid is engineered and pre-assembled to deliver accurate, repeatable, and fully compliant custody transfer measurement for natural gas and process gas applications — reducing on-site integration effort, minimizing project risk, and accelerating commissioning.",
     keyApplications: [
       "Fiscal and custody transfer metering of natural gas",
       "Gas processing plants, gathering stations, and compressor stations",
@@ -2248,12 +2248,12 @@ export const products: Product[] = [
       "Turnkey metering packages for EPC projects",
     ],
     keyBenefits: [
-      "Reliable turnkey solution for fiscal metering from SICK",
+      "Reliable turnkey solution for fiscal custody metering",
       "Pre-engineered, pre-assembled skid for faster site installation",
       "High-accuracy flow measurement for custody transfer compliance",
       "Reduced integration effort and project execution risk",
       "Designed for natural gas and process gas applications",
-      "Backed by SICK's global metering expertise and support",
+      "Backed by Texas Technical Services engineering, testing, and field support",
     ],
     industries: [
       "Oil & Gas Production and Gathering",
@@ -2272,9 +2272,9 @@ export const products: Product[] = [
     category: "Custody Metering Solutions",
     parentPath: "/products/custody-metering-solutions",
     image: "/images/flow_computer/1.png",
-    tag: "OMNI · 4000/7000 Series",
+    tag: "4000/7000 Series · Flow Computer",
     description:
-      "\u201CTurn to OMNI – the most recognized and trusted brand of custody flow computers for oil and gas measurement.\u201D The OMNI 4000/7000 Series Flow Computers are designed to reduce uncertainty and deliver trusted, auditable results across custody transfer applications. They combine proven calculation algorithms, comprehensive audit trails, and flexible communication capabilities to support the most demanding oil, gas, and multi-stream metering requirements.",
+      "The 4000/7000 Series Custody Flow Computers are designed to reduce uncertainty and deliver trusted, auditable results across custody transfer applications. They combine proven calculation algorithms, comprehensive audit trails, and flexible communication capabilities to support the most demanding oil, gas, and multi-stream metering requirements.",
     keyApplications: [
       "Custody transfer flow measurement for oil and gas",
       "Gas pipelines, gathering systems, and distribution networks",
@@ -2348,9 +2348,9 @@ export const products: Product[] = [
     category: "Flow Meters",
     parentPath: "/products/flow-meters",
     image: "/images/liquid_flow_meters/1.png",
-    tag: "SICK · Faure Herman",
+    tag: "Liquid Flow Meters",
     description:
-      "We take pride in being a premier provider of a wide range of liquid flow meters, including both non-custody and custody solutions from renowned brands like Faure Herman and SICK. Our liquid flow meter portfolio covers high-accuracy Coriolis, ultrasonic, and differential pressure technologies, engineered to deliver reliable, repeatable, and fully traceable measurement for the most demanding process and custody transfer applications.",
+      "We engineer and supply a comprehensive portfolio of liquid flow meters spanning non-custody process metering and fiscal custody transfer solutions. Our portfolio covers high-accuracy Coriolis, ultrasonic, and differential pressure technologies, engineered to deliver reliable, repeatable, and fully traceable measurement for the most demanding process and custody transfer applications.",
     keyApplications: [
       "Custody and non-custody transfer of crude oil and refined products",
       "Pipeline receipt, delivery, and check metering of liquids",
@@ -2361,7 +2361,7 @@ export const products: Product[] = [
     ],
     keyBenefits: [
       "Wide range of custody and non-custody liquid flow meters",
-      "Renowned brands including Faure Herman and SICK",
+      "Complete helical turbine, ultrasonic, and clamp-on technologies",
       "High-accuracy Coriolis, ultrasonic, and DP technologies",
       "Reliable, repeatable measurement for process and fiscal applications",
       "Suitable for crude oil, refined products, and chemicals",
@@ -2384,9 +2384,9 @@ export const products: Product[] = [
     category: "Flow Meters",
     parentPath: "/products/flow-meters",
     image: "/images/flare_meters/1.png",
-    tag: "SICK · Flare Gas Measurement",
+    tag: "Flare Gas Measurement",
     description:
-      "We take pride in being a premier provider of a wide range of liquid flow meters, including both non-custody and custody solutions from renowned brands like Faure Herman and SICK. Our flare gas meters are purpose-built to accurately measure low-pressure, low-flow, and highly variable waste and flare gas streams — supporting compliance with environmental regulations, emissions reporting, and flare efficiency monitoring in oil & gas and petrochemical facilities.",
+      "Our ultrasonic flare gas meters are purpose-built to accurately measure low-pressure, low-flow, and highly variable waste and flare gas streams — supporting compliance with environmental regulations, emissions reporting, and flare efficiency monitoring in oil & gas and petrochemical facilities.",
     keyApplications: [
       "Flare gas flow measurement at refineries and petrochemical plants",
       "Low-pressure and low-flow waste gas monitoring",
@@ -2400,7 +2400,7 @@ export const products: Product[] = [
       "Handles highly variable and pulsating flow conditions",
       "Supports compliance with environmental and emissions regulations",
       "Enables accurate flare efficiency and DRE reporting",
-      "Trusted brands including SICK and Faure Herman",
+      "Wide velocity turndown for flare and vent gas headers",
       "Proven in refinery and petrochemical flare applications",
     ],
     industries: [
@@ -2420,9 +2420,9 @@ export const products: Product[] = [
     category: "Flow Meters",
     parentPath: "/products/flow-meters",
     image: "/images/gas_flow_meters/1.png",
-    tag: "SICK · Gas Flow Measurement",
+    tag: "Gas Flow Measurement",
     description:
-      "Flow measurement technology finds applications across various industries, and SICK is well-equipped to address this diverse challenge. The company boasts a comprehensive product portfolio of cutting-edge sensor technology, catering to a wide range of needs. Whether it\u2019s custody transfer meters or devices for monitoring and control, SICK\u2019s flow measurement technology consistently operates with utmost safety and reliability — even in challenging process and ambient conditions.",
+      "Flow measurement technology serves critical energy and industrial operations worldwide, and our engineered metering portfolio addresses every requirement from fiscal custody transfer to allocation monitoring and process control — operating reliably even under severe process and ambient conditions.",
     keyApplications: [
       "Custody transfer and fiscal metering of natural gas",
       "Gas processing plants, gathering stations, and compressor stations",
@@ -2432,7 +2432,7 @@ export const products: Product[] = [
       "Refinery and petrochemical feed and product gas metering",
     ],
     keyBenefits: [
-      "Comprehensive gas flow measurement portfolio from SICK",
+      "Comprehensive ultrasonic gas flow measurement portfolio",
       "Custody transfer and process monitoring solutions",
       "Cutting-edge sensor technology for accurate and reliable measurement",
       "Operates with utmost safety and reliability in harsh conditions",
@@ -2458,7 +2458,7 @@ export const products: Product[] = [
     category: "Gas Flow Meters",
     parentPath: "/products/flow-meters/gas-flow-meters",
     image: "/images/gas_flow_meters/flowsic600_xt/1.png",
-    tag: "SICK · FLOWSIC600-XT",
+    tag: "FLOWSIC600-XT",
     description:
       "The perfect ultrasonic gas flow meter for CUSTODY METERING. Every ultrasonic gas flow meter of the FLOWSIC600-XT product family is designed for custody transfer gas flow measurement. The device family satisfies national and international standards and guidelines for metrology (for example MID, OIML R137, AGA9, ISO17089), explosion protection (for example ATEX, IECEX, NEC, GOST) and pressure devices (ASME, EN2014/68/EU). Four device variants are available, whereby every gas flow meter satisfies very special performance requirements. The requirements on a gas flow meter are not always the same. This performance-oriented classification of the FLOWSIC600-XT, – XT Forte, -XT 2plex and -XT Quatro is therefore helpful as the first step in focusing and solving tasks and meeting customer requirements in a unique manner. No matter which version you chose, every FLOWSIC600-XT can be easily installed into all custody transfer applications with a nominal width between 3 and 48 inches. Connection to all conventional Flow computers on the market is also easy. As the follow-up to the successful FLOWSIC600, the FLOWSIC600-XT ultrasonic gas flow measuring device is setting new standards in its market segment. The FLOWSIC600-XT is available in variants with 4, 4+1, 4+4, and 8 measurement paths to meet the requirements of every application. It contains i-diagnostics® – an intelligent application diagnostics function – and PowerIn Technology®, which enables continuous measurement operation for up to three weeks in the event of a mains voltage failure.",
     keyApplications: [
@@ -2506,7 +2506,7 @@ export const products: Product[] = [
     category: "Gas Flow Meters",
     parentPath: "/products/flow-meters/gas-flow-meters",
     image: "/images/gas_flow_meters/flowsic600/1.png",
-    tag: "SICK · FLOWSIC600",
+    tag: "FLOWSIC600",
     description:
       "Gas flow meters for custody transfer and process applications. The FLOWSIC600 measurement device is an ultrasonic gas flow meter and sets the standard in its market segment for custody transfer of natural gas as well as steam flow measurement. The visually technical design demonstrates that it is geared to the tough industry conditions. The compact design with integrated cable routing means that the measuring system is rugged, insensitive to interference, low-maintenance, and has long-term stability. The FLOWSIC600 features extensive diagnostics options to allow detection of malfunctions even before the measurement is affected. Versions with 2, 4, 4 + 1, or 4 + 4 measuring paths enable a variety of process applications, including custody transfer measurements.",
     keyApplications: [
@@ -2553,9 +2553,9 @@ export const products: Product[] = [
     category: "Gas Flow Meters",
     parentPath: "/products/flow-meters/gas-flow-meters",
     image: "/images/gas_flow_meters/flowsic500/1.png",
-    tag: "SICK · FLOWSIC500",
+    tag: "FLOWSIC500",
     description:
-      "Gas flow meter and volume correction in one. Why use two devices for one task? Gas flow meters and volume correctors are used for the same thing: precise measurement of the transported gas volume. It makes sense to combine both into one device, saving on installation costs and reducing the number of interfaces. When leaving the factory, the FLOWSIC500 gas flow meter already has everything you need. This makes installation easy and keeps installation costs low. The volume corrector can be integrated into the FLOWSIC500 on request. The volume corrector supports all typical correction algorithms, such as SGERG88, AGA 8, and AGA NX-19. There is the option of TZ or pTZ correction. The pTZ variant approved in accordance with MID. The right temperature and pressure sensors always come with the meter. The latest technology for the ultimate in measurement accuracy: The FLOWSIC500 ultrasonic compact gas meter from SICK enables extremely accurate natural gas distribution measurement. Thanks to its lack of mechanical moving parts, the FLOWSIC500 is rugged, reliable, and maintenance-free – allowing for a significant reduction in operating costs. It is overload-proof, accurate and is monitored by an intelligent diagnostics system. Recalibration is extremely straightforward, as it is simply a matter of exchanging the cartridge. The FLOWSIC500 can easily be integrated into existing measuring stations.",
+      "Gas flow meter and volume correction in one. Why use two devices for one task? Gas flow meters and volume correctors are used for the same thing: precise measurement of the transported gas volume. It makes sense to combine both into one device, saving on installation costs and reducing the number of interfaces. When leaving the factory, the FLOWSIC500 gas flow meter already has everything you need. This makes installation easy and keeps installation costs low. The volume corrector can be integrated into the FLOWSIC500 on request. The volume corrector supports all typical correction algorithms, such as SGERG88, AGA 8, and AGA NX-19. There is the option of TZ or pTZ correction. The pTZ variant approved in accordance with MID. The right temperature and pressure sensors always come with the meter. The latest technology for the ultimate in measurement accuracy: The FLOWSIC500 compact ultrasonic gas meter enables extremely accurate natural gas distribution measurement. Thanks to its lack of mechanical moving parts, the FLOWSIC500 is rugged, reliable, and maintenance-free – allowing for a significant reduction in operating costs. It is overload-proof, accurate and is monitored by an intelligent diagnostics system. Recalibration is extremely straightforward, as it is simply a matter of exchanging the cartridge. The FLOWSIC500 can easily be integrated into existing measuring stations.",
     keyApplications: [
       "Natural gas distribution in transfer and measuring stations for municipal and regional gas suppliers",
       "Measuring stations in industrial and commercial applications",
@@ -2598,9 +2598,9 @@ export const products: Product[] = [
     category: "Gas Flow Meters",
     parentPath: "/products/flow-meters/gas-flow-meters",
     image: "/images/gas_flow_meters/flowsic600_dru/1.png",
-    tag: "SICK · FLOWSIC600 DRU",
+    tag: "FLOWSIC600 DRU",
     description:
-      "Ultrasonic gas flow meter for upstream applications. The innovative FLOWSIC600 DRU gas flow meter for upstream applications is based on the FLOWSIC600. With a measuring range of up to 150:1, the FLOWSIC600 DRU also covers flow ranges that previously required several orifice plates. Low manufacturing tolerances and wet-gas tolerant ultrasonic sensors ensure consistently low measurement uncertainty, even under challenging conditions. SICK therefore makes it possible to skip the otherwise common cost-intensive high-pressure flow calibration. The FLOWSIC600 DRU enables real-time diagnostics of devices and processes and is virtually maintenance-free – even with high liquid loads.",
+      "Ultrasonic gas flow meter for upstream applications. The innovative FLOWSIC600 DRU gas flow meter for upstream applications is based on the FLOWSIC600. With a measuring range of up to 150:1, the FLOWSIC600 DRU also covers flow ranges that previously required several orifice plates. Low manufacturing tolerances and wet-gas tolerant ultrasonic sensors ensure consistently low measurement uncertainty, even under challenging conditions — eliminating the need for cost-intensive high-pressure flow calibration. The FLOWSIC600 DRU enables real-time diagnostics of devices and processes and is virtually maintenance-free – even with high liquid loads.",
     keyApplications: [
       "Natural gas measurement in gas production",
       "Gas flow meter for well pads with multiple bores",
@@ -2645,7 +2645,7 @@ export const products: Product[] = [
     category: "Gas Flow Meters",
     parentPath: "/products/flow-meters/gas-flow-meters",
     image: "/images/gas_flow_meters/flowsic30/1.png",
-    tag: "SICK · FLOWSIC30",
+    tag: "FLOWSIC30",
     description:
       "Versatile gas flow meter for measuring tasks in gas production. Ultrasonic gas flow meter FLOWSIC30 is designed for use in natural gas production applications such as coal seam gas. The dual-path meter comes with a robust carbon steel meter body and full-titanium transducers. The ultrasonic measurement technology has no moving parts and is virtually maintenance free. The rugged design with integrated wires protects the meter from harsh ambient conditions while the large turn-down ratio typically covers all flow rates from a gas production well. FLOWSIC30 is equipped with integrated diagnostics that monitor the meter status and indicate the presence of liquids in the gas stream. With integrated pressure- and temperature measurement and volume conversion according AGA 8 it provides standard flow readings and reduces installation efforts. Power consumption of only 65 mW and the two-wire loop powered concept make integration easy while HART® and Modbus communication provide versatility in data transfer.",
     keyApplications: [
@@ -2687,15 +2687,15 @@ export const products: Product[] = [
   {
     slug: "helical-tzn",
     label: "HELICAL TZN",
-    brand: "Faure Herman",
+    brand: "Texas Technical Services",
     series: "Helical turbine",
     statement: "Extended <b>helical turbine</b> range for your <b>highest flow</b> metering requirements.",
-    tint: { t1: "#b4bfca", t2: "#e4e9ee" },
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
     name: "HELICAL TZN",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/products-cutout/Liquid%20Flow%20Meters/helical_tzn.webp",
-    tag: "Faure Herman",
+    tag: "Custody Liquid Flow",
     description:
       "The innovative design and extended product range of helical turbine meters address your highest flow metering requirements. Our measurement solutions provide you the greatest flexibility to address flow rate changes with a minimum impact on your facilities and rig piping design. The Heliflu TZN helical turbine flowmeter is designed for high accuracy liquid measurement from very light LPG products to heavy crude oils. The advanced design and robust construction of the Heliflu TZN helical turbine meter is the perfect choice to secure your revenues while reducing your operational costs across various industries.",
     keyApplications: [
@@ -2729,15 +2729,15 @@ export const products: Product[] = [
   {
     slug: "helical-tlm",
     label: "HELICAL TLM",
-    brand: "Heliflu · Faure Herman",
+    brand: "Texas Technical Services",
     series: "Helical turbine",
     statement: "<b>High accuracy</b> for low to medium viscosity liquids, built for <b>custody transfer</b>.",
-    tint: { t1: "#c3bdb4", t2: "#ebe8e2" },
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
     name: "HELICAL TLM",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/liquid_flow_meters/helical_tlm/1.png",
-    tag: "Heliflu · Faure Herman",
+    tag: "Helical Turbine Flow",
     description:
       "The Heliflu® TLM flowmeter is designed for high accuracy measurement of low to medium viscosity liquids and refined products. Meter installations and custody transfer operations are improved by the unique weight and space saving design which includes integrated flow conditioning. The Heliflu® TLM is fitted with a removable measuring cartridge and includes an integrated flow conditioner that allows installation without any upstream and downstream pipe runs.",
     keyApplications: [
@@ -2771,15 +2771,15 @@ export const products: Product[] = [
   {
     slug: "heliflu-cta",
     label: "HELIFLU CTA",
-    brand: "Heliflu · Faure Herman",
+    brand: "Texas Technical Services",
     series: "Helical turbine",
     statement: "A <b>compact</b>, <b>bi&#8209;directional</b> flow meter with <b>integrated electronics</b>.",
-    tint: { t1: "#a9bfc0", t2: "#e1ecec" },
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
     name: "HELIFLU CTA",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/products-cutout/Liquid%20Flow%20Meters/heliflu_cta.webp",
-    tag: "Heliflu · Faure Herman",
+    tag: "Helical Turbine Flow",
     description:
       "The Heliflu® CTA is a new generation of compact autonomous bi-directional flow meter with integrated electronics. The advanced design and robust construction of the CTA enables it to be installed at the end of a flexible fuelling hose and straight upstream from a fueling nozzle. The CTA precisely measures volumetric flowrates of liquid during fueling or re-fueling. The operating principle for this flow meter relies on the centrally located rotational velocity of a helical bladed impeller, embedded with magnets and a pick up coil (positioned in the flowmeter body). If you consider its performance, capabilities and all its features, the Heliflu® CTA is the obvious choice.",
     keyApplications: [
@@ -2813,15 +2813,15 @@ export const products: Product[] = [
   {
     slug: "fh-sonic",
     label: "FH SONIC",
-    brand: "Faure Herman",
+    brand: "Texas Technical Services",
     series: "Ultrasonic",
     statement: "<b>Ultrasonic transit time</b> volume metering for demanding <b>custody transfer</b>.",
-    tint: { t1: "#a9b6cc", t2: "#e0e6f1" },
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
     name: "FH SONIC",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/liquid_flow_meters/fh_sonic/1.png",
-    tag: "Faure Herman",
+    tag: "Custody Liquid Flow",
     description:
       "The FH Sonic is a high-performance liquid volume flowmeter for demanding applications such as custody transfer using the transit time measurement method. In the standard version, the FH Sonic integrates up to 5 parallel measuring paths arranged asymmetrically in the measuring section to optimize the evaluation of the flow profile for measurement correction, a 6th path being embedded and dedicated to diagnostics purpose. Adding a second set of 5 paths, symmetrically arranged in the horizontal plane, reinforce the analysis and correction capacity of the flow profile or have a second meter (pay & check) in the same unit.",
     keyApplications: [
@@ -2855,7 +2855,7 @@ export const products: Product[] = [
   {
     slug: "fh83-neo",
     label: "FH83 NEO",
-    brand: "Faure Herman",
+    brand: "Texas Technical Services",
     series: "Ultrasonic",
     statement: "An evolutive <b>ultrasonic</b> range for <b>liquid metering</b>, adapted to your needs.",
     tint: { t1: "#c9c1ad", t2: "#efebdf" },
@@ -2863,9 +2863,9 @@ export const products: Product[] = [
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/products-cutout/Liquid%20Flow%20Meters/fh83_neo.webp",
-    tag: "Faure Herman",
+    tag: "Custody Liquid Flow",
     description:
-      "Faure Herman\u2019s FH83NEO is an evolutive range of ultrasonic flowmeters for liquid metering. The metrological solution adapted to your needs. This ultrasonic flowmeter is designed to measure all types of conductive or non-conductive liquids and even the most aggressive ones. Thanks to its electronics, digital and analogue inputs/outputs, the FH83Neo is a flowmeter that offers great flexibility of use, it can be easily connected to all industrial control systems.",
+      "The FH83NEO is a versatile multi-path ultrasonic flowmeter range for liquid metering. The metrological solution adapted to your needs. This ultrasonic flowmeter is designed to measure all types of conductive or non-conductive liquids and even the most aggressive ones. Thanks to its electronics, digital and analogue inputs/outputs, the FH83Neo is a flowmeter that offers great flexibility of use, it can be easily connected to all industrial control systems.",
     keyApplications: [
       "Custody transfer of crude oil and refined products",
       "Pipeline receipt, delivery, and check metering",
@@ -2897,17 +2897,17 @@ export const products: Product[] = [
   {
     slug: "minisonic",
     label: "MINISONIC",
-    brand: "SICK Ultrasonic Flow",
+    brand: "Texas Technical Services",
     series: "Ultrasonic",
     statement: "<b>Compact, non&#8209;intrusive</b> ultrasonic measurement of <b>industrial liquids</b>.",
-    tint: { t1: "#cdb4b4", t2: "#f1e3e3" },
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
     name: "MINISONIC",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/products-cutout/Liquid%20Flow%20Meters/minisonic.webp",
-    tag: "SICK Ultrasonic Flow",
+    tag: "Compact Ultrasonic Flow",
     description:
-      "The MINISONIC is a compact ultrasonic flowmeter from SICK designed for reliable, non-intrusive measurement of liquids in industrial applications. Ideal for clean liquids and a wide range of process conditions, it delivers accurate flow measurement without moving parts, reducing maintenance and operating costs.",
+      "The MINISONIC is a compact ultrasonic clamp-on flowmeter designed for reliable, non-intrusive measurement of liquids in industrial applications. Ideal for clean liquids and a wide range of process conditions, it delivers accurate flow measurement without moving parts, reducing maintenance and operating costs.",
     keyApplications: [
       "Non-intrusive flow measurement of clean liquids",
       "Process control and monitoring in industrial plants",
@@ -2917,7 +2917,7 @@ export const products: Product[] = [
       "Compact installations on existing piping",
     ],
     keyBenefits: [
-      "Compact ultrasonic flowmeter from SICK",
+      "Compact transit-time ultrasonic flowmeter",
       "Non-intrusive measurement with no moving parts",
       "Accurate flow measurement for clean liquids",
       "Reduced maintenance and operating costs",
@@ -2939,17 +2939,17 @@ export const products: Product[] = [
   {
     slug: "miniosonic-ii",
     label: "MINISONIC II",
-    brand: "SICK Ultrasonic Flow",
+    brand: "Texas Technical Services",
     series: "Ultrasonic",
     statement: "Next generation <b>compact ultrasonic</b> flowmeter with <b>enhanced accuracy</b> and <b>diagnostics</b>.",
-    tint: { t1: "#b4bfca", t2: "#e4e9ee" },
-    name: "MINIOSONIC II",
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
+    name: "MINISONIC II",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/liquid_flow_meters/minisonic_2/1.jpg",
-    tag: "SICK Ultrasonic Flow",
+    tag: "Compact Ultrasonic Flow",
     description:
-      "The MINISONIC II is the next generation compact ultrasonic flowmeter from SICK, offering enhanced accuracy, improved diagnostics, and flexible integration for non-intrusive liquid flow measurement. Designed for industrial process control and monitoring, it delivers reliable performance with low maintenance requirements across a wide range of applications.",
+      "The MINISONIC II is a next-generation compact ultrasonic clamp-on flowmeter offering enhanced accuracy, live diagnostics, and flexible integration for non-intrusive liquid flow measurement. Designed for industrial process control and monitoring, it delivers reliable performance with low maintenance requirements across a wide range of applications.",
     keyApplications: [
       "Non-intrusive flow measurement of clean liquids",
       "Process control and monitoring in industrial plants",
@@ -2959,7 +2959,7 @@ export const products: Product[] = [
       "Compact installations on existing piping",
     ],
     keyBenefits: [
-      "Next generation compact ultrasonic flowmeter from SICK",
+      "Next-generation compact ultrasonic flowmeter",
       "Enhanced accuracy and improved diagnostics",
       "Non-intrusive measurement with no moving parts",
       "Flexible integration into industrial systems",
@@ -2981,17 +2981,17 @@ export const products: Product[] = [
   {
     slug: "minisonic-ii-portable",
     label: "MINISONIC II PORTABLE",
-    brand: "SICK Portable Ultrasonic Flow",
+    brand: "Texas Technical Services",
     series: "Ultrasonic",
     statement: "Battery&#8209;powered <b>clamp&#8209;on ultrasonic</b> flowmeter for fast, <b>non&#8209;intrusive verification</b>.",
-    tint: { t1: "#c3bdb4", t2: "#ebe8e2" },
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
     name: "MINISONIC II PORTABLE",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/products-cutout/Liquid%20Flow%20Meters/minisonic_2_portable.webp",
-    tag: "SICK Portable Ultrasonic Flow",
+    tag: "Portable Ultrasonic Flow",
     description:
-      "The MINISONIC II PORTABLE is a compact, battery-powered ultrasonic clamp-on flowmeter from SICK designed for temporary measurement and verification of liquid flows. Ideal for on-site checks, commissioning, and troubleshooting, it provides fast, non-intrusive flow measurement without process interruption.",
+      "The MINISONIC II PORTABLE is a compact, battery-powered ultrasonic clamp-on flowmeter designed for temporary flow audits and verification of liquid flows. Ideal for on-site checks, commissioning, and troubleshooting, it provides fast, non-intrusive flow measurement without process interruption.",
     keyApplications: [
       "Temporary flow measurement and verification",
       "On-site checks and commissioning",
@@ -3006,7 +3006,7 @@ export const products: Product[] = [
       "Fast, non-intrusive flow measurement",
       "Ideal for temporary measurement and verification",
       "Simplifies on-site checks and commissioning",
-      "Designed by SICK for portable industrial use",
+      "Battery-powered field instrument for portable industrial use",
     ],
     industries: [
       "Oil & Gas and Petrochemical",
@@ -3023,17 +3023,17 @@ export const products: Product[] = [
   {
     slug: "uf-801p",
     label: "UF 801P",
-    brand: "Ultraflux",
+    brand: "Texas Technical Services",
     series: "Ultrasonic",
     statement: "Portable <b>ultrasonic flowmeter</b> for temporary, <b>non&#8209;intrusive</b> on&#8209;site <b>liquid verification</b>.",
-    tint: { t1: "#a9bfc0", t2: "#e1ecec" },
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
     name: "UF 801P",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/products-cutout/Liquid%20Flow%20Meters/uf_801p.webp",
-    tag: "Ultraflux",
+    tag: "Ultrasonic Clamp-On Flow",
     description:
-      "The UF 801P is a portable ultrasonic flowmeter from Ultraflux designed for temporary and non-intrusive measurement of liquids. Engineered for accurate, on-site flow verification, it enables quick checks, commissioning, and troubleshooting across a wide range of industrial liquid flow applications without process interruption.",
+      "The UF 801P is a portable ultrasonic flowmeter designed for temporary and non-intrusive measurement of liquids. Engineered for accurate, on-site flow verification, it enables quick checks, commissioning, and troubleshooting across a wide range of industrial liquid flow applications without process interruption.",
     keyApplications: [
       "Temporary and non-intrusive liquid flow measurement",
       "On-site flow verification and commissioning",
@@ -3043,7 +3043,7 @@ export const products: Product[] = [
       "Quick checks on clean liquids and process fluids",
     ],
     keyBenefits: [
-      "Portable ultrasonic flowmeter from Ultraflux",
+      "Portable clamp-on ultrasonic flowmeter",
       "Non-intrusive measurement without process interruption",
       "Accurate on-site flow verification",
       "Ideal for commissioning and troubleshooting",
@@ -3065,17 +3065,17 @@ export const products: Product[] = [
   {
     slug: "uf-811",
     label: "UF 811",
-    brand: "Ultraflux",
+    brand: "Texas Technical Services",
     series: "Ultrasonic",
     statement: "Permanent <b>non&#8209;intrusive ultrasonic</b> measurement for <b>clean liquids</b> and <b>process fluids</b>.",
-    tint: { t1: "#a9b6cc", t2: "#e0e6f1" },
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
     name: "UF 811",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/products-cutout/Liquid%20Flow%20Meters/uf_811.webp",
-    tag: "Ultraflux",
+    tag: "Ultrasonic Clamp-On Flow",
     description:
-      "The UF 811 is an ultrasonic flowmeter from Ultraflux designed for permanent, non-intrusive measurement of liquids in industrial applications. With its clamp-on or inline configuration options, it provides accurate and reliable flow measurement for a wide range of clean liquids and process fluids in demanding industrial environments.",
+      "The UF 811 is an ultrasonic flowmeter designed for permanent, non-intrusive measurement of liquids in industrial applications. With its clamp-on or inline configuration options, it provides accurate and reliable flow measurement for a wide range of clean liquids and process fluids in demanding industrial environments.",
     keyApplications: [
       "Permanent non-intrusive liquid flow measurement",
       "Process control and monitoring in industrial plants",
@@ -3085,7 +3085,7 @@ export const products: Product[] = [
       "Industrial flow measurement on existing piping",
     ],
     keyBenefits: [
-      "Permanent ultrasonic flowmeter from Ultraflux",
+      "Permanent clamp-on ultrasonic flowmeter",
       "Non-intrusive measurement with no moving parts",
       "Clamp-on or inline configuration options",
       "Accurate and reliable across a wide flow range",
@@ -3107,7 +3107,7 @@ export const products: Product[] = [
   {
     slug: "uf-821",
     label: "UF 821",
-    brand: "Ultraflux",
+    brand: "Texas Technical Services",
     series: "Ultrasonic",
     statement: "Flexible <b>ultrasonic flowmeter</b> with <b>robust construction</b> for <b>industrial liquid processes</b>.",
     tint: { t1: "#c9c1ad", t2: "#efebdf" },
@@ -3115,9 +3115,9 @@ export const products: Product[] = [
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/products-cutout/Liquid%20Flow%20Meters/uf_821.webp",
-    tag: "Ultraflux",
+    tag: "Ultrasonic Clamp-On Flow",
     description:
-      "The UF 821 is an ultrasonic flowmeter from Ultraflux designed for accurate, non-intrusive measurement of liquids in industrial applications. With flexible installation options and robust construction, it provides reliable flow measurement for clean liquids and process fluids across a wide range of industrial and process applications.",
+      "The UF 821 is an ultrasonic flowmeter designed for accurate, non-intrusive measurement of liquids in industrial applications. With flexible installation options and robust construction, it provides reliable flow measurement for clean liquids and process fluids across a wide range of industrial and process applications.",
     keyApplications: [
       "Non-intrusive liquid flow measurement in industrial plants",
       "Process control and monitoring",
@@ -3127,7 +3127,7 @@ export const products: Product[] = [
       "Industrial flow measurement on existing piping",
     ],
     keyBenefits: [
-      "Ultrasonic flowmeter from Ultraflux",
+      "Non-intrusive clamp-on ultrasonic flowmeter",
       "Non-intrusive measurement with no moving parts",
       "Flexible installation options for various site conditions",
       "Robust construction for industrial environments",
@@ -3149,17 +3149,17 @@ export const products: Product[] = [
   {
     slug: "uf-831",
     label: "UF 831",
-    brand: "Ultraflux",
+    brand: "Texas Technical Services",
     series: "Ultrasonic",
     statement: "Advanced <b>high&#8209;accuracy ultrasonic</b> flowmeter with <b>enhanced diagnostics</b> and <b>flexible integration</b>.",
-    tint: { t1: "#cdb4b4", t2: "#f1e3e3" },
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
     name: "UF 831",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/products-cutout/Liquid%20Flow%20Meters/uf_831.webp",
-    tag: "Ultraflux",
+    tag: "Ultrasonic Clamp-On Flow",
     description:
-      "The UF 831 is an advanced ultrasonic flowmeter from Ultraflux designed for high-accuracy, non-intrusive measurement of liquids. With its enhanced diagnostics, flexible integration, and robust construction, it is engineered to deliver reliable flow measurement in demanding industrial applications, including those with challenging process conditions.",
+      "The UF 831 is an advanced ultrasonic flowmeter designed for high-accuracy, non-intrusive measurement of liquids. With its enhanced diagnostics, flexible integration, and robust construction, it is engineered to deliver reliable flow measurement in demanding industrial applications, including those with challenging process conditions.",
     keyApplications: [
       "High-accuracy non-intrusive liquid flow measurement",
       "Process control and monitoring in industrial plants",
@@ -3169,7 +3169,7 @@ export const products: Product[] = [
       "Demanding industrial flow measurement applications",
     ],
     keyBenefits: [
-      "Advanced ultrasonic flowmeter from Ultraflux",
+      "Advanced multi-channel ultrasonic flowmeter",
       "High-accuracy non-intrusive measurement",
       "Enhanced diagnostics for reliable operation",
       "Flexible integration into industrial systems",
@@ -3191,17 +3191,17 @@ export const products: Product[] = [
   {
     slug: "uf-841",
     label: "UF 841",
-    brand: "Ultraflux",
+    brand: "Texas Technical Services",
     series: "Ultrasonic",
     statement: "High&#8209;performance <b>non&#8209;intrusive ultrasonic</b> measurement for <b>demanding process environments</b>.",
-    tint: { t1: "#b4bfca", t2: "#e4e9ee" },
+    tint: { t1: "#c9c1ad", t2: "#efebdf" },
     name: "UF 841",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
     image: "/images/products-cutout/Liquid%20Flow%20Meters/uf_841.webp",
-    tag: "Ultraflux",
+    tag: "Ultrasonic Clamp-On Flow",
     description:
-      "The UF 841 is a high-performance ultrasonic flowmeter from Ultraflux designed for the most demanding non-intrusive liquid flow measurement applications. Combining advanced measurement technology with flexible integration and robust construction, it delivers accurate and reliable performance in challenging industrial and process environments.",
+      "The UF 841 is a high-performance ultrasonic flowmeter designed for the most demanding non-intrusive liquid flow measurement applications. Combining advanced measurement technology with flexible integration and robust construction, it delivers accurate and reliable performance in challenging industrial and process environments.",
     keyApplications: [
       "High-performance non-intrusive liquid flow measurement",
       "Process control and monitoring in industrial plants",
@@ -3211,7 +3211,7 @@ export const products: Product[] = [
       "Most demanding industrial flow measurement applications",
     ],
     keyBenefits: [
-      "High-performance ultrasonic flowmeter from Ultraflux",
+      "High-performance multi-channel ultrasonic flowmeter",
       "Non-intrusive measurement with no moving parts",
       "Advanced measurement technology for demanding applications",
       "Flexible integration into industrial systems",
@@ -3238,9 +3238,9 @@ export const products: Product[] = [
     category: "Flare Flow Meters",
     parentPath: "/products/flow-meters/flare-meters",
     image: "/images/flare_meters/flowsic100_flare_xt/1.png",
-    tag: "SICK Ultrasonic Flare",
+    tag: "Ultrasonic Flare Meter",
     description:
-      "Reliable gas flow measurement on flare stacks in petroleum refineries, chemical plants and natural gas processing with SICK ultrasonic gas flow meters. Ready for the future: ultrasonic gas flow measurement for flare gas systems. The FLOWSIC100 Flare-XT is characterized by a unique flow-optimized sensor design that provides reliable gas flow measurement and monitoring at extremely high speeds and changing gas compositions. The rugged design guarantees uninterrupted availability of measurements even under adverse conditions. The FLOWSIC100 Flare-XT takes into account a wide range of applicable standards worldwide and is suitable for use in new and existing plants. The measurement and diagnostic data can be easily visualized with the FLOWgate® software. Thanks to the intelligent i-diagnostics® function, the system is able to monitor itself and independently report the need for maintenance. For upstream requirements, e.g. in fracking applications, the FLOWSIC100 Flare-XT transmitter is the right choice as it is rugged and reliable without recalibration. Powerful. Reliable. Robust.",
+      "Reliable gas flow measurement on flare stacks in petroleum refineries, chemical plants and natural gas processing with rugged ultrasonic flare gas flow meters. Ready for the future: ultrasonic gas flow measurement for flare gas systems. The FLOWSIC100 Flare-XT is characterized by a unique flow-optimized sensor design that provides reliable gas flow measurement and monitoring at extremely high speeds and changing gas compositions. The rugged design guarantees uninterrupted availability of measurements even under adverse conditions. The FLOWSIC100 Flare-XT takes into account a wide range of applicable standards worldwide and is suitable for use in new and existing plants. The measurement and diagnostic data can be easily visualized with the FLOWgate® software. Thanks to the intelligent i-diagnostics® function, the system is able to monitor itself and independently report the need for maintenance. For upstream requirements, e.g. in fracking applications, the FLOWSIC100 Flare-XT transmitter is the right choice as it is rugged and reliable without recalibration. Powerful. Reliable. Robust.",
     keyApplications: [
       "Flare gas flow measurement on refinery and petrochemical flare stacks",
       "Compliance with environmental and emissions reporting regulations",
@@ -3283,7 +3283,7 @@ export const products: Product[] = [
     category: "Flare Flow Meters",
     parentPath: "/products/flow-meters/flare-meters",
     image: "/images/flare_meters/flowsic100_flare/1.png",
-    tag: "SICK Ultrasonic Flare",
+    tag: "Ultrasonic Flare Meter",
     description:
       "The FLOWSIC100 Flare product family is designed for flare gas and steam flow measurements. The product family is characterized by a unique flow-optimized sensor design. This innovative design minimizes flow-generated noise and signal drift when gas velocities are particularly high. Modern signal processing and high-efficiency transducers enable high time resolution for signals and thus deliver accurate measurements, even at extremely low gas flow rates. The standard system configuration includes two sender/receiver units or one measuring probe and the MCUP control unit. The MCUP unit is used to input and output signals; to calculate reference values (normalization), molecular weight and mass flow; to record gas volumes; and to provide user-friendly control via the LCD display.",
     keyApplications: [
@@ -3330,7 +3330,7 @@ export const products: Product[] = [
     category: "Analyzers",
     parentPath: "/products/analyzers",
     image: "/images/cems/1.jpg",
-    tag: "SICK · CEMS",
+    tag: "Continuous Emissions Monitoring",
     description:
       "Continuous emissions monitoring of all pollutant components in exhaust gases. Environmental regulations stipulate that certain pollutants in the exhaust gas of waste incineration plants, as well as the reference parameters, must be monitored continuously. Our CEMS solutions provide reliable, accurate, and compliant monitoring of all regulated emissions components.",
     keyApplications: [
@@ -3345,7 +3345,7 @@ export const products: Product[] = [
       "Complete CEMS solutions for all regulated pollutants",
       "Reliable and accurate emissions monitoring",
       "Compliant with environmental regulations",
-      "Proven technology from SICK",
+      "Proven optical and extractive analyzer technology",
       "Integrated data acquisition and reporting",
       "Suitable for waste incineration, power plants, and industrial facilities",
     ],
@@ -3366,7 +3366,7 @@ export const products: Product[] = [
     category: "Analyzers",
     parentPath: "/products/analyzers",
     image: "/images/dust_analyzers/1.jpg",
-    tag: "SICK · Dust Measurement",
+    tag: "Particulate & Dust Monitoring",
     description:
       "Measuring the dust concentration or opacity in the stack of a power plant fired by liquid or gaseous fuels is a standard requirement. The exact measuring ranges and requirements depend on the applicable national and international regulations. Our dust analyzers provide accurate, reliable measurement for compliance and process control.",
     keyApplications: [
@@ -3381,7 +3381,7 @@ export const products: Product[] = [
       "Accurate dust concentration and opacity measurement",
       "Compliant with national and international regulations",
       "Reliable operation in harsh stack environments",
-      "Proven SICK measurement technology",
+      "Proven optical and acoustic measurement technology",
       "Low maintenance and long-term stability",
       "Suitable for liquid, gaseous, and solid fuel combustion",
     ],
@@ -3402,7 +3402,7 @@ export const products: Product[] = [
     category: "Analyzers",
     parentPath: "/products/analyzers",
     image: "/images/gas_analyzers/1.jpg",
-    tag: "SICK · In-Situ Gas Analysis",
+    tag: "In-Situ Gas Analysis",
     description:
       "In-situ gas analyzers provide real-time gas analysis directly within the process. Reliable measurement technology that allows the devices to be mounted directly at the measurement site. In-situ gas analyzers take measurements directly in the process gas stream without the need for gas sampling and conditioning systems, providing fast response and reliable data.",
     keyApplications: [
@@ -3418,7 +3418,7 @@ export const products: Product[] = [
       "No gas sampling or conditioning systems required",
       "Fast response and reliable measurement data",
       "In-situ and extractive measurement options",
-      "Proven SICK measurement technology",
+      "Proven optical and acoustic measurement technology",
       "Suitable for a wide range of industrial applications",
     ],
     industries: [
@@ -3440,7 +3440,7 @@ export const products: Product[] = [
     category: "CEMS",
     parentPath: "/products/analyzers/cems",
     image: "/images/cems/cems_das/1.png",
-    tag: "SICK · CEMS DAS",
+    tag: "Emissions Data Acquisition",
     description:
       "Clear and cost-efficient emissions data management. The MEAC300 offers continuous acquisition, evaluation, storage, and visualization, as well as transmission of emissions data for modern emissions data management. The central emissions PC can acquire and output data on up to 16 different interfaces at the same time. The measuring devices are connected both directly and via analog data acquisition units, which are each equipped with a ring buffer for data security purposes. It is also possible to integrate into distributed control systems. The MEAC300 EP variant is designed to meet European evaluation guidelines for firing systems; the MEAC300 EPW is also suitable for waste incineration and co-incineration plants.",
     keyApplications: [
@@ -3483,7 +3483,7 @@ export const products: Product[] = [
     category: "CEMS",
     parentPath: "/products/analyzers/cems",
     image: "/images/cems/mcs100ft/1.png",
-    tag: "SICK · MCS100FT",
+    tag: "FTIR Multi-Component CEMS",
     description:
       "Stay in control with proven FTIR measurement technology. The FTIR measurement principle enables the simultaneous acquisition of more than 12 measuring components tailored to the respective customer requirement. The MCS100FT FTIR analyzer system with its heated measuring cell made of corrosion-resistant material also enables monitoring of hydrogen fluoride limits as required by legislation. The MCS100FT is equipped with an oxygen sensor as standard and can be supplemented with a total hydrocarbon analyzer. With its reliable measurement technology, easy operation, and low maintenance requirements, the MCS100FT provides a hassle-free solution concept that offers unequaled opportunities. The MCS100FT can continuously measure the following components using one single extractive heated gas sample: HCl, CO, NOx as the sum of NO and NO2, SO2, NH3, O2, H2O, CO2, Cges, and HF. For normalization, the pressure and temperature parameters are also recorded. The QAL3 thorough check can be carried out without test gas with the certified, integrated calibration filter.",
     keyApplications: [
@@ -3528,7 +3528,7 @@ export const products: Product[] = [
     category: "CEMS",
     parentPath: "/products/analyzers/cems",
     image: "/images/cems/mcs200hw/1.png",
-    tag: "SICK · MCS200HW",
+    tag: "IR Extractive CEMS",
     description:
       "MCS200HW – Multi-component analyzer system with proven measurement technology for flue gas monitoring. One analyzer system, many possibilities, high efficiency. The MCS200HW is a multi-component analyzer system for continuous monitoring of up to 10 IR measurement components in flue gases of industrial combustion plants. The MCS200HW is hot/wet extractive: all parts which touch media, from the gas sampling probe to the cell, are heated above the dew point and therefore protected from corrosion. An integrated oxygen sensor also measures oxygen. As an option, a TOC measurement can be supplemented via an integrated GMS811 FIDORi. Internal reference point monitoring allows for a quick check of the measured values with test gases. The web display and the task assistant integrated in the software makes operation very easy. With the MCS200HW, reference point checking and adjustment of HCl and NH3 are possible for the first time exclusively with dry test gases certified according to EN 15267 and EN 14181 — test gas generators or evaporators to create wet test gases are no longer required. Thanks to internal adjustment filters, drift checking and adjustment are possible even without a test gas.",
     keyApplications: [
@@ -3575,7 +3575,7 @@ export const products: Product[] = [
     category: "CEMS",
     parentPath: "/products/analyzers/cems",
     image: "/images/cems/special_shelter/1.png",
-    tag: "SICK · CEMS Shelter",
+    tag: "Turnkey Analyzer Shelter",
     description:
       "The exact device specifications and performance data of the product may deviate from the information provided here, and depend on the application in which the product is being used and the relevant customer specifications. TTS will help you to select the optimum device configuration. Special shelter solutions for CEMS installations provide a controlled environment for emissions monitoring equipment. These shelters protect sensitive analysis equipment from harsh ambient conditions, ensuring reliable operation and accurate measurement data in outdoor and industrial environments.",
     keyApplications: [
@@ -3616,7 +3616,7 @@ export const products: Product[] = [
     category: "Dust Analyzers",
     parentPath: "/products/analyzers/dust-analyzers",
     image: "/images/dust_analyzers/dusthunder_t100/1.png",
-    tag: "SICK · DUSTHUNTER T100",
+    tag: "DUSTHUNTER T100",
     description:
       "The type approved transmissiometer with emission monitoring. The DUSTHUNTER T100 is a measuring device for dust at medium to high concentrations. Basic measuring value is transmittance. Opacity and extinction can be calculated and displayed as well as the dust concentration after gravimetric calibration. The device has an integrated contamination check. The DUSTHUNTER T100 is approved according to EN 15267.",
     keyApplications: [
@@ -3655,7 +3655,7 @@ export const products: Product[] = [
     category: "Dust Analyzers",
     parentPath: "/products/analyzers/dust-analyzers",
     image: "/images/dust_analyzers/dusthunder_t200/1.png",
-    tag: "SICK · DUSTHUNTER T200",
+    tag: "DUSTHUNTER T200",
     description:
       "The type approved transmissiometer with self-alignment function. The DUSTHUNTER T200 is a measuring device for dust at medium to high concentrations. Basic measuring value is transmittance. Opacity and extinction can be calculated and displayed as well as the dust concentration after gravimetric calibration. Furthermore, it has an integrated contamination check of the sender/receiver and reflector unit as well as an automatic self-alignment of the optical assembly. The DUSTHUNTER T200 is approved according to EN 15267.",
     keyApplications: [
@@ -3696,7 +3696,7 @@ export const products: Product[] = [
     category: "Gas Analyzers",
     parentPath: "/products/analyzers/gas-analyzers",
     image: "/images/gas_analyzers/gm32/1.jpg",
-    tag: "SICK · GM32 · In-Situ Gas Analyzer",
+    tag: "GM32 · In-Situ Gas Analyzer",
     description:
       "Measure aggressive gases directly and quickly – even in ATEX zones. The GM32 in-situ gas analyzer measures SO2, NO, NO2 and NH3, pressure and temperature in the gas duct. Direct, fast and without gas sampling and transport. This means that control systems work directly with almost uncompromised values. Due to self-monitoring, the measured values are reliable. In case of a malfunction, an early warning will be shown. For emission measurement of SO2 and NO, the GM32 is tested for suitability according to European standard EN 15267. An Ex-type with extensive safety functions and sophisticated system technology is also available.",
     keyApplications: [
@@ -3736,7 +3736,7 @@ export const products: Product[] = [
     category: "Gas Analyzers",
     parentPath: "/products/analyzers/gas-analyzers",
     image: "/images/gas_analyzers/gm35/1.png",
-    tag: "SICK · GM35 · In-Situ Gas Analyzer",
+    tag: "GM35 · In-Situ Gas Analyzer",
     description:
       "For efficient control of combustion and drying processes. Simultaneous or as individual measurement: the GM35 gas analyzer measures CO2, H2O and CO, as well temperature and pressure – and it does this reliably, quickly, and economically. As an in-situ gas analyzer, the GM35 detects these gas components directly in the gas stream without gas sampling. Reliability, accuracy, and short response time of the GM35 offer a key advantage for efficient control loops in CO and CO2-generating processes.",
     keyApplications: [
@@ -3863,7 +3863,7 @@ export const products: Product[] = [
     image: "/images/industrial_automation/industrial_consoles/1.jpg",
     tag: "Control Room Solutions",
     description:
-      "Pyrotech Workspace Solutions is a founder for delivering turnkey Control Room Solutions and Ergonomic Command Centre Console. Their idea of a command centre is based on sustainable, safe and contemporary workspace for both the operators and the equipment. They are looking further to provide ultra-modern designs with strict adherence to international standards of Control Rooms Solutions & Control desks.",
+      "Texas Technical Services delivers turnkey Control Room Interiors and Ergonomic Command Centre Consoles. Their idea of a command centre is based on sustainable, safe and contemporary workspace for both the operators and the equipment. They are looking further to provide ultra-modern designs with strict adherence to international standards of Control Rooms Solutions & Control desks.",
         label: "OPERATOR CONSOLES",
     statement: "Ergonomic <b>modular operator consoles</b> engineered for continuous control room operations.",
     externalLink: "https://www.pyrotechworkspace.com/expertise/control-room-console/",
@@ -3876,7 +3876,7 @@ export const products: Product[] = [
     category: "Control Room Interior & Console",
     parentPath: "/products/control-room-interior-and-console",
     image: "/images/control_room_interior_and_console/dynamic_m/1.jpg",
-    tag: "Pyrotech Control Room Solutions",
+    tag: "Control Room Solutions",
     description:
       "The DYNAMIC M series offers versatile and ergonomic control room consoles designed for modern operations. With a focus on operator comfort and efficiency, these consoles provide a sustainable and contemporary workspace for critical control room environments.",
   },
@@ -3886,7 +3886,7 @@ export const products: Product[] = [
     category: "Control Room Interior & Console",
     parentPath: "/products/control-room-interior-and-console",
     image: "/images/control_room_interior_and_console/dynamic_xe/1.jpg",
-    tag: "Pyrotech Control Room Solutions",
+    tag: "Control Room Solutions",
     description:
       "The DYNAMIC XE series delivers advanced ergonomic command centre consoles with ultra-modern design. Engineered for demanding control room applications, these consoles combine aesthetics with functionality to enhance operator performance.",
     downloadLink: "https://texastechserv.com/wp-content/uploads/2023/09/01-Dynamic-XE.pdf",
@@ -3897,7 +3897,7 @@ export const products: Product[] = [
     category: "Control Room Interior & Console",
     parentPath: "/products/control-room-interior-and-console",
     image: "/images/control_room_interior_and_console/infi_xe/1.jpg",
-    tag: "Pyrotech Control Room Solutions",
+    tag: "Control Room Solutions",
     description:
       "The INFI XE series represents the pinnacle of control room console design, offering infinite configurability and premium ergonomics. Built to international standards, these consoles provide a future-ready workspace for mission-critical operations.",
     downloadLink: "https://texastechserv.com/wp-content/uploads/2023/09/06-INFI-XE.pdf",
@@ -3908,7 +3908,7 @@ export const products: Product[] = [
     category: "Control Room Interior & Console",
     parentPath: "/products/control-room-interior-and-console",
     image: "/images/control_room_interior_and_console/xlat/1.jpg",
-    tag: "Pyrotech Control Room Solutions",
+    tag: "Control Room Solutions",
     description:
       "The XLAT series features modular control room consoles with flexible layouts to suit any operational requirement. Designed for adaptability, these consoles support seamless integration of equipment while maintaining operator comfort and efficiency.",
     downloadLink: "https://texastechserv.com/wp-content/uploads/2023/09/04-Xlat.pdf",
@@ -3919,7 +3919,7 @@ export const products: Product[] = [
     category: "Control Room Interior & Console",
     parentPath: "/products/control-room-interior-and-console",
     image: "/images/control_room_interior_and_console/xlat_cyber/1.jpg",
-    tag: "Pyrotech Control Room Solutions",
+    tag: "Control Room Solutions",
     description:
       "The XLAT CYBER series offers cyber-secure control room console solutions with enhanced data protection features. These consoles are engineered for environments where security and operational integrity are paramount, without compromising on ergonomic design.",
   },
@@ -3929,7 +3929,7 @@ export const products: Product[] = [
     category: "Control Room Interior & Console",
     parentPath: "/products/control-room-interior-and-console",
     image: "/images/control_room_interior_and_console/xlat_se/1.jpg",
-    tag: "Pyrotech Control Room Solutions",
+    tag: "Control Room Solutions",
     description:
       "The XLAT SE series provides specialized control room consoles tailored for specific operational needs. With a focus on reliability and functionality, these consoles deliver a safe and efficient workspace for operators in demanding environments.",
     downloadLink: "https://texastechserv.com/wp-content/uploads/2023/09/05-Xlat-SE.pdf",
@@ -3940,7 +3940,7 @@ export const products: Product[] = [
     category: "Control Room Interior & Console",
     parentPath: "/products/control-room-interior-and-console",
     image: "/images/control_room_interior_and_console/xlat_xe/1.jpg",
-    tag: "Pyrotech Control Room Solutions",
+    tag: "Control Room Solutions",
     description:
       "The XLAT XE series combines the versatility of the XLAT platform with enhanced ergonomic features for extended operator use. Designed for complex control room operations, these consoles support multi-monitor setups and advanced equipment integration.",
     downloadLink: "https://texastechserv.com/wp-content/uploads/2023/09/02-Xlat-XE.pdf",
@@ -3951,7 +3951,7 @@ export const products: Product[] = [
     category: "Control Room Interior & Console",
     parentPath: "/products/control-room-interior-and-console",
     image: "/images/control_room_interior_and_console/xlat_ze/1.jpg",
-    tag: "Pyrotech Control Room Solutions",
+    tag: "Control Room Solutions",
     description:
       "The XLAT ZE series offers premium control room consoles with advanced ergonomics and sophisticated design. Engineered for high-performance command centres, these consoles provide an optimal balance of form, function, and operator well-being.",
     downloadLink: "https://texastechserv.com/wp-content/uploads/2023/09/03-Xlat-ZE.pdf",
@@ -3962,7 +3962,7 @@ export const products: Product[] = [
     category: "Control Room Interior & Console",
     parentPath: "/products/control-room-interior-and-console",
     image: "/images/control_room_interior_and_console/xtron/1.jpg",
-    tag: "Pyrotech Control Room Solutions",
+    tag: "Control Room Solutions",
     description:
       "The XTRON series features cutting-edge control room consoles designed for next-generation command centres. With a contemporary aesthetic and robust construction, these consoles meet the highest standards of control room ergonomics and operational efficiency.",
   },
@@ -3974,9 +3974,9 @@ export const products: Product[] = [
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
     image: "/images/field_instruments/temperature_sensors/1.png",
-    tag: "SICK Field Instruments",
+    tag: "Field Process Instruments",
     description:
-      "SICK provides top-notch solutions for contact temperature measurement in liquids and gases, offering a product portfolio that includes screw-in and insertion thermometers, along with temperature switches. With various insertion lengths and flexible mechanical configuration options, these devices can be perfectly tailored to meet individual requirements.",
+      "Precision contact temperature measurement instruments for liquids and gases, encompassing screw-in and insertion resistance thermometers, along with temperature switches. With various insertion lengths and flexible mechanical configuration options, these devices can be perfectly tailored to meet individual requirements.",
         label: "TEMPERATURE SENSORS",
     statement: "High&#8209;precision <b>RTD and thermocouple sensors</b> for industrial process temperature measurement.",
     externalLink: "https://www.sick.com/in/en/temperature-sensors/c/g173252?q=:Def_Type:ProductFamily",
@@ -3987,9 +3987,9 @@ export const products: Product[] = [
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
     image: "/images/field_instruments/level_sensors/1.png",
-    tag: "SICK Field Instruments",
+    tag: "Field Process Instruments",
     description:
-      "SICK presents a diverse array of solutions for process engineering, storage, and protection, catering to both continuous level measurement and point level measurement needs. Our sensors are designed to ensure efficient processes, taking into account the installation situation, medium properties, and ambient conditions. With one of the broadest technology portfolios in the industry, SICK is at the forefront, leveraging our knowledge to deliver top-notch solutions.",
+      "Versatile process level instrumentation covering both continuous level monitoring and point level detection. Engineered to optimize plant safety and efficiency across varying mounting geometries, process media, and harsh ambient conditions.",
         label: "LEVEL SENSORS",
     statement: "Continuous <b>radar and hydrostatic level sensors</b> for liquids, bulk solids, and storage.",
     externalLink: "https://www.sick.com/in/en/temperature-sensors/c/g173252?q=:Def_Type:ProductFamily",
@@ -4001,9 +4001,9 @@ export const products: Product[] = [
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
     image: "/images/field_instruments/pressure_sensors/1.png",
-    tag: "SICK Field Instruments",
+    tag: "Field Process Instruments",
     description:
-      "SICK provides a range of electronic pressure measurement transmitters and switches that can be customized to meet specific customer needs, thanks to their intelligent and diverse configuration options. All SICK devices are known for their high-quality materials, robust properties, and precise measurement technology, while also being user-friendly and easy to install.",
+      "Rugged electronic pressure transmitters and switches built for demanding industrial environments, featuring flexible process connections, corrosion-resistant wetted materials, and intuitive commissioning.",
         label: "PRESSURE SENSORS",
     statement: "Electronic <b>pressure transmitters and switches</b> with configurable ranges and high accuracy.",
     externalLink: "https://www.sick.com/in/en/temperature-sensors/c/g173252?q=:Def_Type:ProductFamily",
@@ -4014,9 +4014,9 @@ export const products: Product[] = [
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
     image: "/images/field_instruments/condition_monitoring_sensors/1.png",
-    tag: "SICK Field Instruments",
+    tag: "Field Process Instruments",
     description:
-      "SICK's Condition Monitoring sensors enable intelligent condition-based monitoring by assessing essential physical parameters for mission-critical processes and applications. The gathered sensor data serves as the basis for analyses that facilitate condition-dependent maintenance. This not only minimizes unplanned downtimes but also extends the service life of components and helps in reducing overall costs.",
+      "Condition monitoring sensors capture multi-parameter vibration, temperature, and operational telemetry across mission-critical rotating equipment and process assets. The gathered sensor data serves as the basis for analyses that facilitate condition-dependent maintenance. This not only minimizes unplanned downtimes but also extends the service life of components and helps in reducing overall costs.",
         label: "CONDITION MONITORING",
     statement: "Multi&#8209;physics <b>vibration and temperature sensors</b> for predictive asset maintenance.",
     externalLink: "https://www.sick.com/ae/en/condition-monitoring-sensors/condition-monitoring-sensors/multi-physics-box/c/g569306",
@@ -4028,9 +4028,9 @@ export const products: Product[] = [
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
     image: "/images/field_instruments/flow_sensor/1.png",
-    tag: "SICK Field Instruments",
+    tag: "Field Process Instruments",
     description:
-      "Optimized control of process parameters is the main driver for increasing efficiency and reducing input of valuable resources. Whether it's pressure measurement, temperature measurement, level control or flow metering, SICK offers a wide range of solutions for measuring process variables for liquids, gases and bulk solids and protecting against overfill and dry run. SICK devices are rugged and easy to use. Innovative sensor technology enables accurate, universal measurement independent of material type.",
+      "Optimized control of process parameters is the main driver for increasing efficiency and reducing input of valuable resources. Across pressure measurement, temperature sensing, level control, and flow metering, our field instruments monitor liquids, gases, and bulk solids while protecting assets against overfill and dry run with rugged, universal measurement reliability.",
         label: "FLOW SENSORS",
     statement: "Rugged <b>calorimetric flow sensors</b> for liquid and gas velocity monitoring.",
     externalLink: "https://www.sick.com/in/en/temperature-sensors/c/g173252?q=:Def_Type:ProductFamily",

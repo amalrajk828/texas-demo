@@ -18,6 +18,7 @@ import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
 import { productsListingFaq } from "@/lib/pageFaqData";
 import type { ProductCategoryData } from "@/lib/product-categories";
 import type { Product } from "@/lib/products";
+import { buildCategoryBreadcrumbs } from "@/lib/product-hierarchy";
 import ProductStackShowcase from "./ProductStackShowcase";
 import FlowMeterVideoCard from "./FlowMeterVideoCard";
 import LiquidFlowMetersCatalog from "./LiquidFlowMetersCatalog";
@@ -45,11 +46,11 @@ export default function ProductCategoryTemplate({
     data.path === "/products/flow-meters/liquid-flow-meters/";
   const showProductGrid = !hasSubcategories; // Safeguard: keep product catalog only on leaf pages where it is the sole main content
 
-  const breadcrumbItems = [
-    { name: "Home", href: "/" },
-    { name: "Products", href: "/products/" },
-    { name: data.heroTitle, href: data.path },
-  ];
+  const breadcrumbItems = buildCategoryBreadcrumbs(data.path, data.heroTitle);
+  const heroBreadcrumbs = breadcrumbItems.map((b) => ({
+    label: b.name,
+    href: b.href,
+  }));
 
   return (
     <>
@@ -69,13 +70,18 @@ export default function ProductCategoryTemplate({
         title={data.heroTitle}
         subtitle={data.subtitle}
         category={data.eyebrow}
+        breadcrumbs={heroBreadcrumbs}
         flatBg={true}
         badgeText={
           hasSubcategories
             ? `${data.subcategories.length} Specialized Branches Available`
             : `${products.length} Models & Configurations Available`
         }
-        className={isFlowMetersRoot ? "!pt-[96px] sm:!pt-[104px] !pb-4 sm:!pb-5" : ""}
+        className={
+          isFlowMetersRoot
+            ? "!pt-[92px] sm:!pt-[100px] !pb-4 sm:!pb-5 [&>div>nav]:mb-3"
+            : ""
+        }
         primaryCta={
           isFlowMetersRoot
             ? undefined
@@ -146,11 +152,13 @@ export default function ProductCategoryTemplate({
         isLiquidFlowMeters ? (
           <LiquidFlowMetersCatalog
             heroTitle={data.heroTitle}
+            categoryPath={data.path}
             products={products}
           />
         ) : (
           <ProductCatalogShowcase
             heroTitle={data.heroTitle}
+            categoryPath={data.path}
             products={products}
           />
         )

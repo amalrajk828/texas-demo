@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 export interface OverviewSlide {
@@ -210,14 +211,22 @@ export default function CompanyOverviewSection() {
 
               {/* Right Column: Content */}
               <div className="overview-content">
-                {/* Brand Header */}
+                {/* Brand Header (matching Navbar Texas logo) */}
                 <div className="overview-brand">
-                  <svg viewBox="0 0 32 32" className="w-[26px] h-[26px] shrink-0" aria-hidden="true">
-                    <path d="M4 6h24l-3 7h-6v13h-6V13H7z" fill="#a31515" />
-                  </svg>
-                  <div>
-                    <span className="brand-name">TEXAS</span>
-                    <span className="brand-sub">TECHNICAL SERVICES</span>
+                  <Image
+                    src="/logo.svg"
+                    alt="Texas Technical Services Emblem"
+                    width={36}
+                    height={36}
+                    className="h-8 w-8 lg:h-9 lg:w-9 object-contain shrink-0"
+                  />
+                  <div className="flex flex-col justify-center leading-none">
+                    <span className="brand-name font-heading font-extrabold text-[13.5px] lg:text-[15px] tracking-[0.22em]">
+                      TEXAS
+                    </span>
+                    <span className="brand-sub font-heading font-bold text-[7.5px] lg:text-[8.5px] tracking-[0.16em] uppercase">
+                      TECHNICAL SERVICES
+                    </span>
                   </div>
                 </div>
 

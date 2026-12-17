@@ -9,13 +9,10 @@ export interface CardTint {
   t2: string;
 }
 
+export const UNIFIED_CARD_TINT: CardTint = { t1: "#c9c1ad", t2: "#efebdf" };
+
 export const CARD_TINT_PALETTE: CardTint[] = [
-  { t1: "#b4bfca", t2: "#e4e9ee" }, // slate blue
-  { t1: "#c3bdb4", t2: "#ebe8e2" }, // warm gray
-  { t1: "#a9bfc0", t2: "#e1ecec" }, // teal
-  { t1: "#a9b6cc", t2: "#e0e6f1" }, // lavender blue
-  { t1: "#c9c1ad", t2: "#efebdf" }, // sand
-  { t1: "#cdb4b4", t2: "#f1e3e3" }, // rose
+  UNIFIED_CARD_TINT, // warm sand (unified across all showcase cards)
 ];
 
 function hexToRgba(hex: string, alpha: number): string {
@@ -64,9 +61,9 @@ const DEFAULT_HIGHLIGHT_PHRASES = [
   "custody transfer meter",
   "custody transfer",
   "custody flow computers",
-  "OMNI flow computer validation",
-  "OMNI flow computers",
-  "OMNI Flow Computer",
+  "custody flow computers",
+  "flow computer validation",
+  "custody transfer flow computer",
   "calibration proving loops",
   "master meter proving",
   "measurement uncertainty audits",
@@ -211,7 +208,7 @@ export default function ProductCard({
 }: ProductCardProps) {
   const isCover = variant === "cover";
   const displayLabel = label || title;
-  const resolvedTint = tint || CARD_TINT_PALETTE[index % CARD_TINT_PALETTE.length];
+  const resolvedTint = tint || UNIFIED_CARD_TINT;
   const delayMs = (index % 3) * 90;
 
   const radialBg = `radial-gradient(circle at 50% 38%, ${hexToRgba(radialColor, 0.65)} 0%, ${hexToRgba(radialColor, 0.1)} 72%), linear-gradient(160deg, ${resolvedTint.t1}, ${resolvedTint.t2})`;

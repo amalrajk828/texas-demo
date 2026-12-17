@@ -2,9 +2,9 @@
   "helical-tzn": {
     "slug": "helical-tzn",
     "name": "HELICAL TZN",
-    "brand": "Faure Herman",
+    "brand": "Texas Technical Services",
     "category": "Liquid Flow Meters",
-    "badge": "Faure Herman \u00b7 Liquid Flow Meters",
+    "badge": "Texas Technical Services \u00b7 Liquid Flow Meters",
     "parentPath": "/products/flow-meters/liquid-flow-meters",
     "shortDescription": "The innovative design and extended product range of helical turbine meters address your highest flow metering requirements.",
     "longDescription": "Our measurement solutions provide you the greatest flexibility to address flow rate changes with a minimum impact on your facilities and rig piping design. The Heliflu TZN helical turbine flowmeter is designed for high accuracy liquid measurement from very light LPG products to heavy crude oils. The advanced design and robust construction of the Heliflu TZN helical turbine meter is the perfect choice to secure your revenues while reducing your operational costs across various industries.",
@@ -36,8 +36,8 @@
     ],
     "quickFacts": [
       {
-        "label": "OEM Manufacturer",
-        "value": "Faure Herman"
+        "label": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "label": "Equipment Category",
@@ -45,7 +45,7 @@
       },
       {
         "label": "Meter Architecture",
-        "value": "Heliflu TZN Helical Turbine"
+        "value": "Helical TZN Turbine Meter"
       },
       {
         "label": "Fluid Spectrum",
@@ -80,8 +80,8 @@
     ],
     "specifications": [
       {
-        "parameter": "OEM Manufacturer",
-        "value": "Faure Herman"
+        "parameter": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "parameter": "Equipment Category",
@@ -89,7 +89,7 @@
       },
       {
         "parameter": "Meter Series / Model",
-        "value": "Heliflu TZN Helical Turbine"
+        "value": "Helical TZN Turbine Series"
       },
       {
         "parameter": "Fluid Applications",
@@ -121,22 +121,22 @@
     ],
     "downloads": [
       {
-        "title": "Datasheet Helical TZN Model",
+        "title": "Helical TZN Technical Datasheet",
         "fileType": "PDF",
         "url": "https://texastechserv.com/wp-content/uploads/2023/09/DATASHEET-HELICAL-TZN-MODEL.pdf",
-        "description": "Official technical specifications, dimensional drawings, and sizing charts."
+        "description": "Technical specifications, dimensional drawings, and sizing charts."
       }
     ]
   },
   "melsec-iq-r-series": {
     "slug": "melsec-iq-r-series",
     "name": "MELSEC iQ-R Series",
-    "brand": "Mitsubishi Electric",
+    "brand": "Texas Technical Services",
     "category": "PLC",
-    "badge": "Mitsubishi Electric \u00b7 PLC",
+    "badge": "Texas Technical Services \u00b7 PLC Systems",
     "parentPath": "/products/plc",
-    "shortDescription": "The MELSEC iQ-R Series is Mitsubishi Electric's next-generation modular PAC/PLC platform designed for advanced and large-scale industrial automation.",
-    "longDescription": "It delivers deterministic high-speed control while improving productivity, engineering efficiency, and system availability. With a scalable multi-CPU architecture and a wide range of compatible I/O modules, the iQ-R Series supports sequence, process, safety, motion, and C-language control within a unified system. It is ideally suited as a core controller for mission-critical industrial, petrochemical, and oil & gas facilities across Kuwait and the GCC.",
+    "shortDescription": "The MELSEC iQ-R Series is a next-generation modular PAC/PLC platform engineered for advanced and large-scale industrial automation.",
+    "longDescription": "Delivering deterministic high-speed control while improving productivity, engineering efficiency, and system availability, this scalable multi-CPU architecture supports a wide range of compatible I/O modules for sequence, process, safety, motion, and C-language control within a unified system. Deployed and supported by Texas Technical Services across mission-critical petrochemical and oil & gas facilities in Kuwait and the GCC.",
     "highlightChips": [
       "Next-Gen PAC Platform",
       "Multi-CPU Control Architecture",
@@ -153,8 +153,8 @@
     ],
     "quickFacts": [
       {
-        "label": "OEM Manufacturer",
-        "value": "Mitsubishi Electric"
+        "label": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "label": "Equipment Category",
@@ -197,8 +197,8 @@
     ],
     "specifications": [
       {
-        "parameter": "OEM Manufacturer",
-        "value": "Mitsubishi Electric"
+        "parameter": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "parameter": "Equipment Category",
@@ -250,19 +250,19 @@
         "title": "MELSEC iQ-R Series Comprehensive Catalog",
         "fileType": "PDF",
         "url": "https://www.mitsubishielectric.com/dl/fa/document/catalog/plcr/l08298eng/l08298engz.pdf",
-        "description": "Official Mitsubishi Electric technical catalog, module specifications, and architecture guide."
+        "description": "Comprehensive technical catalog, module specifications, and architecture guide."
       }
     ]
   },
   "radar-sensors": {
     "slug": "radar-sensors",
     "name": "Radar Sensors",
-    "brand": "SICK",
+    "brand": "Texas Technical Services",
     "category": "Industrial Sensors",
-    "badge": "SICK \u00b7 Industrial Sensors",
+    "badge": "Texas Technical Services \u00b7 Industrial Sensors",
     "parentPath": "/products/sensors",
-    "shortDescription": "SICK radar sensors deliver rugged, non-contact detection and distance measurement regardless of rain, fog, dust, or extreme ambient temperatures.",
-    "longDescription": "The advantages of radar over other sensor technologies lie in its ruggedness. Radar sensors can reliably detect objects within their range under harsh environmental conditions, and can analyze speed and distance simultaneously. SICK radar sensors are widely deployed in ports, mining sites, petrochemical yards, and heavy industrial facilities to prevent collisions and monitor material levels.",
+    "shortDescription": "Rugged industrial radar sensors delivering reliable non-contact detection and distance measurement regardless of rain, fog, dust, or extreme ambient temperatures.",
+    "longDescription": "Radar sensing excels under harsh outdoor conditions where optical methods struggle. These systems reliably detect targets and calculate speed and distance simultaneously across ports, mining sites, petrochemical yards, and heavy industrial facilities to prevent collisions and monitor bulk material levels.",
     "highlightChips": [
       "Rugged FMCW Radar",
       "All-Weather Resistance",
@@ -274,13 +274,13 @@
     "galleryImages": [
       {
         "src": "/images/sensors/Radar Sensors.png",
-        "alt": "SICK Industrial Radar Sensor"
+        "alt": "Industrial Radar Sensor"
       }
     ],
     "quickFacts": [
       {
-        "label": "OEM Manufacturer",
-        "value": "SICK"
+        "label": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "label": "Equipment Category",
@@ -323,8 +323,8 @@
     ],
     "specifications": [
       {
-        "parameter": "OEM Manufacturer",
-        "value": "SICK"
+        "parameter": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "parameter": "Equipment Category",
@@ -371,22 +371,22 @@
     ],
     "downloads": [
       {
-        "title": "SICK Detection and Ranging Solutions Catalog",
+        "title": "Detection and Ranging Solutions Catalog",
         "fileType": "PDF",
         "url": "https://cdn.sick.com/media/docs/0/30/930/product_segment_overview_detection_and_ranging_solutions_2d_laser_scanners_3d_laser_scanners_radar_sensors_en_im0063930.pdf",
-        "description": "Overview of SICK radar sensors, 2D/3D laser scanners, and ranging solutions."
+        "description": "Technical overview of industrial radar sensors, laser scanners, and ranging solutions."
       }
     ]
   },
   "pressure-sensors": {
     "slug": "pressure-sensors",
     "name": "Pressure Sensors",
-    "brand": "SICK",
+    "brand": "Texas Technical Services",
     "category": "Field Instruments",
-    "badge": "SICK \u00b7 Field Instruments",
+    "badge": "Texas Technical Services \u00b7 Field Instruments",
     "parentPath": "/products/field-instruments",
     "shortDescription": "High-precision electronic pressure transmitters and switches engineered for demanding fluid, gas, and hygienic applications.",
-    "longDescription": "SICK provides a comprehensive portfolio of electronic pressure transmitters and switches with customizable configurations. Built with high-grade stainless steel wetted materials and advanced piezoresistive and ceramic measuring cells, SICK pressure sensors deliver repeatable accuracy, exceptional burst resistance, and stable long-term operation across GCC plant environments.",
+    "longDescription": "A comprehensive portfolio of configurable electronic pressure transmitters and switches built with high-grade stainless steel wetted parts and piezoresistive or ceramic measuring cells. Engineered for repeatable accuracy, exceptional burst resistance, and long-term stability across GCC process environments.",
     "highlightChips": [
       "Precision Pressure Transmitters",
       "Ceramic & Stainless Diaphragms",
@@ -398,13 +398,13 @@
     "galleryImages": [
       {
         "src": "/images/field_instruments/pressure_sensors/1.png",
-        "alt": "SICK Electronic Pressure Sensor"
+        "alt": "Electronic Pressure Sensor"
       }
     ],
     "quickFacts": [
       {
-        "label": "OEM Manufacturer",
-        "value": "SICK"
+        "label": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "label": "Equipment Category",
@@ -447,8 +447,8 @@
     ],
     "specifications": [
       {
-        "parameter": "OEM Manufacturer",
-        "value": "SICK"
+        "parameter": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "parameter": "Equipment Category",
@@ -495,22 +495,22 @@
     ],
     "downloads": [
       {
-        "title": "SICK Fluid Sensors Product Overview",
+        "title": "Fluid Sensors & Transmitters Overview",
         "fileType": "PDF",
         "url": "https://cdn.sick.com/media/docs/1/01/601/product_segment_overview_fluid_sensors_products_at_a_glance_en_im0059601.pdf",
-        "description": "Product overview covering SICK pressure, level, temperature, and flow transmitters."
+        "description": "Product overview covering industrial pressure, level, temperature, and flow transmitters."
       }
     ]
   },
   "cems-solutions": {
     "slug": "cems-solutions",
     "name": "CEMS Solutions",
-    "brand": "SICK",
+    "brand": "Texas Technical Services",
     "category": "CEMS",
-    "badge": "SICK \u00b7 Continuous Emission Monitoring",
-    "parentPath": "/products/cems",
-    "shortDescription": "Complete Continuous Emission Monitoring Systems (CEMS) designed for compliance with environmental standards and emission measurement.",
-    "longDescription": "SICK CEMS solutions are tailored specifically for stationary emission measurement across industrial facilities, power stations, petrochemical complexes, and incinerators. The systems monitor pollutants (SO2, NOx, CO, CO2, HCl, HF, dust) and reference variables (O2, flow rate, pressure, temperature) with full data acquisition and regulatory reporting compliance.",
+    "badge": "Texas Technical Services \u00b7 Continuous Emission Monitoring",
+    "parentPath": "/products/analyzers/cems",
+    "shortDescription": "Complete Continuous Emission Monitoring Systems (CEMS) engineered for regulatory environmental compliance and continuous stack gas analysis.",
+    "longDescription": "Our Continuous Emission Monitoring Systems (CEMS) are tailored specifically for stationary stack emission monitoring across power stations, refineries, petrochemical complexes, and incinerators. They continuously measure pollutants (SO2, NOx, CO, CO2, HCl, HF, dust) and reference variables (O2, flow rate, pressure, temperature) with automated calibration and auditable compliance reporting.",
     "highlightChips": [
       "Continuous Emission Monitoring",
       "EPA & EN 15267 Certified",
@@ -522,13 +522,13 @@
     "galleryImages": [
       {
         "src": "/cems.png",
-        "alt": "SICK Continuous Emission Monitoring System"
+        "alt": "Continuous Emission Monitoring System"
       }
     ],
     "quickFacts": [
       {
-        "label": "OEM Manufacturer",
-        "value": "SICK"
+        "label": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "label": "Equipment Category",
@@ -571,8 +571,8 @@
     ],
     "specifications": [
       {
-        "parameter": "OEM Manufacturer",
-        "value": "SICK"
+        "parameter": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "parameter": "System Model / Solution",
@@ -596,7 +596,7 @@
       },
       {
         "parameter": "Cabinet Protection",
-        "value": "Rittal IP54 / IP55 air-conditioned outdoor shelter"
+        "value": "IP54 / IP55 Air-Conditioned Outdoor Shelter"
       }
     ],
     "applications": [
@@ -615,22 +615,22 @@
     ],
     "downloads": [
       {
-        "title": "SICK CEMS Continuous Emission Monitoring Overview",
-        "fileType": "PDF",
+        "title": "Continuous Emission Monitoring Systems Technical Overview",
+        "fileType": "Web",
         "url": "https://www.sick.com/in/en/system-solutions/flow-metering-systems/flowskid/c/g472153",
-        "description": "Official technical overview of SICK continuous emission monitoring systems and skids."
+        "description": "Technical overview of continuous emission monitoring and skid architectures."
       }
     ]
   },
   "gas-analyzers": {
     "slug": "gas-analyzers",
     "name": "Gas Analyzers",
-    "brand": "SICK",
+    "brand": "Texas Technical Services",
     "category": "Gas Analyzer",
-    "badge": "SICK \u00b7 Gas Analyzers",
-    "parentPath": "/products/gas-analyzers",
-    "shortDescription": "SICK provides a diverse selection of industrial in-situ and extractive gas analyzers utilizing advanced optical and laser spectroscopy.",
-    "longDescription": "SICK gas analyzers utilize proven optical spectroscopy techniques including NDIR, UV resonance, and tunable diode laser absorption spectroscopy (TDLS). Designed for continuous gas monitoring in challenging high-temperature, dusty, and aggressive chemical environments, SICK analyzers provide rapid response times with minimal maintenance.",
+    "badge": "Texas Technical Services \u00b7 Gas Analyzers",
+    "parentPath": "/products/analyzers/gas-analyzers",
+    "shortDescription": "Diverse industrial in-situ and extractive process gas analyzers utilizing advanced optical and laser spectroscopy.",
+    "longDescription": "Our process gas analyzers utilize proven optical spectroscopy techniques including NDIR, UV resonance, and tunable diode laser absorption spectroscopy (TDLS). Engineered for continuous gas monitoring in high-temperature, dusty, and corrosive chemical processes, they deliver rapid response times with minimal maintenance.",
     "highlightChips": [
       "In-Situ & Extractive Analysis",
       "UV & Infrared Spectroscopy",
@@ -642,13 +642,13 @@
     "galleryImages": [
       {
         "src": "/gas_analyzer.png",
-        "alt": "SICK Process Gas Analyzer"
+        "alt": "Process Gas Analyzer"
       }
     ],
     "quickFacts": [
       {
-        "label": "OEM Manufacturer",
-        "value": "SICK"
+        "label": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "label": "Equipment Category",
@@ -691,8 +691,8 @@
     ],
     "specifications": [
       {
-        "parameter": "OEM Manufacturer",
-        "value": "SICK"
+        "parameter": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "parameter": "Equipment Category",
@@ -735,7 +735,7 @@
     ],
     "downloads": [
       {
-        "title": "SICK GM32 In-Situ Gas Analyzer Technical Information",
+        "title": "GM32 In-Situ Gas Analyzer Technical Information",
         "fileType": "PDF",
         "url": "https://cdn.sick.com/media/docs/5/95/195/product_information_gm32_en_im0030195.pdf",
         "description": "Technical specifications, optics details, and dimensional drawings for GM32."
@@ -745,12 +745,12 @@
   "e800e": {
     "slug": "e800e",
     "name": "E800-E Series (Ethernet Communication)",
-    "brand": "Mitsubishi Electric",
+    "brand": "Texas Technical Services",
     "category": "Frequency Inverters (VFD)",
-    "badge": "Mitsubishi Electric \u00b7 Frequency Inverters (VFD)",
+    "badge": "Texas Technical Services \u00b7 Frequency Inverters (VFD)",
     "parentPath": "/products/frequency-inverter-vfd",
     "shortDescription": "Advanced compact frequency inverter with built-in dual-port Ethernet, designed for high-efficiency motor control in industrial plants.",
-    "longDescription": "The FR-E800-E Series is Mitsubishi Electric's high-performance compact inverter equipped with native dual Ethernet ports. Supporting CC-Link IE TSN, Ethernet/IP, Modbus/TCP, and PROFINET, it connects effortlessly to modern automation networks. It features advanced vector control, PM sensorless motor drive, PLC functionality, and SIL 3 functional safety.",
+    "longDescription": "The FR-E800-E Series is a high-performance compact inverter equipped with native dual Ethernet ports. Supporting CC-Link IE TSN, Ethernet/IP, Modbus/TCP, and PROFINET, it connects effortlessly to modern automation networks while offering advanced vector control, PM sensorless motor drive, built-in PLC logic, and SIL 3 functional safety.",
     "highlightChips": [
       "Dual-Port Multi-Protocol Ethernet",
       "Real Sensorless Vector Control",
@@ -762,7 +762,7 @@
     "galleryImages": [
       {
         "src": "/images/frequency-inverters/FR-E800.webp",
-        "alt": "Mitsubishi Electric FR-E800 Compact VFD"
+        "alt": "FR-E800 Compact Variable Frequency Drive"
       },
       {
         "src": "/images/frequency-inverters/FR-E800-2.webp",
@@ -771,8 +771,8 @@
     ],
     "quickFacts": [
       {
-        "label": "OEM Manufacturer",
-        "value": "Mitsubishi Electric"
+        "label": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "label": "Equipment Category",
@@ -815,8 +815,8 @@
     ],
     "specifications": [
       {
-        "parameter": "OEM Manufacturer",
-        "value": "Mitsubishi Electric"
+        "parameter": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "parameter": "Equipment Category",
@@ -863,7 +863,7 @@
     ],
     "downloads": [
       {
-        "title": "Mitsubishi Electric FR-E800 Technical Catalog",
+        "title": "FR-E800 Series Technical Catalog",
         "fileType": "PDF",
         "url": "https://emea.mitsubishielectric.com/fa/get-asset?asset=https%3A%2F%2Feu-assets.contentstack.com%2Fv3%2Fassets%2Fblt5412ff9af9aef77f%2Fbltf05aab0631486b43%2F64f59e1d8c754b9ceb16267e%2Fl06131engd_(3).pdf",
         "description": "Comprehensive specifications, wiring diagrams, and dimensional drawings for FR-E800."
@@ -873,12 +873,12 @@
   "got2000series": {
     "slug": "got2000series",
     "name": "GOT2000 Series",
-    "brand": "Mitsubishi Electric",
-    "category": "GOT",
-    "badge": "Mitsubishi Electric \u00b7 HMI / GOT",
+    "brand": "Texas Technical Services",
+    "category": "HMI Panels",
+    "badge": "Texas Technical Services \u00b7 HMI Panels",
     "parentPath": "/products/got",
     "shortDescription": "High-performance Graphic Operation Terminals (HMI) delivering clear visualization, gesture touch, and advanced system diagnostics.",
-    "longDescription": "The GOT2000 Series from Mitsubishi Electric is an advanced industrial HMI family offering high-resolution wide screens, multi-touch gesture control, and deep diagnostic integration with Mitsubishi PLCs and third-party controllers. Engineered for continuous operation in demanding control rooms and skid panels.",
+    "longDescription": "The GOT2000 Series is an advanced industrial HMI family offering high-resolution wide screens, multi-touch gesture control, and deep diagnostic integration across modular PLCs and multi-vendor controllers. Engineered for continuous operation in demanding control rooms and skid panels.",
     "highlightChips": [
       "Intuitive Multi-Touch Displays",
       "Built-in PLC Diagnostics",
@@ -890,13 +890,13 @@
     "galleryImages": [
       {
         "src": "/images/got/GOT2000-Series.png",
-        "alt": "Mitsubishi Electric GOT2000 Graphic Operation Terminal"
+        "alt": "GOT2000 Graphic Operation Terminal HMI"
       }
     ],
     "quickFacts": [
       {
-        "label": "OEM Manufacturer",
-        "value": "Mitsubishi Electric"
+        "label": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "label": "Equipment Category",
@@ -939,8 +939,8 @@
     ],
     "specifications": [
       {
-        "parameter": "OEM Manufacturer",
-        "value": "Mitsubishi Electric"
+        "parameter": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "parameter": "Equipment Category",
@@ -987,22 +987,22 @@
     ],
     "downloads": [
       {
-        "title": "Mitsubishi Electric GOT2000 Series Digital Catalog",
-        "fileType": "PDF",
+        "title": "GOT2000 Series Digital Catalog",
+        "fileType": "Web",
         "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/digital-catalog/index.html",
-        "description": "Official product catalog, panel cutouts, hardware specifications, and software options."
+        "description": "Technical product catalog, panel cutouts, hardware specifications, and software options."
       }
     ]
   },
   "genesis64": {
     "slug": "genesis64",
     "name": "GENESIS64",
-    "brand": "ICONICS",
-    "category": "ICONICS",
-    "badge": "ICONICS \u00b7 SCADA & HMI Software",
+    "brand": "Texas Technical Services",
+    "category": "SCADA & HMI",
+    "badge": "Texas Technical Services \u00b7 SCADA & HMI Software",
     "parentPath": "/products/iconics",
     "shortDescription": "Advanced 64-bit, web-enabled SCADA and HMI software suite designed for enterprise-wide industrial automation and real-time visualization.",
-    "longDescription": "GENESIS64 from ICONICS (a group company of Mitsubishi Electric) is a state-of-the-art 64-bit SCADA, HMI, and supervisory control software platform. Designed for mission-critical operations, GENESIS64 delivers 3D graphics, alarm analytics, historical data logging, and cloud-native IoT integration across oil & gas, water, and smart city infrastructure.",
+    "longDescription": "GENESIS64 is a state-of-the-art 64-bit SCADA, HMI, and supervisory control software platform engineered by Texas Technical Services for mission-critical plant operations. Delivering 2D/3D visualization, ISA-18.2 alarm analytics, high-speed historian logging, and cloud-ready IoT connectivity across oil & gas, power, water, and infrastructure networks.",
     "highlightChips": [
       "64-Bit Enterprise SCADA",
       "Rich 3D Visualization",
@@ -1014,13 +1014,13 @@
     "galleryImages": [
       {
         "src": "/images/iconics/GENESIS64.webp",
-        "alt": "ICONICS GENESIS64 Advanced SCADA Platform"
+        "alt": "GENESIS64 Enterprise SCADA Platform"
       }
     ],
     "quickFacts": [
       {
-        "label": "OEM Manufacturer",
-        "value": "ICONICS (Mitsubishi Electric Group)"
+        "label": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "label": "Equipment Category",
@@ -1063,8 +1063,8 @@
     ],
     "specifications": [
       {
-        "parameter": "OEM Manufacturer",
-        "value": "ICONICS / Mitsubishi Electric"
+        "parameter": "System Provider",
+        "value": "Texas Technical Services"
       },
       {
         "parameter": "Software Solution",
@@ -1076,7 +1076,7 @@
       },
       {
         "parameter": "Communication Drivers",
-        "value": "Native OPC UA, Modbus TCP, BACnet, Mitsubishi CC-Link, Siemens, Rockwell"
+        "value": "Native OPC UA, Modbus TCP, BACnet, EtherNet/IP, PROFINET, CC-Link IE"
       },
       {
         "parameter": "Database Connectivity",
@@ -1107,10 +1107,10 @@
     ],
     "downloads": [
       {
-        "title": "ICONICS GENESIS64 Comprehensive Product Catalog",
+        "title": "GENESIS64 Enterprise SCADA Product Catalog",
         "fileType": "PDF",
         "url": "https://dl.mitsubishielectric.com/dl/fa/document/catalog/scada/l08785eng/l08785engd.pdf",
-        "description": "Official Mitsubishi Electric / ICONICS technical brochure, features, and system architecture."
+        "description": "Comprehensive technical brochure, architecture specifications, and telemetry features."
       }
     ]
   }

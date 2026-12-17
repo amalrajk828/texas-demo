@@ -41,7 +41,14 @@ const POSTS_PER_PAGE = 9;
 /* ─── Main component ──────────────────────────────────────────────────── */
 export default function BlogPageContent({ allPosts }: Props) {
   const articlesSectionRef = useRef<HTMLDivElement>(null);
-  const [dayIndex] = useState(() => Math.floor(Date.now() / 86400000));
+  const [dayIndex, setDayIndex] = useState(0);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      setDayIndex(Math.floor(Date.now() / 86400000));
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
   const featured = allPosts.length > 0 ? allPosts[dayIndex % allPosts.length] : undefined;
 
   const gridPosts = (featured ? allPosts.filter((p) => p.slug !== featured.slug) : allPosts)
