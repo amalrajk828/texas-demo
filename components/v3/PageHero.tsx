@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import Container from "./Container";
 import Button from "./Button";
+import HangingStatCards from "./service/HangingStatCards";
 
 export interface BreadcrumbItem {
   label: string;
@@ -203,25 +204,8 @@ export default function PageHero({
 
         {/* Optional quick stats grid inside hero */}
         {stats && stats.length > 0 && (
-          <div className="mt-12 pt-8 border-t border-black/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-[960px] mx-auto">
-            {stats.map((s, idx) => (
-              <div
-                key={idx}
-                className="bg-white/70 backdrop-blur-md border border-black/[0.06] rounded-[18px] p-4 sm:p-5 text-center shadow-[0_10px_30px_-10px_rgba(0,0,0,0.05)]"
-              >
-                <div className="font-heading text-[26px] sm:text-[32px] font-black text-[#6b191b] leading-none mb-1">
-                  {s.value}
-                </div>
-                <div className="text-[12px] sm:text-[13px] font-semibold text-[#1a1a1a] uppercase tracking-wider">
-                  {s.label}
-                </div>
-                {s.note && (
-                  <div className="text-[11px] text-[#595956] mt-1 font-normal">
-                    {s.note}
-                  </div>
-                )}
-              </div>
-            ))}
+          <div className="mt-12 pt-8 border-t border-black/[0.08]">
+            <HangingStatCards stats={stats} className="!mb-0" />
           </div>
         )}
       </Container>

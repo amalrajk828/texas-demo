@@ -1,0 +1,220 @@
+.cmg-catalog {
+  display: grid;
+  gap: 34px 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  width: 100%;
+}
+
+.cmg-catalog .mountain-card-wrap {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.cmg-catalog .mountain-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 48px;
+  padding: 8px 8px 0;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
+  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, border-color 0.3s ease;
+  opacity: 0;
+  transform: translateY(26px);
+  text-decoration: none;
+  color: inherit;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.cmg-catalog .mountain-card.in {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, border-color 0.3s ease, opacity 0.7s ease;
+}
+
+@media (any-hover: hover) {
+  .cmg-catalog .mountain-card.in:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.45), 0 12px 26px -12px rgba(0, 0, 0, 0.2);
+    will-change: transform;
+  }
+
+  .cmg-catalog .mountain-card:hover .mountain-shot img {
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+
+  .cmg-catalog .mountain-card:hover .mountain-go {
+    background: #171717;
+    color: #ffffff;
+    transform: rotate(45deg);
+  }
+}
+
+.cmg-catalog .mountain-card.in:focus-visible,
+.cmg-catalog .mountain-card.in:focus-within {
+  transform: translateY(-8px);
+  box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.45), 0 12px 26px -12px rgba(0, 0, 0, 0.2);
+  outline: 2px solid #8a302f;
+  outline-offset: 4px;
+}
+
+.cmg-catalog .mountain-card:focus-visible .mountain-shot img,
+.cmg-catalog .mountain-card:focus-within .mountain-shot img {
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.cmg-catalog .mountain-card:focus-visible .mountain-go,
+.cmg-catalog .mountain-card:focus-within .mountain-go {
+  background: #171717;
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+.cmg-catalog .mountain-card:active {
+  transform: scale(0.985);
+}
+
+.cmg-catalog .mountain-shot {
+  position: relative;
+  width: 100%;
+  height: 262px;
+  border-radius: 40px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.1) 72%),
+    linear-gradient(160deg, var(--t1, #c9c1ad), var(--t2, #efebdf));
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.cmg-catalog .mountain-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.24), inset 0 -46px 60px -34px rgba(0, 0, 0, 0.32);
+}
+
+.cmg-catalog .mountain-shot img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 88%;
+  height: 84%;
+  object-fit: contain;
+  transform: translate(-50%, -50%) scale(1);
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.2));
+  transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.cmg-catalog .mountain-go {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #171717;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.4);
+  transition: background 0.25s, color 0.25s, transform 0.35s;
+}
+
+.cmg-catalog .mountain-go svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmg-catalog .mountain-card,
+  .cmg-catalog .mountain-card.in,
+  .cmg-catalog .mountain-card.in:hover,
+  .cmg-catalog .mountain-card.in:focus-visible,
+  .cmg-catalog .mountain-card:active {
+    opacity: 1 !important;
+    transform: none !important;
+    transition-property: color, background-color, border-color, box-shadow, opacity !important;
+    transition-duration: 120ms !important;
+  }
+  .cmg-catalog .mountain-card .mountain-go {
+    transition-property: color, background-color, box-shadow !important;
+    transition-duration: 120ms !important;
+    transform: none !important;
+  }
+  .cmg-catalog .mountain-card .mountain-shot img,
+  .cmg-catalog .mountain-card:hover .mountain-shot img,
+  .cmg-catalog .mountain-card:focus-visible .mountain-shot img {
+    transform: translate(-50%, -50%) scale(1) !important;
+    transition: none !important;
+  }
+}
+
+.cmg-catalog .mountain-txt {
+  padding: 24px 26px 32px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.cmg-catalog .mountain-lab {
+  font-family: var(--font-body, "Inter", system-ui, sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #8a302f;
+}
+
+.cmg-catalog .mountain-say {
+  margin-top: 9px;
+  font-family: var(--font-body, "Inter", system-ui, sans-serif);
+  font-size: clamp(13.5px, 1.05vw, 14.5px);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: #171717;
+}
+
+.cmg-catalog .mountain-say b,
+.cmg-catalog .mountain-say strong {
+  color: #171717;
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .cmg-catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cmg-catalog {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cmg-catalog .mountain-shot {
+    height: 236px;
+  }
+
+  .cmg-catalog .mountain-txt {
+    padding: 20px 20px 26px;
+  }
+
+  .cmg-catalog .mountain-say {
+    font-size: 13.5px;
+  }
+}

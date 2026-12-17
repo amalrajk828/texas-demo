@@ -171,8 +171,8 @@ export const productsListingFaq: FaqItem[] = [
     a: "We offer flow meters, metering skids, gas analyzers, CEMS, industrial sensors, PLCs, HMIs, SCADA software, variable frequency drives, AC servos, and control room consoles.",
   },
   {
-    q: "Are the products you supply genuine and authorized?",
-    a: "Yes. We supply genuine products from authorized OEM partners including SICK, Faure Herman, Endress+Hauser, Siemens, Mitsubishi Electric, ICONICS, and Pyrotech.",
+    q: "Are the products you supply certified and backed by warranty?",
+    a: "Yes. Every product supplied under the Texas Technical Services portfolio is backed by full engineering verification, factory warranty, traceability documentation, and lifecycle compliance support.",
   },
   {
     q: "Do you provide installation and commissioning for products?",
@@ -236,28 +236,28 @@ export const socialMediaFaq: FaqItem[] = [
 
 export const solutionsFaq: FaqItem[] = [
   {
-    q: "What industrial solutions does Texas Technical Services offer?",
-    a: "We deliver end-to-end industrial solutions through proprietary platforms such as Texaflow custody metering, strategic partnerships including Space AI for industrial AI, Mitsubishi Electric factory automation, and PWS Floor Solutions raised access flooring.",
+    q: "What industrial engineering solutions does Texas Technical Services offer?",
+    a: "Our portfolio spans 16 integrated engineering solutions across four domains: Metering & Custody (fiscal skids, TEXAFLOW SCADA, control upgrades, proving/calibration, automatic sampling & blending, and loading/unloading automation), Analyzers & Environment (CEMS, natural gas quality & energy, and analyzer shelters/SWAS), Automation & Digital (vendor-neutral process automation, legacy system integration, and Industrial AI), and Packages, Control Rooms & QA (chemical injection skids, engineered WHCP/HIPPS/HPU packages, ISO 11064 control rooms, and third-party inspection/QA).",
   },
   {
-    q: "What is Texaflow?",
-    a: "Texaflow is our proprietary custody metering integrated control system. It combines flow computer integration, automated meter proving, SCADA visualization, and regulatory reporting for fiscal metering in oil & gas terminals, refineries, pipeline stations, and loading facilities.",
+    q: "What is TEXAFLOW?",
+    a: "TEXAFLOW is our proprietary custody metering integrated control and SCADA system. It combines real-time flow computer integration, automated meter proving sequences, multi-product batching, and API MPMS / OIML R117 regulatory reporting for terminals, refineries, pipeline stations, and airports.",
   },
   {
-    q: "What is Space AI?",
-    a: "Space AI is our industrial AI and machine learning partnership. It provides predictive maintenance, process optimization with virtual metrology and digital twins, and smart monitoring with ESG and carbon tracking to reduce unplanned downtime and improve yield.",
+    q: "Do you handle brownfield upgrades as well as new turnkey skids?",
+    a: "Yes. Beyond new greenfield custody metering skids, analyzer houses, and process automation builds, we specialize in zero-disruption brownfield metering control upgrades, legacy PLC/SCADA migrations, Plant Historian connectivity (ISA-95), and prover drive retrofits.",
   },
   {
-    q: "Are you an authorized Mitsubishi Electric system integrator?",
-    a: "Yes. We are an authorized Mitsubishi Electric system integrator in Kuwait and the GCC, providing MELSEC PLCs, GOT HMIs, MR-J servo drives, FREQROL VFDs, and ICONICS SCADA integration.",
+    q: "How do partner platforms like Mitsubishi Electric, Space AI, and PWS Floor Solutions fit in?",
+    a: "Our core engineering solutions are vendor-neutral and built around project standards, while dedicated partner pages highlight specialized authorized ecosystems — Mitsubishi Electric automation under Process Plant Automation, Space AI under Industrial AI & Predictive Maintenance, and PWS Floor Solutions raised access flooring under Turnkey Control Rooms.",
   },
   {
-    q: "What is PWS Floor Solutions?",
-    a: "PWS Floor Solutions is India's most trusted raised access floor manufacturer. We supply their high-density calcium sulphate panels for data centers, control rooms, NOCs, and clean rooms, backed by GREENGUARD Gold and EN 12825 certification.",
+    q: "What does your Turnkey Control Rooms solution include?",
+    a: "We deliver complete mission-critical command suites beginning with ISO 11064 ergonomic studies (sightlines and human factors) through 24/7 operator consoles, calcium sulphate raised flooring, acoustic ceilings and walls, glare-free lighting, LED/LCD video walls, AV/KVM switching, and precision HVAC.",
   },
   {
-    q: "Can these solutions be integrated with existing plant systems?",
-    a: "Yes. All our solutions are designed for integration with existing plant DCS, SCADA, historians, and instrumentation. We conduct site surveys and design retrofit or greenfield deployments to minimize downtime and maximize value.",
+    q: "Can your solutions integrate with existing plant DCS, SCADA, and historians?",
+    a: "Yes. All metering skids, analyzer shelters, chemical dosing skids, and Industrial AI platforms are engineered for seamless Modbus TCP, OPC UA, HART, Profinet, and ISA-95 integration into your existing control architecture.",
   },
 ];
 
@@ -267,12 +267,12 @@ export const controlRoomFaq: FaqItem[] = [
     a: "Control room interior and console solutions include ergonomic command center furniture, operator consoles, video walls, lighting, acoustic treatment, and workspace design to create safe, efficient, and ISO 11064 compliant control environments.",
   },
   {
-    q: "Who manufactures the control room consoles you supply?",
-    a: "We supply Pyrotech Workspace Solutions control room consoles, which are designed and manufactured for durable, ergonomic, and mission-critical 24/7 operations.",
+    q: "How are your control room consoles engineered?",
+    a: "Our control room console systems are designed and engineered specifically for durable, ergonomic, and mission-critical 24/7 industrial operations under the Texas Technical Services portfolio.",
   },
   {
     q: "Are your control room solutions ISO 11064 compliant?",
-    a: "Yes. Pyrotech control room solutions are designed in accordance with ISO 11064, which defines ergonomic design principles for control centers, including layout, console dimensions, sightlines, and environmental factors.",
+    a: "Yes. All control room solutions are designed in accordance with ISO 11064, which defines ergonomic design principles for control centers, including layout, console dimensions, sightlines, and environmental factors.",
   },
   {
     q: "Do you provide turnkey control room design and fit-out?",
@@ -288,15 +288,15 @@ export function genericProductFaq(name: string, brand?: string, category?: strin
   return [
     {
       q: `What is ${name}?`,
-      a: `${name} is a ${category?.toLowerCase() || "industrial"} product${brand ? ` from ${brand}` : ""} designed for demanding process environments in Kuwait and the GCC. It is selected, supplied, installed, and supported by Texas Technical Services as part of our integrated instrumentation and automation solutions.`,
+      a: `${name} is a ${category?.toLowerCase() || "industrial"} system designed for demanding process environments in Kuwait and the GCC. It is selected, supplied, installed, and supported by Texas Technical Services as part of our integrated instrumentation and automation portfolio.`,
     },
     {
       q: `What are the main applications of ${name}?`,
       a: `${name} is used in oil & gas, petrochemical, power, water treatment, and other heavy industrial applications where accuracy, reliability, and compliance with international standards are essential.`,
     },
     {
-      q: `Does Texas Technical Services supply genuine ${name} products?`,
-      a: `Yes. We supply genuine products${brand ? ` from ${brand}` : ""} with full warranty, factory support, documentation, and traceability. We do not supply counterfeit or unauthorized components.`,
+      q: `Does Texas Technical Services supply certified ${name} systems?`,
+      a: `Yes. We supply certified ${name} solutions backed by full engineering warranty, factory support, technical documentation, and traceability through Texas Technical Services.`,
     },
     {
       q: `Do you provide installation and commissioning for ${name}?`,

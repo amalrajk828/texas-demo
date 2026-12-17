@@ -111,16 +111,30 @@ export function ScrollReelTestimonials({
   const [displayIndex, setDisplayIndex] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
 
   useEffect(() => {
+    let rafId: number | null = null;
     try {
       const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-      setPrefersReducedMotion(mq.matches);
+      const mobileMq = window.matchMedia("(max-width: 767px)");
+      rafId = requestAnimationFrame(() => {
+        setPrefersReducedMotion(mq.matches);
+        setIsMobileViewport(mobileMq.matches);
+      });
       const listener = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+      const mobileListener = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
       mq.addEventListener("change", listener);
-      return () => mq.removeEventListener("change", listener);
+      mobileMq.addEventListener("change", mobileListener);
+      return () => {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        mq.removeEventListener("change", listener);
+        mobileMq.removeEventListener("change", mobileListener);
+      };
     } catch {
-      // ignore in older browsers
+      return () => {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      };
     }
   }, []);
 
@@ -224,9 +238,7 @@ export function ScrollReelTestimonials({
               className="flex flex-col gap-2.5 sm:gap-3 will-change-transform"
               style={{
                 transform: `translate3d(0, ${
-                  typeof window !== "undefined" && window.innerWidth < 768
-                    ? outerYMobile
-                    : outerY
+                  isMobileViewport ? outerYMobile : outerY
                 }px, 0)`,
                 transition: prefersReducedMotion
                   ? "none"
@@ -251,9 +263,7 @@ export function ScrollReelTestimonials({
               className="flex flex-col gap-2.5 sm:gap-3 will-change-transform"
               style={{
                 transform: `translate3d(0, ${
-                  typeof window !== "undefined" && window.innerWidth < 768
-                    ? middleYMobile
-                    : middleY
+                  isMobileViewport ? middleYMobile : middleY
                 }px, 0)`,
                 transition: prefersReducedMotion
                   ? "none"
@@ -286,9 +296,7 @@ export function ScrollReelTestimonials({
               className="flex flex-col gap-2.5 sm:gap-3 will-change-transform"
               style={{
                 transform: `translate3d(0, ${
-                  typeof window !== "undefined" && window.innerWidth < 768
-                    ? outerYMobile
-                    : outerY
+                  isMobileViewport ? outerYMobile : outerY
                 }px, 0)`,
                 transition: prefersReducedMotion
                   ? "none"

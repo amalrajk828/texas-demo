@@ -6,8 +6,10 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MAIN_NAV, NavItem, NavChild } from "@/lib/navigation";
+import { getProgressiveMenuConfig } from "@/lib/nav-hierarchies";
 import { LiquidGlassNav } from "@/components/ui/liquid-glass-nav";
 import NavDropdownPanel from "./NavDropdownPanel";
+import MobileProductsMenu from "./MobileProductsMenu";
 
 export type { NavItem, NavChild };
 
@@ -44,6 +46,7 @@ export default function GlassNavbar({
 
   const navRef = useRef<HTMLElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const enterSeqRef = useRef(0);
   const lastScrollY = useRef(0);
   const lastPointerTypeRef = useRef<string>("mouse");
   const pendingFocusLabelRef = useRef<string | null>(null);
@@ -188,6 +191,7 @@ export default function GlassNavbar({
     if (typeof window !== "undefined" && window.matchMedia && !window.matchMedia("(any-hover: hover)").matches) {
       return;
     }
+    enterSeqRef.current += 1;
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
@@ -196,9 +200,12 @@ export default function GlassNavbar({
   };
 
   const handleDropdownLeave = () => {
+    const seqAtLeave = enterSeqRef.current;
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => {
-      setActiveDropdown(null);
+      if (enterSeqRef.current === seqAtLeave) {
+        setActiveDropdown(null);
+      }
     }, 150);
   };
 
@@ -512,7 +519,6 @@ export default function GlassNavbar({
                           pathname={pathname}
                           onClose={() => setActiveDropdown(null)}
                           onMouseEnter={() => handleDropdownEnter(item.label, "mouse")}
-                          onMouseLeave={handleDropdownLeave}
                           prefersReducedMotion={prefersReducedMotion}
                         />
                       )}
@@ -655,58 +661,70 @@ export default function GlassNavbar({
                             transition={{ duration: 0.22, ease: [0.25, 1, 0.5, 1] }}
                             className="shrink-0 overflow-hidden flex flex-col gap-1 pl-3 pr-1 py-1"
                           >
-                            {item.children?.map((child: NavChild, cIdx: number) => {
-                              const isChildActive =
-                                pathname === child.href ||
-                                (child.href !== "/" && pathname.startsWith(child.href));
+                            {(() => {
+                              const mobileConfig = getProgressiveMenuConfig(item.label);
+                              if (mobileConfig) {
+                                return (
+                                  <MobileProductsMenu
+                                    config={mobileConfig}
+                                    pathname={pathname}
+                                    onNavigate={() => setMobileOpen(false)}
+                                  />
+                                );
+                              }
+                              return item.children?.map((child: NavChild, cIdx: number) => {
+                                const isChildActive =
+                                  pathname === child.href ||
+                                  (child.href !== "/" && pathname.startsWith(child.href));
 
-                              const Icon = child.icon;
+                                const Icon = child.icon;
 
-                              if (child.highlight) {
+                                if (child.highlight) {
+                                  return (
+                                    <Link
+                                      key={cIdx}
+                                      href={child.href}
+                                      onClick={() => setMobileOpen(false)}
+                                      className="shrink-0 mt-1 flex items-center justify-center p-2.5 rounded-full border border-dashed border-[#8a302f]/30 bg-[#8a302f]/[0.06] text-[#8a302f] font-bold text-xs text-center outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f]"
+                                    >
+                                      {child.label}
+                                    </Link>
+                                  );
+                                }
+
                                 return (
                                   <Link
                                     key={cIdx}
                                     href={child.href}
                                     onClick={() => setMobileOpen(false)}
-                                    className="shrink-0 mt-1 flex items-center justify-center p-2.5 rounded-full border border-dashed border-[#8a302f]/30 bg-[#8a302f]/[0.06] text-[#8a302f] font-bold text-xs text-center outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f]"
+                                    className={`shrink-0 flex items-center justify-between w-full px-3 py-2.5 rounded-[12px] transition-all outline-none focus:outline-none ${isChildActive
+                                      ? "bg-[#8a302f]/[0.08]"
+                                      : "bg-white/60 hover:bg-[#8a302f]/[0.06] active:bg-[#8a302f]/[0.10]"
+                                      }`}
                                   >
-                                    {child.label}
-                                  </Link>
-                                );
-                              }
-
-                              return (
-                                <Link
-                                  key={cIdx}
-                                  href={child.href}
-                                  onClick={() => setMobileOpen(false)}
-                                  className={`shrink-0 flex items-center justify-between w-full px-3 py-2.5 rounded-[12px] transition-all outline-none focus:outline-none ${isChildActive
-                                    ? "bg-[#8a302f]/[0.08]"
-                                    : "bg-white/60 hover:bg-[#8a302f]/[0.06] active:bg-[#8a302f]/[0.10]"
-                                    }`}
-                                >
-                                  <div className="flex items-center gap-3 min-w-0">
-                                    {Icon && (
-                                      <div
-                                        className={`w-9 h-9 min-w-9 min-h-9 rounded-[10px] flex items-center justify-center transition-colors duration-200 border bg-white text-[#8B2E2E] ${isChildActive
-                                          ? "border-[#8B2E2E]"
-                                          : "border-black/[0.08]"
+                                    <div className="flex items-center gap-3 min-w-0">
+                                      {Icon && (
+                                        <div
+                                          className={`w-9 h-9 min-w-9 min-h-9 rounded-[10px] flex items-center justify-center transition-colors duration-200 border bg-white text-[#8B2E2E] ${isChildActive
+                                            ? "border-[#8B2E2E]"
+                                            : "border-black/[0.08]"
+                                            }`}
+                                        >
+                                          <Icon size={18} strokeWidth={2} className="opacity-100" />
+                                        </div>
+                                      )}
+                                      <span
+                                        className={`text-[14.5px] font-semibold truncate transition-colors ${isChildActive ? "text-[#8a302f]" : "text-[#1a1a1a]"
                                           }`}
                                       >
-                                        <Icon size={18} strokeWidth={2} className="opacity-100" />
-                                      </div>
-                                    )}
-                                    <span
-                                      className={`text-[14.5px] font-semibold truncate transition-colors ${isChildActive ? "text-[#8a302f]" : "text-[#1a1a1a]"
-                                        }`}
-                                    >
-                                      {child.label}
-                                    </span>
-                                  </div>
-                                  <span className="text-xs text-[#8a302f] shrink-0 ml-2">→</span>
-                                </Link>
-                              );
-                            })}
+                                        {child.label}
+                                      </span>
+                                    </div>
+                                    <span className="text-xs text-[#8a302f] shrink-0 ml-2">→</span>
+                                  </Link>
+                                );
+                              });
+                            })()}
                           </motion.div>
                         )}
                       </AnimatePresence>

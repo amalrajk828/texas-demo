@@ -1,31 +1,49 @@
 "use client";
 
 import Image from "next/image";
+import { isSolidColoredPartnerLogo } from "./partnerLogoUtils";
+import "./PartnersMarquee.css";
 
 export type PartnerMarqueeItem = {
   name: string;
   logo: string;
 };
 
-function Track({ partners = [] }: { partners?: PartnerMarqueeItem[] }) {
+function Track({
+  partners = [],
+  duplicate = false,
+}: {
+  partners?: PartnerMarqueeItem[];
+  duplicate?: boolean;
+}) {
   if (!partners || partners.length === 0) return null;
   return (
-    <div className="flex shrink-0 items-center" aria-hidden>
-      {partners.map((p, idx) => (
-        <div key={`${p.name}-${idx}`} className="shrink-0 flex items-center justify-center mx-4 sm:mx-5">
-          <div className="bg-white border border-gray-200 rounded-xl px-6 py-3 w-44 h-16 flex items-center justify-center shadow-sm">
-            <Image
-              src={p.logo}
-              alt={p.name}
-              width={120}
-              height={40}
-              quality={100}
-              className="object-contain max-h-full w-auto"
-              style={{ filter: "drop-shadow(0 0 2px rgba(0,0,0,0.15))" }}
-            />
+    <div
+      className={`flex shrink-0 items-center ${duplicate ? "motion-reduce:hidden" : ""}`}
+      aria-hidden={duplicate || undefined}
+    >
+      {partners.map((p, idx) => {
+        const preserveSolidBg = isSolidColoredPartnerLogo(p.logo);
+        return (
+          <div
+            key={`${p.name}-${idx}`}
+            className="shrink-0 flex items-center justify-center mx-4 sm:mx-5"
+          >
+            <div className="partner-glass-surface partner-glass-interactive rounded-xl px-6 py-3 w-44 h-16 flex items-center justify-center">
+              <Image
+                src={p.logo}
+                alt={p.name}
+                width={120}
+                height={40}
+                quality={100}
+                className={`object-contain max-h-full w-auto ${
+                  preserveSolidBg ? "partner-logo-solid" : "partner-logo-multiply"
+                }`}
+              />
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -50,29 +68,12 @@ export default function PartnersMarquee({ partners = [] }: { partners?: PartnerM
         />
       </div>
 
-      <div className="relative marquee-container">
-        <div className="marquee-wrapper flex w-full" style={{ willChange: "transform" }}>
+      <div className="relative partner-marquee-container">
+        <div className="partner-marquee-wrapper flex w-full">
           <Track partners={partners} />
-          <Track partners={partners} />
+          <Track partners={partners} duplicate />
         </div>
       </div>
-
-      <style>{`
-        .marquee-wrapper {
-          animation: marquee 35s linear infinite;
-        }
-        .marquee-wrapper:hover {
-          animation-play-state: paused;
-        }
-        @keyframes marquee {
-          0%   { transform: translate3d(0, 0, 0); }
-          100% { transform: translate3d(-50%, 0, 0); }
-        }
-        .marquee-container {
-          mask-image: linear-gradient(to right, transparent 0%, black 60px, black calc(100% - 60px), transparent 100%);
-          -webkit-mask-image: linear-gradient(to right, transparent 0%, black 60px, black calc(100% - 60px), transparent 100%);
-        }
-      `}</style>
     </div>
   );
 }

@@ -766,28 +766,15 @@ input[type="submit"].btn-primary:hover,
 @media (any-hover: hover) {
   .cert-hanging-card:hover {
     box-shadow: 0 24px 44px -16px rgba(0, 0, 0, 0.32);
-    will-change: transform;
   }
 }
 
 .cert-hanging-wrapper:focus-within .cert-hanging-card {
   box-shadow: 0 24px 44px -16px rgba(0, 0, 0, 0.32);
-  will-change: transform;
 }
 
 .cert-hanging-card.load-swing {
   animation: cert-hanging-swing 0.9s ease-in-out var(--cert-delay, 0ms) 1 both;
-}
-
-@media (any-hover: hover) {
-  .cert-hanging-card[data-swing="true"],
-  .cert-hanging-wrapper:hover .cert-hanging-card {
-    animation: cert-hanging-swing 0.9s ease-in-out forwards;
-  }
-}
-
-.cert-hanging-wrapper:focus-within .cert-hanging-card {
-  animation: cert-hanging-swing 0.9s ease-in-out forwards;
 }
 
 .cert-top-bar {
@@ -2787,18 +2774,7 @@ input[type="submit"].btn-primary:hover,
       inset -1.5px 0 1px rgba(255, 255, 255, 0.78),
       inset 0 -2px 3px rgba(130, 150, 165, 0.25),
       0 24px 44px -16px rgba(0, 0, 0, 0.26);
-    will-change: transform;
   }
-
-  .about-us-page .stat-card:hover,
-  .about-us-page .stat-card[data-swing="true"] {
-    animation: cert-hanging-swing 0.9s ease-in-out forwards;
-  }
-}
-
-.about-us-page .stat-card:focus-within,
-.about-us-page .stat-card[data-swing="true"] {
-  animation: cert-hanging-swing 0.9s ease-in-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3012,12 +2988,13 @@ input[type="submit"].btn-primary:hover,
 }
 
 .cta-peel-corner {
+  display: none;
   position: absolute;
   top: 0;
   right: 0;
-  width: 14%;
-  min-width: 48px;
-  max-width: 68px;
+  width: 20%;
+  min-width: 190px;
+  max-width: 256px;
   aspect-ratio: 1 / 1;
   pointer-events: none;
   z-index: 5;
@@ -3027,36 +3004,14 @@ input[type="submit"].btn-primary:hover,
 }
 
 .cta-peel-corner--compact {
-  width: 11.5%;
-  min-width: 40px;
-  max-width: 52px;
-}
-
-@media (min-width: 640px) {
-  .cta-peel-corner {
-    width: 16.5%;
-    min-width: 108px;
-    max-width: 168px;
-  }
-
-  .cta-peel-corner--compact {
-    width: 14%;
-    min-width: 84px;
-    max-width: 116px;
-  }
+  width: 14.5%;
+  min-width: 112px;
+  max-width: 132px;
 }
 
 @media (min-width: 1024px) {
   .cta-peel-corner {
-    width: 20%;
-    min-width: 190px;
-    max-width: 256px;
-  }
-
-  .cta-peel-corner--compact {
-    width: 14.5%;
-    min-width: 112px;
-    max-width: 132px;
+    display: block;
   }
 }
 

@@ -1,0 +1,60 @@
+@import "./partner-glass.css";
+
+/* ==========================================================================
+   Featured OEM Alliances Marquee (.partner-marquee-*)
+   ========================================================================== */
+
+.partner-marquee-container {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 60px,
+    black calc(100% - 60px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 60px,
+    black calc(100% - 60px),
+    transparent 100%
+  );
+}
+
+.partner-marquee-wrapper {
+  animation: partner-marquee-scroll 35s linear infinite;
+  will-change: transform;
+}
+
+@media (any-hover: hover) {
+  .partner-marquee-wrapper:hover {
+    animation-play-state: paused;
+  }
+}
+
+.partner-marquee-wrapper:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes partner-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee-wrapper {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .partner-marquee-container {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

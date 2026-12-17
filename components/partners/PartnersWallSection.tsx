@@ -18,6 +18,8 @@ import {
 } from "framer-motion";
 import { ALL_PARTNERS } from "@/lib/partners";
 import { Reveal, RevealText } from "@/components/reveal";
+import { isSolidColoredPartnerLogo } from "./partnerLogoUtils";
+import "./partner-glass.css";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -196,16 +198,11 @@ export default function PartnersWallSection({
     <div ref={ref} className="grid w-full" style={gridStyle}>
       {tiles.map((p, i) => {
         const hasLink = Boolean(p.href && p.href.trim().length > 0);
-
-        const tileStyle: CSSProperties = {
-          background: p.bgOverride || p.bg,
-          border: "var(--partner-tile-border, 1.5px solid rgba(138, 48, 47, 0.35))",
-        };
+        const preserveSolidBg = isSolidColoredPartnerLogo(p.logoUrl);
 
         const cardContent = (
           <span
-            style={tileStyle}
-            className="absolute inset-0 rounded-[14px] shadow-[0_4px_16px_rgba(0,0,0,0.04)] p-4 flex items-center justify-center transition-all duration-300 ease-out group-hover:z-20 group-hover:scale-[1.12] group-hover:shadow-[0_16px_32px_rgba(0,0,0,0.12)] group-focus-visible:z-20 group-focus-visible:scale-[1.12] group-focus-visible:ring-2 group-focus-visible:ring-[#8a302f] group-focus-visible:ring-offset-2 overflow-hidden"
+            className="partner-glass-surface partner-glass-interactive absolute inset-0 rounded-[14px] p-4 flex items-center justify-center transition-all duration-300 ease-out group-hover:z-20 group-hover:scale-[1.12] group-focus-visible:z-20 group-focus-visible:scale-[1.12] group-focus-visible:ring-2 group-focus-visible:ring-[#8a302f] group-focus-visible:ring-offset-2 overflow-hidden"
           >
             {/* Thin Red Top Line (#8a302f) appearing on hover or focus */}
             <span className="absolute top-0 inset-x-0 h-[3px] bg-[#8a302f] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none" />
@@ -219,7 +216,9 @@ export default function PartnersWallSection({
                 height={120}
                 loading="lazy"
                 draggable={false}
-                className="max-h-full max-w-full w-auto h-auto object-contain filter-none opacity-100 mix-blend-normal transition-all duration-300 select-none"
+                className={`max-h-full max-w-full w-auto h-auto object-contain opacity-100 transition-all duration-300 select-none ${
+                  preserveSolidBg ? "partner-logo-solid" : "partner-logo-multiply"
+                }`}
               />
             </span>
           </span>
@@ -307,6 +306,7 @@ export default function PartnersWallSection({
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
             {uniquePartners.map((p) => {
               const hasLink = Boolean(p.href && p.href.trim().length > 0);
+              const preserveSolidBg = isSolidColoredPartnerLogo(p.logoUrl);
 
               const inner = (
                 <>
@@ -318,7 +318,9 @@ export default function PartnersWallSection({
                       width={160}
                       height={120}
                       loading="lazy"
-                      className="max-h-full max-w-full w-auto h-auto object-contain filter-none opacity-100 mix-blend-normal transition-all duration-300"
+                      className={`max-h-full max-w-full w-auto h-auto object-contain opacity-100 transition-all duration-300 ${
+                        preserveSolidBg ? "partner-logo-solid" : "partner-logo-multiply"
+                      }`}
                     />
                   </div>
                   <div className="w-full text-center mt-2">
@@ -332,11 +334,6 @@ export default function PartnersWallSection({
                 </>
               );
 
-              const tileStyle: CSSProperties = {
-                background: p.bgOverride || p.bg,
-                border: "var(--partner-tile-border, 1.5px solid rgba(138, 48, 47, 0.35))",
-              };
-
               if (hasLink) {
                 return (
                   <Link
@@ -344,8 +341,7 @@ export default function PartnersWallSection({
                     href={p.href!}
                     prefetch={false}
                     aria-label={`${p.name} - ${p.role}`}
-                    style={tileStyle}
-                    className="group relative block aspect-[4/3] rounded-[14px] shadow-[0_4px_16px_rgba(0,0,0,0.04)] p-4 flex flex-col items-center justify-between transition-all duration-300 hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)] hover:-translate-y-1 outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] overflow-hidden"
+                    className="partner-glass-surface partner-glass-interactive group relative block aspect-[4/3] rounded-[14px] p-4 flex flex-col items-center justify-between transition-all duration-300 hover:-translate-y-1 outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] overflow-hidden"
                   >
                     {inner}
                   </Link>
@@ -358,8 +354,7 @@ export default function PartnersWallSection({
                   role="button"
                   tabIndex={0}
                   aria-label={`${p.name} - ${p.role}`}
-                  style={tileStyle}
-                  className="group relative block aspect-[4/3] rounded-[14px] shadow-[0_4px_16px_rgba(0,0,0,0.04)] p-4 flex flex-col items-center justify-between transition-all duration-300 hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)] hover:-translate-y-1 outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] overflow-hidden"
+                  className="partner-glass-surface partner-glass-interactive group relative block aspect-[4/3] rounded-[14px] p-4 flex flex-col items-center justify-between transition-all duration-300 hover:-translate-y-1 outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] overflow-hidden"
                 >
                   {inner}
                 </div>

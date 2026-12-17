@@ -233,7 +233,42 @@ const SOLUTIONS_DATA: Record<string, SolutionMeta> = {
   },
 };
 
-const ALL_SLUGS = Object.keys(SOLUTIONS_DATA);
+function resolveSolutionMeta(slug: string): SolutionMeta | null {
+  if (SOLUTIONS_DATA[slug]) return SOLUTIONS_DATA[slug];
+  const entry = SOLUTIONS_PAGE_DATA[slug];
+  if (!entry) return null;
+
+  const canonical = `/solutions/${slug}/`;
+  const titleStr = typeof entry.meta?.title === "string" ? entry.meta.title : entry.title;
+  const descStr =
+    typeof entry.meta?.description === "string" ? entry.meta.description : entry.subtitle;
+
+  return {
+    title: titleStr,
+    description: descStr,
+    canonical,
+    ogTitle: entry.title,
+    ogDesc: entry.subtitle,
+    twitterTitle: entry.title,
+    twitterDesc: entry.subtitle,
+    keywords: [
+      entry.title,
+      entry.category,
+      ...(entry.industries || []),
+      "Texas Technical Services Kuwait",
+      "industrial engineering solutions GCC",
+    ],
+    serviceName: entry.title,
+    serviceDesc: entry.jsonLd?.description || entry.subtitle,
+    productName: entry.title,
+    productDesc: entry.subtitle,
+    productBrand: "Texas Technical Services",
+    productCategory: entry.jsonLd?.serviceType || entry.category,
+    faqItems: entry.faq || [],
+  };
+}
+
+const ALL_SLUGS = Object.keys(SOLUTIONS_PAGE_DATA);
 
 export function generateStaticParams() {
   return ALL_SLUGS.map((slug) => ({ slug }));
@@ -245,7 +280,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const meta = SOLUTIONS_DATA[slug];
+  const meta = resolveSolutionMeta(slug);
   if (!meta) return {};
 
   return {
@@ -272,7 +307,7 @@ export default async function SolutionDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const meta = SOLUTIONS_DATA[slug];
+  const meta = resolveSolutionMeta(slug);
   if (!meta) notFound();
 
   const solutionData = SOLUTIONS_PAGE_DATA[slug];
@@ -301,7 +336,7 @@ export default async function SolutionDetailPage({
         brand={meta.productBrand}
         category={meta.productCategory}
       />
-      <FaqPageJsonLd items={meta.faqItems} />
+      {meta.faqItems.length > 0 && <FaqPageJsonLd items={meta.faqItems} />}
 
       {solutionData ? (
         <SolutionPage data={solutionData} />

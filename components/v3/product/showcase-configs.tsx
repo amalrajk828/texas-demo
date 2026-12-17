@@ -46,7 +46,7 @@ export interface ProductShowcaseConfig {
 export const DEFAULT_CLOSING_STAT_CARDS: ClosingStatCard[] = [
   { big: "18+", label: "YEARS IN OPERATION", dark: false, cert: false },
   { big: "200+", label: "COMPLETED PROJECTS", dark: true, cert: false },
-  { big: "16+", label: "GLOBAL OEM ALLIANCES", dark: false, cert: false },
+  { big: "46+", label: "REGIONAL CLIENTS", dark: false, cert: false },
   { big: "ISO", label: "9001:2015 CERTIFIED", dark: false, cert: true },
   { big: "24/7", label: "TECHNICAL SUPPORT", dark: false, cert: false },
 ];
@@ -74,8 +74,8 @@ export const FLOW_METERS_SHOWCASE_CONFIG: ProductShowcaseConfig = {
       dockIcon: "liquid",
       thumbs: [
         { src: "/images/liquid_flow_meters/helical_tlm/1.png", alt: "Helical Turbine Flow Meter" },
-        { src: "/images/liquid_flow_meters/fh_sonic/1.png", alt: "Faure Herman Ultrasonic Flow Meter" },
-        { src: "/images/liquid_flow_meters/heliflu_cta/1.jpg", alt: "Heliflu CTA Flow Meter" },
+        { src: "/images/liquid_flow_meters/fh_sonic/1.png", alt: "Inline Ultrasonic Liquid Flow Meter" },
+        { src: "/images/liquid_flow_meters/heliflu_cta/1.jpg", alt: "Bi-Directional Turbine Flow Meter" },
       ],
     },
     {
@@ -91,9 +91,9 @@ export const FLOW_METERS_SHOWCASE_CONFIG: ProductShowcaseConfig = {
       dockTip: "Gas Flow Meters",
       dockIcon: "gas",
       thumbs: [
-        { src: "/images/gas_flow_meters/flowsic600_xt/1.png", alt: "SICK FLOWSIC600-XT Ultrasonic Gas Meter" },
-        { src: "/images/gas_flow_meters/flowsic500/1.png", alt: "SICK FLOWSIC500 Gas Flow Meter" },
-        { src: "/images/gas_flow_meters/flowsic600/1.png", alt: "SICK FLOWSIC600 Gas Meter" },
+        { src: "/images/gas_flow_meters/flowsic600_xt/1.png", alt: "Custody Transfer Ultrasonic Gas Flow Meter" },
+        { src: "/images/gas_flow_meters/flowsic500/1.png", alt: "Compact Ultrasonic Gas Flow Meter" },
+        { src: "/images/gas_flow_meters/flowsic600/1.png", alt: "Multi-Path Gas Flow Meter" },
       ],
     },
     {
@@ -154,8 +154,8 @@ export const ANALYZERS_SHOWCASE_CONFIG: ProductShowcaseConfig = {
       dockTip: "CEMS Solutions",
       dockIcon: "cems",
       thumbs: [
-        { src: "/images/cems/mcs200hw/1.png", alt: "SICK MCS200HW Multi-Component CEMS" },
-        { src: "/images/cems/mcs100ft/1.png", alt: "SICK MCS100FT Extractive CEMS" },
+        { src: "/images/cems/mcs200hw/1.png", alt: "Multi-Component Extractive CEMS" },
+        { src: "/images/cems/mcs100ft/1.png", alt: "FTIR Extractive CEMS Analyzer" },
         { src: "/images/cems/special_shelter/1.png", alt: "CEMS Shelter & Analyzer House" },
       ],
     },
@@ -172,8 +172,8 @@ export const ANALYZERS_SHOWCASE_CONFIG: ProductShowcaseConfig = {
       dockTip: "Gas Analyzers",
       dockIcon: "gas",
       thumbs: [
-        { src: "/images/gas_analyzers/gm32/1.jpg", alt: "SICK GM32 In-Situ Gas Analyzer" },
-        { src: "/images/gas_analyzers/gm35/1.png", alt: "SICK GM35 Cross-Duct Gas Analyzer" },
+        { src: "/images/gas_analyzers/gm32/1.jpg", alt: "In-Situ UV Process Gas Analyzer" },
+        { src: "/images/gas_analyzers/gm35/1.png", alt: "Cross-Duct IR Gas Analyzer" },
         { src: "/gas_analyzer.png", alt: "Process Gas Analyzer Installation" },
       ],
     },
@@ -190,8 +190,8 @@ export const ANALYZERS_SHOWCASE_CONFIG: ProductShowcaseConfig = {
       dockTip: "Dust Analyzers",
       dockIcon: "dust",
       thumbs: [
-        { src: "/images/dust_analyzers/dusthunder_t100/1.png", alt: "SICK DUSTHUNTER T100 Particulate Monitor" },
-        { src: "/images/dust_analyzers/dusthunder_t200/1.png", alt: "SICK DUSTHUNTER T200 Transmittance Analyzer" },
+        { src: "/images/dust_analyzers/dusthunder_t100/1.png", alt: "Optical Stack Particulate Monitor" },
+        { src: "/images/dust_analyzers/dusthunder_t200/1.png", alt: "Transmittance Dust Concentration Analyzer" },
         { src: "/dust_analyzer.png", alt: "Dust Analyzer Stack Installation" },
       ],
     },

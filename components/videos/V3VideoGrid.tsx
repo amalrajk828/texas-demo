@@ -66,6 +66,7 @@ export default function V3VideoGrid({ videos }: V3VideoGridProps) {
                     year: "numeric",
                     month: "short",
                     day: "numeric",
+                    timeZone: "UTC",
                   })}
                 </time>
               </div>

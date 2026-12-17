@@ -1,58 +1,107 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
+import Link from "next/link";
 import type { Product } from "@/lib/products";
+import {
+  getSubGroupFilters,
+  getPeerSubcategories,
+  normalizeProductPath,
+} from "@/lib/product-hierarchy";
 import LiquidProductCard from "./LiquidProductCard";
+import "./ProductCatalogShowcase.css";
 
 interface ProductCatalogShowcaseProps {
   heroTitle?: string;
+  categoryPath?: string;
   products: Product[];
 }
 
 interface FilterOption {
   id: string;
   label: string;
+  slugs?: string[];
 }
 
 export default function ProductCatalogShowcase({
   heroTitle = "Products",
+  categoryPath = "",
   products,
 }: ProductCatalogShowcaseProps) {
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [visibleSlugs, setVisibleSlugs] = useState<Set<string>>(new Set());
   const gridRef = useRef<HTMLDivElement>(null);
 
-  // Dynamic filter generation from product metadata
-  const filterOptions: FilterOption[] = useMemo(() => {
-    const brandSet = new Set<string>();
+  const subGroupFilters = useMemo(
+    () => (categoryPath ? getSubGroupFilters(categoryPath) : []),
+    [categoryPath]
+  );
 
-    products.forEach((p) => {
-      if (p.brand && p.brand.trim()) {
-        brandSet.add(p.brand.trim());
-      } else if (p.tag && p.tag.trim()) {
-        // Extract leading OEM name if present (e.g., "SICK Industrial Sensors" -> "SICK")
-        const oemMatch = p.tag.match(/^(SICK|Mitsubishi|Rockwell|Faure Herman|Ultraflux|Yokogawa|Emerson|Siemens|ABB)/i);
-        if (oemMatch) {
-          brandSet.add(oemMatch[1]);
-        } else if (p.tag.length <= 22 && !p.tag.toLowerCase().includes("product")) {
-          brandSet.add(p.tag.trim());
+  const { pillar, peers } = useMemo(
+    () => (categoryPath ? getPeerSubcategories(categoryPath) : { pillar: undefined, peers: [] }),
+    [categoryPath]
+  );
+
+  // Sync optional #sub=<id> hash navigation (e.g. from 3-tier Mega Menu links) on client only
+  useEffect(() => {
+    if (subGroupFilters.length === 0) return;
+
+    const applyHashSubgroup = () => {
+      const hash = window.location.hash;
+      const match = hash.match(/#sub=([a-z0-9-]+)/i);
+      if (match) {
+        const subId = match[1];
+        if (subGroupFilters.some((g) => g.id === subId)) {
+          setActiveFilter(subId);
         }
+      }
+    };
+
+    applyHashSubgroup();
+    window.addEventListener("hashchange", applyHashSubgroup);
+    return () => window.removeEventListener("hashchange", applyHashSubgroup);
+  }, [subGroupFilters]);
+
+  // Sub-category functionality filters take priority; otherwise group by clean product series
+  const filterOptions: FilterOption[] = useMemo(() => {
+    if (subGroupFilters.length > 0) {
+      return [
+        { id: "all", label: `All (${products.length})` },
+        ...subGroupFilters.map((g) => ({
+          id: g.id,
+          label: `${g.label} (${g.slugs.filter((s) => products.some((p) => p.slug === s)).length})`,
+          slugs: g.slugs,
+        })),
+      ];
+    }
+
+    const groupSet = new Set<string>();
+    products.forEach((p) => {
+      if (p.series && p.series.trim()) {
+        groupSet.add(p.series.trim());
       }
     });
 
-    const uniqueBrands = Array.from(brandSet);
-    if (uniqueBrands.length > 1) {
+    const uniqueGroups = Array.from(groupSet);
+    if (uniqueGroups.length > 1) {
       return [
         { id: "all", label: "All" },
-        ...uniqueBrands.map((b) => ({ id: b, label: b })),
+        ...uniqueGroups.map((g) => ({ id: g, label: g })),
       ];
     }
     return [{ id: "all", label: "All" }];
-  }, [products]);
+  }, [products, subGroupFilters]);
 
   // Filtered products list
   const filteredProducts = useMemo(() => {
     if (activeFilter === "all") return products;
+
+    const matchedSubGroup = subGroupFilters.find((g) => g.id === activeFilter);
+    if (matchedSubGroup) {
+      const slugSet = new Set(matchedSubGroup.slugs);
+      return products.filter((p) => slugSet.has(p.slug));
+    }
+
     const filterLower = activeFilter.toLowerCase();
     return products.filter((p) => {
       const matchBrand = (p.brand || "").toLowerCase().includes(filterLower);
@@ -62,7 +111,7 @@ export default function ProductCatalogShowcase({
       const matchDesc = (p.description || "").toLowerCase().includes(filterLower);
       return matchBrand || matchSeries || matchTag || matchName || matchDesc;
     });
-  }, [products, activeFilter]);
+  }, [products, activeFilter, subGroupFilters]);
 
   // IntersectionObserver for staggered fade-up on scroll
   useEffect(() => {
@@ -106,7 +155,7 @@ export default function ProductCatalogShowcase({
   }, [products, filteredProducts]);
 
   return (
-    <section id="product-models" className="liquid-catalog-section">
+    <section id="product-models" className="liquid-catalog-section pcs-catalog">
       <div className="liquid-catalog-container">
         {/* ── Head Section ── */}
         <div className="liquid-catalog-head">
@@ -155,345 +204,43 @@ export default function ProductCatalogShowcase({
             </div>
           ))}
         </div>
+
+        {/* ── Tier 2 Peer Sub-category Cross-Navigation ── */}
+        {pillar && peers.length > 1 && (
+          <div className="mt-14 pt-8 border-t border-black/[0.08]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] font-bold text-[#8a302f]">
+                More Sub-Categories in {pillar.shortTitle}
+              </span>
+              <Link
+                href={`/products/#${pillar.id}`}
+                className="text-[12.5px] font-semibold text-[#595956] hover:text-[#8a302f] transition-colors"
+              >
+                Back to {pillar.shortTitle} Overview →
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {peers.map((peer) => {
+                const peerBase = normalizeProductPath(peer.href.split("#")[0]);
+                const currentNorm = normalizeProductPath(categoryPath);
+                const isCurrent = peerBase === currentNorm;
+                return (
+                  <Link
+                    key={peer.id}
+                    href={peer.href}
+                    className={`px-3.5 py-2 rounded-full text-[13px] font-semibold border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] ${isCurrent
+                      ? "bg-[#8a302f] text-white border-[#8a302f]"
+                      : "bg-white text-[#1a1a1a] border-black/[0.08] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
+                      }`}
+                  >
+                    {peer.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
-
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-        .liquid-catalog-section {
-          width: 100%;
-          background: #ffffff;
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
-
-        .liquid-catalog-container {
-          max-width: 1240px;
-          margin: 0 auto;
-          padding: 30px 24px 120px;
-          box-sizing: border-box;
-        }
-
-        .liquid-catalog-head {
-          display: flex;
-          align-items: flex-end;
-          justify-content: space-between;
-          gap: 20px;
-          flex-wrap: wrap;
-          margin-bottom: 28px;
-        }
-
-        .liquid-catalog-eyebrow {
-          font-family: var(--font-m, "JetBrains Mono", ui-monospace, monospace);
-          font-size: 12px;
-          font-weight: 600;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          color: #8b1e1e;
-        }
-
-        .liquid-catalog-title {
-          font-family: var(--font-heading, "Sora", sans-serif);
-          font-weight: 600;
-          font-size: clamp(28px, 3.6vw, 46px);
-          letter-spacing: -0.035em;
-          line-height: 1.08;
-          color: #171717;
-          margin-top: 10px;
-        }
-
-        .liquid-catalog-count {
-          font-family: var(--font-m, "JetBrains Mono", ui-monospace, monospace);
-          font-size: 12px;
-          color: #7a7773;
-          letter-spacing: 0.04em;
-          padding-bottom: 6px;
-        }
-
-        /* ── Filters ── */
-        .liquid-filters {
-          display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
-          margin-bottom: 34px;
-        }
-
-        .liquid-filter-btn {
-          font-family: var(--font-body, "Inter", system-ui, sans-serif);
-          font-size: 13px;
-          font-weight: 600;
-          background: rgba(255, 255, 255, 0.6);
-          color: #4a4846;
-          border: 1px solid transparent;
-          padding: 10px 18px;
-          border-radius: 999px;
-          cursor: pointer;
-          transition: background 0.25s, color 0.25s, border-color 0.25s;
-          user-select: none;
-        }
-
-        @media (any-hover: hover) {
-          .liquid-filter-btn:hover {
-            background: #ffffff;
-          }
-        }
-
-        .liquid-filter-btn:focus-visible {
-          background: #ffffff;
-          outline: 2px solid #8a302f;
-          outline-offset: 2px;
-        }
-
-        .liquid-filter-btn:active {
-          transform: scale(0.97);
-        }
-
-        .liquid-filter-btn.on {
-          background: #171717;
-          color: #ffffff;
-        }
-
-        /* ── Grid ── */
-        .liquid-grid {
-          display: grid;
-          gap: 34px 30px;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          align-items: stretch;
-        }
-
-        .mountain-card-wrap {
-          display: flex;
-          width: 100%;
-          height: 100%;
-        }
-
-        /* ── The Mountain Card (Soft Squircle Style) ── */
-        .mountain-card {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          width: 100%;
-          height: 100%;
-          background: #ffffff;
-          border: 1px solid #e5e5e5;
-          border-radius: 48px;
-          padding: 8px 8px 0;
-          box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
-          transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s;
-          opacity: 0;
-          transform: translateY(26px);
-          text-decoration: none;
-          color: inherit;
-          box-sizing: border-box;
-          cursor: pointer;
-        }
-
-        .mountain-card.in {
-          opacity: 1;
-          transform: none;
-          transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), box-shadow 0.5s, border-color 0.3s ease, opacity 0.7s ease;
-        }
-
-        @media (any-hover: hover) {
-          .mountain-card.in:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.45), 0 12px 26px -12px rgba(0, 0, 0, 0.2);
-            will-change: transform;
-          }
-        }
-
-        .mountain-card.in:focus-visible,
-        .mountain-card.in:focus-within {
-          transform: translateY(-8px);
-          box-shadow: 0 48px 70px -34px rgba(0, 0, 0, 0.45), 0 12px 26px -12px rgba(0, 0, 0, 0.2);
-          outline: 2px solid #8a302f;
-          outline-offset: 4px;
-        }
-
-        .mountain-card.in:active {
-          transform: scale(0.985);
-        }
-
-        /* ── Shot Block (Top of Card) ── */
-        .mountain-shot {
-          position: relative;
-          width: 100%;
-          height: 262px;
-          border-radius: 40px;
-          overflow: hidden;
-          background: linear-gradient(160deg, var(--t1, #b4bfca), var(--t2, #e4e9ee));
-          box-sizing: border-box;
-          flex-shrink: 0;
-        }
-
-        /* Soft dark edge vignette */
-        .mountain-shot::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          pointer-events: none;
-          box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.24), inset 0 -46px 60px -34px rgba(0, 0, 0, 0.32);
-        }
-
-        .mountain-shot img {
-          position: absolute;
-          left: 50%;
-          top: 50%;
-          width: 88%;
-          height: 84%;
-          object-fit: contain;
-          transform: translate(-50%, -50%) scale(1);
-          mix-blend-mode: normal;
-          filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.2));
-          transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.2, 1);
-        }
-
-        @media (any-hover: hover) {
-          .mountain-card:hover .mountain-shot img {
-            transform: translate(-50%, -50%) scale(1.07);
-          }
-        }
-
-        .mountain-card:focus-visible .mountain-shot img,
-        .mountain-card:focus-within .mountain-shot img {
-          transform: translate(-50%, -50%) scale(1.07);
-        }
-
-        /* ── 38px Round Arrow Button ── */
-        .mountain-go {
-          position: absolute;
-          top: 16px;
-          right: 16px;
-          z-index: 2;
-          width: 38px;
-          height: 38px;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.92);
-          color: #171717;
-          display: grid;
-          place-items: center;
-          box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.4);
-          transition: background 0.25s, color 0.25s, transform 0.35s;
-        }
-
-        .mountain-go svg {
-          width: 15px;
-          height: 15px;
-        }
-
-        @media (any-hover: hover) {
-          .mountain-card:hover .mountain-go {
-            background: #171717;
-            color: #ffffff;
-            transform: rotate(45deg);
-          }
-        }
-
-        .mountain-card:focus-visible .mountain-go,
-        .mountain-card:focus-within .mountain-go {
-          background: #171717;
-          color: #ffffff;
-          transform: rotate(45deg);
-        }
-
-        /* ── Text Block ── */
-        .mountain-txt {
-          padding: 24px 26px 32px;
-          display: flex;
-          flex-direction: column;
-          flex: 1;
-          box-sizing: border-box;
-        }
-
-        .mountain-lab {
-          font-family: var(--font-body, "Inter", system-ui, sans-serif);
-          font-size: 15px;
-          font-weight: 700;
-          letter-spacing: -0.01em;
-          text-transform: uppercase;
-          color: #8a302f;
-        }
-
-        .mountain-say {
-          margin-top: 9px;
-          font-family: var(--font-body, "Inter", system-ui, sans-serif);
-          font-size: clamp(21px, 1.95vw, 26px);
-          font-weight: 500;
-          line-height: 1.2;
-          letter-spacing: -0.035em;
-          color: #a9a9a9;
-        }
-
-        .mountain-say b {
-          color: #171717;
-          font-weight: 600;
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 1000px) {
-          .liquid-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 28px 24px;
-          }
-        }
-
-        @media (max-width: 640px) {
-          .liquid-catalog-container {
-            padding: 20px 16px 80px;
-          }
-
-          .liquid-catalog-title {
-            font-size: 28px;
-          }
-
-          .liquid-grid {
-            grid-template-columns: 1fr;
-            gap: 24px;
-          }
-
-          .mountain-shot {
-            height: 236px;
-          }
-
-          .mountain-txt {
-            padding: 20px 20px 26px;
-          }
-
-          .mountain-say {
-            font-size: 20px;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .mountain-card,
-          .mountain-card.in,
-          .mountain-card.in:hover,
-          .mountain-card.in:focus-visible,
-          .mountain-card.in:active,
-          .liquid-filter-btn,
-          .liquid-filter-btn:active {
-            opacity: 1 !important;
-            transform: none !important;
-            transition-property: color, background-color, border-color, box-shadow, opacity !important;
-            transition-duration: 120ms !important;
-          }
-          .mountain-go {
-            transition-property: color, background-color, box-shadow !important;
-            transition-duration: 120ms !important;
-            transform: none !important;
-          }
-          .mountain-shot img,
-          .mountain-card:hover .mountain-shot img,
-          .mountain-card:focus-visible .mountain-shot img {
-            transform: translate(-50%, -50%) scale(1) !important;
-            transition: none !important;
-          }
-        }
-      `,
-        }}
-      />
     </section>
   );
 }

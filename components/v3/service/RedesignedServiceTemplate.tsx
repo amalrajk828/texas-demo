@@ -46,12 +46,7 @@ const DEFAULT_CTA_DESCRIPTION =
   "Speak directly with our flow measurement and process automation engineers in Kuwait and Dubai for custom technical sizing, compliance audits, and commercial proposals.";
 
 const CARD_TINT_PALETTE = [
-  { t1: "#b4bfca", t2: "#e4e9ee" }, // slate blue
-  { t1: "#c3bdb4", t2: "#ebe8e2" }, // warm gray
-  { t1: "#a9bfc0", t2: "#e1ecec" }, // teal
-  { t1: "#a9b6cc", t2: "#e0e6f1" }, // lavender blue
-  { t1: "#c9c1ad", t2: "#efebdf" }, // sand
-  { t1: "#cdb4b4", t2: "#f1e3e3" }, // rose
+  { t1: "#c9c1ad", t2: "#efebdf" }, // unified warm sand matching product cards
 ] as const;
 
 const INDUSTRY_IMAGES: Record<string, string> = {
@@ -672,7 +667,7 @@ export default function RedesignedServiceTemplate({
                         </span>
                       )}
 
-                      <div className="relative w-full h-16 sm:h-[72px] shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                      <div className="relative w-full h-16 sm:h-[72px] shrink-0 flex items-center justify-center">
                         <Image
                           src={partner.logo}
                           alt={`${partner.name} emblem`}
@@ -782,7 +777,7 @@ export default function RedesignedServiceTemplate({
                           {ind.name}
                         </h3>
                         {ind.description && (
-                          <p className="text-[14.5px] font-medium text-[#595956] leading-[1.6] flex-1 mb-4">
+                          <p className="text-[14.5px] font-medium text-[#171717] leading-[1.6] flex-1 mb-4">
                             {ind.description}
                           </p>
                         )}
@@ -869,7 +864,7 @@ export default function RedesignedServiceTemplate({
                           {item.label}
                         </h3>
                         {item.description && (
-                          <p className="text-[14.5px] text-[#595956] leading-[1.65] flex-1 mb-5">
+                          <p className="text-[14.5px] text-[#171717] leading-[1.65] flex-1 mb-5">
                             {item.description}
                           </p>
                         )}

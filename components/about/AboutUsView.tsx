@@ -161,35 +161,10 @@ function StatCard({
     reducedMotion,
   });
 
-  const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion) return;
-    const el = e.currentTarget;
-    if (!el.getAttribute("data-swing")) {
-      el.setAttribute("data-swing", "true");
-    }
-  };
-
-  const handleAnimationEnd = (e: React.AnimationEvent<HTMLDivElement>) => {
-    if (e.animationName === "cert-hanging-swing" || e.animationName === "tss-swing") {
-      e.currentTarget.removeAttribute("data-swing");
-    }
-  };
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (reducedMotion) return;
-    const el = e.currentTarget;
-    if (!el.getAttribute("data-swing")) {
-      el.setAttribute("data-swing", "true");
-    }
-  };
-
   return (
     <div
       role="region"
       aria-label={ariaLabel}
-      onPointerEnter={handlePointerEnter}
-      onAnimationEnd={handleAnimationEnd}
-      onTouchStart={handleTouchStart}
       style={{ "--i": index } as React.CSSProperties}
       className="stat-card relative rounded-[20px] bg-[#DCDCD9] border border-[#C8C8C5] p-6 sm:p-8 text-center shadow-[0_16px_36px_-12px_rgba(0,0,0,0.06)] overflow-visible group cursor-default"
     >
@@ -410,25 +385,13 @@ function CertificationCard({
   index,
   reducedMotion,
 }: CertificationCardProps) {
-  const [isSwinging, setIsSwinging] = useState(false);
-
-  const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion) return;
-    const el = e.currentTarget;
-    el.classList.remove("load-swing");
-    el.removeAttribute("data-swing");
-    void el.offsetWidth;
-    setIsSwinging(true);
-  };
-
   const handleAnimationEnd = (e: React.AnimationEvent<HTMLDivElement>) => {
-    setIsSwinging(false);
     e.currentTarget.classList.remove("load-swing");
   };
 
   return (
     <div className="cert-hanging-wrapper relative w-full h-full flex flex-col">
-      {/* ── Fixed string & pin/clip (stays static while card swings) ── */}
+      {/* ── Fixed string & pin/clip (stays static above card) ── */}
       <div
         className="cert-card-hanger absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none z-20"
         aria-hidden="true"
@@ -450,12 +413,10 @@ function CertificationCard({
 
       {/* ── Hanging Card ── */}
       <div
-        onPointerEnter={handlePointerEnter}
         onAnimationEnd={handleAnimationEnd}
         style={{
           "--cert-delay": `${index * 80}ms`,
         } as React.CSSProperties}
-        data-swing={isSwinging ? "true" : undefined}
         className={`cert-hanging-card relative flex-1 w-full rounded-[28px] bg-[#DCDCD9] border border-[#C8C8C5] p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-default group overflow-hidden ${
           !reducedMotion ? "load-swing" : ""
         }`}

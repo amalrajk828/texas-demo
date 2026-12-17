@@ -12,6 +12,8 @@ import {
 } from "@/components/v3";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import PartnersMarquee from "@/components/partners/PartnersMarquee";
+import { isSolidColoredPartnerLogo } from "@/components/partners/partnerLogoUtils";
+import "@/components/partners/partner-glass.css";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { ServiceJsonLd } from "@/components/schema/ServiceJsonLd";
 import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
@@ -114,15 +116,18 @@ export default function PartnersPage() {
             {ALL_PARTNERS.map((partner) => {
               const isExternal = partner.href?.startsWith("http");
               const partnerHref = partner.href || `/partners/${partner.slug}/`;
+              const preserveSolidBg = isSolidColoredPartnerLogo(partner.logo);
 
               const cardContent = (
-                <div className="relative group rounded-[20px] bg-white p-5 sm:p-6 flex flex-col items-center justify-center text-center h-full min-h-[175px] flex-1 border border-black/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300">
+                <div className="partner-glass-surface partner-glass-interactive relative group rounded-[20px] p-5 sm:p-6 flex flex-col items-center justify-center text-center h-full min-h-[175px] flex-1 hover:-translate-y-1 transition-all duration-300">
                   <div className="relative w-full h-[60px] max-w-[140px] flex items-center justify-center mb-3">
                     <Image
                       src={partner.logo}
                       alt={partner.name}
                       fill
-                      className="object-contain"
+                      className={`object-contain ${
+                        preserveSolidBg ? "partner-logo-solid" : "partner-logo-multiply"
+                      }`}
                       sizes="140px"
                       unoptimized
                     />

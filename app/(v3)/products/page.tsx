@@ -11,17 +11,17 @@ import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
 import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
 import { productsListingFaq } from "@/lib/pageFaqData";
-import CategoryMountainGrid from "@/components/v3/product/CategoryMountainGrid";
+import ProductsPillarDirectory from "@/components/v3/product/ProductsPillarDirectory";
 
 export const metadata: Metadata = {
   title: "Flow Meters, Analyzers, PLCs & Industrial Automation Products",
   description:
-    "Flow meters, analyzers, sensors, PLCs, SCADA, HMI panels, VFDs, AC servos, and custody metering solutions from leading OEMs.",
+    "Flow meters, analyzers, sensors, PLCs, SCADA, HMI panels, VFDs, AC servos, and custody metering systems engineered under the Texas Technical Services portfolio.",
   alternates: { canonical: "/products/" },
   openGraph: {
     title: "Flow Meters, Analyzers, PLCs & Industrial Automation Products",
     description:
-      "Flow meters, analyzers, sensors, PLCs, SCADA, HMI panels, VFDs, AC servos, and custody metering solutions from leading OEMs.",
+      "Flow meters, analyzers, sensors, PLCs, SCADA, HMI panels, VFDs, AC servos, and custody metering systems engineered under the Texas Technical Services portfolio.",
     url: "/products/",
     images: [{ url: "/og-default.png", width: 1200, height: 630 }],
   },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Flow Meters, Analyzers, PLCs & Industrial Automation Products",
     description:
-      "Flow meters, analyzers, sensors, PLCs, SCADA, HMI panels, VFDs, AC servos, and custody metering solutions from leading OEMs.",
+      "Flow meters, analyzers, sensors, PLCs, SCADA, HMI panels, VFDs, AC servos, and custody metering systems engineered under the Texas Technical Services portfolio.",
     images: ["/og-default.png"],
   },
   keywords: [
@@ -38,11 +38,11 @@ export const metadata: Metadata = {
     "PLC and SCADA products",
     "VFD and AC servo drives Kuwait",
     "HMI panels Kuwait",
-    "ICONICS SCADA Kuwait",
+    "SCADA telemetry Kuwait",
     "custody transfer metering skid",
     "industrial sensors and instrumentation",
     "process automation products GCC",
-    "Mitsubishi electric products Kuwait",
+    "industrial automation hardware Kuwait",
   ],
 };
 
@@ -98,31 +98,31 @@ const CATEGORIES = [
   {
     title: "Industrial Sensors",
     label: "Optical & Safety Sensors",
-    statement: "<b>SICK optical detection</b>, safety light curtains, and industrial distance measurement.",
+    statement: "<b>Optical detection</b>, safety light curtains, and industrial distance measurement systems.",
     href: "/products/sensors/",
     image: "/images/sensors/Photoelectric Sensors.png",
-    meta: "SICK Authorized",
+    meta: "Optical · Safety · Auto-ID",
   },
   {
-    title: "PLC Systems (Mitsubishi & Rockwell)",
+    title: "PLC & Programmable Controllers",
     label: "PAC / PLC Controllers",
-    statement: "<b>Mitsubishi MELSEC controllers</b> engineered for ultra&#8209;fast, reliable machine automation.",
+    statement: "<b>Modular and compact PLC systems</b> engineered for ultra&#8209;fast, reliable machine and process automation.",
     href: "/products/plc/",
     image: "/images/plc/MELSEC-iQ-R-Series.png",
     meta: "PAC / PLC Controllers",
   },
   {
-    title: "ICONICS SCADA & IoT",
+    title: "SCADA & IIoT Software",
     label: "SCADA & Telemetry",
-    statement: "<b>GENESIS64 supervisory software</b> for enterprise control and industrial big data.",
+    statement: "<b>Enterprise supervisory SCADA</b> software for real&#8209;time plant visualization, alarms, and telemetry.",
     href: "/products/iconics/",
     image: "/images/control_room_interior_and_console/xlat_cyber/1.jpg",
-    meta: "SCADA Software",
+    meta: "SCADA & IIoT Systems",
   },
   {
-    title: "GOT (Graphic Operator Panels)",
+    title: "Graphic Operator Panels (HMI)",
     label: "Industrial Touch HMIs",
-    statement: "<b>Mitsubishi GOT2000 touch</b> screen interfaces with high&#8209;visibility operation.",
+    statement: "<b>Industrial graphic touch</b> screen interfaces with high&#8209;visibility operation and diagnostics.",
     href: "/products/got/",
     image: "/images/got/GOT2000-Series.png",
     meta: "Touch HMIs",
@@ -138,7 +138,7 @@ const CATEGORIES = [
   {
     title: "AC Servos & Motion",
     label: "Precision Motion Control",
-    statement: "<b>Mitsubishi MELSERVO drives</b> and servomotors for ultra&#8209;precise industrial positioning.",
+    statement: "<b>High-precision AC servo drives</b> and servomotors engineered for accurate industrial positioning.",
     href: "/products/acservos/",
     image: "/images/acservos/MR-JE-Servo-Amplifier.webp",
     meta: "Precision Motion",
@@ -147,8 +147,8 @@ const CATEGORIES = [
 
 const STATS = [
   { value: "12", label: "Product Categories" },
-  { value: "15+", label: "OEM Brands" },
-  { value: "100%", label: "Genuine Hardware" },
+  { value: "100+", label: "Engineered Models" },
+  { value: "100%", label: "Certified Systems" },
   { value: "Full", label: "Warranty & Support" },
 ];
 
@@ -168,7 +168,7 @@ export default function ProductsPage() {
       {/* ── 1. Page Hero ── */}
       <PageHero
         title="Industrial Automation & Measurement Products"
-        subtitle="Genuine OEM instrumentation, custody transfer flow meters, analytical CEMS systems, and Mitsubishi Electric control automation hardware for Middle East industrial plants."
+        subtitle="Integrated process instrumentation, custody transfer flow meters, analytical CEMS systems, and industrial control hardware engineered for Middle East plants."
         badge="Product Catalog"
         stats={STATS}
         flatBg={true}
@@ -191,7 +191,7 @@ export default function ProductsPage() {
             </span>
           </div>
 
-          <CategoryMountainGrid categories={CATEGORIES} />
+          <ProductsPillarDirectory categories={CATEGORIES} />
         </Container>
       </Section>
 
@@ -201,7 +201,7 @@ export default function ProductsPage() {
           <SectionHeading
             eyebrow="Equipment FAQ"
             title="Frequently Asked Questions on Products"
-            description="Direct answers regarding lead times, hazardous area certifications, and OEM warranty coverage."
+            description="Direct answers regarding lead times, hazardous area certifications, and comprehensive warranty coverage."
             align="center"
           />
           <div className="max-w-[840px] mx-auto mt-10">
@@ -217,7 +217,7 @@ export default function ProductsPage() {
         variant="white"
         eyebrow="Catalog & Sizing Quotations"
         title="Request Official Datasheets & Commercial Pricing"
-        description="Our product sales engineers provide competitive pricing, OEM certificates of conformity, and technical datasheets within 24 hours."
+        description="Our product sales engineers provide competitive pricing, certified compliance documentation, and technical datasheets within 24 hours."
         primaryCta={{ label: "Request Product Quotation", href: "/contacts/" }}
         secondaryCta={{ label: "Contact Sales Desk", href: "/contacts/" }}
       />
