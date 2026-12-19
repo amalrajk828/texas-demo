@@ -11,7 +11,7 @@ interface ServiceProcessStepsProps {
 export default function ServiceProcessSteps({
   steps,
   variant = "default",
-  showTopBar = true,
+  showTopBar = false,
 }: ServiceProcessStepsProps) {
   const isBlueGlass = variant === "blue-glass";
   const cardSurfaceClass = isBlueGlass

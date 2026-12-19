@@ -24,8 +24,10 @@ import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
 import ServiceFaqAccordion from "./ServiceFaqAccordion";
 import HangingStatCards, { HangingCardChrome } from "./HangingStatCards";
 import FlowMeterVideoCard from "@/components/v3/product/FlowMeterVideoCard";
+import { ProductShowcaseGrid } from "@/components/v3/product/ProductCard";
 import type { ServicePageData } from "./types";
 import { getServiceHeroImage } from "@/lib/services/hero-images";
+import { resolveLinkedCardVisual } from "@/lib/card-image-resolver";
 import {
   isTexasServiceCoverImage,
   isWhiteCutoutServiceCard,
@@ -458,6 +460,31 @@ export default function RedesignedServiceTemplate({
                 </span>
               </div>
 
+              {(() => {
+                const linkedVisuals = capabilities.items.map((item) =>
+                  item.href ? resolveLinkedCardVisual(item.href, item.title) : null
+                );
+                const showImageCards = capabilities.items.every((item, idx) =>
+                  Boolean(item.href && linkedVisuals[idx])
+                );
+
+                if (showImageCards) {
+                  return (
+                    <ProductShowcaseGrid
+                      items={capabilities.items.map((item, idx) => ({
+                        key: `${item.href}-${idx}`,
+                        href: item.href!,
+                        title: item.title,
+                        imageSrc: linkedVisuals[idx]!.imageSrc,
+                        imageAlt: item.title,
+                        description: item.description,
+                        variant: linkedVisuals[idx]!.variant,
+                      }))}
+                    />
+                  );
+                }
+
+                return (
               <div className="cap-card-grid">
                 {capabilities.items.map((item, idx) => {
                   const ItemIcon = item.icon || Layers;
@@ -557,6 +584,8 @@ export default function RedesignedServiceTemplate({
                   );
                 })}
               </div>
+                );
+              })()}
             </div>
           </Container>
         </Section>

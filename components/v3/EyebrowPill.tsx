@@ -14,7 +14,7 @@ export default function EyebrowPill({
   const content = text || children;
   return (
     <div
-      className={`inline-flex items-center gap-[10px] h-[38px] px-[18px] py-[8px] rounded-full border text-[14px] font-bold uppercase tracking-[0.08em] select-none ${className}`}
+      className={`inline-flex items-center justify-center gap-[10px] min-h-[38px] px-[18px] py-[8px] rounded-full border text-[14px] leading-[1.4] font-bold uppercase tracking-[0.08em] select-none ${className}`}
       style={{
         backgroundColor: "rgba(138, 48, 47, 0.08)",
         borderColor: "rgba(138, 48, 47, 0.25)",

@@ -45,7 +45,8 @@ export interface CardPose {
 export function pose(
     progress: number,
     index: number,
-    prefersReducedMotion: boolean = false
+    prefersReducedMotion: boolean = false,
+    compactMobile: boolean = false
 ): CardPose {
     const d = progress - index;
 
@@ -81,8 +82,8 @@ export function pose(
         return {
             y: 110,
             yUnit: "%",
-            rotateX: -16,
-            scale: 0.92,
+            rotateX: compactMobile ? 0 : -16,
+            scale: compactMobile ? 0.96 : 0.92,
             opacity: 0,
             brightness: 1,
             zIndex: 10 + index,
@@ -93,8 +94,8 @@ export function pose(
         // d in (-1, 0): card slides up into view
         const enterProgress = 1 + d; // 0 -> 1
         const y = (-d) * 105; // 105% down to 0%
-        const rotateX = d * 16; // -16deg up to 0deg
-        const scale = 0.92 + enterProgress * 0.08; // 0.92 -> 1.0
+        const rotateX = compactMobile ? 0 : d * 16; // -16deg up to 0deg
+        const scale = (compactMobile ? 0.96 : 0.92) + enterProgress * (compactMobile ? 0.04 : 0.08);
         const opacity = Math.min(1, Math.max(0, enterProgress * 1.6));
         return {
             y,
@@ -109,13 +110,13 @@ export function pose(
 
     // Active or past card (d >= 0)
     // At d = 0: flat & bright
-    // As d increases: tips back away (+rotateX), shrinks slightly, and subtly shades for depth
+    // As d increases: tips back away (+rotateX on desktop), shrinks slightly
     const pastD = Math.min(d, 4);
-    const y = -pastD * 18; // shifts upward slightly
-    const rotateX = Math.min(22, d * 13); // tilts backwards
-    const scale = Math.max(0.76, 1 - d * 0.06);
-    const opacity = Math.max(0.18, 1 - d * 0.2);
-    const brightness = Math.max(0.86, 1 - d * 0.06);
+    const y = -pastD * (compactMobile ? 12 : 18); // shifts upward slightly
+    const rotateX = compactMobile ? 0 : Math.min(22, d * 13); // avoids 3D clipping flicker on mobile GPUs
+    const scale = Math.max(compactMobile ? 0.86 : 0.76, 1 - d * (compactMobile ? 0.04 : 0.06));
+    const opacity = Math.max(compactMobile ? 0 : 0.18, 1 - d * (compactMobile ? 0.32 : 0.2));
+    const brightness = compactMobile ? 1 : Math.max(0.86, 1 - d * 0.06);
 
     return {
         y,
@@ -144,20 +145,22 @@ export function TiltStackScroll({
 }: TiltStackScrollProps) {
     const trackRef = useRef<HTMLDivElement>(null);
     const stageRef = useRef<HTMLDivElement>(null);
+    const progressBarRef = useRef<HTMLDivElement>(null);
     const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
     const [activeIndex, setActiveIndex] = useState(0);
-    const [progressRatio, setProgressRatio] = useState(0);
 
     const applyPoses = useCallback(
-        (currentP: number, reducedMotion: boolean) => {
+        (currentP: number, reducedMotion: boolean, compactMobile: boolean) => {
             cards.forEach((_, idx) => {
                 const el = cardRefs.current[idx];
                 if (!el) return;
-                const currentPose = pose(currentP, idx, reducedMotion);
+                const currentPose = pose(currentP, idx, reducedMotion, compactMobile);
                 el.style.transform = toTransform(currentPose);
                 el.style.opacity = currentPose.opacity.toFixed(3);
-                el.style.filter = `brightness(${currentPose.brightness.toFixed(3)})`;
+                el.style.filter = compactMobile
+                    ? "none"
+                    : `brightness(${currentPose.brightness.toFixed(3)})`;
                 el.style.zIndex = String(currentPose.zIndex);
 
                 // Allow interaction only on active or nearly active card
@@ -175,25 +178,34 @@ export function TiltStackScroll({
         let lastActive = 0;
 
         let reduced = false;
+        let isCompactMobile = false;
         try {
             reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            isCompactMobile =
+                window.innerWidth < 768 ||
+                window.matchMedia("(pointer: coarse)").matches;
+            ScrollTrigger.config({ ignoreMobileResize: true });
         } catch {
             reduced = false;
+            isCompactMobile = false;
         }
 
         // Set initial poses and initial active card attribute
-        applyPoses(0, reduced);
+        applyPoses(0, reduced, isCompactMobile);
         cardRefs.current.forEach((el, i) =>
             el?.setAttribute("data-active", String(i === 0))
         );
+        if (progressBarRef.current) {
+            progressBarRef.current.style.width = "8%";
+        }
 
         // Sync with smooth scroll (Lenis) if present
         const win = window as any;
-        const lenis = win.__lenis;
+        const lenis = win.__lenis || win.lenis;
         const handleLenisScroll = () => {
             ScrollTrigger.update();
         };
-        if (lenis) {
+        if (lenis && typeof lenis.on === "function") {
             lenis.on("scroll", handleLenisScroll);
         }
 
@@ -202,13 +214,17 @@ export function TiltStackScroll({
                 trigger: trackRef.current,
                 start: "top top",
                 end: "bottom bottom",
-                scrub: 0.5,
-                snap: {
-                    snapTo: 1 / Math.max(1, cards.length - 1),
-                    duration: { min: 0.25, max: 0.6 },
-                    ease: "power2.out",
-                    delay: 0.08,
-                },
+                scrub: isCompactMobile ? true : 0.5,
+                ...(isCompactMobile
+                    ? {}
+                    : {
+                          snap: {
+                              snapTo: 1 / Math.max(1, cards.length - 1),
+                              duration: { min: 0.25, max: 0.6 },
+                              ease: "power2.out",
+                              delay: 0.08,
+                          },
+                      }),
                 onUpdate: (self) => {
                     trackRef.current?.classList.add("tss-scrolling");
                     clearTimeout(idleTimer);
@@ -216,8 +232,11 @@ export function TiltStackScroll({
                         trackRef.current?.classList.remove("tss-scrolling");
                     }, 180);
 
+                    if (progressBarRef.current) {
+                        progressBarRef.current.style.width = `${Math.max(8, self.progress * 100).toFixed(1)}%`;
+                    }
+
                     const rawP = self.progress * (cards.length - 1);
-                    setProgressRatio(self.progress);
                     const currentActive = Math.min(
                         cards.length - 1,
                         Math.max(0, Math.round(rawP))
@@ -229,14 +248,14 @@ export function TiltStackScroll({
                             el?.setAttribute("data-active", String(i === currentActive))
                         );
                     }
-                    applyPoses(rawP, reduced);
+                    applyPoses(rawP, reduced, isCompactMobile);
                 },
             });
         }, trackRef);
 
         return () => {
             clearTimeout(idleTimer);
-            if (lenis) {
+            if (lenis && typeof lenis.off === "function") {
                 lenis.off("scroll", handleLenisScroll);
             }
             ctx.revert();
@@ -252,8 +271,7 @@ export function TiltStackScroll({
             ref={trackRef}
             className={`tss-track relative w-full ${className}`}
             style={{
-                // 100vh of scroll per card ensures smooth pacing
-                height: `${Math.max(1, totalCards) * 100}vh`,
+                ["--tss-cards" as string]: Math.max(1, totalCards),
             }}
         >
             {/* ── Sticky Stage: 100svh viewport pinned while track scrolls ── */}
@@ -308,10 +326,9 @@ export function TiltStackScroll({
                             aria-hidden="true"
                         >
                             <div
-                                className="h-full bg-[#9b2c2c] rounded-full transition-all duration-150 ease-out"
-                                style={{
-                                    width: `${Math.max(8, progressRatio * 100).toFixed(1)}%`,
-                                }}
+                                ref={progressBarRef}
+                                className="h-full bg-[#9b2c2c] rounded-full transition-[width] duration-75 ease-out"
+                                style={{ width: "8%" }}
                             />
                         </div>
                     </div>
@@ -319,7 +336,7 @@ export function TiltStackScroll({
 
                 {/* ── Card 3D Stage (Cards live here) ── */}
                 <div
-                    className="tss-deck relative flex-1 w-full max-w-5xl mx-auto flex items-center justify-center px-4 sm:px-6 my-auto mt-[clamp(28px,6vh,64px)]"
+                    className="tss-deck relative flex-1 w-full max-w-5xl mx-auto flex items-center justify-center px-4 sm:px-6 my-auto mt-3 sm:mt-[clamp(28px,6vh,64px)]"
                     style={{
                         perspective: "1400px",
                         perspectiveOrigin: "50% 65%",
@@ -334,11 +351,11 @@ export function TiltStackScroll({
                                 ref={(el) => {
                                     cardRefs.current[idx] = el;
                                 }}
-                                className="tss-card absolute w-full max-w-[880px] h-[min(450px,calc(100%-24px))]"
+                                className="tss-card absolute left-4 right-4 sm:left-6 sm:right-6 mx-auto w-auto max-w-[880px] h-[min(450px,calc(100%-24px))]"
                                 style={{
-                                    transformStyle: "preserve-3d",
                                     transformOrigin: "50% 90%",
-                                    willChange: "transform, opacity, filter",
+                                    backfaceVisibility: "hidden",
+                                    willChange: "transform, opacity",
                                 }}
                             >
                                 {/* ── Card Box (Unified Frosted Slate-Blue Glass Texture) ── */}
@@ -438,6 +455,33 @@ export function TiltStackScroll({
             </div>
 
             <style>{`
+        .tss-track {
+          height: calc(var(--tss-cards, 6) * 100vh);
+        }
+
+        .tss-card {
+          transform-style: preserve-3d;
+        }
+
+        @media (max-width: 767px) {
+          .tss-track {
+            height: calc(var(--tss-cards, 6) * 72svh);
+          }
+
+          .tss-card {
+            transform-style: flat;
+          }
+
+          .capability-card--solid {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            background-image: linear-gradient(180deg, #e7edf1 0%, #dce4ea 100%);
+            box-shadow:
+              inset 0 1px 0 rgba(255, 255, 255, 0.9),
+              0 16px 34px -18px rgba(15, 23, 42, 0.22);
+          }
+        }
+
         /* ==========================================================================
            Core Capabilities Unified Frosted Slate-Blue Texture (.capability-card--solid)
            Matches the site's shared --card-glass-* frosted slate-blue texture

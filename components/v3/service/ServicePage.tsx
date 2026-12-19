@@ -21,7 +21,9 @@ import ServiceRelatedCards from "./ServiceRelatedCards";
 import type { ServicePageData } from "./types";
 import ServiceHero from "./ServiceHero";
 import ServiceCta from "./ServiceCta";
+import { ProductShowcaseGrid } from "@/components/v3/product/ProductCard";
 import { getServiceHeroImage } from "@/lib/services/hero-images";
+import { resolveLinkedCardVisual } from "@/lib/card-image-resolver";
 
 interface ServicePageProps {
   data: ServicePageData;
@@ -260,6 +262,31 @@ export default function ServicePage({ data }: ServicePageProps) {
               description={capabilities.description}
             />
 
+            {(() => {
+              const linkedVisuals = capabilities.items.map((item) =>
+                item.href ? resolveLinkedCardVisual(item.href, item.title) : null
+              );
+              const showImageCards = capabilities.items.every((item, idx) =>
+                Boolean(item.href && linkedVisuals[idx])
+              );
+
+              if (showImageCards) {
+                return (
+                  <ProductShowcaseGrid
+                    items={capabilities.items.map((item, idx) => ({
+                      key: `${item.href}-${idx}`,
+                      href: item.href!,
+                      title: item.title,
+                      imageSrc: linkedVisuals[idx]!.imageSrc,
+                      imageAlt: item.title,
+                      description: item.description,
+                      variant: linkedVisuals[idx]!.variant,
+                    }))}
+                  />
+                );
+              }
+
+              return (
             <CardGrid max={3}>
               {capabilities.items.map((item, idx) => {
                 const ItemIcon = item.icon;
@@ -321,6 +348,8 @@ export default function ServicePage({ data }: ServicePageProps) {
                 );
               })}
             </CardGrid>
+              );
+            })()}
           </Container>
         </Section>
       )}

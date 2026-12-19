@@ -21,7 +21,7 @@ export const industrialAutomationData: ServicePageData = {
     href: "/services/",
   },
   heroImage: {
-    src: "/images/services/automation_full.jpg",
+    src: "/images/texas-services/23-control-system-design-implementation.png",
     alt: "Industrial automation control system — PLC SCADA integration by Texas Technical Services Kuwait",
   },
   stats: [
