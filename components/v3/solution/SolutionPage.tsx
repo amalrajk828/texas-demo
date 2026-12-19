@@ -53,7 +53,9 @@ import { FadeUp } from "@/components/v3/motion";
 import FolderCard from "@/components/v3/folder/FolderCard";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import ServiceProcessSteps from "@/components/v3/service/ServiceProcessSteps";
+import { ProductShowcaseGrid } from "@/components/v3/product/ProductCard";
 import type { SolutionPageData } from "@/lib/solutions-data";
+import { resolveLinkedCardVisual } from "@/lib/card-image-resolver";
 
 const LIVE_INDUSTRY_SLUGS = new Set([
   "oil-gas",
@@ -473,6 +475,31 @@ export default function SolutionPage({ data }: SolutionPageProps) {
               description={capabilities.description}
             />
 
+            {(() => {
+              const linkedVisuals = capabilities.items.map((item) =>
+                item.href ? resolveLinkedCardVisual(item.href, item.title) : null
+              );
+              const showImageCards = capabilities.items.every((item, idx) =>
+                Boolean(item.href && linkedVisuals[idx])
+              );
+
+              if (showImageCards) {
+                return (
+                  <ProductShowcaseGrid
+                    items={capabilities.items.map((item, idx) => ({
+                      key: `${item.href}-${idx}`,
+                      href: item.href!,
+                      title: item.title,
+                      imageSrc: linkedVisuals[idx]!.imageSrc,
+                      imageAlt: item.title,
+                      description: item.description,
+                      variant: linkedVisuals[idx]!.variant,
+                    }))}
+                  />
+                );
+              }
+
+              return (
             <div className="flex flex-wrap justify-center items-stretch gap-5">
               {capabilities.items.map((item, idx) => {
                 const ItemIcon = item.iconName ? iconMap[item.iconName] : undefined;
@@ -550,6 +577,8 @@ export default function SolutionPage({ data }: SolutionPageProps) {
                 );
               })}
             </div>
+              );
+            })()}
           </Container>
         </Section>
       )}
@@ -563,7 +592,7 @@ export default function SolutionPage({ data }: SolutionPageProps) {
               title={process.title}
               description={process.description}
             />
-            <ServiceProcessSteps steps={process.steps} variant="blue-glass" />
+            <ServiceProcessSteps steps={process.steps} variant="blue-glass" showTopBar={false} />
           </Container>
         </Section>
       )}

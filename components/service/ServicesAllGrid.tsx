@@ -13,7 +13,7 @@ import {
   SERVICES_ALL_COUNT,
 } from "@/lib/services-listing";
 import { isWhiteCutoutServiceCard } from "@/lib/services/service-image-overrides";
-import { ProductHierarchyIcon } from "@/components/v3/productIcons";
+import CategoryFilterBar from "@/components/v3/CategoryFilterBar";
 import { useCategoryHashFilter } from "@/lib/useCategoryHashFilter";
 
 const SERVICE_MAIN_CATEGORY_IDS = SERVICE_MAIN_CATEGORIES.map((c) => c.id);
@@ -86,60 +86,25 @@ export default function ServicesAllGrid({ initialPage = 1 }: { initialPage?: num
       className="relative py-16 sm:py-20 overflow-hidden bg-[#ffffff] scroll-mt-24"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Category Filter Pills — matching /solutions/ & /products/ catalog rhythm */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-black/[0.06]">
-          <div
-            role="tablist"
-            aria-label="Filter services by engineering category"
-            className="flex flex-wrap items-center gap-2.5"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeCategory === "all"}
-              onClick={() => {
-                selectCategory("all");
-                setPage(1);
-              }}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${activeCategory === "all"
-                ? "bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-sm"
-                : "bg-white text-[#3d3d3a] border-black/[0.1] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
-                }`}
-            >
-              All Services ({ALL_SERVICES.length})
-            </button>
-
-            {SERVICE_MAIN_CATEGORIES.map((cat) => {
-              const count = ALL_SERVICES.filter((s) => s.mainCategoryId === cat.id).length;
-              const isSelected = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => {
-                    selectCategory(cat.id);
-                    setPage(1);
-                  }}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${isSelected
-                    ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
-                    : "bg-white text-[#3d3d3a] border-black/[0.1] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
-                    }`}
-                >
-                  <ProductHierarchyIcon iconKey={cat.iconKey} size={14} />
-                  <span>
-                    {cat.shortTitle} ({count})
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <span className="text-[12px] font-mono text-[#6b7280] shrink-0">
-            {ALL_SERVICES.length} Engineering Services Cataloged
-          </span>
-        </div>
+        {/* Category Filter Bar — mobile Filter button + desktop pills */}
+        <CategoryFilterBar<ServiceMainCategoryId>
+          ariaLabel="Filter services by engineering category"
+          allLabel="All Services"
+          totalCount={ALL_SERVICES.length}
+          countSummary={`${ALL_SERVICES.length} Engineering Services Cataloged`}
+          categories={SERVICE_MAIN_CATEGORIES.map((cat) => ({
+            id: cat.id,
+            label: cat.shortTitle,
+            count: ALL_SERVICES.filter((s) => s.mainCategoryId === cat.id).length,
+            iconKey: cat.iconKey,
+          }))}
+          activeCategory={activeCategory}
+          onSelectCategory={(cat) => {
+            selectCategory(cat);
+            setPage(1);
+          }}
+          className="mb-8"
+        />
 
         {/* Search Bar */}
         <div ref={searchRef} className="relative max-w-md mx-auto mb-12">

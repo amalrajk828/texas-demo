@@ -629,31 +629,43 @@ export default function GlassNavbar({
                 if (hasChildren) {
                   return (
                     <div key={item.id} className="shrink-0 flex flex-col rounded-2xl overflow-hidden">
-                      <button
-                        type="button"
-                        onClick={() => setMobileExpanded((prev) => (prev === item.label ? null : item.label))}
-                        aria-expanded={isExpanded}
-                        className={`shrink-0 flex items-center justify-between px-4 py-3 rounded-2xl text-[15px] font-semibold transition-all outline-none focus:outline-none ${active
+                      <div
+                        className={`shrink-0 flex items-center justify-between rounded-2xl transition-all ${active
                           ? "bg-[#8B0000]/10 text-[#8B0000] font-bold"
-                          : "text-[#2a2a28] hover:bg-black/[0.04] active:bg-black/[0.08]"
+                          : "text-[#2a2a28] hover:bg-black/[0.04]"
                           }`}
                       >
-                        <span>{item.label}</span>
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className={`transition-transform duration-200 shrink-0 ${isExpanded ? "rotate-180 text-[#8B0000]" : "rotate-0 text-black/40"
-                            }`}
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="flex-1 min-w-0 px-4 py-3 text-[15px] font-semibold active:bg-black/[0.08] rounded-l-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f]"
                         >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </button>
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setMobileExpanded((prev) => (prev === item.label ? null : item.label))}
+                          aria-expanded={isExpanded}
+                          aria-label={`Toggle ${item.label} options`}
+                          className="w-12 h-11 flex items-center justify-center shrink-0 rounded-r-2xl hover:bg-black/[0.05] active:bg-black/[0.10] outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] cursor-pointer"
+                        >
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            className={`transition-transform duration-200 shrink-0 ${isExpanded ? "rotate-180 text-[#8B0000]" : "rotate-0 text-black/40"
+                              }`}
+                          >
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </button>
+                      </div>
 
                       {/* Accordion Sub-items */}
                       <AnimatePresence initial={false}>
