@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import {
@@ -8,12 +8,19 @@ import {
   SOLUTIONS_CATALOG,
   type SolutionMainCategoryId,
 } from "@/lib/solutions-catalog";
+import { useCategoryHashFilter } from "@/lib/useCategoryHashFilter";
 import { ProductHierarchyIcon } from "@/components/v3/productIcons";
 import SectionHeading from "@/components/v3/SectionHeading";
 import "@/components/v3/service/cap-card-pinned.css";
 
+const SOLUTION_CATEGORY_IDS = SOLUTION_MAIN_CATEGORIES.map((c) => c.id);
+
 export default function SolutionsHubCatalog() {
-  const [activeCategory, setActiveCategory] = useState<SolutionMainCategoryId | "all">("all");
+  const { activeCategory, selectCategory } = useCategoryHashFilter<SolutionMainCategoryId>({
+    validIds: SOLUTION_CATEGORY_IDS,
+    containerId: "all-solutions",
+    basePath: "/solutions/",
+  });
 
   const visibleGroups =
     activeCategory === "all"
@@ -21,7 +28,7 @@ export default function SolutionsHubCatalog() {
       : SOLUTION_MAIN_CATEGORIES.filter((g) => g.id === activeCategory);
 
   return (
-    <div id="all-solutions" className="space-y-12 sm:space-y-16">
+    <div id="all-solutions" className="space-y-12 sm:space-y-16 scroll-mt-28">
       {/* Category Filter Pills — matching /products/ catalog rhythm */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/[0.06]">
         <div
@@ -33,8 +40,8 @@ export default function SolutionsHubCatalog() {
             type="button"
             role="tab"
             aria-selected={activeCategory === "all"}
-            onClick={() => setActiveCategory("all")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border ${
+            onClick={() => selectCategory("all")}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
               activeCategory === "all"
                 ? "bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-sm"
                 : "bg-white text-[#3d3d3a] border-black/[0.1] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
@@ -52,8 +59,8 @@ export default function SolutionsHubCatalog() {
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border ${
+                onClick={() => selectCategory(cat.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
                   isSelected
                     ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
                     : "bg-white text-[#3d3d3a] border-black/[0.1] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
@@ -80,7 +87,7 @@ export default function SolutionsHubCatalog() {
           return (
             <section
               key={group.id}
-              id={group.id}
+              id={`section-${group.id}`}
               aria-labelledby={`heading-${group.id}`}
               className="scroll-mt-28 cap-section--pinned"
             >
@@ -92,19 +99,12 @@ export default function SolutionsHubCatalog() {
                 className="mb-8 sm:mb-10"
               />
 
-              <div
-                className={`cap-card-grid${
-                  items.length === 2 || items.length === 4 ? " cap-card-grid--two" : ""
-                }`}
-              >
+              <div className="cap-card-grid">
                 {items.map((item, idx) => {
                   const formattedNum = String(idx + 1).padStart(2, "0");
 
                   const pinnedCard = (
                     <div className="cap-card--pinned group/cap" data-palette={idx % 5}>
-                      {/* Glossy 3D Crimson Push Pin */}
-                      <span className="cap-pin" aria-hidden="true" />
-
                       {/* Inner Frosted Slate-Glass Panel */}
                       <div className="cap-card-panel">
                         {/* Top row: Large light number, icon chip, and arrow badge */}

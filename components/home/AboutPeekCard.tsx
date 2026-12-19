@@ -83,6 +83,24 @@ export default function AboutPeekCard({ children }: AboutPeekCardProps) {
   const showNudgeHint =
     isAtPeek && isPeekSettled && !userHasScrolledPastTop && !isReducedMotion;
 
+  React.useEffect(() => {
+    const stopEarly = (window as unknown as { __ttsStopEarlyScroll?: () => void }).__ttsStopEarlyScroll;
+    if (typeof stopEarly === "function") {
+      stopEarly();
+    }
+    const clearEarlyClass = () => {
+      document.documentElement.classList.remove("home-early-scroll");
+    };
+    if (window.scrollY <= 80 && isNearTop) {
+      clearEarlyClass();
+      return;
+    }
+    // Keep the CSS guard until Framer Motion finishes settling "scrolled" at 0vh
+    // so there is zero frame where 100vh pushes #blog/#contact under #footer.
+    const timer = window.setTimeout(clearEarlyClass, 450);
+    return () => window.clearTimeout(timer);
+  }, [isNearTop]);
+
   return (
     <motion.div
       className={`about-peek-wrapper peek-${dataPeekState}`}

@@ -18,8 +18,9 @@ export default function BlogGrid({ posts }) {
     const grid = document.getElementById("blog-section");
     grid?.querySelectorAll(".fade-up:not(.visible)").forEach((el) => el.classList.add("visible"));
     const y = (grid?.getBoundingClientRect().top ?? 0) + window.scrollY - 100;
-    if (window.lenis) {
-      window.lenis.scrollTo(y, { duration: 1.2 });
+    const lenis = window.__lenis || window.lenis;
+    if (lenis && typeof lenis.scrollTo === "function") {
+      lenis.scrollTo(y, { duration: 1.2 });
     } else {
       window.scrollTo({ top: y, behavior: "smooth" });
     }

@@ -148,6 +148,14 @@ export const flowMeasurementData: ServicePageData = {
         href: "/service/metering-expert-services/",
         icon: Award,
       },
+      {
+        title: "On-Site Meter Proving & Calibration",
+        category: "Flow Measurement Solutions",
+        description:
+          "Mobile compact piston provers and traceable master meter reference rigs verifying custody meters under real pipeline operating pressure and viscosity without shutdown.",
+        href: "/service/on-site-meter-proving/",
+        icon: Gauge,
+      },
     ],
   },
   process: {

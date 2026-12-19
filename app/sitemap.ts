@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllProductSlugs } from "@/lib/products";
 import { getAllPartnerSlugs } from "@/lib/partners";
 import { blogArticles } from "@/lib/blogArticles";
+import { SERVICES_CATALOG } from "@/lib/services-catalog";
 import { SITE_URL } from "@/lib/site";
 
 const BASE = SITE_URL;
@@ -89,70 +90,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/products/field-instruments/`, lastModified: thisWeek, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/products/frequency-inverter-vfd/`, lastModified: thisWeek, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/products/sensors/`, lastModified: thisWeek, changeFrequency: "monthly", priority: 0.6 },
-
-    // Service pages
-    { url: `${BASE}/service/flow-measurement-solutions/`, lastModified: thisWeek, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/metering-expert-services/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/metering-control-system-integration/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/flow-computer-configuration/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/flow-meter-calibration/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/upgrade-of-metering-control-system/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/repair-upgrades-for-helical-flow-meters/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/system-software-upgrade/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/industrial-automation/`, lastModified: thisWeek, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/plant-automation/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/electrical-instrumentation-works/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/new-installation-design-and-commissioning/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/commissioning-and-start-up-support/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/commissioning-and-after-sales-support/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/inspection-testing/`, lastModified: thisWeek, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/non-destructive-testing-ndt/`, lastModified: thisWeek, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/ultrasonic-testing-ut/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/radiographic-testing-rt/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/magnetic-particle-inspection-mt/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/liquid-penetrant-dye-penetrant-examination-pt/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/eddy-current-testing/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/phased-array-ultrasonic-testing/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/time-of-flight-diffraction/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/magnetic-flux-leakage/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/visual-inspection-vi/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/gamma-ray-pipe-crawler-inspection-systems/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/videoscope/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/mechanical-testing/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/service/tensile-test/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/bend-test/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/impact-test/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/hardness-test/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/fracture-test/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/macro-and-micro-test/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/pullout-test/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/air-permeability-test/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/air-permeability-test-2/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/water-penetration-test/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/water-penetration-test-2/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/exterior-windows-doors-curtain-wall-testing/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/hose-test/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/hose-test-2/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/lifting-equipment-inspection/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/lifting-equipment-inspection-2/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/torque-tightening-bolt-tensioning/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/torque-tightening-bolt-tensioning-2/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/corrosion-control-services-2/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/metallurgical-services/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/metallurgical-services-2/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/heat-treatment-services/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/heat-treatment-services-2/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/specialized-inspection-service/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/validation-and-uncertainty-calculations/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/audits-and-specialized-consultancy/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/advanced-training/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/genuine-spare-parts/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/high-and-low-voltage-cable-steel-structure-supports/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/steel-fabrication/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/structural-steel-erection/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/hand-rail-fabrication/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/supply-and-installation-of-suspended-access-equipments/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/service/constructions/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.6 },
 
     // Services group routes
     { url: `${BASE}/services_group/services/`, lastModified: thisMonth, changeFrequency: "monthly", priority: 0.7 },
@@ -249,6 +186,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
+  // Dynamic Excel-aligned service routes (43)
+  const serviceRoutes: MetadataRoute.Sitemap = SERVICES_CATALOG.map((svc) => ({
+    url: `${BASE}${svc.href}`,
+    lastModified: thisWeek,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
   // Dynamic partner detail routes
   const partnerRoutes: MetadataRoute.Sitemap = getAllPartnerSlugs().map((slug) => ({
     url: `${BASE}/partners/${slug}/`,
@@ -257,5 +202,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...blogRoutes, ...partnerRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...productRoutes, ...blogRoutes, ...partnerRoutes];
 }

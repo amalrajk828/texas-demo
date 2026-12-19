@@ -177,11 +177,13 @@ function StatCard({
         <span className="w-2.5 h-2 rounded-[2px] bg-[#dcd7d2] border border-[#b9b3ad] shadow-2xs -mt-[1px]" />
       </div>
 
-      {/* 3px Dark Red Top Line */}
+      {/* 3px Dark Red Top Line clipped cleanly inside card corners */}
       <div
-        className="absolute top-0 inset-x-0 h-[3px] bg-[#8a302f] rounded-t-[19px] transition-all duration-300 group-hover:h-[4px] pointer-events-none z-10"
+        className="pointer-events-none absolute -inset-[1px] rounded-[20px] overflow-hidden z-10"
         aria-hidden="true"
-      />
+      >
+        <span className="block w-full h-[3px] bg-[#8a302f] transition-[height] duration-300 group-hover:h-[4px]" />
+      </div>
 
       {/* Content wrapper with z-10 to stay crisp above soft sheen */}
       <div className="relative z-10">

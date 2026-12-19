@@ -5,11 +5,13 @@ import type { ServiceProcessStep } from "./types";
 interface ServiceProcessStepsProps {
   steps: ServiceProcessStep[];
   variant?: "default" | "blue-glass";
+  showTopBar?: boolean;
 }
 
 export default function ServiceProcessSteps({
   steps,
   variant = "default",
+  showTopBar = true,
 }: ServiceProcessStepsProps) {
   const isBlueGlass = variant === "blue-glass";
   const cardSurfaceClass = isBlueGlass
@@ -35,7 +37,7 @@ export default function ServiceProcessSteps({
         className={`${cardSurfaceClass} ${widthClass} group relative flex flex-col h-full flex-1 text-center items-center overflow-hidden`}
       >
         {/* ── 4. Thin 3px #8a302f top accent bar, clipped by card border radius ── */}
-        <div className="process-card-top-bar" aria-hidden="true" />
+        {showTopBar && <div className="process-card-top-bar" aria-hidden="true" />}
 
         <div className="glass-layer flex flex-col h-full flex-1 w-full text-center items-center">
           {/* Top row: STEP {num} & Watermark Number */}

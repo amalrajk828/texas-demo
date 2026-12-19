@@ -61,7 +61,7 @@ export const SERVICES_CHILDREN: NavChild[] = [
     group: "Core Services",
   },
   {
-    label: "View All 60+ Services →",
+    label: "Explore All Services →",
     href: "/services/",
     highlight: true,
   },
@@ -303,16 +303,14 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     label: "Services",
-    // Automatically targets first dropdown child
-    href: SERVICES_CHILDREN[0]?.href || "/services/",
+    href: "/services/",
     id: "link-services",
     sectionId: "services",
     children: SERVICES_CHILDREN,
   },
   {
     label: "Industries",
-    // Automatically targets first dropdown child
-    href: INDUSTRIES_CHILDREN[0]?.href || "/industries/",
+    href: "/industries/",
     id: "link-industries",
     sectionId: "industries",
     children: INDUSTRIES_CHILDREN,

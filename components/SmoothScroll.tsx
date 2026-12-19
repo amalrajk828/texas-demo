@@ -8,8 +8,8 @@ function ScrollReset() {
   useLayoutEffect(() => {
     if (typeof window === "undefined") return;
     window.scrollTo(0, 0);
-    const lenis = (window as any).lenis;
-    if (lenis) {
+    const lenis = (window as any).__lenis || (window as any).lenis;
+    if (lenis && typeof lenis.scrollTo === "function") {
       lenis.scrollTo(0, { immediate: true });
     }
   }, [pathname]);

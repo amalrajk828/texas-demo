@@ -2,6 +2,10 @@ import type { ServicePageData } from "@/components/v3/service/types";
 import { flowMeasurementData } from "./flow-measurement-solutions";
 import { inspectionTestingData } from "./inspection-testing";
 import { industrialAutomationData } from "./industrial-automation";
+import { FLOW_NEW_SERVICE_PAGES } from "./services-pages-flow";
+import { INSPECTION_AUTOMATION_NEW_PAGES } from "./services-pages-inspection-automation";
+import { SUPPORT_LIFECYCLE_NEW_PAGES } from "./services-pages-support";
+import { applyServiceUpdates } from "./services-updates";
 import { getServiceIcon } from "./icons";
 import rawRegistry from "./registry-data.json";
 
@@ -11,6 +15,9 @@ const STATIC_SERVICES: Record<string, ServicePageData> = {
   "flow-measurement-solutions": flowMeasurementData,
   "inspection-testing": inspectionTestingData,
   "industrial-automation": industrialAutomationData,
+  ...FLOW_NEW_SERVICE_PAGES,
+  ...INSPECTION_AUTOMATION_NEW_PAGES,
+  ...SUPPORT_LIFECYCLE_NEW_PAGES,
 };
 
 // Typed registry data
@@ -36,10 +43,10 @@ export function getServiceData(slug: string): ServicePageData | undefined {
     };
   }
 
-  return {
+  return applyServiceUpdates({
     ...raw,
     capabilities,
-  } as ServicePageData;
+  } as ServicePageData);
 }
 
 export function getAllServiceSlugs(): string[] {
@@ -49,5 +56,12 @@ export function getAllServiceSlugs(): string[] {
 }
 
 export function getMigratedServiceSlugs(): string[] {
-  return Object.keys(registry);
+  return Array.from(
+    new Set([
+      ...Object.keys(FLOW_NEW_SERVICE_PAGES),
+      ...Object.keys(INSPECTION_AUTOMATION_NEW_PAGES),
+      ...Object.keys(SUPPORT_LIFECYCLE_NEW_PAGES),
+      ...Object.keys(registry),
+    ])
+  );
 }

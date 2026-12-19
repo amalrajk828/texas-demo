@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ChevronRight, ArrowRight } from "lucide-react";
 import {
   PROGRESSIVE_MENU_CONFIGS,
   findProgressivePillarForPath,
+  getProgressiveMenuConfig,
   type ProgressiveMenuConfig,
 } from "@/lib/nav-hierarchies";
 import { normalizeProductPath } from "@/lib/product-hierarchy";
@@ -13,6 +14,7 @@ import { ProductHierarchyIcon } from "./productIcons";
 
 interface MobileProductsMenuProps {
   config?: ProgressiveMenuConfig;
+  menuLabel?: string;
   pathname: string | null;
   onNavigate: () => void;
 }
@@ -24,21 +26,62 @@ interface MobileProductsMenuProps {
  *   Tier 3: Detail links (rendered when the Tier 2 node has child items)
  */
 export default function MobileProductsMenu({
-  config = PROGRESSIVE_MENU_CONFIGS.Products,
+  config,
+  menuLabel,
   pathname,
   onNavigate,
 }: MobileProductsMenuProps) {
-  const matchedPillar = findProgressivePillarForPath(config.pillars, pathname);
+  const resolvedConfig =
+    config ||
+    (menuLabel ? getProgressiveMenuConfig(menuLabel) : null) ||
+    PROGRESSIVE_MENU_CONFIGS.Products;
+  const matchedPillar = findProgressivePillarForPath(
+    resolvedConfig.pillars,
+    pathname,
+    null,
+    resolvedConfig.defaultViewAllHref
+  );
   const [expandedPillarId, setExpandedPillarId] = useState<string | null>(
-    matchedPillar?.id || config.pillars[0]?.id || null
+    matchedPillar?.id || resolvedConfig.pillars[0]?.id || null
   );
   const [expandedSubId, setExpandedSubId] = useState<string | null>(null);
 
+  useEffect(() => {
+    const syncFromHash = () => {
+      const cleanHash = window.location.hash.replace(/^#/, "").trim();
+      const matched = findProgressivePillarForPath(
+        resolvedConfig.pillars,
+        pathname,
+        cleanHash,
+        resolvedConfig.defaultViewAllHref
+      );
+      if (matched) {
+        setExpandedPillarId(matched.id);
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("tts-filter-category", syncFromHash);
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("tts-filter-category", syncFromHash);
+    };
+  }, [pathname, resolvedConfig]);
+
   const normPath = normalizeProductPath(pathname);
+
+  const handleLinkClick = (href: string) => {
+    const hashIdx = href.indexOf("#");
+    if (hashIdx !== -1 && typeof window !== "undefined") {
+      const hash = href.slice(hashIdx + 1);
+      window.dispatchEvent(new CustomEvent("tts-filter-category", { detail: { hash } }));
+    }
+    onNavigate();
+  };
 
   return (
     <div className="flex flex-col gap-1.5 py-1">
-      {config.pillars.map((pillar) => {
+      {resolvedConfig.pillars.map((pillar) => {
         const isPillarOpen = expandedPillarId === pillar.id;
         return (
           <div
@@ -103,7 +146,7 @@ export default function MobileProductsMenu({
                       <div className="flex items-center justify-between gap-1 min-h-[44px] pl-2.5 pr-1">
                         <Link
                           href={sub.href}
-                          onClick={onNavigate}
+                          onClick={() => handleLinkClick(sub.href)}
                           className="flex items-center gap-2.5 flex-1 min-w-0 py-2 outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] rounded-md"
                         >
                           <ProductHierarchyIcon
@@ -192,6 +235,16 @@ export default function MobileProductsMenu({
                     </div>
                   );
                 })}
+                {pillar.href && (
+                  <Link
+                    href={pillar.href}
+                    onClick={() => handleLinkClick(pillar.href!)}
+                    className="inline-flex items-center justify-between gap-2 px-3 py-2 mt-0.5 rounded-[10px] bg-[#8a302f]/[0.06] text-[12px] font-bold text-[#8a302f]"
+                  >
+                    <span>Filter {pillar.shortTitle}</span>
+                    <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             )}
           </div>
@@ -200,11 +253,11 @@ export default function MobileProductsMenu({
 
       {/* View All Catalog CTA */}
       <Link
-        href={config.defaultViewAllHref}
+        href={resolvedConfig.defaultViewAllHref}
         onClick={onNavigate}
         className="shrink-0 mt-1 flex items-center justify-center min-h-[44px] p-2.5 rounded-full border border-dashed border-[#8a302f]/30 bg-[#8a302f]/[0.06] text-[#8a302f] font-bold text-xs text-center outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f]"
       >
-        {config.defaultViewAllLabel}
+        {resolvedConfig.defaultViewAllLabel}
       </Link>
     </div>
   );

@@ -5,8 +5,10 @@ import {
   Container,
   SectionHeading,
   CTASection,
-  ProductShowcaseGrid,
 } from "@/components/v3";
+import IndustriesFilterGrid, {
+  type IndustryFilterItem,
+} from "@/components/v3/industry/IndustriesFilterGrid";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
@@ -46,13 +48,14 @@ export const metadata: Metadata = {
   ],
 };
 
-const INDUSTRIES = [
+const INDUSTRIES: IndustryFilterItem[] = [
   {
     name: "Oil & Gas",
     slug: "oil-gas",
     sub: "Upstream · Midstream · Downstream",
     image: "/oil_and_gas.jpg",
     desc: "Comprehensive solutions tailored to the unique needs of oil and gas operations — from advanced flow metering solutions to precision flow meters, flow computers, and analyzers optimizing operations.",
+    mainCategoryId: "ind-energy-hydrocarbons",
   },
   {
     name: "Refinery",
@@ -60,6 +63,7 @@ const INDUSTRIES = [
     sub: "Process Control · CEMS",
     image: "/refinery.webp",
     desc: "Cutting-edge offerings for refinery operations including precision flow meters, flow computers, CEMS, and analyzers providing downstream facilities with essential industrial automation.",
+    mainCategoryId: "ind-energy-hydrocarbons",
   },
   {
     name: "Petrochemicals",
@@ -67,6 +71,7 @@ const INDUSTRIES = [
     sub: "Process Automation · Flow Solutions",
     image: "/petrochemical.webp",
     desc: "State-of-the-art flow metering solutions, precise flow meters, flow computers, and analytical instrumentation catering to complex chemical and polymer production environments.",
+    mainCategoryId: "ind-energy-hydrocarbons",
   },
   {
     name: "LNG",
@@ -74,6 +79,7 @@ const INDUSTRIES = [
     sub: "Custody Transfer · Metering · Safety",
     image: "/lng.jpg",
     desc: "Products designed to enhance LNG plant operations, providing cutting-edge cryogenic flow metering solutions, precision meters, flow computers, and analyzers ensuring safety and measurement accuracy.",
+    mainCategoryId: "ind-energy-hydrocarbons",
   },
   {
     name: "Power Plant",
@@ -81,6 +87,7 @@ const INDUSTRIES = [
     sub: "Generation · Emissions · Grid",
     image: "/power_plant.jpg",
     desc: "OEM products tailored for power generation, including CEMS, flow meters, flow computers, analyzers, and industrial process automation systems optimizing performance and emissions.",
+    mainCategoryId: "ind-power-heavy",
   },
   {
     name: "Water Treatment",
@@ -88,6 +95,7 @@ const INDUSTRIES = [
     sub: "Municipal · Industrial",
     image: "/water_treatment.webp",
     desc: "Advanced solutions designed for municipal and industrial water treatment facilities, including CEMS, analyzers, and process automation delivering accurate monitoring and operational efficiency.",
+    mainCategoryId: "ind-power-heavy",
   },
   {
     name: "Cement",
@@ -95,6 +103,7 @@ const INDUSTRIES = [
     sub: "Production · Quality · CEMS",
     image: "/cement_industry.jpg",
     desc: "OEM products tailored for the cement industry, encompassing CEMS, analyzers, and process automation systems optimizing emissions monitoring and continuous batch production.",
+    mainCategoryId: "ind-power-heavy",
   },
   {
     name: "Metal & Steel",
@@ -102,6 +111,7 @@ const INDUSTRIES = [
     sub: "Monitoring · Safety · Efficiency",
     image: "/metal_and_steel.jpg",
     desc: "Engineered solutions for metal and steel fabrication featuring CEMS, metallurgical testing, and industrial process automation enhancing quality control and safety.",
+    mainCategoryId: "ind-power-heavy",
   },
 ];
 
@@ -144,16 +154,7 @@ export default function IndustriesPage() {
             className="mb-12 sm:mb-16"
           />
 
-          <ProductShowcaseGrid
-            items={INDUSTRIES.map((ind) => ({
-              key: ind.slug,
-              href: `/industries/${ind.slug}/`,
-              imageSrc: ind.image,
-              imageAlt: ind.name,
-              title: ind.name,
-              description: ind.desc,
-            }))}
-          />
+          <IndustriesFilterGrid items={INDUSTRIES} />
         </Container>
       </Section>
 
