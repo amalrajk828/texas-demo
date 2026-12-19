@@ -214,6 +214,7 @@ export default function ProductCard({
   const radialBg = `radial-gradient(circle at 50% 38%, ${hexToRgba(radialColor, 0.65)} 0%, ${hexToRgba(radialColor, 0.1)} 72%), linear-gradient(160deg, ${resolvedTint.t1}, ${resolvedTint.t2})`;
 
   const resolvedSrc = imageSrc?.trim() || "";
+  const isWhiteStudioCutout = resolvedSrc.startsWith("/images/texas-services-cards/");
 
   return (
     <Link
@@ -272,7 +273,7 @@ export default function ProductCard({
               src={resolvedSrc}
               alt={imageAlt || title}
               loading="lazy"
-              className="cutout-img"
+              className={isWhiteStudioCutout ? "cutout-img cutout-multiply" : "cutout-img"}
             />
           )
         ) : (
@@ -311,6 +312,7 @@ export interface ProductShowcaseGridItem {
   imageAlt?: string;
   description?: string | null;
   highlightTerms?: string[];
+  variant?: "cutout" | "cover";
 }
 
 interface ProductShowcaseGridProps {
@@ -390,7 +392,7 @@ export function ProductShowcaseGrid({ items, className = "" }: ProductShowcaseGr
           data-card-key={item.key}
         >
           <ProductCard
-            variant="cover"
+            variant={item.variant || "cover"}
             href={item.href}
             title={item.title}
             label={item.label}

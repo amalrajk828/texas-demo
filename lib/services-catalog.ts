@@ -1,4 +1,5 @@
 import type { NavHierarchyIconKey } from "@/components/v3/productIcons";
+import { resolveServiceCardThumbnail } from "@/lib/services/service-image-overrides";
 
 export type ServiceMainCategoryId =
   | "flow-measurement-calibration"
@@ -91,7 +92,7 @@ export const SERVICE_SUBCATEGORY_DESCRIPTIONS: Record<string, string> = {
     "Preventive AMC agreements, 10-year control room lifecycle & remote telemetry",
 };
 
-export const SERVICES_CATALOG: ServiceCatalogEntry[] = [
+const RAW_SERVICES_CATALOG: ServiceCatalogEntry[] = [
   // ── 1A. Flow Measurement & Calibration → Flow Measurement Services (8) ──
   {
     id: "svc-metering-control-integration",
@@ -841,5 +842,10 @@ export const SERVICES_CATALOG: ServiceCatalogEntry[] = [
     industries: ["Oil & Gas", "Pipelines", "Power Plant", "Water Treatment", "Utilities"],
   },
 ];
+
+export const SERVICES_CATALOG: ServiceCatalogEntry[] = RAW_SERVICES_CATALOG.map((entry) => ({
+  ...entry,
+  image: resolveServiceCardThumbnail(entry.href, entry.image),
+}));
 
 export const SERVICES_CATALOG_COUNT = SERVICES_CATALOG.length; // 43

@@ -26,6 +26,11 @@ import HangingStatCards, { HangingCardChrome } from "./HangingStatCards";
 import FlowMeterVideoCard from "@/components/v3/product/FlowMeterVideoCard";
 import type { ServicePageData } from "./types";
 import { getServiceHeroImage } from "@/lib/services/hero-images";
+import {
+  isTexasServiceCoverImage,
+  isWhiteCutoutServiceCard,
+  resolveServiceCardThumbnail,
+} from "@/lib/services/service-image-overrides";
 import "./cap-card-pinned.css";
 
 interface RedesignedServiceTemplateProps {
@@ -156,6 +161,7 @@ export default function RedesignedServiceTemplate({
       : undefined;
   const isHeroCutout = Boolean(
     resolvedHeroVisual &&
+      !isTexasServiceCoverImage(resolvedHeroVisual.src) &&
       (("fit" in resolvedHeroVisual && resolvedHeroVisual.fit === "contain") ||
         resolvedHeroVisual.src.endsWith(".png"))
   );
@@ -832,11 +838,16 @@ export default function RedesignedServiceTemplate({
                   const itemHref = `/service/${item.slug}/`;
                   const visual = RELATED_SERVICE_IMAGES[item.slug];
                   const fallback = !visual ? getServiceHeroImage(item.slug, item.label) : undefined;
-                  const imageSrc = visual?.src || fallback?.src;
+                  const baseImageSrc = visual?.src || fallback?.src;
+                  const imageSrc = baseImageSrc ? resolveServiceCardThumbnail(item.slug, baseImageSrc) : resolveServiceCardThumbnail(item.slug, "");
+                  const isWhiteCard = isWhiteCutoutServiceCard(imageSrc);
                   const isCutout = Boolean(
-                    visual?.cutout ||
-                      (fallback && "fit" in fallback && fallback.fit === "contain") ||
-                      imageSrc?.endsWith(".png")
+                    imageSrc &&
+                      !isTexasServiceCoverImage(imageSrc) &&
+                      (isWhiteCard ||
+                        visual?.cutout ||
+                        (fallback && "fit" in fallback && fallback.fit === "contain") ||
+                        imageSrc.endsWith(".png"))
                   );
 
                   return (
@@ -861,7 +872,13 @@ export default function RedesignedServiceTemplate({
                             src={imageSrc}
                             alt={item.label}
                             loading="lazy"
-                            className={isCutout ? "cutout-img" : "cover-img"}
+                            className={
+                              isCutout
+                                ? isWhiteCard
+                                  ? "cutout-img cutout-multiply"
+                                  : "cutout-img"
+                                : "cover-img"
+                            }
                           />
                         ) : (
                           <div className="w-full h-full flex flex-col items-center justify-center text-[#525252]">

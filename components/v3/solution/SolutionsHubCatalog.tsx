@@ -10,7 +10,6 @@ import {
 } from "@/lib/solutions-catalog";
 import { useCategoryHashFilter } from "@/lib/useCategoryHashFilter";
 import { ProductHierarchyIcon } from "@/components/v3/productIcons";
-import SectionHeading from "@/components/v3/SectionHeading";
 import "@/components/v3/service/cap-card-pinned.css";
 
 const SOLUTION_CATEGORY_IDS = SOLUTION_MAIN_CATEGORIES.map((c) => c.id);
@@ -22,10 +21,10 @@ export default function SolutionsHubCatalog() {
     basePath: "/solutions/",
   });
 
-  const visibleGroups =
+  const visibleSolutions =
     activeCategory === "all"
-      ? SOLUTION_MAIN_CATEGORIES
-      : SOLUTION_MAIN_CATEGORIES.filter((g) => g.id === activeCategory);
+      ? SOLUTIONS_CATALOG
+      : SOLUTIONS_CATALOG.filter((s) => s.mainCategoryId === activeCategory);
 
   return (
     <div id="all-solutions" className="space-y-12 sm:space-y-16 scroll-mt-28">
@@ -80,28 +79,11 @@ export default function SolutionsHubCatalog() {
         </span>
       </div>
 
-      {/* Grouped Category Sections — Pinned-Note Card Design adapted from Service Pages */}
-      <div className="space-y-16 sm:space-y-20">
-        {visibleGroups.map((group) => {
-          const items = SOLUTIONS_CATALOG.filter((s) => s.mainCategoryId === group.id);
-          return (
-            <section
-              key={group.id}
-              id={`section-${group.id}`}
-              aria-labelledby={`heading-${group.id}`}
-              className="scroll-mt-28 cap-section--pinned"
-            >
-              <SectionHeading
-                eyebrow={group.badge}
-                title={group.title}
-                description={group.description}
-                align="left"
-                className="mb-8 sm:mb-10"
-              />
-
-              <div className="cap-card-grid">
-                {items.map((item, idx) => {
-                  const formattedNum = String(idx + 1).padStart(2, "0");
+      {/* Unified Solutions Card Grid — Pinned-Note Card Design adapted from Service Pages */}
+      <div className="cap-section--pinned">
+        <div className="cap-card-grid">
+          {visibleSolutions.map((item, idx) => {
+            const formattedNum = String(idx + 1).padStart(2, "0");
 
                   const pinnedCard = (
                     <div className="cap-card--pinned group/cap" data-palette={idx % 5}>
@@ -180,7 +162,7 @@ export default function SolutionsHubCatalog() {
                   );
 
                   const mobileConnector =
-                    idx < items.length - 1 ? (
+                    idx < visibleSolutions.length - 1 ? (
                       <svg
                         className="cap-card-connector"
                         viewBox="0 0 112 44"
@@ -206,10 +188,7 @@ export default function SolutionsHubCatalog() {
                     </div>
                   );
                 })}
-              </div>
-            </section>
-          );
-        })}
+        </div>
       </div>
     </div>
   );

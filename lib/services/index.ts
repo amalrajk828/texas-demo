@@ -6,6 +6,7 @@ import { FLOW_NEW_SERVICE_PAGES } from "./services-pages-flow";
 import { INSPECTION_AUTOMATION_NEW_PAGES } from "./services-pages-inspection-automation";
 import { SUPPORT_LIFECYCLE_NEW_PAGES } from "./services-pages-support";
 import { applyServiceUpdates } from "./services-updates";
+import { resolveServiceHeroImage } from "./service-image-overrides";
 import { getServiceIcon } from "./icons";
 import rawRegistry from "./registry-data.json";
 
@@ -23,9 +24,21 @@ const STATIC_SERVICES: Record<string, ServicePageData> = {
 // Typed registry data
 const registry = rawRegistry as Record<string, ServicePageData>;
 
+function withHeroImageOverride(data: ServicePageData): ServicePageData {
+  const overrideSrc = resolveServiceHeroImage(data.slug, "");
+  if (!overrideSrc) return data;
+  return {
+    ...data,
+    heroImage: {
+      src: overrideSrc,
+      alt: data.heroImage?.alt || `${data.title} engineering services`,
+    },
+  };
+}
+
 export function getServiceData(slug: string): ServicePageData | undefined {
   if (STATIC_SERVICES[slug]) {
-    return STATIC_SERVICES[slug];
+    return withHeroImageOverride(STATIC_SERVICES[slug]);
   }
 
   const raw = registry[slug];
@@ -43,10 +56,12 @@ export function getServiceData(slug: string): ServicePageData | undefined {
     };
   }
 
-  return applyServiceUpdates({
-    ...raw,
-    capabilities,
-  } as ServicePageData);
+  return withHeroImageOverride(
+    applyServiceUpdates({
+      ...raw,
+      capabilities,
+    } as ServicePageData)
+  );
 }
 
 export function getAllServiceSlugs(): string[] {

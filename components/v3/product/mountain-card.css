@@ -120,6 +120,12 @@
   z-index: 1 !important;
 }
 
+.mountain-shot.is-cutout img.cutout-img.cutout-multiply,
+.mountain-shot img.cutout-img.cutout-multiply {
+  mix-blend-mode: multiply !important;
+  filter: brightness(1.03) contrast(1.04) !important;
+}
+
 /* Image hover rule moved into @media (any-hover: hover) and :focus-visible above */
 
 /* ── 38px Round Arrow Button (Top-Right) ── */
