@@ -2,6 +2,7 @@ import {
   SERVICES_CATALOG,
   type ServiceMainCategoryId,
 } from "@/lib/services-catalog";
+import { resolveServiceCardThumbnail } from "@/lib/services/service-image-overrides";
 
 export interface LegacyServiceItem {
   title: string;
@@ -82,6 +83,7 @@ const EXTRA_FROM_CATALOG: ServiceItem[] = SERVICES_CATALOG
 
 const LEGACY_WITH_MAIN: ServiceItem[] = LEGACY_AND_CORE_SERVICES.map((s) => ({
   ...s,
+  image: resolveServiceCardThumbnail(s.href, s.image),
   mainCategoryId: resolveServiceMainCategory(s.href, s.category),
 }));
 

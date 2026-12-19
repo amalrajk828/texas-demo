@@ -12,6 +12,7 @@ import {
   ALL_SERVICES,
   SERVICES_ALL_COUNT,
 } from "@/lib/services-listing";
+import { isWhiteCutoutServiceCard } from "@/lib/services/service-image-overrides";
 import { ProductHierarchyIcon } from "@/components/v3/productIcons";
 import { useCategoryHashFilter } from "@/lib/useCategoryHashFilter";
 
@@ -188,6 +189,7 @@ export default function ServicesAllGrid({ initialPage = 1 }: { initialPage?: num
                 imageSrc: svc.image,
                 imageAlt: svc.title,
                 description: svc.body,
+                variant: isWhiteCutoutServiceCard(svc.image) ? "cutout" : "cover",
               }))}
             />
           </div>
