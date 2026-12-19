@@ -46,7 +46,6 @@ import {
   Container,
   Section,
   SectionHeading,
-  PageHero,
   SpecTable,
   CTASection,
 } from "@/components/v3";
@@ -175,45 +174,163 @@ export default function SolutionPage({ data }: SolutionPageProps) {
     return tone;
   };
 
+  const heroVisual = heroImage || overview?.image;
+  const isHeroCutout = Boolean(
+    heroVisual &&
+      (("fit" in heroVisual && heroVisual.fit === "contain") ||
+        heroVisual.src.endsWith(".png") ||
+        heroVisual.src.endsWith(".svg"))
+  );
+  const heroChips: string[] =
+    stats && stats.length > 0
+      ? stats.slice(0, 4).map((s) => (s.label ? `${s.value} — ${s.label}` : s.value))
+      : overview?.checklist?.slice(0, 4) || [];
+  const resolvedBreadcrumbs =
+    breadcrumbs && breadcrumbs.length > 0
+      ? breadcrumbs
+      : [
+          { label: "Home", href: "/" },
+          { label: "Solutions", href: "/solutions/" },
+          { label: title },
+        ];
+
   return (
     <div className="w-full bg-[#ffffff] text-[#1a1a1a]">
-      {/* ── 1. PageHero ── */}
-      <PageHero
-        eyebrow={category}
-        title={title}
-        description={subtitle}
-        breadcrumbs={breadcrumbs}
-        showBreadcrumb={false}
-        primaryCta={primaryCta}
-        secondaryCta={secondaryCta}
-        stats={stats}
-      />
+      {/* ── 1. Two-Column Split Hero (adapted from Product Detail design) ── */}
+      <section className="relative bg-[#ffffff] pt-28 pb-12 sm:pt-32 sm:pb-16 border-b border-black/[0.06] overflow-hidden">
+        <Container>
+          {/* Breadcrumb row */}
+          <nav aria-label="Breadcrumb" className="mb-4">
+            <ol className="flex flex-wrap items-center gap-1.5 text-[12.5px] font-mono text-[#6b7280]">
+              {resolvedBreadcrumbs.map((item, idx) => (
+                <li key={idx} className="flex items-center gap-1.5">
+                  {idx > 0 && (
+                    <ChevronRight className="w-3.5 h-3.5 text-[#9ca3af] shrink-0" />
+                  )}
+                  {idx === resolvedBreadcrumbs.length - 1 || !item.href ? (
+                    <span className="font-semibold text-[#8a302f] truncate max-w-[220px] sm:max-w-none">
+                      {item.label}
+                    </span>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="hover:text-[#1a1c20] transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-      {/* Hero Image banner below hero text if provided */}
-      {heroImage && (
-        <div className="relative -mt-6 sm:-mt-10 mb-8 sm:mb-12 z-20">
-          <Container>
-            <FadeUp>
-              <div className="relative w-full aspect-[21/9] max-h-[480px] rounded-[24px] sm:rounded-[28px] overflow-hidden border border-black/[0.08] shadow-[0_24px_50px_-15px_rgba(0,0,0,0.12)] bg-black/5">
-                <Image
-                  src={heroImage.src}
-                  alt={heroImage.alt}
-                  fill
-                  priority
-                  className="object-cover"
-                  style={
-                    heroImage.objectPosition
-                      ? { objectPosition: heroImage.objectPosition }
-                      : undefined
-                  }
-                  sizes="(max-width: 1420px) 100vw, 1420px"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Column: Category, Title, Summary, Highlight Chips & Actions */}
+            <div className="lg:col-span-7">
+              {category && (
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8a302f]/[0.08] text-[#8a302f] text-[12px] font-mono font-bold uppercase tracking-wider mb-3">
+                  <span>{category}</span>
+                </div>
+              )}
+
+              <h1 className="font-heading text-[32px] sm:text-[42px] lg:text-[46px] font-bold text-[#1a1c20] leading-[1.08] tracking-tight mb-4">
+                {title}
+              </h1>
+
+              {subtitle && (
+                <p className="text-[15.5px] sm:text-[17px] text-[#4b5563] leading-relaxed mb-6 max-w-2xl">
+                  {subtitle}
+                </p>
+              )}
+
+              {/* Highlight Chips */}
+              {heroChips.length > 0 && (
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {heroChips.map((chip, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-black/[0.06] text-[12.5px] text-[#374151] font-medium shadow-xs max-w-[280px]"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-[#8a302f] shrink-0" />
+                      <span className="truncate">{chip}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3.5">
+                {primaryCta && (
+                  <Link
+                    href={primaryCta.href}
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-white text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-md"
+                    style={{ backgroundColor: "var(--brand-action, #8a302f)" }}
+                  >
+                    <span>{primaryCta.label}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
+
+                {secondaryCta && (
+                  <Link
+                    href={secondaryCta.href}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white hover:bg-[#ece9e6] text-[#1a1c20] border border-black/[0.08] text-[14px] font-semibold transition-all duration-300 shadow-xs hover:-translate-y-0.5"
+                  >
+                    <span>{secondaryCta.label}</span>
+                    <ArrowRight className="w-4 h-4 text-[#8a302f]" />
+                  </Link>
+                )}
               </div>
-            </FadeUp>
-          </Container>
-        </div>
-      )}
+            </div>
+
+            {/* Right Column: Framed Showcase Visual Card */}
+            {heroVisual && (
+              <div className="lg:col-span-5 flex flex-col items-center">
+                <div className="w-full rounded-[40px] bg-[#f4f4f4] p-5 sm:p-7 border-[6px] border-white shadow-[0_24px_48px_-12px_rgba(0,0,0,0.14)] relative overflow-hidden">
+                  <div
+                    className={`w-full aspect-[4/3] rounded-[30px] relative flex items-center justify-center overflow-hidden ${
+                      isHeroCutout ? "p-6 sm:p-8" : ""
+                    }`}
+                    style={{
+                      background:
+                        "radial-gradient(circle at 50% 40%, #f5f5f5 0%, rgba(215, 220, 226, 0.38) 100%), linear-gradient(160deg, #dedede, #f5f5f5)",
+                    }}
+                  >
+                    {isHeroCutout ? (
+                      <div className="relative w-full h-full flex items-center justify-center">
+                        <Image
+                          src={heroVisual.src}
+                          alt={heroVisual.alt}
+                          fill
+                          priority
+                          sizes="(max-width: 1024px) 100vw, 40vw"
+                          className="object-contain p-2 transition-transform duration-500 hover:scale-105 drop-shadow-[0_18px_24px_rgba(0,0,0,0.22)]"
+                        />
+                      </div>
+                    ) : (
+                      <Image
+                        src={heroVisual.src}
+                        alt={heroVisual.alt}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        className="object-cover transition-transform duration-500 hover:scale-105"
+                        style={
+                          heroImage &&
+                          heroVisual === heroImage &&
+                          heroImage.objectPosition
+                            ? { objectPosition: heroImage.objectPosition }
+                            : undefined
+                        }
+                      />
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </Container>
+      </section>
 
       {/* ── 2. Overview Section ── */}
       {overview && (
@@ -293,7 +410,7 @@ export default function SolutionPage({ data }: SolutionPageProps) {
                       </div>
                     )}
 
-                    <div className="pt-2">
+                    <div className="pt-2 flex justify-center lg:justify-start">
                       <Link
                         href={primaryCta.href}
                         className="btn-primary inline-flex items-center gap-2 text-white font-bold text-[13px] sm:text-[14px] uppercase tracking-[0.03em] px-7 py-3.5 rounded-full transition-all duration-200"
@@ -307,9 +424,9 @@ export default function SolutionPage({ data }: SolutionPageProps) {
               </div>
             ) : (
               /* If no image: single centered column */
-              <div className="max-w-[48rem] mx-auto">
+              <div className="max-w-[1120px] mx-auto">
                 <FadeUp>
-                  <div className="space-y-4 text-[15px] sm:text-[16.5px] text-[#595956] leading-[1.8] mb-8 text-left sm:text-center">
+                  <div className="space-y-4 text-[15px] sm:text-[16.5px] text-[#595956] leading-[1.75] mb-8 text-left sm:text-center">
                     {overview.paragraphs.map((p, pIdx) => (
                       <p key={pIdx}>{p}</p>
                     ))}

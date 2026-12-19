@@ -1044,6 +1044,14 @@
   will-change: transform;
 }
 
+/* Pre-hydration safety guard: if the visitor is already scrolled past the hero
+   before React hydrates, cancel the SSR translateY(100vh) so bottom sections (#blog,
+   #contact) cannot be pushed underneath #footer. */
+html.home-early-scroll .about-peek-wrapper {
+  transform: none !important;
+  transition: none !important;
+}
+
 .about-peek-hint {
   position: absolute;
   top: 14px;

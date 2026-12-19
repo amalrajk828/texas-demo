@@ -9,10 +9,10 @@ export interface CardTint {
   t2: string;
 }
 
-export const UNIFIED_CARD_TINT: CardTint = { t1: "#c9c1ad", t2: "#efebdf" };
+export const UNIFIED_CARD_TINT: CardTint = { t1: "#dedede", t2: "#f5f5f5" };
 
 export const CARD_TINT_PALETTE: CardTint[] = [
-  UNIFIED_CARD_TINT, // warm sand (unified across all showcase cards)
+  UNIFIED_CARD_TINT, // neutral light studio grey (unified across all showcase cards)
 ];
 
 function hexToRgba(hex: string, alpha: number): string {

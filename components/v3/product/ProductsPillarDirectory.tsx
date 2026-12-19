@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -8,12 +8,15 @@ import {
   normalizeProductPath,
   type ProductPillar,
 } from "@/lib/product-hierarchy";
+import { useCategoryHashFilter } from "@/lib/useCategoryHashFilter";
 import { ProductHierarchyIcon } from "../productIcons";
 import CategoryMountainGrid, { type CategoryItem } from "./CategoryMountainGrid";
 
 interface ProductsPillarDirectoryProps {
   categories: CategoryItem[];
 }
+
+const PRODUCT_PILLAR_IDS = PRODUCT_PILLARS.map((p) => p.id);
 
 /**
  * Organizes the 12 product lines on `/products/` into KROHNE-style Main Category Pillars
@@ -22,30 +25,12 @@ interface ProductsPillarDirectoryProps {
 export default function ProductsPillarDirectory({
   categories,
 }: ProductsPillarDirectoryProps) {
-  const [activePillarId, setActivePillarId] = useState<string>("all");
-
-  // Sync optional hash anchor (/products/#flow-field-instrumentation) cleanly after mount
-  useEffect(() => {
-    const syncFromHash = () => {
-      const hash = window.location.hash.replace(/^#/, "").trim();
-      if (!hash) return;
-      const matched = PRODUCT_PILLARS.find((p) => p.id === hash);
-      if (matched) {
-        setActivePillarId(matched.id);
-        const target = document.getElementById(matched.id);
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }
-    };
-    syncFromHash();
-    window.addEventListener("hashchange", syncFromHash);
-    window.addEventListener("popstate", syncFromHash);
-    return () => {
-      window.removeEventListener("hashchange", syncFromHash);
-      window.removeEventListener("popstate", syncFromHash);
-    };
-  }, []);
+  const { activeCategory: activePillarId, selectCategory: setActivePillarId } =
+    useCategoryHashFilter<string>({
+      validIds: PRODUCT_PILLAR_IDS,
+      containerId: "all-products",
+      basePath: "/products/",
+    });
 
   const pillarSections = useMemo(() => {
     const catByHref = new Map<string, CategoryItem>();
@@ -70,49 +55,55 @@ export default function ProductsPillarDirectory({
   }, [pillarSections, activePillarId]);
 
   return (
-    <div>
+    <div id="all-products" className="scroll-mt-28">
       {/* ── Tier 1: Main Category Pillar Filter Tabs ── */}
-      <div
-        className="flex flex-wrap items-center gap-2.5 mb-10"
-        role="tablist"
-        aria-label="Filter by Main Product Category"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activePillarId === "all"}
-          onClick={() => setActivePillarId("all")}
-          className={`px-4 py-2.5 rounded-full text-[13px] font-semibold transition-all duration-200 cursor-pointer border outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
-            activePillarId === "all"
-              ? "bg-[#171717] text-white border-[#171717] shadow-sm"
-              : "bg-white text-[#4a4846] border-black/[0.08] hover:border-[#8a302f]/40 hover:text-[#171717]"
-          }`}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-10 border-b border-black/[0.06]">
+        <div
+          className="flex flex-wrap items-center gap-2.5"
+          role="tablist"
+          aria-label="Filter by Main Product Category"
         >
-          All Main Categories ({categories.length})
-        </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activePillarId === "all"}
+            onClick={() => setActivePillarId("all")}
+            className={`px-4 py-2.5 rounded-full text-[13px] font-semibold transition-all duration-200 cursor-pointer border outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
+              activePillarId === "all"
+                ? "bg-[#171717] text-white border-[#171717] shadow-sm"
+                : "bg-white text-[#4a4846] border-black/[0.08] hover:border-[#8a302f]/40 hover:text-[#171717]"
+            }`}
+          >
+            All Main Categories ({categories.length})
+          </button>
 
-        {pillarSections.map(({ pillar, cards }) => {
-          const isSelected = activePillarId === pillar.id;
-          return (
-            <button
-              key={pillar.id}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => setActivePillarId(pillar.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-semibold transition-all duration-200 cursor-pointer border outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
-                isSelected
-                  ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
-                  : "bg-white text-[#4a4846] border-black/[0.08] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
-              }`}
-            >
-              <ProductHierarchyIcon iconKey={pillar.iconKey} size={14} />
-              <span>
-                {pillar.shortTitle} ({cards.length})
-              </span>
-            </button>
-          );
-        })}
+          {pillarSections.map(({ pillar, cards }) => {
+            const isSelected = activePillarId === pillar.id;
+            return (
+              <button
+                key={pillar.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActivePillarId(pillar.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-semibold transition-all duration-200 cursor-pointer border outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
+                  isSelected
+                    ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
+                    : "bg-white text-[#4a4846] border-black/[0.08] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
+                }`}
+              >
+                <ProductHierarchyIcon iconKey={pillar.iconKey} size={14} />
+                <span>
+                  {pillar.shortTitle} ({cards.length})
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <span className="text-[12px] font-mono text-[#6b7280] shrink-0">
+          {categories.length} Product Categories Cataloged
+        </span>
       </div>
 
       {/* ── Main Category Sections -> Sub-category Mountain Cards ── */}
@@ -120,7 +111,7 @@ export default function ProductsPillarDirectory({
         {visibleSections.map(({ pillar, cards }) => (
           <div
             key={`${pillar.id}-${activePillarId}`}
-            id={pillar.id}
+            id={`section-${pillar.id}`}
             className="scroll-mt-28"
           >
             {/* Main Category Header Bar */}

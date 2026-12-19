@@ -13,21 +13,38 @@ import {
   type ProgressiveMenuConfig,
 } from "@/lib/nav-hierarchies";
 import { normalizeProductPath } from "@/lib/product-hierarchy";
-import { getProductBySlug, getProductsByPath } from "@/lib/products";
 import { ProductHierarchyIcon } from "./productIcons";
 import "./nav-dd.css";
 
 const THUMB_BOX_SIZE = 84;
 
+type ProductLookupMod = typeof import("@/lib/products");
+let productLookupCache: ProductLookupMod | null = null;
+let productLookupPromise: Promise<ProductLookupMod> | null = null;
+
+function ensureProductLookupLoaded(onLoaded?: () => void) {
+  if (productLookupCache) return;
+  if (!productLookupPromise) {
+    productLookupPromise = import("@/lib/products").then((mod) => {
+      productLookupCache = mod;
+      return mod;
+    });
+  }
+  if (onLoaded) {
+    void productLookupPromise.then(() => onLoaded());
+  }
+}
+
 function resolveTier3Thumbnail(href: string, explicitImage?: string): string | null {
   if (explicitImage) return explicitImage;
+  if (!productLookupCache) return null;
   const cleanHref = href.split("#")[0];
   if (cleanHref.startsWith("/portfolio/")) {
     const slug = cleanHref.replace(/^\/portfolio\/|\/$/g, "");
-    return getProductBySlug(slug)?.image || null;
+    return productLookupCache.getProductBySlug(slug)?.image || null;
   }
   if (cleanHref.startsWith("/products/")) {
-    return getProductsByPath(cleanHref)[0]?.image || null;
+    return productLookupCache.getProductsByPath(cleanHref)[0]?.image || null;
   }
   return null;
 }
@@ -74,7 +91,42 @@ function ProgressiveMegaPanel({
   // Start collapsed to Column 1 ONLY until the user hovers/selects an option
   const [activePillarId, setActivePillarId] = useState<string | null>(null);
   const [activeSubId, setActiveSubId] = useState<string | null>(null);
+  const [activeHash, setActiveHash] = useState<string>("");
   const [hoveredThumb, setHoveredThumb] = useState<{ label: string; image: string } | null>(null);
+  const [, setThumbModuleReady] = useState(() => Boolean(productLookupCache));
+  const lastTier1PointerRef = useRef<string>("mouse");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const syncHash = () => {
+      setActiveHash(window.location.hash.replace(/^#/, "").trim());
+    };
+    const onFilterEvent = (event: Event) => {
+      const detail = (event as CustomEvent<{ hash?: string }>).detail;
+      if (detail?.hash !== undefined) {
+        setActiveHash(detail.hash.replace(/^#/, "").trim());
+      } else {
+        syncHash();
+      }
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    window.addEventListener("popstate", syncHash);
+    window.addEventListener("tts-filter-category", onFilterEvent);
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+      window.removeEventListener("popstate", syncHash);
+      window.removeEventListener("tts-filter-category", onFilterEvent);
+    };
+  }, [pathname]);
+
+  const notifyFilterIfHash = (href: string) => {
+    const hashIdx = href.indexOf("#");
+    if (hashIdx !== -1 && typeof window !== "undefined") {
+      const hash = href.slice(hashIdx + 1);
+      window.dispatchEvent(new CustomEvent("tts-filter-category", { detail: { hash } }));
+    }
+  };
 
   const thumbX = useSpring(0, { stiffness: 460, damping: 32, mass: 0.35 });
   const thumbY = useSpring(0, { stiffness: 460, damping: 32, mass: 0.35 });
@@ -93,16 +145,31 @@ function ProgressiveMegaPanel({
   const activePillar = activePillarId
     ? config.pillars.find((p) => p.id === activePillarId) || null
     : null;
+  // If a Main Category has only 1 Sub-category with detail items (e.g. Services -> Inspection & Testing),
+  // bypass the redundant single-item middle column and show Column 1 + Detail Table directly.
+  const directSingleSub =
+    activePillar &&
+      activePillar.subcategories.length === 1 &&
+      activePillar.subcategories[0].items.length > 0
+      ? activePillar.subcategories[0]
+      : null;
   const rawActiveSub =
-    activePillar && activeSubId
+    activePillar && !directSingleSub && activeSubId
       ? activePillar.subcategories.find((s) => s.id === activeSubId) || null
       : null;
   const activeSub = rawActiveSub && rawActiveSub.items.length > 0 ? rawActiveSub : null;
+  const resolvedTier3Sub = directSingleSub || activeSub;
+  const showMiddleColumn = Boolean(activePillar && !directSingleSub);
 
   useEffect(() => {
-    if (!activeSub || typeof window === "undefined") return;
+    if (!resolvedTier3Sub || typeof window === "undefined") return;
+    const needsCatalogImages = resolvedTier3Sub.items.some((detail) => !detail.image);
+    if (needsCatalogImages && !productLookupCache) {
+      ensureProductLookupLoaded(() => setThumbModuleReady(true));
+      return;
+    }
     const seen = new Set<string>();
-    for (const detail of activeSub.items) {
+    for (const detail of resolvedTier3Sub.items) {
       const imgUrl = resolveTier3Thumbnail(detail.href, detail.image);
       if (imgUrl && !seen.has(imgUrl)) {
         seen.add(imgUrl);
@@ -110,9 +177,13 @@ function ProgressiveMegaPanel({
         preloader.src = imgUrl;
       }
     }
-  }, [activeSub]);
+  }, [resolvedTier3Sub]);
 
-  const visibleCols: 1 | 2 | 3 = activePillar ? (activeSub ? 3 : 2) : 1;
+  const visibleCols: 1 | 2 | 3 = activePillar
+    ? showMiddleColumn && resolvedTier3Sub
+      ? 3
+      : 2
+    : 1;
 
   const selectPillar = (pillarId: string) => {
     if (pillarId !== activePillarId) {
@@ -143,14 +214,19 @@ function ProgressiveMegaPanel({
         <div className="nav-dd-products-head-cell nav-dd-products-head-cell--1">
           {config.col1Title}
         </div>
-        {activePillar && (
+        {showMiddleColumn && activePillar && (
           <div className="nav-dd-products-head-cell nav-dd-products-head-cell--2">
             {activePillar.shortTitle}
           </div>
         )}
-        {activePillar && activeSub && (
-          <div className="nav-dd-products-head-cell nav-dd-products-head-cell--3">
-            {activeSub.label}
+        {activePillar && resolvedTier3Sub && (
+          <div
+            className={`nav-dd-products-head-cell ${showMiddleColumn
+              ? "nav-dd-products-head-cell--3"
+              : "nav-dd-products-head-cell--2"
+              }`}
+          >
+            {resolvedTier3Sub.label}
           </div>
         )}
       </div>
@@ -168,66 +244,113 @@ function ProgressiveMegaPanel({
             {config.pillars.map((pillar, idx) => {
               const isSelected = activePillar?.id === pillar.id;
               const isCurrentPathPillar =
-                findProgressivePillarForPath(config.pillars, pathname)?.id === pillar.id;
-              return (
-                <button
-                  key={pillar.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onPointerEnter={(e) => {
-                    if (e.pointerType !== "touch") selectPillar(pillar.id);
-                  }}
-                  onFocus={() => selectPillar(pillar.id)}
-                  onClick={() => selectPillar(pillar.id)}
-                  onKeyDown={(e) => {
-                    handleEscape(e);
-                    if (e.key === "ArrowDown") {
-                      e.preventDefault();
-                      const next = config.pillars[(idx + 1) % config.pillars.length];
-                      selectPillar(next.id);
-                    } else if (e.key === "ArrowUp") {
-                      e.preventDefault();
-                      const prev =
-                        config.pillars[
-                          (idx - 1 + config.pillars.length) % config.pillars.length
-                        ];
-                      selectPillar(prev.id);
-                    }
-                  }}
-                  className={`nav-dd-prod-tier1-btn ${isSelected ? "is-active" : ""}`}
-                >
+                findProgressivePillarForPath(
+                  config.pillars,
+                  pathname,
+                  activeHash,
+                  config.defaultViewAllHref
+                )?.id === pillar.id;
+              const isActiveHighlight = isSelected || (!activePillar && isCurrentPathPillar);
+              const handleTier1KeyDown = (e: React.KeyboardEvent) => {
+                handleEscape(e);
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  const next = config.pillars[(idx + 1) % config.pillars.length];
+                  selectPillar(next.id);
+                } else if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  const prev =
+                    config.pillars[
+                    (idx - 1 + config.pillars.length) % config.pillars.length
+                    ];
+                  selectPillar(prev.id);
+                }
+              };
+              const tier1Content = (
+                <>
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className={`w-8 h-8 rounded-[9px] flex items-center justify-center shrink-0 border bg-white text-[#8B2E2E] transition-colors ${
-                        isSelected || isCurrentPathPillar ? "border-[#8B2E2E]" : "border-black/[0.08]"
-                      }`}
+                      className={`w-8 h-8 rounded-[9px] flex items-center justify-center shrink-0 border bg-white text-[#8B2E2E] transition-colors ${isSelected || isCurrentPathPillar ? "border-[#8B2E2E]" : "border-black/[0.08]"
+                        }`}
                     >
                       <ProductHierarchyIcon iconKey={pillar.iconKey} size={16} />
                     </span>
                     <span
-                      className={`text-[13.5px] font-bold leading-snug text-left min-w-0 ${
-                        isSelected || isCurrentPathPillar ? "text-[#8a302f]" : "text-[#1a1a1a]"
-                      }`}
+                      className={`text-[13.5px] font-bold leading-snug text-left min-w-0 ${isSelected || isCurrentPathPillar ? "text-[#8a302f]" : "text-[#1a1a1a]"
+                        }`}
                     >
                       {pillar.shortTitle}
                     </span>
                   </div>
                   <ChevronRight
                     size={15}
-                    className={`shrink-0 transition-transform ${
-                      isSelected ? "text-[#8a302f] translate-x-0.5" : "text-black/35"
-                    }`}
+                    className={`shrink-0 transition-transform ${isSelected
+                      ? "text-[#8a302f] translate-x-0.5"
+                      : isCurrentPathPillar
+                        ? "text-[#8a302f]"
+                        : "text-black/35"
+                      }`}
                     aria-hidden="true"
                   />
-                </button>
+                </>
+              );
+
+              if (!pillar.href) {
+                return (
+                  <button
+                    key={pillar.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActiveHighlight}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== "touch") selectPillar(pillar.id);
+                    }}
+                    onFocus={() => selectPillar(pillar.id)}
+                    onClick={() => selectPillar(pillar.id)}
+                    onKeyDown={handleTier1KeyDown}
+                    className={`nav-dd-prod-tier1-btn ${isActiveHighlight ? "is-active" : ""}`}
+                  >
+                    {tier1Content}
+                  </button>
+                );
+              }
+
+              const pillarHref = pillar.href;
+              return (
+                <Link
+                  key={pillar.id}
+                  href={pillarHref}
+                  role="tab"
+                  aria-selected={isActiveHighlight}
+                  onPointerDown={(e) => {
+                    lastTier1PointerRef.current = e.pointerType;
+                  }}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== "touch") selectPillar(pillar.id);
+                  }}
+                  onFocus={() => selectPillar(pillar.id)}
+                  onClick={(e) => {
+                    if (lastTier1PointerRef.current === "touch" && !isSelected) {
+                      e.preventDefault();
+                      selectPillar(pillar.id);
+                      return;
+                    }
+                    setHoveredThumb(null);
+                    notifyFilterIfHash(pillarHref);
+                    onClose();
+                  }}
+                  onKeyDown={handleTier1KeyDown}
+                  className={`nav-dd-prod-tier1-btn ${isActiveHighlight ? "is-active" : ""}`}
+                >
+                  {tier1Content}
+                </Link>
               );
             })}
           </div>
         </div>
 
-        {/* Column 2: Sub-categories or Direct Items (Tier 2 — appears on Col 1 hover/focus/click) */}
-        {activePillar && (
+        {/* Column 2: Sub-categories or Direct Items (skipped when Pillar has only 1 Sub-category with children) */}
+        {showMiddleColumn && activePillar && (
           <div className="nav-dd-prod-col nav-dd-prod-col--bordered nav-dd-prod-col--reveal">
             <div className="nav-dd-prod-scroll" data-lenis-prevent="true">
               {activePillar.subcategories.map((sub) => {
@@ -253,27 +376,26 @@ function ProgressiveMegaPanel({
                       href={sub.href}
                       onClick={() => {
                         setHoveredThumb(null);
+                        notifyFilterIfHash(sub.href);
                         onClose();
                       }}
                       onKeyDown={handleEscape}
                       className="nav-dd-prod-sub-link group/sublink"
                     >
                       <span
-                        className={`w-8 h-8 rounded-[9px] flex items-center justify-center shrink-0 border bg-white text-[#8B2E2E] ${
-                          isCurrentRoute || isSelected
+                        className={`w-8 h-8 rounded-[9px] flex items-center justify-center shrink-0 border bg-white text-[#8B2E2E] ${isCurrentRoute || isSelected
                           ? "border-[#8B2E2E]"
                           : "border-black/[0.08]"
-                        }`}
+                          }`}
                       >
                         <ProductHierarchyIcon iconKey={sub.iconKey} size={15} />
                       </span>
                       <div className="min-w-0 flex-1">
                         <span
-                          className={`block text-[13px] font-semibold leading-snug whitespace-normal break-words ${
-                            isCurrentRoute || isSelected
-                              ? "text-[#8a302f]"
-                              : "text-[#1a1a1a] group-hover/sublink:text-[#8a302f]"
-                          }`}
+                          className={`block text-[13px] font-semibold leading-snug whitespace-normal break-words ${isCurrentRoute || isSelected
+                            ? "text-[#8a302f]"
+                            : "text-[#1a1a1a] group-hover/sublink:text-[#8a302f]"
+                            }`}
                         >
                           {sub.label}
                         </span>
@@ -305,11 +427,10 @@ function ProgressiveMegaPanel({
                         onKeyDown={handleEscape}
                         aria-label={`Preview ${sub.label}`}
                         aria-pressed={isSelected}
-                        className={`w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] ${
-                          isSelected
-                            ? "bg-[#8a302f]/[0.12] text-[#8a302f]"
-                            : "text-black/40 hover:bg-[#8a302f]/[0.08] hover:text-[#8a302f]"
-                        }`}
+                        className={`w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] ${isSelected
+                          ? "bg-[#8a302f]/[0.12] text-[#8a302f]"
+                          : "text-black/40 hover:bg-[#8a302f]/[0.08] hover:text-[#8a302f]"
+                          }`}
                       >
                         <ChevronRight size={14} aria-hidden="true" />
                       </button>
@@ -321,11 +442,11 @@ function ProgressiveMegaPanel({
           </div>
         )}
 
-        {/* Column 3: Detail Items (Tier 3 — appears only when selected Col 2 node has child items) */}
-        {activePillar && activeSub && (
+        {/* Column 3: Detail Items (Tier 3 — appears next to Col 2, or directly next to Col 1 for single-subcategory Pillars) */}
+        {activePillar && resolvedTier3Sub && (
           <div className="nav-dd-prod-col nav-dd-prod-col--bordered nav-dd-prod-col--reveal">
             <p className="text-[12px] text-[#595956] leading-snug px-1 mb-1 whitespace-normal break-words shrink-0">
-              {activeSub.desc}
+              {resolvedTier3Sub.desc}
             </p>
 
             <div
@@ -338,7 +459,7 @@ function ProgressiveMegaPanel({
               }}
               onPointerLeave={() => setHoveredThumb(null)}
             >
-              {activeSub.items.map((detail) => (
+              {resolvedTier3Sub.items.map((detail) => (
                 <Link
                   key={detail.href + detail.label}
                   href={detail.href}
@@ -386,12 +507,12 @@ function ProgressiveMegaPanel({
             </div>
 
             <Link
-              href={activeSub.href}
+              href={resolvedTier3Sub.href}
               onClick={onClose}
               onKeyDown={handleEscape}
               className="mt-1.5 inline-flex items-center gap-1.5 px-2 py-1 text-[12.5px] font-bold text-[#8a302f] hover:underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] rounded-md w-fit"
             >
-              <span>Explore {activeSub.label}</span>
+              <span>Explore {resolvedTier3Sub.label}</span>
               <ArrowRight size={13} aria-hidden="true" />
             </Link>
           </div>
@@ -475,11 +596,11 @@ export default function NavDropdownPanel({
   const footerLink = highlightChild
     ? { label: highlightChild.label, href: highlightChild.href }
     : progressiveConfig
-    ? {
+      ? {
         label: progressiveConfig.defaultViewAllLabel,
         href: progressiveConfig.defaultViewAllHref,
       }
-    : null;
+      : null;
 
   // Group children by their group name (fallback if a non-progressive menu is added later)
   const groupsMap = new Map<string, NavChild[]>();
@@ -579,9 +700,8 @@ export default function NavDropdownPanel({
             : { opacity: 0, y: -6, scale: 0.98 }
         }
         transition={{ duration: 0.18, ease: "easeOut" }}
-        className={`nav-dd-panel nav-dd__panel rounded-[20px] isolate flex flex-col ${
-          isProgressiveMenu ? "nav-dd-panel--products p-0" : "p-5"
-        }`}
+        className={`nav-dd-panel nav-dd__panel rounded-[20px] isolate flex flex-col ${isProgressiveMenu ? "nav-dd-panel--products p-0" : "p-5"
+          }`}
         style={{
           background: "#ffffff",
           backgroundColor: "#ffffff",
@@ -626,30 +746,27 @@ export default function NavDropdownPanel({
                           onClose();
                         }
                       }}
-                      className={`group/item flex items-center gap-3 w-full min-w-0 px-3 py-2.5 rounded-[12px] transition-all duration-200 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-1 ${
-                        isChildActive
+                      className={`group/item flex items-center gap-3 w-full min-w-0 px-3 py-2.5 rounded-[12px] transition-all duration-200 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-1 ${isChildActive
                         ? "bg-[#8a302f]/[0.08]"
                         : "hover:bg-[#8a302f]/[0.06] active:bg-[#8a302f]/[0.10]"
-                      }`}
+                        }`}
                     >
                       {Icon && (
                         <div
-                          className={`w-9 h-9 min-w-9 min-h-9 rounded-[10px] flex items-center justify-center shrink-0 transition-colors duration-200 border bg-white text-[#8B2E2E] group-hover/item:text-[#8B2E2E] group-focus-visible/item:text-[#8B2E2E] group-active/item:text-[#8B2E2E] ${
-                            isChildActive
+                          className={`w-9 h-9 min-w-9 min-h-9 rounded-[10px] flex items-center justify-center shrink-0 transition-colors duration-200 border bg-white text-[#8B2E2E] group-hover/item:text-[#8B2E2E] group-focus-visible/item:text-[#8B2E2E] group-active/item:text-[#8B2E2E] ${isChildActive
                             ? "border-[#8B2E2E]"
                             : "border-black/[0.08] group-hover/item:border-[#8B2E2E] group-focus-visible/item:border-[#8B2E2E]"
-                          }`}
+                            }`}
                         >
                           <Icon size={18} strokeWidth={2} className="opacity-100" />
                         </div>
                       )}
 
                       <span
-                        className={`nav-dd-title nav-dd__title text-[15px] font-semibold transition-colors duration-200 leading-tight min-w-0 ${
-                          isChildActive
+                        className={`nav-dd-title nav-dd__title text-[15px] font-semibold transition-colors duration-200 leading-tight min-w-0 ${isChildActive
                           ? "text-[#8a302f]"
                           : "text-[#1a1a1a] group-hover/item:text-[#8a302f]"
-                        }`}
+                          }`}
                       >
                         {child.label}
                       </span>
@@ -664,9 +781,8 @@ export default function NavDropdownPanel({
         {/* Full-width "View All" Button at Bottom */}
         {footerLink && (
           <div
-            className={`nav-dd-footer nav-dd__footer bg-[#ffffff] ${
-              isProgressiveMenu ? "px-4 pb-3.5 pt-2 border-t border-black/[0.06]" : ""
-            }`}
+            className={`nav-dd-footer nav-dd__footer bg-[#ffffff] ${isProgressiveMenu ? "px-4 pb-3.5 pt-2 border-t border-black/[0.06]" : ""
+              }`}
           >
             <Link
               href={footerLink.href}

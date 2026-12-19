@@ -95,6 +95,22 @@ export const inspectionTestingData: ServicePageData = {
         icon: Wrench,
       },
       {
+        title: "Third-Party Inspection & Quality Consultancy",
+        category: "Inspection & Testing",
+        description:
+          "Independent vendor surveillance, FAT witness, ITP, method statements, WPS, PQR, and Welder Qualification Certificates (WQT) audited under ISO 9001.",
+        href: "/service/third-party-inspection/",
+        icon: CheckCircle,
+      },
+      {
+        title: "Quality Consultancy (ITP / WPS / PQR)",
+        category: "Inspection & Testing",
+        description:
+          "Preparation and auditing of Inspection & Test Plans, quality procedures, welding documentation, and welder qualification certification.",
+        href: "/service/quality-consultancy/",
+        icon: ShieldCheck,
+      },
+      {
         title: "Curtain Wall & Facade Testing",
         category: "Inspection & Testing",
         description:
@@ -185,34 +201,37 @@ export const inspectionTestingData: ServicePageData = {
     ],
   },
   partners: {
-    eyebrow: "Accreditation & Associations",
-    title: "Accreditations & Industry Alliances",
+    eyebrow: "Accreditation & Compliance",
+    title: "ISO Accreditations & Code Standards",
     description:
-      "Our inspection and testing systems are validated by premier international accreditation bodies and technology providers.",
+      "Our inspection and testing systems are independently accredited and executed in strict accordance with international engineering codes.",
     items: [
       {
         name: "UASL Accreditation",
-        logo: "/about/bis.png",
-        category: "Certification",
-        description: "ISO 9001, 14001, 45001 accredited quality management.",
+        logo: "/about/cert-uasl.png",
+        category: "Accredited Certification",
+        description: "ISO 9001, 14001, and 45001 accredited management system certification.",
+        url: "/certifications/",
       },
       {
-        name: "ASNT Standards",
-        logo: "/about/faure-herman.jpg",
-        category: "NDT Methods",
-        description: "Level II & Level III certified inspection personnel.",
+        name: "ISO 9001 : 2015",
+        logo: "/about/cert-iso9001.png",
+        category: "Quality Management",
+        description: "Certified quality assurance workflows for ITPs and field testing.",
+        url: "/certifications/",
       },
       {
-        name: "ASME & AWS Codes",
-        logo: "/about/meter-engineers.jpg",
-        category: "Welding & Pressure",
-        description: "Boiler, pressure vessel and structural welding codes.",
+        name: "Accurate Certification",
+        logo: "/about/cert-accurate.png",
+        category: "Compliance Audit",
+        description: "Independent verification across inspection and metrology disciplines.",
+        url: "/certifications/",
       },
       {
-        name: "ASTM International",
-        logo: "/about/sick.jpg",
-        category: "Material Testing",
-        description: "Mechanical, metallurgical & chemical test standards.",
+        name: "ASNT / ASME / ASTM Codes",
+        logo: "",
+        category: "Engineering Standards",
+        description: "Executed by certified Level II / III inspectors per ASME Sec. V/IX, AWS D1.1, and ASTM.",
       },
     ],
   },

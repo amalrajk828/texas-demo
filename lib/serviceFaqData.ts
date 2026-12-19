@@ -39,7 +39,7 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     },
   ],
 
-  "metallurgical-services-2": [
+  "metallurgical-services": [
     {
       q: "What is Positive Material Identification (PMI)?",
       a: "PMI is a non-destructive testing method that uses XRF (X-ray Fluorescence) or OES (Optical Emission Spectrometry) to verify the chemical composition of metals and alloys. It confirms that the material used matches the specified grade, preventing costly mix-ups in oil & gas and petrochemical facilities across Kuwait.",
@@ -55,25 +55,6 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     {
       q: "Can PMI detect alloy grade mix-ups?",
       a: "Yes. PMI is highly effective at detecting material mix-ups — for example, distinguishing 316 stainless steel from 304, or identifying carbon steel where stainless was specified. This is critical for preventing in-service failures in aggressive process environments across the GCC.",
-    },
-  ],
-
-  "torque-tightening-bolt-tensioning-2": [
-    {
-      q: "What is bolt tensioning versus torque tightening?",
-      a: "Bolt tensioning uses hydraulic load to stretch the bolt directly to the required preload, while torque tightening applies rotational force via calibrated wrenches. Bolt tensioning delivers more consistent and accurate preload, which is especially important for high-pressure flange connections in Kuwait's oil & gas sector.",
-    },
-    {
-      q: "What standards govern your bolt tightening services?",
-      a: "Our services comply with ASME PCC-1 (Guidelines for Pressure Boundary Bolted Flange Joint Assembly), EN 1591 (Flanges and Their Joints), and API 6A requirements. We use calibrated hydraulic tools and electronic torque sensors to verify every connection.",
-    },
-    {
-      q: "Do you provide on-site bolt tensioning in Kuwait?",
-      a: "Yes. Our certified technicians mobilise to client sites across Kuwait and the GCC with fully equipped service vehicles carrying hydraulic torque wrenches, bolt tensioners, and digital torque measurement equipment for shutdowns, turnarounds, and emergency call-outs.",
-    },
-    {
-      q: "Why is accurate bolt preload important?",
-      a: "Incorrect bolt preload is a leading cause of flange joint failures, which can result in hazardous leaks, unplanned shutdowns, and costly environmental incidents. Precise bolt tensioning ensures uniform gasket compression and reliable joint integrity in high-pressure applications.",
     },
   ],
 
@@ -339,7 +320,7 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     },
   ],
 
-  "heat-treatment-services-2": [
+  "heat-treatment-services": [
     {
       q: "What heat treatment services do you provide?",
       a: "We provide Post Weld Heat Treatment (PWHT), stress relief, and annealing using electrical resistance heating and high-velocity fuel-fired burner systems to ASME VIII, AWS D1.1, and ASME B31.3 standards in Kuwait and Dubai.",
@@ -374,25 +355,6 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     {
       q: "Do your experts support regulatory compliance?",
       a: "Absolutely. Our metering experts help clients navigate complex regulatory requirements related to fiscal measurement, environmental reporting, and custody transfer compliance in Kuwait and the GCC, ensuring your systems meet all applicable standards.",
-    },
-  ],
-
-  "heat-treatment-services": [
-    {
-      q: "What heat treatment services do you provide?",
-      a: "We provide Post Weld Heat Treatment (PWHT), stress relief, and annealing using electrical resistance heating and high-velocity fuel-fired burner systems to ASME VIII, AWS D1.1, and ASME B31.3 standards in Kuwait and Dubai.",
-    },
-    {
-      q: "When is Post Weld Heat Treatment required?",
-      a: "PWHT is required when welding thick-section pressure vessels, piping, or structural components to relieve residual stresses, improve toughness, and restore corrosion resistance. It is mandated by ASME, API, and project specifications for many welded components in Kuwait's refineries and processing plants.",
-    },
-    {
-      q: "How do you monitor the heat treatment process?",
-      a: "We use multi-point thermocouple monitoring with calibrated data loggers to record temperature profiles throughout the heating, soaking, and cooling cycles. This ensures compliance with the specified heat treatment procedure and provides a permanent quality record.",
-    },
-    {
-      q: "Can you perform heat treatment on-site at our facility?",
-      a: "Yes. Our mobile heat treatment equipment can be deployed to client sites across Kuwait and the GCC for on-site PWHT, stress relief, and annealing — eliminating the need to transport large components to a fixed facility.",
     },
   ],
 
@@ -567,7 +529,7 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     },
   ],
 
-  "corrosion-control-services-2": [
+  "corrosion-control-services": [
     {
       q: "What corrosion control services do you offer?",
       a: "We provide protective coatings, cathodic protection systems, corrosion assessment, and management plans for oil & gas, marine, construction, and manufacturing industries — protecting assets across Kuwait and the GCC from the region's aggressive environmental conditions.",
@@ -624,25 +586,6 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     },
   ],
 
-  "lifting-equipment-inspection-2": [
-    {
-      q: "What lifting equipment do you inspect?",
-      a: "We inspect cranes (overhead, mobile, tower), hoists, forklifts, elevators, slings, shackles, and all lifting accessories. Our certified competent persons perform systematic examinations with written reports per LOLER 1998, ASME B30, and BS EN 13001 in Kuwait and Dubai.",
-    },
-    {
-      q: "How often should lifting equipment be inspected?",
-      a: "Inspection frequency depends on the equipment type, usage intensity, and regulatory requirements. Generally, thorough examinations are required every 6–12 months for most lifting equipment, with more frequent inspections for heavy-use or safety-critical applications in Kuwait.",
-    },
-    {
-      q: "Do you issue statutory thorough examination reports?",
-      a: "Yes. Our thorough examination reports comply with LOLER 1998 and equivalent GCC regulations. Each report includes a detailed condition assessment, defect identification, remaining safe working load determination, and recommended next inspection date.",
-    },
-    {
-      q: "Can you inspect lifting equipment at our site in Kuwait?",
-      a: "Absolutely. Our inspection teams mobilise to client sites across Kuwait and the GCC with all necessary testing equipment and documentation tools to perform thorough examinations on-site, minimising disruption to your operations.",
-    },
-  ],
-
   "non-destructive-testing-ndt": [
     {
       q: "What NDT services do you provide?",
@@ -681,7 +624,7 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     },
   ],
 
-  "hose-test-2": [
+  "hose-test": [
     {
       q: "What is a hose test for curtain walls?",
       a: "A hose test is a field quality assurance water check for installed curtain walls, exterior windows, and doors. It uses a calibrated water hose to identify leakage paths and diagnostic information — performed to AAMA 501.2 and ASTM E1105 standards in Kuwait and Dubai.",
@@ -738,7 +681,7 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     },
   ],
 
-  "air-permeability-test-2": [
+  "air-permeability-test": [
     {
       q: "What is air permeability testing?",
       a: "Air permeability testing measures the rate of air infiltration through exterior windows, doors, and curtain walls — identifying leakage paths and quantifying air leakage rates. We test to ASTM E783, ASTM E283, and EN 12207 standards in Kuwait and Dubai.",
@@ -773,25 +716,6 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     {
       q: "Do you provide uncertainty budgets for regulatory audits?",
       a: "Yes. We prepare comprehensive uncertainty budgets that document every source of measurement uncertainty — meter, transducer, flow computer, environmental effects — and combine them using the GUM methodology. These documents are accepted by regulatory bodies and joint venture partners in Kuwait.",
-    },
-  ],
-
-  "air-permeability-test": [
-    {
-      q: "What is air permeability testing?",
-      a: "Air permeability testing measures the rate of air infiltration through exterior windows, doors, and curtain walls — identifying leakage paths and quantifying air leakage rates. We test to ASTM E783, ASTM E283, and EN 12207 standards in Kuwait and Dubai.",
-    },
-    {
-      q: "Why is air permeability testing important?",
-      a: "Air leakage increases energy consumption, reduces occupant comfort, and can allow moisture ingress that leads to structural damage. In Kuwait's extreme climate, controlling air infiltration is essential for building energy efficiency and long-term durability.",
-    },
-    {
-      q: "What standards govern air permeability testing?",
-      a: "We perform air permeability testing to ASTM E783 (field measurement), ASTM E283 (laboratory measurement), and EN 12207 (European classification). These standards define test pressures, measurement procedures, and air leakage rate calculations.",
-    },
-    {
-      q: "Do you test new and existing buildings?",
-      a: "Yes. We test newly installed windows and curtain walls during commissioning and existing building envelopes during energy audits or diagnostic investigations. Our portable test equipment can be deployed at any building in Kuwait or the wider GCC.",
     },
   ],
 
@@ -1004,25 +928,6 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     },
   ],
 
-  "water-penetration-test-2": [
-    {
-      q: "What is water penetration testing?",
-      a: "Water penetration testing identifies leakage in windows, doors, and curtain wall systems by applying controlled water pressure to the exterior surface while monitoring for interior water ingress. We test to ASTM E1105, AAMA 502, and BS 6375 standards in Kuwait and Dubai.",
-    },
-    {
-      q: "When should water penetration testing be performed?",
-      a: "Testing is recommended during new building commissioning, when water ingress complaints arise, after facade repairs, and as part of periodic building envelope assessments. In Kuwait's climate, regular testing helps maintain building integrity against occasional heavy rain and sand-driven moisture.",
-    },
-    {
-      q: "What standards govern your water penetration testing?",
-      a: "We perform static pressure water penetration testing to ASTM E1105 (field measurement), AAMA 502 (quality assurance), and BS 6375 (performance of windows and doors). These standards specify test pressures, durations, and acceptance criteria.",
-    },
-    {
-      q: "Do you provide detailed test reports?",
-      a: "Yes. Our test reports include test locations, applied pressures, observations, leakage findings with photographs, and recommended remedial actions. Reports are formatted for submission to consultants, contractors, and building owners across Kuwait and the GCC.",
-    },
-  ],
-
   "commissioning-and-after-sales-support": [
     {
       q: "What commissioning services do you provide?",
@@ -1039,25 +944,6 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     {
       q: "Can you support metering systems from other manufacturers?",
       a: "While we specialise in Faure Herman equipment as an authorised OEM Representative, our broader metering expertise allows us to support and maintain metering systems from multiple manufacturers across Kuwait and the GCC.",
-    },
-  ],
-
-  "metallurgical-services": [
-    {
-      q: "What is Positive Material Identification (PMI)?",
-      a: "PMI is a non-destructive testing method that uses XRF (X-ray Fluorescence) or OES (Optical Emission Spectrometry) to verify the chemical composition of metals and alloys. It confirms that the material used matches the specified grade, preventing costly mix-ups in oil & gas and petrochemical facilities across Kuwait.",
-    },
-    {
-      q: "When is PMI testing required?",
-      a: "PMI is typically required during receiving inspection of incoming materials, during fabrication to verify weld consumables, for fitness-for-service assessments on existing equipment, and as part of API 578 compliance programmes in refineries and processing plants.",
-    },
-    {
-      q: "What standards govern PMI testing?",
-      a: "PMI testing is governed by API 578 (Material Verification Program for New Alloy Plant Equipment), ASTM E1476 for XRF analysis, and various client specifications. Our technicians follow these standards to deliver traceable, auditable results in Kuwait and Dubai.",
-    },
-    {
-      q: "Can PMI detect alloy grade mix-ups?",
-      a: "Yes. PMI is highly effective at detecting material mix-ups — for example, distinguishing 316 stainless steel from 304, or identifying carbon steel where stainless was specified. This is critical for preventing in-service failures in aggressive process environments across the GCC.",
     },
   ],
 
@@ -1080,22 +966,4 @@ export const serviceFaqData: Record<string, ServiceFaqItem[]> = {
     },
   ],
 
-  "hose-test": [
-    {
-      q: "What is a hose test for curtain walls?",
-      a: "A hose test is a field quality assurance water check for installed curtain walls, exterior windows, and doors. It uses a calibrated water hose to identify leakage paths and diagnostic information — performed to AAMA 501.2 and ASTM E1105 standards in Kuwait and Dubai.",
-    },
-    {
-      q: "When should a hose test be performed?",
-      a: "Hose testing is typically performed after curtain wall or window installation during the commissioning phase, when water ingress complaints arise, or as part of periodic building envelope maintenance assessments in Kuwait's coastal and desert environments.",
-    },
-    {
-      q: "How does a hose test differ from a spray rack test?",
-      a: "A hose test uses a directed water stream to identify specific leakage locations, while a spray rack test applies uniform water pressure over a large area. Hose testing is faster and more targeted, making it ideal for pinpointing problem areas on curtain walls.",
-    },
-    {
-      q: "Do you provide diagnostic reports after hose testing?",
-      a: "Yes. Our hose test reports include documented test locations, observations, leakage findings, photographs, and recommended remedial actions — providing clear guidance for corrective work on buildings across Kuwait and the GCC.",
-    },
-  ],
 };

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SERVICES_ALL_COUNT } from "@/lib/services-listing";
 
 const MONO_FONT =
   'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace';
@@ -862,7 +863,7 @@ export const defaultServices: Service[] = [
     ],
     bg: "/about/workshop.jpg",
     href: "/services/",
-    ctaLabel: "View All 60+ Services",
+    ctaLabel: `View All ${SERVICES_ALL_COUNT} Services`,
   },
 ];
 

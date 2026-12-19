@@ -11,9 +11,14 @@ const nextConfig: NextConfig = {
   ],
   outputFileTracingRoot: __dirname,
   trailingSlash: true,
-  transpilePackages: ["lucide-react"],
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
+  },
+  webpack(config, { dev }) {
+    if (dev && config.output) {
+      config.output.chunkLoadTimeout = 300000;
+    }
+    return config;
   },
   images: {
     remotePatterns: [
@@ -33,6 +38,16 @@ const nextConfig: NextConfig = {
       { source: '/products/got/:slug+',                    destination: '/portfolio/:slug', permanent: true },
       { source: '/products/frequency-inverter-vfd/:slug+', destination: '/portfolio/:slug', permanent: true },
       { source: '/products/acservos/:slug+',               destination: '/portfolio/:slug', permanent: true },
+
+      // Consolidated duplicate -2 service routes → canonical slugs
+      { source: '/service/air-permeability-test-2',              destination: '/service/air-permeability-test/', permanent: true },
+      { source: '/service/corrosion-control-services-2',         destination: '/service/corrosion-control-services/', permanent: true },
+      { source: '/service/heat-treatment-services-2',            destination: '/service/heat-treatment-services/', permanent: true },
+      { source: '/service/hose-test-2',                          destination: '/service/hose-test/', permanent: true },
+      { source: '/service/lifting-equipment-inspection-2',       destination: '/service/lifting-equipment-inspection/', permanent: true },
+      { source: '/service/metallurgical-services-2',             destination: '/service/metallurgical-services/', permanent: true },
+      { source: '/service/torque-tightening-bolt-tensioning-2',  destination: '/service/torque-tightening-bolt-tensioning/', permanent: true },
+      { source: '/service/water-penetration-test-2',             destination: '/service/water-penetration-test/', permanent: true },
     ]
   },
   async headers() {

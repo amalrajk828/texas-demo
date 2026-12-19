@@ -7,6 +7,7 @@ import { Reveal } from "@/components/v3/motion/Reveal";
 import ServiceCards from "@/components/home/ServiceCards";
 import { ServicesStack } from "@/components/ui/services-stack";
 import { useHeroDemoTheme } from "@/components/home/HeroThemeContext";
+import { SERVICES_ALL_COUNT } from "@/lib/services-listing";
 
 type DemoView = "before" | "after";
 
@@ -37,7 +38,7 @@ export default function ServicesSectionShowcase() {
           <Reveal delay={0.1}>
             <div style={{ textAlign: "center", marginTop: "36px" }}>
               <Link href="/services/" className="btn btn-primary">
-                Explore All 60+ Services &rarr;
+                Explore All {SERVICES_ALL_COUNT} Services &rarr;
               </Link>
             </div>
           </Reveal>
@@ -146,7 +147,7 @@ export default function ServicesSectionShowcase() {
           <Reveal delay={0.1}>
             <div style={{ textAlign: "center" }}>
               <Link href="/services/" className="btn btn-primary">
-                Explore All 60+ Services &rarr;
+                Explore All {SERVICES_ALL_COUNT} Services &rarr;
               </Link>
             </div>
           </Reveal>
