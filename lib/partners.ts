@@ -276,7 +276,7 @@ export const PARTNERS: Partner[] = [
     product: "Thermal Mass Flow Meters",
     description:
       "USA manufacturer of thermal mass flow meters for precise direct gas mass flow measurement without compensation — for process gas monitoring and emissions.",
-    href: "/products/analyzers/gas-analyzers/",
+    href: "/portfolio/thermal-mass-flowmeters/",
     features: [
       "Thermal mass flow measurement technology",
       "Direct gas mass flow — no pressure/temperature compensation",

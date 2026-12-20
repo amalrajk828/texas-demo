@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   MapPin,
   Phone,
@@ -50,6 +50,25 @@ export default function V3ContactPage() {
   });
   const [submitted, setSubmitted] = useState(false);
   const { submitForm, isSubmitting } = useFormSubmit();
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const productParam = params.get("product");
+    const subjectParam = params.get("subject");
+    if (productParam || subjectParam) {
+      const resolvedSubject =
+        subjectParam || `Technical Quote / Datasheet Request: ${productParam}`;
+      setForm((prev) => ({
+        ...prev,
+        subject: prev.subject || resolvedSubject,
+        message:
+          prev.message ||
+          (productParam
+            ? `Please share technical datasheet, compliance certifications, lead time, and commercial quotation for: ${productParam}.`
+            : ""),
+      }));
+    }
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>

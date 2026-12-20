@@ -33,6 +33,22 @@ const nextConfig: NextConfig = {
       { source: '/products/got/:slug+',                    destination: '/portfolio/:slug', permanent: true },
       { source: '/products/frequency-inverter-vfd/:slug+', destination: '/portfolio/:slug', permanent: true },
       { source: '/products/acservos/:slug+',               destination: '/portfolio/:slug', permanent: true },
+
+      // Typo, misleading-slug, duplicate, and merged legacy product redirects
+      { source: '/portfolio/miniosonic-ii',                      destination: '/portfolio/minisonic-ii/', permanent: true },
+      { source: '/portfolio/dusthunder-t100',                    destination: '/portfolio/dusthunter-t100/', permanent: true },
+      { source: '/portfolio/pressure-sensors-2',                 destination: '/portfolio/flow-sensors/', permanent: true },
+      { source: '/portfolio/industrial-consoles',                destination: '/products/control-room-interior-and-console/', permanent: true },
+      { source: '/portfolio/cems-solutions',                     destination: '/portfolio/cems/', permanent: true },
+      { source: '/portfolio/ultrasonic-liquid-flow-meter',       destination: '/portfolio/fh-sonic/', permanent: true },
+      { source: '/portfolio/ultrasonic-gas-flow-meter',          destination: '/products/flow-meters/gas-flow-meters/', permanent: true },
+      { source: '/portfolio/helical-turbine-meter',              destination: '/portfolio/helical-tzn/', permanent: true },
+      { source: '/portfolio/flare-meter',                        destination: '/products/flow-meters/flare-meters/', permanent: true },
+      { source: '/portfolio/custody-transfer-gas-flow-meter',    destination: '/products/flow-meters/gas-flow-meters/', permanent: true },
+      { source: '/portfolio/non-custody-transfer-gas-flow-meter', destination: '/products/flow-meters/gas-flow-meters/', permanent: true },
+      { source: '/portfolio/clamp-on-meter',                     destination: '/portfolio/minisonic-ii/', permanent: true },
+      { source: '/portfolio/extractive-gas-analyzers',           destination: '/products/analyzers/gas-analyzers/', permanent: true },
+      { source: '/portfolio/dust-analyzer',                      destination: '/products/analyzers/dust-analyzers/', permanent: true },
     ]
   },
   async headers() {

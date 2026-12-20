@@ -131,7 +131,13 @@ export default function ProductsPillarDirectory({
                   <span>{pillar.badge}</span>
                 </div>
                 <h3 className="font-heading text-[22px] sm:text-[28px] font-bold text-[#171717] tracking-tight leading-snug">
-                  {pillar.title}
+                  <Link
+                    href={`/products/${pillar.id}/`}
+                    className="inline-flex items-center gap-2 hover:text-[#8a302f] transition-colors"
+                  >
+                    <span>{pillar.title}</span>
+                    <ArrowUpRight className="w-5 h-5 text-[#8a302f]/75" aria-hidden="true" />
+                  </Link>
                 </h3>
                 <p className="text-[14.5px] text-[#595956] leading-relaxed mt-1">
                   {pillar.description}

@@ -29,7 +29,7 @@ export default function PeerSubcategoriesBar({
           More Sub-Categories in {pillar.shortTitle}
         </span>
         <Link
-          href={`/products/#${pillar.id}`}
+          href={`/products/${pillar.id}/`}
           className="text-[12.5px] font-semibold text-[#595956] hover:text-[#8a302f] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] rounded"
         >
           Back to {pillar.shortTitle} Overview →

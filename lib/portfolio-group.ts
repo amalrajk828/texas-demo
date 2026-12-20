@@ -11,6 +11,8 @@ export const CATEGORY_MAP: Record<string, string> = {
   "flare-meters": "Flare Flow Meters",
   "gas-flow-meters": "Gas Flow Meters",
   "field-instruments": "Field Instruments",
+  "provers": "Provers & Calibration",
+  "sampling-systems": "Sampling Systems",
   "industrial-automation": "Industrial Automation",
   "control-room-interior-and-console": "Control Room Interior & Console",
   "plc": "PLC",

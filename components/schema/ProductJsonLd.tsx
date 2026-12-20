@@ -7,6 +7,10 @@ export function ProductJsonLd({
   brand,
   category,
   image,
+  model,
+  additionalProperty,
+  subjectOf,
+  areaServed,
   offers,
 }: {
   name: string;
@@ -15,6 +19,10 @@ export function ProductJsonLd({
   brand?: string;
   category?: string;
   image?: string;
+  model?: string;
+  additionalProperty?: { name: string; value: string }[];
+  subjectOf?: { name: string; url: string }[];
+  areaServed?: string[];
   offers?: {
     price?: string;
     priceCurrency?: string;
@@ -26,11 +34,31 @@ export function ProductJsonLd({
     "@type": "Product",
     name,
     description,
-    url: `${SITE_URL}${url}`,
+    url: url.startsWith("http") ? url : `${SITE_URL}${url}`,
   };
   if (brand) jsonLd.brand = { "@type": "Brand", name: brand };
   if (category) jsonLd.category = category;
-  if (image) jsonLd.image = image;
+  if (model) jsonLd.model = model;
+  if (image) {
+    jsonLd.image = image.startsWith("http") ? image : `${SITE_URL}${image}`;
+  }
+  if (additionalProperty && additionalProperty.length > 0) {
+    jsonLd.additionalProperty = additionalProperty.map((prop) => ({
+      "@type": "PropertyValue",
+      name: prop.name,
+      value: prop.value,
+    }));
+  }
+  if (subjectOf && subjectOf.length > 0) {
+    jsonLd.subjectOf = subjectOf.map((doc) => ({
+      "@type": "DigitalDocument",
+      name: doc.name,
+      url: doc.url.startsWith("http") ? doc.url : `${SITE_URL}${doc.url}`,
+    }));
+  }
+  if (areaServed && areaServed.length > 0) {
+    jsonLd.areaServed = areaServed;
+  }
   if (offers) {
     jsonLd.offers = {
       "@type": "Offer",

@@ -4,7 +4,7 @@
     "name": "HELICAL TZN",
     "brand": "Texas Technical Services",
     "category": "Liquid Flow Meters",
-    "badge": "Texas Technical Services \u00b7 Liquid Flow Meters",
+    "badge": "Texas Technical Services · Liquid Flow Meters",
     "parentPath": "/products/flow-meters/liquid-flow-meters",
     "shortDescription": "The innovative design and extended product range of helical turbine meters address your highest flow metering requirements.",
     "longDescription": "Our measurement solutions provide you the greatest flexibility to address flow rate changes with a minimum impact on your facilities and rig piping design. The Heliflu TZN helical turbine flowmeter is designed for high accuracy liquid measurement from very light LPG products to heavy crude oils. The advanced design and robust construction of the Heliflu TZN helical turbine meter is the perfect choice to secure your revenues while reducing your operational costs across various industries.",
@@ -133,7 +133,7 @@
     "name": "MELSEC iQ-R Series",
     "brand": "Texas Technical Services",
     "category": "PLC",
-    "badge": "Texas Technical Services \u00b7 PLC Systems",
+    "badge": "Texas Technical Services · PLC Systems",
     "parentPath": "/products/plc",
     "shortDescription": "The MELSEC iQ-R Series is a next-generation modular PAC/PLC platform engineered for advanced and large-scale industrial automation.",
     "longDescription": "Delivering deterministic high-speed control while improving productivity, engineering efficiency, and system availability, this scalable multi-CPU architecture supports a wide range of compatible I/O modules for sequence, process, safety, motion, and C-language control within a unified system. Deployed and supported by Texas Technical Services across mission-critical petrochemical and oil & gas facilities in Kuwait and the GCC.",
@@ -226,7 +226,7 @@
       },
       {
         "parameter": "Operating Ambient Temp",
-        "value": "0 to 55 \u00b0C (Industrial rated)"
+        "value": "0 to 55 °C (Industrial rated)"
       }
     ],
     "applications": [
@@ -259,7 +259,7 @@
     "name": "Radar Sensors",
     "brand": "Texas Technical Services",
     "category": "Industrial Sensors",
-    "badge": "Texas Technical Services \u00b7 Industrial Sensors",
+    "badge": "Texas Technical Services · Industrial Sensors",
     "parentPath": "/products/sensors",
     "shortDescription": "Rugged industrial radar sensors delivering reliable non-contact detection and distance measurement regardless of rain, fog, dust, or extreme ambient temperatures.",
     "longDescription": "Radar sensing excels under harsh outdoor conditions where optical methods struggle. These systems reliably detect targets and calculate speed and distance simultaneously across ports, mining sites, petrochemical yards, and heavy industrial facilities to prevent collisions and monitor bulk material levels.",
@@ -352,7 +352,7 @@
       },
       {
         "parameter": "Operating Temperature",
-        "value": "-40 \u00b0C to +65 \u00b0C"
+        "value": "-40 °C to +65 °C"
       }
     ],
     "applications": [
@@ -383,7 +383,7 @@
     "name": "Pressure Sensors",
     "brand": "Texas Technical Services",
     "category": "Field Instruments",
-    "badge": "Texas Technical Services \u00b7 Field Instruments",
+    "badge": "Texas Technical Services · Field Instruments",
     "parentPath": "/products/field-instruments",
     "shortDescription": "High-precision electronic pressure transmitters and switches engineered for demanding fluid, gas, and hygienic applications.",
     "longDescription": "A comprehensive portfolio of configurable electronic pressure transmitters and switches built with high-grade stainless steel wetted parts and piezoresistive or ceramic measuring cells. Engineered for repeatable accuracy, exceptional burst resistance, and long-term stability across GCC process environments.",
@@ -460,7 +460,7 @@
       },
       {
         "parameter": "Accuracy Class",
-        "value": "\u2264 \u00b10.5% of span (optional \u00b10.25%)"
+        "value": "≤ ±0.5% of span (optional ±0.25%)"
       },
       {
         "parameter": "Process Media",
@@ -468,7 +468,7 @@
       },
       {
         "parameter": "Process Temperature",
-        "value": "-30 \u00b0C to +100 \u00b0C (extended to 150 \u00b0C)"
+        "value": "-30 °C to +100 °C (extended to 150 °C)"
       },
       {
         "parameter": "Electrical Outputs",
@@ -502,132 +502,12 @@
       }
     ]
   },
-  "cems-solutions": {
-    "slug": "cems-solutions",
-    "name": "CEMS Solutions",
-    "brand": "Texas Technical Services",
-    "category": "CEMS",
-    "badge": "Texas Technical Services \u00b7 Continuous Emission Monitoring",
-    "parentPath": "/products/analyzers/cems",
-    "shortDescription": "Complete Continuous Emission Monitoring Systems (CEMS) engineered for regulatory environmental compliance and continuous stack gas analysis.",
-    "longDescription": "Our Continuous Emission Monitoring Systems (CEMS) are tailored specifically for stationary stack emission monitoring across power stations, refineries, petrochemical complexes, and incinerators. They continuously measure pollutants (SO2, NOx, CO, CO2, HCl, HF, dust) and reference variables (O2, flow rate, pressure, temperature) with automated calibration and auditable compliance reporting.",
-    "highlightChips": [
-      "Continuous Emission Monitoring",
-      "EPA & EN 15267 Certified",
-      "Multi-Component Gas Analysis",
-      "Turnkey Integration Skids"
-    ],
-    "heroImage": "/cems.png",
-    "tint": "#f3f4f6",
-    "galleryImages": [
-      {
-        "src": "/cems.png",
-        "alt": "Continuous Emission Monitoring System"
-      }
-    ],
-    "quickFacts": [
-      {
-        "label": "System Provider",
-        "value": "Texas Technical Services"
-      },
-      {
-        "label": "Equipment Category",
-        "value": "Continuous Emission Monitoring System (CEMS)"
-      },
-      {
-        "label": "Metrology Level",
-        "value": "Regulatory Compliance & Legal Emissions Monitoring"
-      },
-      {
-        "label": "Analyzed Gases",
-        "value": "SO2, NO, NO2, CO, CO2, HCl, HF, NH3, O2, H2O"
-      },
-      {
-        "label": "Certifications",
-        "value": "EN 15267 QAL1, MCERTS, US EPA 40 CFR 60/75"
-      }
-    ],
-    "keyFeatures": [
-      {
-        "title": "Multi-Pollutant Simultaneous Analysis",
-        "description": "Simultaneously measures acid gases, greenhouse gases, toxic compounds, and reference oxygen in a single cabinet.",
-        "iconName": "Layers"
-      },
-      {
-        "title": "Regulatory Compliance Certified",
-        "description": "Certified to European EN 15267 and US EPA performance specifications for uninterrupted environmental compliance.",
-        "iconName": "ShieldCheck"
-      },
-      {
-        "title": "Hot-Wet or Cold-Dry Sampling",
-        "description": "Flexible sampling train configurations engineered for corrosive, high-moisture flue gases without analyte loss.",
-        "iconName": "Zap"
-      },
-      {
-        "title": "Automated QAL3 Validation",
-        "description": "Automated zero and span gas calibration cycles ensure auditable metrological drift verification.",
-        "iconName": "Activity"
-      }
-    ],
-    "specifications": [
-      {
-        "parameter": "System Provider",
-        "value": "Texas Technical Services"
-      },
-      {
-        "parameter": "System Model / Solution",
-        "value": "CEMS Modular Solution (MCS, PowerCEMS)"
-      },
-      {
-        "parameter": "Emission Standards",
-        "value": "EN 14181 (QAL1/QAL2/QAL3/AST), US EPA 40 CFR 60/75"
-      },
-      {
-        "parameter": "Measurement Principles",
-        "value": "NDIR, UV Resonance, FTIR, Zirconia O2, Paramagnetic"
-      },
-      {
-        "parameter": "Sample Conditioning",
-        "value": "Heated sample line, gas cooler, acid dosing filter"
-      },
-      {
-        "parameter": "Data Acquisition (DAS)",
-        "value": "EPA/EN compliant automated data logging and reporting"
-      },
-      {
-        "parameter": "Cabinet Protection",
-        "value": "IP54 / IP55 Air-Conditioned Outdoor Shelter"
-      }
-    ],
-    "applications": [
-      "Thermal power plant stack emission monitoring",
-      "Petrochemical refinery flaring and furnace flue gas monitoring",
-      "Cement kiln and incinerator exhaust compliance",
-      "Gas turbine exhaust monitoring and deNOx control",
-      "Chemical manufacturing scrubbed stack monitoring"
-    ],
-    "industries": [
-      "Power Generation and Utilities",
-      "Refineries and Petrochemicals",
-      "Cement and Minerals Processing",
-      "Waste-to-Energy and Incineration",
-      "Environmental Agencies and EPCs"
-    ],
-    "downloads": [
-      {
-        "title": "Continuous Emission Monitoring Systems Technical Overview",
-        "fileType": "Web",
-        "url": "https://www.sick.com/in/en/system-solutions/flow-metering-systems/flowskid/c/g472153",
-        "description": "Technical overview of continuous emission monitoring and skid architectures."
-      }
-    ]
-  },
   "gas-analyzers": {
     "slug": "gas-analyzers",
     "name": "Gas Analyzers",
     "brand": "Texas Technical Services",
     "category": "Gas Analyzer",
-    "badge": "Texas Technical Services \u00b7 Gas Analyzers",
+    "badge": "Texas Technical Services · Gas Analyzers",
     "parentPath": "/products/analyzers/gas-analyzers",
     "shortDescription": "Diverse industrial in-situ and extractive process gas analyzers utilizing advanced optical and laser spectroscopy.",
     "longDescription": "Our process gas analyzers utilize proven optical spectroscopy techniques including NDIR, UV resonance, and tunable diode laser absorption spectroscopy (TDLS). Engineered for continuous gas monitoring in high-temperature, dusty, and corrosive chemical processes, they deliver rapid response times with minimal maintenance.",
@@ -708,7 +588,7 @@
       },
       {
         "parameter": "Sample Gas Temperature",
-        "value": "Up to +1000 \u00b0C (in-situ probe models)"
+        "value": "Up to +1000 °C (in-situ probe models)"
       },
       {
         "parameter": "Response Time (T90)",
@@ -747,7 +627,7 @@
     "name": "E800-E Series (Ethernet Communication)",
     "brand": "Texas Technical Services",
     "category": "Frequency Inverters (VFD)",
-    "badge": "Texas Technical Services \u00b7 Frequency Inverters (VFD)",
+    "badge": "Texas Technical Services · Frequency Inverters (VFD)",
     "parentPath": "/products/frequency-inverter-vfd",
     "shortDescription": "Advanced compact frequency inverter with built-in dual-port Ethernet, designed for high-efficiency motor control in industrial plants.",
     "longDescription": "The FR-E800-E Series is a high-performance compact inverter equipped with native dual Ethernet ports. Supporting CC-Link IE TSN, Ethernet/IP, Modbus/TCP, and PROFINET, it connects effortlessly to modern automation networks while offering advanced vector control, PM sensorless motor drive, built-in PLC logic, and SIL 3 functional safety.",
@@ -875,7 +755,7 @@
     "name": "GOT2000 Series",
     "brand": "Texas Technical Services",
     "category": "HMI Panels",
-    "badge": "Texas Technical Services \u00b7 HMI Panels",
+    "badge": "Texas Technical Services · HMI Panels",
     "parentPath": "/products/got",
     "shortDescription": "High-performance Graphic Operation Terminals (HMI) delivering clear visualization, gesture touch, and advanced system diagnostics.",
     "longDescription": "The GOT2000 Series is an advanced industrial HMI family offering high-resolution wide screens, multi-touch gesture control, and deep diagnostic integration across modular PLCs and multi-vendor controllers. Engineered for continuous operation in demanding control rooms and skid panels.",
@@ -968,7 +848,7 @@
       },
       {
         "parameter": "Operating Ambient Temp",
-        "value": "0 to 55 \u00b0C"
+        "value": "0 to 55 °C"
       }
     ],
     "applications": [
@@ -982,15 +862,17 @@
       "Oil & Gas and Petrochemical Plants",
       "Water and Desalination Utilities",
       "Power Generation and Distribution",
+      "Cement and Building Materials",
+      "Metal and Steel Processing",
       "Manufacturing and Packaging Facilities",
       "System Integrators and Panel Builders"
     ],
     "downloads": [
       {
-        "title": "GOT2000 Series Digital Catalog",
-        "fileType": "Web",
-        "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/digital-catalog/index.html",
-        "description": "Technical product catalog, panel cutouts, hardware specifications, and software options."
+        "title": "Mitsubishi Electric GOT2000 Series Catalog (L08270ENG)",
+        "fileType": "PDF",
+        "url": "https://dl.mitsubishielectric.com/dl/fa/document/catalog/got/l08270eng/l08270engf.pdf",
+        "description": "Official GOT2000 Series product catalog, panel cutouts, hardware specifications, and software options."
       }
     ]
   },
@@ -999,7 +881,7 @@
     "name": "GENESIS64",
     "brand": "Texas Technical Services",
     "category": "SCADA & HMI",
-    "badge": "Texas Technical Services \u00b7 SCADA & HMI Software",
+    "badge": "Texas Technical Services · SCADA & HMI Software",
     "parentPath": "/products/iconics",
     "shortDescription": "Advanced 64-bit, web-enabled SCADA and HMI software suite designed for enterprise-wide industrial automation and real-time visualization.",
     "longDescription": "GENESIS64 is a state-of-the-art 64-bit SCADA, HMI, and supervisory control software platform engineered by Texas Technical Services for mission-critical plant operations. Delivering 2D/3D visualization, ISA-18.2 alarm analytics, high-speed historian logging, and cloud-ready IoT connectivity across oil & gas, power, water, and infrastructure networks.",
@@ -1111,6 +993,132 @@
         "fileType": "PDF",
         "url": "https://dl.mitsubishielectric.com/dl/fa/document/catalog/scada/l08785eng/l08785engd.pdf",
         "description": "Comprehensive technical brochure, architecture specifications, and telemetry features."
+      }
+    ]
+  },
+  "cems": {
+    "slug": "cems",
+    "name": "CEMS",
+    "brand": "Texas Technical Services",
+    "category": "CEMS",
+    "badge": "Texas Technical Services · Continuous Emission Monitoring",
+    "parentPath": "/products/analyzers/cems",
+    "shortDescription": "Complete Continuous Emission Monitoring Systems (CEMS) engineered for regulatory environmental compliance and continuous stack gas analysis.",
+    "longDescription": "Our Continuous Emission Monitoring Systems (CEMS) are tailored specifically for stationary stack emission monitoring across power stations, refineries, petrochemical complexes, and incinerators. They continuously measure pollutants (SO2, NOx, CO, CO2, HCl, HF, dust) and reference variables (O2, flow rate, pressure, temperature) with automated calibration and auditable compliance reporting.",
+    "highlightChips": [
+      "Continuous Emission Monitoring",
+      "EPA & EN 15267 Certified",
+      "Multi-Component Gas Analysis",
+      "Turnkey Integration Skids"
+    ],
+    "heroImage": "/cems.png",
+    "tint": "#f3f4f6",
+    "galleryImages": [
+      {
+        "src": "/cems.png",
+        "alt": "Continuous Emission Monitoring System"
+      }
+    ],
+    "quickFacts": [
+      {
+        "label": "System Provider",
+        "value": "Texas Technical Services"
+      },
+      {
+        "label": "Equipment Category",
+        "value": "Continuous Emission Monitoring System (CEMS)"
+      },
+      {
+        "label": "Metrology Level",
+        "value": "Regulatory Compliance & Legal Emissions Monitoring"
+      },
+      {
+        "label": "Analyzed Gases",
+        "value": "SO2, NO, NO2, CO, CO2, HCl, HF, NH3, O2, H2O"
+      },
+      {
+        "label": "Certifications",
+        "value": "EN 15267 QAL1, MCERTS, US EPA 40 CFR 60/75"
+      }
+    ],
+    "keyFeatures": [
+      {
+        "title": "Multi-Pollutant Simultaneous Analysis",
+        "description": "Simultaneously measures acid gases, greenhouse gases, toxic compounds, and reference oxygen in a single cabinet.",
+        "iconName": "Layers"
+      },
+      {
+        "title": "Regulatory Compliance Certified",
+        "description": "Certified to European EN 15267 and US EPA performance specifications for uninterrupted environmental compliance.",
+        "iconName": "ShieldCheck"
+      },
+      {
+        "title": "Hot-Wet or Cold-Dry Sampling",
+        "description": "Flexible sampling train configurations engineered for corrosive, high-moisture flue gases without analyte loss.",
+        "iconName": "Zap"
+      },
+      {
+        "title": "Automated QAL3 Validation",
+        "description": "Automated zero and span gas calibration cycles ensure auditable metrological drift verification.",
+        "iconName": "Activity"
+      }
+    ],
+    "specifications": [
+      {
+        "parameter": "System Provider",
+        "value": "Texas Technical Services"
+      },
+      {
+        "parameter": "System Model / Solution",
+        "value": "CEMS Modular Solution (MCS, PowerCEMS)"
+      },
+      {
+        "parameter": "Emission Standards",
+        "value": "EN 14181 (QAL1/QAL2/QAL3/AST), US EPA 40 CFR 60/75"
+      },
+      {
+        "parameter": "Measurement Principles",
+        "value": "NDIR, UV Resonance, FTIR, Zirconia O2, Paramagnetic"
+      },
+      {
+        "parameter": "Sample Conditioning",
+        "value": "Heated sample line, gas cooler, acid dosing filter"
+      },
+      {
+        "parameter": "Data Acquisition (DAS)",
+        "value": "EPA/EN compliant automated data logging and reporting"
+      },
+      {
+        "parameter": "Cabinet Protection",
+        "value": "IP54 / IP55 Air-Conditioned Outdoor Shelter"
+      }
+    ],
+    "applications": [
+      "Thermal power plant stack emission monitoring",
+      "Petrochemical refinery flaring and furnace flue gas monitoring",
+      "Cement kiln and incinerator exhaust compliance",
+      "Gas turbine exhaust monitoring and deNOx control",
+      "Chemical manufacturing scrubbed stack monitoring"
+    ],
+    "industries": [
+      "Power Generation and Utilities",
+      "Refineries and Petrochemicals",
+      "Cement and Minerals Processing",
+      "Waste-to-Energy and Incineration",
+      "Environmental Agencies and EPCs"
+    ],
+    "downloads": [
+      {
+        "title": "SICK MCS100FT Multi-Component CEMS Datasheet",
+        "fileType": "PDF",
+        "url": "https://texastechserv.com/wp-content/uploads/2023/09/product_information_mcs100ft_en_im0018674.pdf",
+        "description": "Official technical overview of SICK MCS100FT FTIR continuous emission monitoring system."
+      },
+      {
+        "title": "SICK MCS200HW Flue Gas CEMS Datasheet",
+        "fileType": "PDF",
+        "url": "https://texastechserv.com/wp-content/uploads/2023/09/product_information_mcs200hw_en_im0085335.pdf",
+        "description": "Technical information for hot/wet extractive multi-component CEMS monitoring."
       }
     ]
   }

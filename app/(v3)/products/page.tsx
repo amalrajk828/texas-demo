@@ -11,7 +11,13 @@ import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
 import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
 import { productsListingFaq } from "@/lib/pageFaqData";
-import ProductsPillarDirectory from "@/components/v3/product/ProductsPillarDirectory";
+import { products } from "@/lib/products";
+import { PRODUCT_PILLARS, findPillarForPath } from "@/lib/product-hierarchy";
+import ProductsPreviewSwitcher from "@/components/v3/product/ProductsPreviewSwitcher";
+import type {
+  Method1PillarCard,
+  ProductPreviewItem,
+} from "@/components/v3/product/products-preview-types";
 
 export const metadata: Metadata = {
   title: "Flow Meters, Analyzers, PLCs & Industrial Automation Products",
@@ -56,6 +62,22 @@ const CATEGORIES = [
     meta: "Fiscal Metering Skids",
   },
   {
+    title: "Meter Provers & Calibration",
+    label: "Fiscal Proving",
+    statement: "<b>API MPMS Ch. 4.2</b> bidirectional, unidirectional, MagnaProve piston &amp; mobile provers.",
+    href: "/products/provers/",
+    image: "/images/services/Banc-Calibr.webp",
+    meta: "Bidirectional · Piston · Mobile",
+  },
+  {
+    title: "Auto Sampling & Blending",
+    label: "ISO 3171 / API 8.2",
+    statement: "<b>Jet-mix, in-line, fast-loop, LNG &amp; LACT</b> automatic sampling and ratio-blending packages.",
+    href: "/products/sampling-systems/",
+    image: "/images/services/metering.png",
+    meta: "Samplers · BS&W · Blending",
+  },
+  {
     title: "Flow Meters",
     label: "Flow Measurement",
     statement: "<b>Precision flow measurement</b> instruments for liquids, gases, and flare applications.",
@@ -82,10 +104,18 @@ const CATEGORIES = [
   {
     title: "Industrial Automation Systems",
     label: "Industrial Automation",
-    statement: "<b>Turnkey DCS, safety instrumented</b> systems, and plant control cabinets.",
+    statement: "<b>Turnkey DCS, safety instrumented</b> systems, IIoT gateways, BMS, and plant control cabinets.",
     href: "/products/industrial-automation/",
     image: "/images/services/automation.jpg",
     meta: "Turnkey DCS · SIS · Panels",
+  },
+  {
+    title: "Industrial AI & Space AI",
+    label: "Predictive Analytics",
+    statement: "<b>Space AI &amp; MELSOFT Mailab</b> anomaly detection, predictive maintenance, and digital twins.",
+    href: "/portfolio/industrial-ai/",
+    image: "/images/services/DigitalOilAndGas-1 (1).webp",
+    meta: "Predictive Maintenance · AI",
   },
   {
     title: "Field Instruments",
@@ -145,15 +175,73 @@ const CATEGORIES = [
   },
 ];
 
+const PILLAR_HERO_IMAGES: Record<string, string> = {
+  "flow-field-instrumentation": "/flow_metering_skid.jpg",
+  "analyzers-industrial-sensors": "/cems.webp",
+  "automation-scada-control": "/images/plc/MELSEC-iQ-R-Series.png",
+  "drives-servo-motion": "/images/frequency-inverters/FR-A800.webp",
+};
+
 const STATS = [
-  { value: "12", label: "Product Categories" },
-  { value: "100+", label: "Engineered Models" },
+  { value: "4", label: "Core Pillars" },
+  { value: `${products.length}`, label: "Engineered Models" },
   { value: "100%", label: "Certified Systems" },
   { value: "Full", label: "Warranty & Support" },
 ];
 
 export default function ProductsPage() {
   const faqItems = productsListingFaq;
+
+  const productPreviews: ProductPreviewItem[] = products.map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    category: p.category,
+    parentPath: p.parentPath,
+    brand: p.brand,
+    series: p.series,
+    tagline: p.tagline,
+    description: p.description,
+    image: p.image,
+    fluidPhase: p.fluidPhase,
+    measurementType: p.measurementType,
+    standards: (p.standards ?? []).slice(0, 4),
+    industries: p.industries ?? [],
+    keyApplications: (p.keyApplications ?? []).slice(0, 3),
+    highlights: (p.specs ?? []).slice(0, 3).map((s) => ({
+      label: s.parameter,
+      value: s.value,
+    })),
+  }));
+
+  const pillarCards: Method1PillarCard[] = PRODUCT_PILLARS.map((pillar) => {
+    const count = products.filter(
+      (p) => findPillarForPath(p.parentPath)?.id === pillar.id
+    ).length;
+    const catByHref = new Map(CATEGORIES.map((c) => [c.href, c]));
+    const subLineLabels = pillar.topLevelCategoryPaths
+      .map((href) => catByHref.get(href)?.title)
+      .filter((t): t is string => Boolean(t));
+
+    return {
+      id: pillar.id,
+      badge: pillar.badge,
+      title: pillar.title,
+      shortTitle: pillar.shortTitle,
+      description: pillar.description,
+      href: `/products/${pillar.id}/`,
+      image: PILLAR_HERO_IMAGES[pillar.id] || "/flow_metering_skid.jpg",
+      iconKey: pillar.iconKey,
+      productCount: count,
+      lineCount: pillar.topLevelCategoryPaths.length,
+      subLineLabels,
+    };
+  });
+
+  const categoryShortcuts = CATEGORIES.map((c) => ({
+    title: c.title,
+    href: c.href,
+    meta: c.meta,
+  }));
 
   return (
     <>
@@ -170,28 +258,23 @@ export default function ProductsPage() {
         title="Industrial Automation & Measurement Products"
         subtitle="Integrated process instrumentation, custody transfer flow meters, analytical CEMS systems, and industrial control hardware engineered for Middle East plants."
         badge="Product Catalog"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Products", href: "/products/" },
+        ]}
         stats={STATS}
         flatBg={true}
       />
 
-      {/* ── 2. Product Categories Grid ── */}
+      {/* ── 2. Product Catalog Layout Switcher (Method 1 vs Method 2 Preview) ── */}
       <Section tone="light" className="!bg-[#ffffff] !pt-8">
         <Container>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <span className="text-[12px] font-mono uppercase tracking-wider text-[#8b1e1e] font-bold block mb-1">
-                Equipment Spectrum
-              </span>
-              <h2 className="font-heading text-[28px] sm:text-[40px] font-bold text-[#171717] leading-tight">
-                Explore 12 Specialized Product Lines
-              </h2>
-            </div>
-            <span className="text-[#7a7773] text-[13px] font-mono font-medium">
-              12 Product Categories Cataloged
-            </span>
-          </div>
-
-          <ProductsPillarDirectory categories={CATEGORIES} />
+          <ProductsPreviewSwitcher
+            categories={CATEGORIES}
+            pillars={pillarCards}
+            products={productPreviews}
+            categoryShortcuts={categoryShortcuts}
+          />
         </Container>
       </Section>
 

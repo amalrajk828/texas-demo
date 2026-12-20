@@ -6,17 +6,26 @@ import { ImageCard, CardGrid } from "@/components/v3";
 
 const categories = [
   "All",
-  "Flow Meter",
-  "Metering Skid",
+  "Custody Metering Solutions",
+  "Provers & Calibration",
+  "Sampling Systems",
+  "Liquid Flow Meters",
+  "Gas Flow Meters",
+  "Flare Flow Meters",
+  "Field Instruments",
   "CEMS",
-  "Gas Analyzer",
+  "Gas Analyzers",
+  "Dust Analyzers",
+  "Analyzers",
   "Industrial Sensors",
+  "Industrial Automation",
+  "Industrial AI & Software",
   "PLC",
   "SCADA & HMI",
   "HMI Panels",
   "Frequency Inverters (VFD)",
   "AC Servos",
-  "Field Instruments",
+  "Control Room Interior & Console",
 ];
 
 export default function PortfolioListingClient() {
@@ -28,6 +37,10 @@ export default function PortfolioListingClient() {
       : products.filter(
           (p) =>
             p.category?.toLowerCase() === selectedCategory.toLowerCase() ||
+            (selectedCategory === "Analyzers" &&
+              (p.category === "CEMS" ||
+                p.category === "Gas Analyzers" ||
+                p.category === "Dust Analyzers")) ||
             p.tag?.toLowerCase().includes(selectedCategory.toLowerCase())
         );
 

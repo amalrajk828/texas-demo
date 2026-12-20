@@ -7,18 +7,18 @@ import {
   Container,
   SectionHeading,
   CTASection,
-  ImageCard,
-  CardGrid,
   Button,
 } from "@/components/v3";
+import TexasVisualCard, { toConciseHighlightSentence } from "./TexasVisualCard";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { ItemListJsonLd } from "@/components/schema/ItemListJsonLd";
 import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
+import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
 import { productsListingFaq } from "@/lib/pageFaqData";
 import type { ProductCategoryData } from "@/lib/product-categories";
 import type { Product } from "@/lib/products";
-import { buildCategoryBreadcrumbs } from "@/lib/product-hierarchy";
+import { PRODUCT_PILLARS, buildCategoryBreadcrumbs } from "@/lib/product-hierarchy";
 import ProductStackShowcase from "./ProductStackShowcase";
 import FlowMeterVideoCard from "./FlowMeterVideoCard";
 import LiquidFlowMetersCatalog from "./LiquidFlowMetersCatalog";
@@ -51,48 +51,48 @@ export default function ProductCategoryTemplate({
     label: b.name,
     href: b.href,
   }));
+  const categoryFaqs =
+    data.faqs && data.faqs.length > 0 ? data.faqs : productsListingFaq;
 
   return (
     <>
       <BreadcrumbJsonLd items={breadcrumbItems} />
+      <SpeakableJsonLd headline={data.metaTitle || data.heroTitle} />
       <ItemListJsonLd
         name={data.heroTitle}
+        description={data.geoSummary || data.metaDesc}
+        url={data.path}
+        itemType="Product"
         items={products.map((p) => ({
           name: p.name,
           url: `/portfolio/${p.slug}/`,
           description: p.description || "",
         }))}
       />
-      <FaqPageJsonLd items={productsListingFaq} />
+      <FaqPageJsonLd items={categoryFaqs} />
 
       {/* ── 1. Page Hero ── */}
       <PageHero
         title={data.heroTitle}
         subtitle={data.subtitle}
-        category={data.eyebrow}
         breadcrumbs={heroBreadcrumbs}
         flatBg={true}
-        badgeText={
-          hasSubcategories
-            ? `${data.subcategories.length} Specialized Branches Available`
-            : `${products.length} Models & Configurations Available`
-        }
         className={
           isFlowMetersRoot
             ? "!pt-[92px] sm:!pt-[100px] !pb-4 sm:!pb-5 [&>div>nav]:mb-3"
-            : ""
+            : "!pt-28 !pb-8 sm:!pt-32 sm:!pb-10"
         }
         primaryCta={
           isFlowMetersRoot
             ? undefined
             : hasSubcategories
             ? { label: "Browse Categories", href: "#sub-categories" }
-            : { label: "Browse Equipment", href: "#product-models" }
+            : { label: "Browse Equipment", href: "#liquid-catalog" }
         }
         secondaryCta={
           isFlowMetersRoot
             ? undefined
-            : { label: "Request Technical Datasheet", href: "/contacts/" }
+            : { label: "Request Datasheet", href: "/contacts/" }
         }
       />
 
@@ -119,29 +119,36 @@ export default function ProductCategoryTemplate({
             config={isAnalyzersRoot ? ANALYZERS_SHOWCASE_CONFIG : FLOW_METERS_SHOWCASE_CONFIG}
           />
         ) : (
-          <Section id="sub-categories" tone="grey">
+          <Section id="sub-categories" tone="light" className="!bg-[#ffffff]">
             <Container>
               <SectionHeading
-                eyebrow="Specialized Branches"
-                title="Select Measurement Technology"
-                description="Explore dedicated equipment groupings engineered for specific fluid phases, operating envelopes, and regulatory standards."
+                title={
+                  PRODUCT_PILLARS.some((p) => p.id === data.key)
+                    ? `Explore ${data.heroTitle}`
+                    : "Select Measurement Technology"
+                }
               />
-              <CardGrid max={3} className="mt-10">
+              <div
+                className={`grid gap-6 mt-10 ${
+                  data.subcategories.length === 2
+                    ? "grid-cols-1 md:grid-cols-2"
+                    : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+                }`}
+              >
                 {data.subcategories.map((sub, idx) => (
-                  <ImageCard
-                    key={idx}
-                    variant="default"
-                    tone="grey"
-                    elevation="flat"
+                  <TexasVisualCard
+                    key={sub.href + idx}
                     href={sub.href}
-                    imageSrc={sub.image}
                     title={sub.title}
-                    subtitle={sub.description}
-                    tag="Explore Sub-Category"
+                    imageSrc={sub.image}
+                    badgeText={String(idx + 1).padStart(2, "0")}
+                    description={toConciseHighlightSentence(sub.description, 92)}
+                    footerLabel="Explore Category"
+                    imageHeightClass="h-[235px]"
                     fit={sub.fit}
                   />
                 ))}
-              </CardGrid>
+              </div>
             </Container>
           </Section>
         )
@@ -154,12 +161,14 @@ export default function ProductCategoryTemplate({
             heroTitle={data.heroTitle}
             categoryPath={data.path}
             products={products}
+            standards={data.standards}
           />
         ) : (
           <ProductCatalogShowcase
             heroTitle={data.heroTitle}
             categoryPath={data.path}
             products={products}
+            standards={data.standards}
           />
         )
       )}
@@ -167,15 +176,13 @@ export default function ProductCategoryTemplate({
       {/* ── 4. Frequently Asked Questions ── */}
       <Section
         tone="light"
-        className="!bg-[#ffffff] !mt-0 !pt-8"
+        className="!bg-[#ffffff] !mt-0 !pt-4"
       >
         <Container>
           <SectionHeading
-            eyebrow="Procurement & Technical FAQ"
-            title="Questions About Equipment Selection"
-            description="Guidelines on custody certification, Hazardous Area Ex approvals, and warranty support across Kuwait and the GCC."
+            title="Frequently Asked Questions"
           />
-          <ServiceFaqAccordion items={productsListingFaq} />
+          <ServiceFaqAccordion items={categoryFaqs} />
         </Container>
       </Section>
 

@@ -29,7 +29,11 @@ import {
 import LiquidProductCard from "@/components/v3/product/LiquidProductCard";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { ProductJsonLd } from "@/components/schema/ProductJsonLd";
-import type { Product } from "@/lib/products";
+import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
+import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
+import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
+import type { Product, ProductCrossLink, ProductSubModel } from "@/lib/products";
+import type { FaqItem } from "@/lib/pageFaqData";
 import { buildProductDetailBreadcrumbs } from "@/lib/product-hierarchy";
 
 export interface DetailGalleryImage {
@@ -74,6 +78,12 @@ export interface RedesignedProductData {
   applications?: string[];
   industries?: string[];
   downloads?: DetailDownloadItem[];
+  geoSummary?: string;
+  standards?: string[];
+  subModels?: ProductSubModel[];
+  relatedServices?: ProductCrossLink[];
+  relatedSolutions?: ProductCrossLink[];
+  faqs?: FaqItem[];
 }
 
 interface RedesignedProductDetailTemplateProps {
@@ -119,14 +129,34 @@ export default function RedesignedProductDetailTemplate({
   return (
     <>
       <BreadcrumbJsonLd items={breadcrumbs} />
+      <SpeakableJsonLd headline={`${product.name} — ${product.category}`} />
       <ProductJsonLd
         name={product.name}
-        description={product.shortDescription || product.name}
+        description={product.geoSummary || product.shortDescription || product.name}
         brand="Texas Technical Services"
         category={product.category}
         image={currentImage.src}
         url={`/portfolio/${product.slug}/`}
+        additionalProperty={product.specifications?.slice(0, 10).map((s) => ({
+          name: s.parameter || "",
+          value: s.value || "",
+        }))}
+        subjectOf={product.downloads?.map((d) => ({
+          name: d.title,
+          url: d.url,
+        }))}
+        areaServed={[
+          "Kuwait",
+          "United Arab Emirates",
+          "Saudi Arabia",
+          "Qatar",
+          "Oman",
+          "Bahrain",
+        ]}
       />
+      {product.faqs && product.faqs.length > 0 && (
+        <FaqPageJsonLd items={product.faqs} />
+      )}
 
       {/* ── 1. Hero (Two Columns, Compact Height, No Placeholder) ── */}
       <section className="relative bg-[#ffffff] pt-28 pb-12 sm:pt-32 sm:pb-16 border-b border-black/[0.06] overflow-hidden">
@@ -170,16 +200,25 @@ export default function RedesignedProductDetailTemplate({
                 </p>
               )}
 
-              {/* Highlight Chips */}
-              {product.highlightChips && product.highlightChips.length > 0 && (
+              {/* Highlight Chips & Compliance Standards */}
+              {((product.highlightChips && product.highlightChips.length > 0) ||
+                (product.standards && product.standards.length > 0)) && (
                 <div className="flex flex-wrap gap-2 mb-8">
-                  {product.highlightChips.map((chip, idx) => (
+                  {(product.highlightChips ?? []).map((chip, idx) => (
                     <span
-                      key={idx}
+                      key={`chip-${idx}`}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-black/[0.06] text-[12.5px] text-[#374151] font-medium shadow-xs"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-[#8a302f]" />
                       <span>{chip}</span>
+                    </span>
+                  ))}
+                  {(product.standards ?? []).map((std) => (
+                    <span
+                      key={`std-${std}`}
+                      className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#f8f7f5] border border-black/[0.08] text-[12px] font-mono font-semibold text-[#171717]"
+                    >
+                      {std}
                     </span>
                   ))}
                 </div>
@@ -188,7 +227,7 @@ export default function RedesignedProductDetailTemplate({
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link
-                  href="/contacts/"
+                  href={`/contacts/?product=${encodeURIComponent(product.name)}`}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-white text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-md"
                   style={{ backgroundColor: "var(--brand-action, #8a302f)" }}
                 >
@@ -264,62 +303,140 @@ export default function RedesignedProductDetailTemplate({
         </Container>
       </section>
 
+      {/* ── Sticky Jump Navigation Bar ── */}
+      <nav
+        aria-label="Product sections"
+        className="sticky top-[68px] z-30 bg-white/95 backdrop-blur-md border-b border-black/[0.06]"
+      >
+        <Container>
+          <div className="flex items-center gap-2 overflow-x-auto py-3 text-[12.5px] font-semibold no-scrollbar">
+            {(product.longDescription || product.geoSummary) && (
+              <a
+                href="#overview"
+                className="px-3.5 py-1.5 rounded-full bg-[#f8f7f5] hover:bg-[#171717] hover:text-white text-[#374151] whitespace-nowrap transition-colors"
+              >
+                Overview
+              </a>
+            )}
+            {product.keyFeatures && product.keyFeatures.length > 0 && (
+              <a
+                href="#features"
+                className="px-3.5 py-1.5 rounded-full bg-[#f8f7f5] hover:bg-[#171717] hover:text-white text-[#374151] whitespace-nowrap transition-colors"
+              >
+                Key Features
+              </a>
+            )}
+            {product.specifications && product.specifications.length > 0 && (
+              <a
+                href="#specifications"
+                className="px-3.5 py-1.5 rounded-full bg-[#f8f7f5] hover:bg-[#171717] hover:text-white text-[#374151] whitespace-nowrap transition-colors"
+              >
+                Specifications
+              </a>
+            )}
+            {product.subModels && product.subModels.length > 0 && (
+              <a
+                href="#models"
+                className="px-3.5 py-1.5 rounded-full bg-[#f8f7f5] hover:bg-[#171717] hover:text-white text-[#374151] whitespace-nowrap transition-colors"
+              >
+                Models &amp; Variants
+              </a>
+            )}
+            {((product.applications && product.applications.length > 0) ||
+              (product.industries && product.industries.length > 0)) && (
+              <a
+                href="#applications"
+                className="px-3.5 py-1.5 rounded-full bg-[#f8f7f5] hover:bg-[#171717] hover:text-white text-[#374151] whitespace-nowrap transition-colors"
+              >
+                Applications
+              </a>
+            )}
+            {product.downloads && product.downloads.length > 0 && (
+              <a
+                href="#downloads"
+                className="px-3.5 py-1.5 rounded-full bg-[#f8f7f5] hover:bg-[#171717] hover:text-white text-[#374151] whitespace-nowrap transition-colors"
+              >
+                Datasheets
+              </a>
+            )}
+            {product.faqs && product.faqs.length > 0 && (
+              <a
+                href="#faq"
+                className="px-3.5 py-1.5 rounded-full bg-[#f8f7f5] hover:bg-[#171717] hover:text-white text-[#374151] whitespace-nowrap transition-colors"
+              >
+                Engineering FAQ
+              </a>
+            )}
+          </div>
+        </Container>
+      </nav>
+
       {/* ── 2. Overview (Long Description + Quick Facts Card) ── */}
-      {product.longDescription && (
-        <Section tone="light">
-          <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              {/* Left: Detailed Overview */}
-              <div className="lg:col-span-7">
-                <SectionHeading
-                  eyebrow="Equipment Overview"
-                  title="Engineered for Precision & Operational Longevity"
-                  description="Complete product architecture details, fluid compatibility profiles, and plant integration overview."
-                  className="!mb-6 text-left"
-                />
-                <div className="space-y-4 text-[15px] sm:text-[16px] text-[#4b5563] leading-relaxed">
-                  {product.longDescription.split("\n\n").map((para, idx) => (
-                    <p key={idx}>{para}</p>
-                  ))}
-                </div>
-              </div>
-
-              {/* Right: Quick Facts Card */}
-              {product.quickFacts && product.quickFacts.length > 0 && (
-                <div className="lg:col-span-5">
-                  <div className="card-glass-static rounded-[30px] p-7">
-                    <div className="flex items-center gap-2 pb-4 mb-4 border-b border-black/[0.08]">
-                      <div className="w-8 h-8 rounded-[10px] bg-white/85 border border-black/[0.06] flex items-center justify-center text-[#8a302f] shadow-2xs">
-                        <CheckCircle2 className="w-4 h-4" />
-                      </div>
-                      <h3 className="font-heading text-[17px] font-bold text-[#111827]">
-                        Quick Specifications
-                      </h3>
-                    </div>
-
-                    <dl className="space-y-3.5 text-[14px]">
-                      {product.quickFacts.map((fact, idx) => (
-                        <div key={idx} className="flex justify-between items-center py-1 border-b border-black/[0.06] last:border-b-0">
-                          <dt className="text-[#374151] font-mono text-[12.5px] uppercase tracking-wider">
-                            {fact.label}
-                          </dt>
-                          <dd className="font-semibold text-[#111827] text-right">
-                            {fact.value}
-                          </dd>
-                        </div>
+      {(product.longDescription || product.geoSummary) && (
+        <div id="overview">
+          <Section tone="light">
+            <Container>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                {/* Left: Detailed Overview */}
+                <div className="lg:col-span-7">
+                  <SectionHeading
+                    eyebrow="Overview"
+                    title="System Architecture & Performance"
+                    className="!mb-5 text-left"
+                  />
+                  {product.longDescription ? (
+                    <div className="space-y-4 text-[15px] sm:text-[16px] text-[#4b5563] leading-relaxed">
+                      {product.longDescription.split("\n\n").map((para, idx) => (
+                        <p key={idx}>{para}</p>
                       ))}
-                    </dl>
-                  </div>
+                    </div>
+                  ) : (
+                    product.geoSummary && (
+                      <p className="text-[15px] sm:text-[16px] text-[#4b5563] leading-relaxed">
+                        {product.geoSummary}
+                      </p>
+                    )
+                  )}
                 </div>
-              )}
-            </div>
-          </Container>
-        </Section>
+
+                {/* Right: Quick Facts Card */}
+                {product.quickFacts && product.quickFacts.length > 0 && (
+                  <div className="lg:col-span-5">
+                    <div className="card-glass-static rounded-[30px] p-7">
+                      <div className="flex items-center gap-2 pb-4 mb-4 border-b border-black/[0.08]">
+                        <div className="w-8 h-8 rounded-[10px] bg-white/85 border border-black/[0.06] flex items-center justify-center text-[#8a302f] shadow-2xs">
+                          <CheckCircle2 className="w-4 h-4" />
+                        </div>
+                        <h3 className="font-heading text-[17px] font-bold text-[#111827]">
+                          Quick Specifications
+                        </h3>
+                      </div>
+
+                      <dl className="space-y-3.5 text-[14px]">
+                        {product.quickFacts.map((fact, idx) => (
+                          <div key={idx} className="flex justify-between items-center py-1 border-b border-black/[0.06] last:border-b-0">
+                            <dt className="text-[#374151] font-mono text-[12.5px] uppercase tracking-wider">
+                              {fact.label}
+                            </dt>
+                            <dd className="font-semibold text-[#111827] text-right">
+                              {fact.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </Container>
+          </Section>
+        </div>
       )}
 
       {/* ── 3. Key Features ── */}
       {product.keyFeatures && product.keyFeatures.length > 0 && (
-        <Section tone="grey">
+        <div id="features">
+          <Section tone="grey">
           <Container>
             <SectionHeading
               eyebrow="Key Features"
@@ -361,27 +478,95 @@ export default function RedesignedProductDetailTemplate({
             </div>
           </Container>
         </Section>
+        </div>
       )}
 
       {/* ── 4. Technical Specifications & Models (Red Header SpecTable) ── */}
       {product.specifications && product.specifications.length > 0 && (
-        <Section tone="light">
-          <Container size="narrow">
-            <SectionHeading
-              eyebrow="Key Parameters"
-              title="Technical Specifications & Models"
-              description="Summary specifications for mechanical layout, process compatibility, and tender evaluation."
-            />
-            <div className="mt-8">
-              <SpecTable rows={product.specifications} />
-            </div>
-          </Container>
-        </Section>
+        <div id="specifications">
+          <Section tone="light">
+            <Container size="narrow">
+              <SectionHeading
+                eyebrow="Key Parameters"
+                title="Technical Specifications & Models"
+                description="Summary specifications for mechanical layout, process compatibility, and tender evaluation."
+              />
+              <div className="mt-8">
+                <SpecTable rows={product.specifications} />
+              </div>
+            </Container>
+          </Section>
+        </div>
+      )}
+
+      {/* ── 4b. Sub-Models & Variant Lineup ── */}
+      {product.subModels && product.subModels.length > 0 && (
+        <div id="models">
+          <Section tone="light" className="!pt-0">
+            <Container size="narrow">
+              <div className="rounded-3xl border border-black/[0.08] bg-white overflow-hidden shadow-xs">
+                <div className="px-6 py-4 bg-[#171717] text-white flex items-center justify-between">
+                  <h3 className="font-heading text-[16px] font-bold">
+                    Model &amp; Series Selection Matrix
+                  </h3>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-white/75">
+                    {product.subModels.length} Configurations
+                  </span>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-[13.5px]">
+                    <thead>
+                      <tr className="bg-[#f8f7f5] border-b border-black/[0.08] text-[11.5px] font-mono uppercase tracking-wider text-[#595956]">
+                        <th className="py-3 px-5">Model / Series</th>
+                        <th className="py-3 px-5">Application &amp; Architecture</th>
+                        <th className="py-3 px-5">Key Rating</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-black/[0.06]">
+                      {product.subModels.map((m) => (
+                        <tr key={m.name} className="hover:bg-[#f8f7f5]/60">
+                          <td className="py-3.5 px-5 font-heading font-bold text-[#171717]">
+                            <div>{m.name}</div>
+                            {m.standards && (
+                              <span className="text-[11px] font-mono font-normal text-[#6b7280] block mt-0.5">
+                                {m.standards}
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-3.5 px-5 text-[#374151]">
+                            <div className="font-medium text-[#171717] mb-0.5">{m.tagline}</div>
+                            <div className="text-[12.5px] text-[#595956]">{m.specs}</div>
+                          </td>
+                          <td className="py-3.5 px-5 font-mono text-[12px] font-semibold text-[#8a302f] whitespace-nowrap">
+                            {m.pdfUrl ? (
+                              <a
+                                href={m.pdfUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 hover:underline"
+                              >
+                                <Download className="w-3.5 h-3.5" />
+                                <span>Datasheet</span>
+                              </a>
+                            ) : (
+                              <span>Available</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </Container>
+          </Section>
+        </div>
       )}
 
       {/* ── 5. Applications & Industries ── */}
       {((product.applications && product.applications.length > 0) ||
         (product.industries && product.industries.length > 0)) && (
+        <div id="applications">
           <Section tone="grey">
             <Container>
               <SectionHeading
@@ -439,11 +624,13 @@ export default function RedesignedProductDetailTemplate({
               </div>
             </Container>
           </Section>
+        </div>
         )}
 
       {/* ── 6. Downloads ── */}
       {product.downloads && product.downloads.length > 0 && (
-        <Section tone="light">
+        <div id="downloads">
+          <Section tone="light">
           <Container size="narrow">
             <SectionHeading
               eyebrow="Documentation"
@@ -495,6 +682,64 @@ export default function RedesignedProductDetailTemplate({
             </div>
           </Container>
         </Section>
+        </div>
+      )}
+
+      {/* ── 6b. Connected Engineering Services & Solutions ── */}
+      {((product.relatedServices && product.relatedServices.length > 0) ||
+        (product.relatedSolutions && product.relatedSolutions.length > 0)) && (
+        <Section tone="light" className="!pt-0">
+          <Container size="narrow">
+            <div className="rounded-3xl border border-black/[0.08] bg-[#f8f7f5] p-6 sm:p-8">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8a302f] font-bold block mb-2">
+                Lifecycle Support &amp; System Architecture
+              </span>
+              <h3 className="font-heading text-[20px] font-bold text-[#171717] mb-4">
+                Related Engineering Services &amp; Turnkey Solutions
+              </h3>
+              <div className="flex flex-wrap gap-2.5">
+                {(product.relatedSolutions ?? []).map((sol) => (
+                  <Link
+                    key={sol.href}
+                    href={sol.href}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-[13px] font-semibold hover:bg-[#8a302f] transition-colors"
+                  >
+                    <span>{sol.label}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                ))}
+                {(product.relatedServices ?? []).map((srv) => (
+                  <Link
+                    key={srv.href}
+                    href={srv.href}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-black/[0.1] text-[#171717] text-[13px] font-semibold hover:border-[#8a302f] hover:text-[#8a302f] transition-colors"
+                  >
+                    <span>{srv.label}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* ── 6c. Technical FAQ ── */}
+      {product.faqs && product.faqs.length > 0 && (
+        <div id="faq">
+          <Section tone="light" className="!pt-0">
+            <Container size="narrow">
+              <SectionHeading
+                eyebrow="Technical Guidance"
+                title={`Frequently Asked Questions: ${product.name}`}
+                description="Engineering selection, installation, and lifecycle support answers for GCC industrial plants."
+              />
+              <div className="mt-8">
+                <ServiceFaqAccordion items={product.faqs} />
+              </div>
+            </Container>
+          </Section>
+        </div>
       )}
 
       {/* ── 7. Related Equipment (NEW Card Component with Tint & Cutout) ── */}
@@ -538,8 +783,14 @@ export default function RedesignedProductDetailTemplate({
       <CTASection
         title={`Need Help Selecting the Right ${product.name} Configuration?`}
         subtitle={`Our application engineers and technical specialists assist with sizing, system integration, and field deployment for ${product.category || "industrial automation"} systems across Kuwait and the GCC.`}
-        primaryCta={{ label: "Request Engineering Quote", href: "/contacts/" }}
-        secondaryCta={{ label: `Explore ${product.category || "Portfolio"}`, href: product.parentPath || "/portfolio/" }}
+        primaryCta={{
+          label: "Request Engineering Quote",
+          href: `/contacts/?product=${encodeURIComponent(product.name)}`,
+        }}
+        secondaryCta={{
+          label: `Explore ${product.category || "Portfolio"}`,
+          href: product.parentPath || "/portfolio/",
+        }}
       />
     </>
   );

@@ -13,12 +13,14 @@ export function ItemListJsonLd({
   url,
   items,
   itemListElement,
+  itemType = "WebPage",
 }: {
   name?: string;
   description?: string;
   url?: string;
   items?: ItemListEntry[];
   itemListElement?: ItemListEntry[];
+  itemType?: "WebPage" | "Product" | "Service";
 }) {
   const elements = items || itemListElement;
   if (!elements || !Array.isArray(elements) || elements.length === 0) {
@@ -28,6 +30,7 @@ export function ItemListJsonLd({
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    numberOfItems: elements.length,
     ...(name ? { name } : {}),
     ...(description ? { description } : {}),
     ...(url ? { url: url.startsWith("http") ? url : `${SITE_URL}${url}` } : {}),
@@ -35,7 +38,7 @@ export function ItemListJsonLd({
       "@type": "ListItem",
       position: item.position ?? i + 1,
       item: {
-        "@type": "WebPage",
+        "@type": itemType,
         name: item.name,
         url: item.url.startsWith("http") ? item.url : `${SITE_URL}${item.url}`,
         ...(item.description ? { description: item.description } : {}),

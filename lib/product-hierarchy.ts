@@ -89,6 +89,8 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
     iconKey: "gauge",
     topLevelCategoryPaths: [
       "/products/custody-metering-solutions/",
+      "/products/provers/",
+      "/products/sampling-systems/",
       "/products/flow-meters/",
       "/products/field-instruments/",
     ],
@@ -97,9 +99,9 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
         id: "custody-metering-solutions",
         label: "Custody Metering Skids",
         href: "/products/custody-metering-solutions/",
-        desc: "Fiscal metering skids, custody flow computers & supervisory control",
+        desc: "Fiscal metering skids, flow computers, loading & bottling packages",
         iconKey: "boxes",
-        countLabel: "3 Systems",
+        countLabel: "7 Systems",
         matchPaths: ["/products/custody-metering-solutions/"],
         featuredProducts: [
           {
@@ -117,6 +119,108 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
             href: "/portfolio/flow-metering-control-system/",
             specHint: "SUPERVISORY PLC/SCADA",
           },
+          {
+            label: "Loading / Unloading Skids",
+            href: "/portfolio/loading-unloading-skids/",
+            specHint: "TRUCK, RAIL & MARINE",
+          },
+          {
+            label: "LPG Bottling & Cylinder Skids",
+            href: "/portfolio/lpg-bottling-skids/",
+            specHint: "LPG TERMINAL & FILLING",
+          },
+          {
+            label: "Chemical Injection Skids",
+            href: "/portfolio/chemical-injection-skids/",
+            specHint: "HIGH-PRESSURE DOSING",
+          },
+          {
+            label: "ASME Skid Components",
+            href: "/portfolio/skid-components/",
+            specHint: "STRAINERS & AIR ELIMINATORS",
+          },
+        ],
+      },
+      {
+        id: "provers",
+        label: "Meter Provers & Calibration",
+        href: "/products/provers/",
+        desc: "Bidirectional, unidirectional, MagnaProve compact piston & mobile provers",
+        iconKey: "sliders",
+        countLabel: "5 Systems",
+        matchPaths: ["/products/provers/"],
+        featuredProducts: [
+          {
+            label: "Bidirectional Sphere Provers",
+            href: "/portfolio/bidirectional-sphere-provers/",
+            specHint: "API MPMS CH. 4.2",
+          },
+          {
+            label: "Unidirectional Sphere Provers",
+            href: "/portfolio/unidirectional-sphere-provers/",
+            specHint: "CONTINUOUS PIPELINE PROVING",
+          },
+          {
+            label: "Small-Volume Piston Provers (MagnaProve)",
+            href: "/portfolio/small-volume-compact-piston-provers/",
+            specHint: "COMPACT OFFSHORE & LPG",
+          },
+          {
+            label: "Truck & Skid Mobile Provers",
+            href: "/portfolio/mobile-provers/",
+            specHint: "PORTABLE FIELD CALIBRATION",
+          },
+          {
+            label: "Prover Switches, Spheres & 4-Way Valves",
+            href: "/portfolio/prover-accessories/",
+            specHint: "OEM SPARES & RETROFITS",
+          },
+        ],
+      },
+      {
+        id: "sampling-systems",
+        label: "Auto Sampling & Blending",
+        href: "/products/sampling-systems/",
+        desc: "ISO 3171 / API 8.2 jet-mix, in-line, fast-loop, LNG, LACT & BS&W systems",
+        iconKey: "droplets",
+        countLabel: "9 Systems",
+        matchPaths: ["/products/sampling-systems/"],
+        featuredProducts: [
+          {
+            label: "Jet-Mix Auto Sampling Systems",
+            href: "/portfolio/jet-mix-auto-sampling-systems/",
+            specHint: "ZERO DELTA-P MIXING",
+          },
+          {
+            label: "In-Line Auto Sampling Systems",
+            href: "/portfolio/in-line-auto-sampling-systems/",
+            specHint: "PIGGING COMPATIBLE",
+          },
+          {
+            label: "Fast-Loop Auto Sampling Skids",
+            href: "/portfolio/fast-loop-auto-sampling-systems/",
+            specHint: "HIGH-VISCOSITY CRUDE",
+          },
+          {
+            label: "LNG & Condensate Sampling",
+            href: "/portfolio/lng-condensate-auto-sampling/",
+            specHint: "ISO 8943 CRYOGENIC",
+          },
+          {
+            label: "LACT Sampling Systems",
+            href: "/portfolio/lact-sampling-systems/",
+            specHint: "LEASE AUTOMATIC CUSTODY",
+          },
+          {
+            label: "BS&W & Online Quality Analyzers",
+            href: "/portfolio/online-quality-analyzers/",
+            specHint: "WATER CUT & DENSITY",
+          },
+          {
+            label: "Ratio & In-Line Blending Packages",
+            href: "/portfolio/blending-packages/",
+            specHint: "GASOLINE & CRUDE BLENDING",
+          },
         ],
       },
       {
@@ -129,19 +233,24 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
         matchPaths: ["/products/flow-meters/"],
         featuredProducts: [
           {
-            label: "Liquid Flow Meters (13 Models)",
+            label: "Liquid Flow Meters (22 Models)",
             href: "/products/flow-meters/liquid-flow-meters/",
-            specHint: "SUB-CATEGORY · HELICAL & ULTRASONIC",
+            specHint: "SUB-CATEGORY · TURBINE, CORIOLIS & ULTRASONIC",
           },
           {
-            label: "Gas Flow Meters (5 Models)",
+            label: "Gas Flow Meters (9 Models)",
             href: "/products/flow-meters/gas-flow-meters/",
-            specHint: "SUB-CATEGORY · MULTIPATH ULTRASONIC",
+            specHint: "SUB-CATEGORY · ULTRASONIC, THERMAL & VORTEX",
           },
           {
             label: "Flare Gas Meters (2 Models)",
             href: "/products/flow-meters/flare-meters/",
             specHint: "SUB-CATEGORY · FLARE GAS",
+          },
+          {
+            label: "Master Meter Reference Packages",
+            href: "/portfolio/master-meter/",
+            specHint: "ISO 17025 REFERENCE METER",
           },
           {
             label: "HELICAL TZN Liquid Turbine",
@@ -159,9 +268,9 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
         id: "liquid-flow-meters",
         label: "Liquid Flow Meters",
         href: "/products/flow-meters/liquid-flow-meters/",
-        desc: "Helical turbine, inline & clamp-on ultrasonic liquid meters",
+        desc: "Helical turbine, Coriolis, PD gear, magmeter, inline & clamp-on ultrasonic",
         iconKey: "droplets",
-        countLabel: "13 Models",
+        countLabel: "22 Models",
         matchPaths: ["/products/flow-meters/liquid-flow-meters/"],
         featuredProducts: [
           {
@@ -180,6 +289,26 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
             specHint: "BI-DIRECTIONAL TURBINE",
           },
           {
+            label: "Coriolis Mass Flowmeters",
+            href: "/portfolio/coriolis-mass-flowmeters/",
+            specHint: "DIRECT MASS & DENSITY",
+          },
+          {
+            label: "Positive Displacement Flowmeters",
+            href: "/portfolio/positive-displacement-flowmeters/",
+            specHint: "HIGH-VISCOSITY GEAR",
+          },
+          {
+            label: "Electromagnetic Flowmeters",
+            href: "/portfolio/electromagnetic-flowmeters/",
+            specHint: "CONDUCTIVE & WATER",
+          },
+          {
+            label: "Turbine Flowmeters",
+            href: "/portfolio/turbine-flowmeters/",
+            specHint: "INDUSTRIAL & CUSTODY",
+          },
+          {
             label: "FH SONIC",
             href: "/portfolio/fh-sonic/",
             specHint: "MULTI-PATH ULTRASONIC",
@@ -196,7 +325,7 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
           },
           {
             label: "MINISONIC II",
-            href: "/portfolio/miniosonic-ii/",
+            href: "/portfolio/minisonic-ii/",
             specHint: "COMPACT CLAMP-ON",
           },
           {
@@ -205,29 +334,24 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
             specHint: "PORTABLE ULTRASONIC",
           },
           {
-            label: "UF 801P Portable",
+            label: "UF 801P / UF 811–841 Clamp-On",
             href: "/portfolio/uf-801p/",
-            specHint: "PORTABLE CLAMP-ON",
+            specHint: "NON-INTRUSIVE ULTRASONIC",
           },
           {
-            label: "UF 811 Ultrasonic",
-            href: "/portfolio/uf-811/",
-            specHint: "INDUSTRIAL CLAMP-ON",
+            label: "Chemical Injection Flowmeters",
+            href: "/portfolio/chemical-injection-flowmeters/",
+            specHint: "MICRO-FLOW VERIFICATION",
           },
           {
-            label: "UF 821 Ultrasonic",
-            href: "/portfolio/uf-821/",
-            specHint: "FIXED CLAMP-ON",
+            label: "Water Flowmeters & Rotameters",
+            href: "/portfolio/water-flowmeters/",
+            specHint: "UTILITY & VARIABLE AREA",
           },
           {
-            label: "UF 831 Multi-Channel",
-            href: "/portfolio/uf-831/",
-            specHint: "MULTI-CHANNEL CLAMP-ON",
-          },
-          {
-            label: "UF 841 Quad-Path",
-            href: "/portfolio/uf-841/",
-            specHint: "MULTI-PATH CLAMP-ON",
+            label: "Master Meters",
+            href: "/portfolio/master-meter/",
+            specHint: "FISCAL REFERENCE",
           },
         ],
       },
@@ -235,9 +359,9 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
         id: "gas-flow-meters",
         label: "Gas Flow Meters",
         href: "/products/flow-meters/gas-flow-meters/",
-        desc: "Multi-path fiscal ultrasonic & process gas flow transmitters",
+        desc: "Multi-path ultrasonic, thermal mass, vortex, orifice & DP cone meters",
         iconKey: "wind",
-        countLabel: "5 Models",
+        countLabel: "9 Models",
         matchPaths: ["/products/flow-meters/gas-flow-meters/"],
         featuredProducts: [
           {
@@ -256,14 +380,24 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
             specHint: "DISTRIBUTION METER",
           },
           {
-            label: "FLOWSIC600 DRU",
-            href: "/portfolio/flowsic600-dru/",
-            specHint: "DUAL-UNIT FISCAL",
+            label: "Thermal Mass Flowmeters",
+            href: "/portfolio/thermal-mass-flowmeters/",
+            specHint: "KURZ DIRECT MASS GAS",
           },
           {
-            label: "FLOWSIC30",
-            href: "/portfolio/flowsic30/",
-            specHint: "NATURAL GAS",
+            label: "Vortex & Swirl Flowmeters",
+            href: "/portfolio/vortex-swirl-flowmeters/",
+            specHint: "STEAM & PROCESS GAS",
+          },
+          {
+            label: "Orifice & Venturi Flowmeters",
+            href: "/portfolio/orifice-flowmeters/",
+            specHint: "ISO 5167 / AGA-3 DP",
+          },
+          {
+            label: "DP Cone Flowmeters",
+            href: "/portfolio/cone-flowmeters/",
+            specHint: "WET & DIRTY GAS (0-3D)",
           },
         ],
       },
@@ -292,30 +426,55 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
         id: "field-instruments",
         label: "Field Instruments",
         href: "/products/field-instruments/",
-        desc: "Pressure, temperature, level, flow & asset condition sensors",
+        desc: "Pressure, temperature, level, flow, seals, manifolds & Ex enclosures",
         iconKey: "wrench",
-        countLabel: "5 Families",
+        countLabel: "14 Families",
         matchPaths: ["/products/field-instruments/"],
         featuredProducts: [
           {
-            label: "Pressure Sensors",
+            label: "Pressure Transmitters & Sensors",
             href: "/portfolio/pressure-sensors/",
-            specHint: "TRANSMITTERS & SWITCHES",
+            specHint: "SMART DP / GAUGE / ABSOLUTE",
           },
           {
-            label: "Level Sensors",
-            href: "/portfolio/level-sensors/",
-            specHint: "CONTINUOUS & POINT",
+            label: "Pressure Gauges & Switches",
+            href: "/portfolio/pressure-gauges-switches/",
+            specHint: "BOURDON, DP & ATEX",
           },
           {
-            label: "Temperature Sensors",
+            label: "Diaphragm Seals & Manifolds",
+            href: "/portfolio/diaphragm-seals/",
+            specHint: "CAPILLARY SEALS & 5-WAY",
+          },
+          {
+            label: "Temperature Sensors & Thermowells",
             href: "/portfolio/temperature-sensors/",
-            specHint: "RTD & THERMOCOUPLES",
+            specHint: "RTD, TC & ASME PTC 19.3",
+          },
+          {
+            label: "Signal Conditioners & Data Loggers",
+            href: "/portfolio/signal-conditioners-data-loggers/",
+            specHint: "NOVUS LOGBOX & ISOLATORS",
+          },
+          {
+            label: "Level Transmitters, Radar & Gauges",
+            href: "/portfolio/level-sensors/",
+            specHint: "80 GHZ RADAR, GWR & MAGNETIC",
+          },
+          {
+            label: "Level Switches & Sight Glasses",
+            href: "/portfolio/level-switches/",
+            specHint: "TUNING FORK & REFLEX",
           },
           {
             label: "Flow Sensor",
-            href: "/portfolio/pressure-sensors-2/",
+            href: "/portfolio/flow-sensors/",
             specHint: "CALORIMETRIC FLOW",
+          },
+          {
+            label: "Ex Junction Boxes & Enclosures",
+            href: "/portfolio/enclosures-junction-boxes/",
+            specHint: "ATEX SS316L / GRP",
           },
           {
             label: "Condition Monitoring Sensors",
@@ -405,13 +564,28 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
       },
       {
         id: "analyzers-gas",
-        label: "In-Situ Gas Analyzers",
+        label: "Gas, GC, Laser & Water Analyzers",
         href: "/products/analyzers/gas-analyzers/",
-        desc: "Cross-duct UV/IR in-situ stack gas monitoring",
+        desc: "Process GCs, TDLAS/OA-ICOS laser analyzers, UV/IR in-situ & water analysis",
         iconKey: "wind",
-        countLabel: "2 Models",
+        countLabel: "5 Systems",
         matchPaths: ["/products/analyzers/gas-analyzers/"],
         featuredProducts: [
+          {
+            label: "Process Gas Chromatographs",
+            href: "/portfolio/process-gas-chromatographs/",
+            specHint: "ISO 6974 / GPA 2261",
+          },
+          {
+            label: "Laser Gas Analyzers (TDLAS / OA-ICOS)",
+            href: "/portfolio/laser-gas-analyzers/",
+            specHint: "H2S, NH3, H2O & O2",
+          },
+          {
+            label: "Liquid & Water Analysis (SWAS)",
+            href: "/portfolio/liquid-water-analysis/",
+            specHint: "PH, CONDUCTIVITY & SILICA",
+          },
           {
             label: "GM32",
             href: "/portfolio/gm32/",
@@ -435,7 +609,7 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
         featuredProducts: [
           {
             label: "DUSTHUNTER T100",
-            href: "/portfolio/dusthunder-t100/",
+            href: "/portfolio/dusthunter-t100/",
             specHint: "TRANSMITTANCE DUST MONITOR",
           },
           {
@@ -593,6 +767,7 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
       "/products/iconics/",
       "/products/got/",
       "/products/control-room-interior-and-console/",
+      "/portfolio/industrial-ai/",
     ],
     subcategories: [
       {
@@ -667,11 +842,26 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
         id: "industrial-automation",
         label: "Industrial Automation Systems",
         href: "/products/industrial-automation/",
-        desc: "Turnkey DCS/SIS panels, PLC I/O, servers & industrial switches",
+        desc: "DCS/SIS panels, PLC I/O, IIoT connectivity, Space AI, BMS & robotics",
         iconKey: "workflow",
-        countLabel: "7 Solutions",
+        countLabel: "11 Solutions",
         matchPaths: ["/products/industrial-automation/"],
         featuredProducts: [
+          {
+            label: "Industrial AI (Space AI & Mailab)",
+            href: "/portfolio/industrial-ai/",
+            specHint: "PREDICTIVE ANALYTICS",
+          },
+          {
+            label: "Plant Historian & Energy Analytics",
+            href: "/portfolio/plant-historian-analytics/",
+            specHint: "HYPER HISTORIAN / ISO 50001",
+          },
+          {
+            label: "Industrial Connectivity & Edge Gateways",
+            href: "/portfolio/industrial-connectivity/",
+            specHint: "OPC UA / MQTT / IEC 61850",
+          },
           {
             label: "Industrial Control Panels",
             href: "/portfolio/industrial-control-panels/",
@@ -683,14 +873,14 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
             specHint: "DISTRIBUTED FIELD I/O",
           },
           {
-            label: "Controller",
-            href: "/portfolio/controller/",
-            specHint: "PROCESS CONTROLLERS",
+            label: "BMS Building Automation Devices",
+            href: "/portfolio/bms-building-automation-devices/",
+            specHint: "BACNET / HVAC / METERS",
           },
           {
-            label: "Converters",
-            href: "/portfolio/converters/",
-            specHint: "SIGNAL & PROTOCOL",
+            label: "Industrial Robots (RV & RH)",
+            href: "/portfolio/industrial-robots/",
+            specHint: "ARTICULATED & SCARA",
           },
           {
             label: "Industrial Ethernet Network Switch",
@@ -702,20 +892,15 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
             href: "/portfolio/industrial-workstation-server-desktop-pc/",
             specHint: "RUGGEDIZED COMPUTING",
           },
-          {
-            label: "Industrial Consoles",
-            href: "/portfolio/industrial-consoles/",
-            specHint: "OPERATOR WORKSTATIONS",
-          },
         ],
       },
       {
         id: "control-room-consoles",
-        label: "Control Room Consoles",
+        label: "Control Room Consoles & Interiors",
         href: "/products/control-room-interior-and-console/",
-        desc: "ISO 11064 ergonomic control desks & mission-critical consoles",
+        desc: "ISO 11064 consoles, sit-stand desks, video walls, ESD floors & acoustics",
         iconKey: "monitor",
-        countLabel: "9 Models",
+        countLabel: "16 Solutions",
         matchPaths: ["/products/control-room-interior-and-console/"],
         featuredProducts: [
           {
@@ -729,39 +914,34 @@ export const PRODUCT_PILLARS: ProductPillar[] = [
             specHint: "COMMAND & CONTROL",
           },
           {
-            label: "XLAT SE",
-            href: "/portfolio/xlat-se/",
-            specHint: "SPECIALIZED OPERATOR",
+            label: "Motorized Sit-Stand Workstations",
+            href: "/portfolio/sit-stand-workstations/",
+            specHint: "HEIGHT-ADJUSTABLE DESKS",
           },
           {
-            label: "XLAT XE",
-            href: "/portfolio/xlat-xe/",
-            specHint: "MULTI-MONITOR CONSOLE",
+            label: "Video Wall Mounts & Furniture",
+            href: "/portfolio/video-wall-mounts-furniture/",
+            specHint: "LED / LCD STRUCTURAL WALLS",
           },
           {
-            label: "XLAT ZE",
-            href: "/portfolio/xlat-ze/",
-            specHint: "COMMAND DESK SERIES",
+            label: "Raised Access Flooring (ESD)",
+            href: "/portfolio/raised-access-flooring/",
+            specHint: "PWS EN 12825 STATIC CONTROL",
           },
           {
-            label: "DYNAMIC M",
-            href: "/portfolio/dynamic-m/",
-            specHint: "SIT-STAND CONSOLE",
+            label: "Acoustic Control Room Interiors",
+            href: "/portfolio/control-room-interiors/",
+            specHint: "TURNKEY ISO 11064 FIT-OUT",
           },
           {
-            label: "DYNAMIC XE",
-            href: "/portfolio/dynamic-xe/",
-            specHint: "DUAL-LEVEL DESK",
+            label: "Wall Paneling & Acoustic Ceilings",
+            href: "/portfolio/wall-paneling/",
+            specHint: "CLASS A FIRE & ACOUSTIC",
           },
           {
-            label: "INFI XE",
-            href: "/portfolio/infi-xe/",
-            specHint: "HEAVY-DUTY CONTROL",
-          },
-          {
-            label: "XTRON",
-            href: "/portfolio/xtron/",
-            specHint: "EXECUTIVE OPERATOR STATION",
+            label: "Control Room Lighting (UGR<16)",
+            href: "/portfolio/lighting-solutions/",
+            specHint: "DALI CIRCADIAN & TASK LED",
           },
         ],
       },
@@ -988,6 +1168,45 @@ export const LEAF_SUBGROUP_FILTERS: Record<string, LeafSubGroupFilter[]> = {
       slugs: ["fx5u-plc", "fx5uj-plc-2", "fx5s-plc"],
     },
   ],
+  "/products/provers/": [
+    {
+      id: "sphere-provers",
+      label: "Sphere Provers",
+      slugs: ["bidirectional-sphere-provers", "unidirectional-sphere-provers"],
+    },
+    {
+      id: "compact-mobile-provers",
+      label: "Compact Piston, Mobile & Spares",
+      slugs: [
+        "small-volume-compact-piston-provers",
+        "mobile-provers",
+        "prover-accessories",
+      ],
+    },
+  ],
+  "/products/sampling-systems/": [
+    {
+      id: "auto-samplers",
+      label: "Automatic Samplers",
+      slugs: [
+        "jet-mix-auto-sampling-systems",
+        "in-line-auto-sampling-systems",
+        "fast-loop-auto-sampling-systems",
+        "lng-condensate-auto-sampling",
+        "lact-sampling-systems",
+      ],
+    },
+    {
+      id: "receivers-analyzers-blending",
+      label: "Receivers, BS&W & Blending",
+      slugs: [
+        "sample-receivers",
+        "sampler-controllers",
+        "online-quality-analyzers",
+        "blending-packages",
+      ],
+    },
+  ],
   "/products/control-room-interior-and-console/": [
     {
       id: "xlat-consoles",
@@ -996,15 +1215,38 @@ export const LEAF_SUBGROUP_FILTERS: Record<string, LeafSubGroupFilter[]> = {
     },
     {
       id: "dynamic-infi-xtron",
-      label: "DYNAMIC, INFI & XTRON",
-      slugs: ["dynamic-m", "dynamic-xe", "infi-xe", "xtron"],
+      label: "Sit-Stand, INFI & XTRON",
+      slugs: ["dynamic-m", "dynamic-xe", "infi-xe", "xtron", "sit-stand-workstations"],
+    },
+    {
+      id: "control-room-interiors",
+      label: "Interiors, Flooring & Lighting",
+      slugs: [
+        "video-wall-mounts-furniture",
+        "raised-access-flooring",
+        "control-room-interiors",
+        "false-ceiling-systems",
+        "wall-paneling",
+        "lighting-solutions",
+      ],
     },
   ],
   "/products/industrial-automation/": [
     {
-      id: "controllers-io",
-      label: "Controllers & I/O",
-      slugs: ["controller", "plc-i-o-module", "converters"],
+      id: "ai-software-connectivity",
+      label: "Industrial AI, Historian & Connectivity",
+      slugs: ["industrial-ai", "plant-historian-analytics", "industrial-connectivity"],
+    },
+    {
+      id: "controllers-io-robotics",
+      label: "Controllers, I/O, BMS & Robotics",
+      slugs: [
+        "controller",
+        "plc-i-o-module",
+        "converters",
+        "bms-building-automation-devices",
+        "industrial-robots",
+      ],
     },
     {
       id: "panels-networking",
@@ -1013,25 +1255,35 @@ export const LEAF_SUBGROUP_FILTERS: Record<string, LeafSubGroupFilter[]> = {
         "industrial-control-panels",
         "industrial-workstation-server-desktop-pc",
         "industrial-ethernet-network-switch",
-        "industrial-consoles",
       ],
     },
   ],
   "/products/field-instruments/": [
     {
-      id: "process-variables",
-      label: "Pressure, Temp, Level & Flow",
+      id: "pressure-temp",
+      label: "Pressure, Seals & Temperature",
       slugs: [
         "pressure-sensors",
+        "pressure-gauges-switches",
+        "diaphragm-seals",
+        "instrument-valves-manifolds",
         "temperature-sensors",
-        "level-sensors",
-        "pressure-sensors-2",
+        "temperature-gauges-thermowells",
       ],
     },
     {
-      id: "condition-monitoring",
-      label: "Condition Monitoring",
-      slugs: ["condition-monitoring-sensors"],
+      id: "level-flow-enclosures",
+      label: "Level, Flow, Signal & Enclosures",
+      slugs: [
+        "level-sensors",
+        "magnetostrictive-laser-magnetic-level",
+        "level-switches",
+        "level-gauges",
+        "flow-sensors",
+        "signal-conditioners-data-loggers",
+        "enclosures-junction-boxes",
+        "condition-monitoring-sensors",
+      ],
     },
   ],
   "/products/flow-meters/gas-flow-meters/": [
@@ -1042,8 +1294,16 @@ export const LEAF_SUBGROUP_FILTERS: Record<string, LeafSubGroupFilter[]> = {
     },
     {
       id: "process-distribution-gas",
-      label: "Process & Commercial Metering",
-      slugs: ["flowsic500", "flowsic30"],
+      label: "Process, Thermal, Vortex & DP Gas",
+      slugs: [
+        "flowsic500",
+        "flowsic30",
+        "thermal-mass-flowmeters",
+        "vortex-swirl-flowmeters",
+        "orifice-flowmeters",
+        "venturi-flowmeters",
+        "cone-flowmeters",
+      ],
     },
   ],
 };
@@ -1154,6 +1414,8 @@ const SLUG_SUBCATEGORY_OVERRIDES: Record<string, { name: string; href: string }>
 
 const SUBCATEGORY_DISPLAY_NAMES: Record<string, string> = {
   "/products/custody-metering-solutions/": "Custody Metering Solutions",
+  "/products/provers/": "Meter Provers & Calibration Systems",
+  "/products/sampling-systems/": "Auto Sampling & Blending Systems",
   "/products/flow-meters/": "Flow Meters",
   "/products/flow-meters/liquid-flow-meters/": "Liquid Flow Meters",
   "/products/flow-meters/gas-flow-meters/": "Gas Flow Meters",
@@ -1171,12 +1433,17 @@ const SUBCATEGORY_DISPLAY_NAMES: Record<string, string> = {
   "/products/control-room-interior-and-console/": "Control Room Consoles",
   "/products/frequency-inverter-vfd/": "Frequency Inverters (VFD)",
   "/products/acservos/": "AC Servos & Motion",
+  "/products/flow-field-instrumentation/": "Flow & Field",
+  "/products/analyzers-industrial-sensors/": "Analyzers & Sensors",
+  "/products/automation-scada-control/": "Automation & SCADA",
+  "/products/drives-servo-motion/": "Drives & Motion",
 };
 
 export function findPillarForPath(path?: string | null): ProductPillar | undefined {
   const norm = normalizeProductPath(path);
   return PRODUCT_PILLARS.find(
     (pillar) =>
+      norm === `/products/${pillar.id}/` ||
       pillar.topLevelCategoryPaths.includes(norm) ||
       pillar.subcategories.some((sub) => sub.matchPaths.includes(norm)) ||
       pillar.topLevelCategoryPaths.some((top) => norm.startsWith(top))
@@ -1205,10 +1472,10 @@ export function buildCategoryBreadcrumbs(
     { name: "Products", href: "/products/" },
   ];
 
-  if (pillar) {
+  if (pillar && norm !== `/products/${pillar.id}/`) {
     items.push({
       name: pillar.shortTitle,
-      href: `/products/#${pillar.id}`,
+      href: `/products/${pillar.id}/`,
     });
   }
 
@@ -1265,7 +1532,7 @@ export function buildProductDetailBreadcrumbs(params: {
   if (pillar) {
     items.push({
       name: pillar.shortTitle,
-      href: `/products/#${pillar.id}`,
+      href: `/products/${pillar.id}/`,
     });
   }
 

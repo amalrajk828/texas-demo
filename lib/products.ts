@@ -1,5 +1,11 @@
 import type { FaqItem } from "@/lib/pageFaqData";
 import { genericProductFaq } from "@/lib/pageFaqData";
+import { FLOW_METERS_ADDITIONS } from "@/data/catalog/flow-meters-additions";
+import { PROVERS_PRODUCTS } from "@/data/catalog/provers";
+import { SAMPLING_AND_SKIDS_PRODUCTS } from "@/data/catalog/sampling-and-skids";
+import { ANALYZERS_AND_INSTRUMENTS_PRODUCTS } from "@/data/catalog/analyzers-and-instruments";
+import { AUTOMATION_AND_CONTROL_ROOM_PRODUCTS } from "@/data/catalog/automation-and-control-room";
+import { PRODUCT_ENRICHMENTS } from "@/data/catalog/product-enrichments";
 
 export type BulletSection = {
   heading: string;
@@ -45,439 +51,59 @@ export type ProductData = {
   fit?: "contain" | "cover";
 };
 
-const PRODUCTS: Record<string, ProductData> = {
-  "cems-solutions": {
-    slug: "cems-solutions",
-    name: "CEMS Solutions",
-    category: "CEMS",
-    brand: "Texas Technical Services",
-    heroImage: "/cems.png",
-    paragraphs: [
-      "Our Continuous Emissions Monitoring Systems (CEMS) are engineered specifically for emission measurement across industrial stacks. These analyzers accurately measure and report regulated pollutants in power plants, refineries, and marine facilities.",
-      "The CEMS solutions are equipped to measure pollutants and reference quantities, while also enabling data processing in compliance with the applicable national and international regulations.",
-    ],
-    models: [
-      "MCS200HW",
-      "MCS100FT",
-      "MARSIC280",
-      "MARSIC300",
-      "Shelter",
-      "PowerCEMS50 Solutions",
-      "PowerCEMS100",
-    ],
-    detailHref: "#",
-    faq: [
-      { q: "What is a CEMS solution?", a: "A Continuous Emissions Monitoring System (CEMS) measures and reports pollutants such as SO₂, NOₓ, CO, and particulates from industrial stacks. CEMS packages engineered by Texas Technical Services help power plants, refineries, and factories in Kuwait and the GCC meet environmental regulations with continuous, reliable emissions data." },
-      { q: "Which industries require CEMS?", a: "CEMS is required in power generation, oil & gas, refineries, petrochemicals, cement, and waste-to-energy plants where continuous emissions monitoring is mandated by environmental regulators." },
-      { q: "Do you provide CEMS installation and commissioning?", a: "Yes. We supply, install, commission, and maintain complete CEMS analyzer packages including extractive and in-situ systems, ensuring they are calibrated, validated, and integrated with plant DCS or SCADA." },
-      { q: "What CEMS analyzer models do you supply?", a: "We supply MCS200HW, MCS100FT, MARSIC280, MARSIC300, PowerCEMS50, and PowerCEMS100 analyzer systems, along with integrated shelters and complete turnkey CEMS packages." },
-      { q: "How do you ensure CEMS compliance with local regulations?", a: "We configure CEMS systems according to applicable national environmental permits, EU directives, and US EPA standards, providing documentation, calibration records, and validation support for compliance reporting." },
-    ],
-  },
-
-  "flow-metering-skid": {
-    slug: "flow-metering-skid",
-    name: "Flow Metering Skid",
-    category: "Metering Skid",
-    brand: "Texas Technical Services · FLOWSKID",
-    heroImage: "/flow_metering_skid.jpg",
-    paragraphs: [
-      "FLOWSKID flow metering systems provide a complete turnkey gas flow metering solution engineered for custody transfer applications. Each skid is flexible in design and delivers highly accurate, repeatable measurement data.",
-      "With the ultrasonic gas flow meters FLOWSIC600 or FLOWSIC600-XT as the heart of the FLOWSKID600 and FLOWSKID600-compact, the reliability of the systems can be assured. They are manufactured according to ISO standards and with care to the highest quality using the latest DIN, ANSI, and ASME standards. This means the systems will fulfill local regulations and requirements.",
-    ],
-    bulletSections: [
-      {
-        heading: "At a Glance",
-        items: [
-          "Complete calibration is possible",
-          "Customization of instrumentation including gas analyzer, gas chromatograph, and supervisory computer",
-          "Seamless integration with the Flow-X custody transfer flow computer",
-          "Available from Class 150 to Class 2500",
-          "Modular design",
-        ],
-      },
-      {
-        heading: "Your Benefits",
-        items: [
-          "Low unaccountable gas and operating costs",
-          "Modularity in selecting the metering skid",
-          "Flexibility in designing the flow metering system",
-          "Single-source project engineering responsibility, reducing coordination effort during project execution",
-          "At all times, the customer is in close control of the project with dedicated project management",
-          "Reduced shipping costs and efforts for FLOWSKID600-compact",
-        ],
-      },
-      {
-        heading: "Fields of Application",
-        items: [
-          "Natural gas metering applications",
-          "LNG boil off gas metering",
-          "Process gas metering systems",
-          "Custody metering",
-          "Maritime gas measurement",
-        ],
-      },
-    ],
-    gallery: [
-      { src: "/gas_metering_skid.png", alt: "Gas metering skid assembly — FLOWSKID turnkey system" },
-      { src: "/flow_run.png", alt: "Flow run component — FLOWSKID metering skid" },
-    ],
-    models: ["FLOWSKID600", "FLOWSKID600-compact"],
-    detailHref: "https://www.sick.com/in/en/system-solutions/flow-metering-systems/flowskid/c/g472153",
-    faq: [
-      { q: "What is a flow metering skid?", a: "A flow metering skid is a pre-engineered, factory-tested package containing flow meters, flow computers, valves, piping, instruments, and analyzers mounted on a steel frame. It is used for custody transfer and process metering in oil & gas applications." },
-      { q: "Why choose a skid-mounted metering system?", a: "Skid-mounted systems reduce site installation time, improve quality control through factory testing, simplify maintenance access, and provide a compact, standardized metering solution for refineries and gas pipelines." },
-      { q: "What standards do FLOWSKID systems meet?", a: "FLOWSKID systems are manufactured according to ISO, DIN, ANSI, and ASME standards, and are designed to meet fiscal metering and custody transfer requirements in Kuwait and the GCC." },
-      { q: "Can you integrate a gas chromatograph into a metering skid?", a: "Yes. FLOWSKID systems can be integrated with gas chromatographs, gas analyzers, and Flow-X flow computers for complete energy measurement and fiscal metering." },
-      { q: "Do you deliver turnkey metering skids in Kuwait?", a: "Yes. We design, procure, assemble, test, deliver, install, and commission turnkey metering skids for clients across Kuwait and the GCC." },
-    ],
-  },
-
-  "ultrasonic-liquid-flow-meter": {
-    slug: "ultrasonic-liquid-flow-meter",
-    name: "Ultrasonic Liquid Flow Meter",
-    category: "Flow Meter",
-    brand: "Texas Technical Services · FH Sonic",
-    tagline: "THE ULTRASONIC FLOWMETER FOR CUSTODY TRANSFER",
-    heroImage: "/ultrasonic_liquid_flow_meter.png",
-    paragraphs: [
-      "The FH Sonic is a high-performance liquid volume flowmeter for demanding applications such as custody transfer using the transit time measurement method.",
-      "In the standard version, the FH Sonic integrates up to 5 parallel measuring paths arranged asymmetrically in the measuring section to optimize the evaluation of the flow profile for measurement correction, a 6th path being embedded and dedicated to diagnostics purpose.",
-      "Adding a second set of 5 paths, symmetrically arranged in the horizontal plane, reinforce the analysis and correction capacity of the flow profile or have a second meter (pay & check) in the same unit.",
-    ],
-    models: ["FH Sonic", "FH83NEO"],
-    detailHref: "#",
-    faq: [
-      { q: "What is an ultrasonic liquid flow meter?", a: "The FH Sonic is a high-performance ultrasonic liquid flow meter that uses multi-path transit-time measurement to accurately measure liquid volume flow for custody transfer and process applications." },
-      { q: "How many measuring paths does the FH Sonic have?", a: "The standard FH Sonic integrates up to five parallel measuring paths arranged asymmetrically to optimize flow profile evaluation, plus a sixth embedded path dedicated to diagnostics." },
-      { q: "What liquids can the FH Sonic measure?", a: "The FH Sonic is suitable for crude oil, refined products, chemicals, and other hydrocarbon and industrial liquids where high accuracy and custody transfer reliability are required." },
-      { q: "Is the FH Sonic suitable for custody transfer?", a: "Yes. The FH Sonic is designed for custody transfer measurement and complies with applicable international standards for accuracy, repeatability, and fiscal metering." },
-      { q: "Do you provide calibration support for ultrasonic liquid flow meters?", a: "Yes. We provide installation, commissioning, calibration, and validation support for ultrasonic liquid flow meters through our Kuwait and Dubai facilities." },
-    ],
-  },
-
-  "ultrasonic-gas-flow-meter": {
-    slug: "ultrasonic-gas-flow-meter",
-    name: "Ultrasonic Gas Flow Meter",
-    category: "Flow Meter",
-    brand: "Texas Technical Services · FH83NEO",
-    tagline: "FULL-BORE PRECISION GAS FLOW MEASUREMENT",
-    heroImage: "/ultrasonic_gas_flow_meter.jpg",
-    paragraphs: [
-      "The FH83NEO is a full-bore ultrasonic gas flow measuring element without pressure drop — engineered for precision gas flow measurement in demanding oil and gas environments.",
-      "Designed for high-performance applications, it delivers reliable and accurate flow velocity measurement across a wide range of gas types and operating conditions, with no moving parts and minimal maintenance requirements.",
-    ],
-    models: ["FH83NEO"],
-    detailHref: "#",
-    faq: [
-      { q: "What is an ultrasonic gas flow meter?", a: "The FH83NEO is a multi-path ultrasonic flow meter that measures flow velocity accurately without pressure drop, designed for demanding hydrocarbon production, transmission, and distribution applications." },
-      { q: "Does the FH83NEO cause pressure drop?", a: "No. Because it is a full-bore ultrasonic meter, the FH83NEO has no obstruction and creates virtually no pressure drop, reducing energy loss and operating cost." },
-      { q: "What gas applications suit the FH83NEO?", a: "The FH83NEO is suitable for natural gas, process gas, LNG boil-off gas, and other gas measurement applications requiring high accuracy and long-term stability." },
-      { q: "How does ultrasonic gas metering reduce maintenance?", a: "Ultrasonic gas meters have no moving parts, which significantly reduces wear, maintenance intervals, and calibration frequency compared to mechanical meters." },
-      { q: "Can the FH83NEO be used for custody transfer?", a: "Yes. The FH83NEO is designed for precision fiscal and custody transfer gas measurement applications across the GCC." },
-    ],
-  },
-
-  "helical-turbine-meter": {
-    slug: "helical-turbine-meter",
-    name: "Helical Turbine Meter",
-    category: "Flow Meter",
-    brand: "Texas Technical Services · Helical Turbine",
-    tagline: "THE LEADING METER FOR CUSTODY TRANSFER",
-    heroImage: "/helical_turbine_meter.png",
-    paragraphs: [
-      "The innovative design and extended product range of helical turbine meters address your highest flow metering requirements. Our measurement solutions provide you the greatest flexibility to address flow rate changes with a minimum impact on your facilities and rig piping design.",
-      "The Heliflu TZN helical turbine flowmeter is designed for high accuracy liquid measurement from very light LPG products to heavy crude oils. The advanced design and robust construction of the Heliflu TZN helical turbine meter is the perfect choice to secure your revenues while reducing your operational costs across various industries.",
-    ],
-    models: ["TZN", "TGM", "TLM"],
-    detailHref: "#",
-    faq: [
-      { q: "What is a helical turbine meter?", a: "A helical turbine meter, such as the Heliflu TZN series, is a high-precision turbine meter using a balanced helical rotor designed for accurate liquid measurement from light LPG to heavy crude oils." },
-      { q: "What makes helical turbine meters suitable for custody transfer?", a: "Helical turbine meters offer high accuracy, wide flow range, robust construction, and proven performance in fiscal metering applications, making them ideal for custody transfer of liquids." },
-      { q: "Which products can the Heliflu TZN measure?", a: "The Heliflu TZN can measure a wide range of products including crude oil, refined products, LPG, and other industrial liquids across varying viscosities and densities." },
-      { q: "Do helical turbine meters require frequent maintenance?", a: "Helical turbine meters are designed for long service life with minimal maintenance. We also supply genuine spare parts and field service support across the GCC." },
-      { q: "Can Texas Technical Services repair helical turbine meters?", a: "Yes. We provide helical turbine meter repair, refurbishment, calibration, and validation services through our Kuwait facility." },
-    ],
-  },
-
-  "flare-meter": {
-    slug: "flare-meter",
-    name: "Flare Meter",
-    category: "Flow Meter",
-    brand: "Texas Technical Services",
-    heroImage: "/flare_meter.png",
-    fit: "cover",
-    paragraphs: [
-      "Flare stacks are a ubiquitous feature in oil and gas installations, serving as an integral part of the waste gas system and a controlled vent for handling large quantities of combustible gases during upsets. Due to the fluctuating nature of pressure, volume flow, and gas composition in flare stacks, a dependable and precise measurement solution is crucial.",
-      "Ultrasonic flow meters prove to be highly suitable for this purpose, offering reliable process control by accurately measuring gas velocities ranging from almost zero flow to velocities exceeding 120 m/s. With this capability, the optimal ratio of O₂ and steam to combustion gas can be ensured, and the actual volume of flared gas can be accurately determined.",
-      "Trust in ultrasonic flow meters to achieve efficient and effective flare stack management, providing enhanced safety and environmental compliance.",
-    ],
-    models: ["FLOWSIC100 Flare-XT", "FLOWSIC100 Flare"],
-    detailHref: "#",
-    faq: [
-      { q: "What is a flare meter used for?", a: "A flare meter measures the flow rate of gas being sent to a flare stack for combustion. It is used for emissions reporting, process safety, and environmental compliance in refineries and petrochemical plants." },
-      { q: "Why is flare gas measurement important?", a: "Accurate flare gas measurement helps operators report emissions, detect process upsets, reduce flaring volumes, and comply with environmental regulations in Kuwait and the GCC." },
-      { q: "What technologies are used for flare metering?", a: "Flare meters commonly use ultrasonic technology because it can measure very low and very high flow rates across large pipe diameters without obstruction." },
-      { q: "Can flare meters handle varying gas compositions?", a: "Yes. Modern flare meters are designed to measure flare gas accurately even when composition, temperature, and pressure vary significantly." },
-      { q: "Do you provide flare meter installation and commissioning?", a: "Yes. We supply, install, commission, and maintain flare metering systems for clients across the GCC oil & gas industry." },
-    ],
-  },
-
-  "custody-transfer-gas-flow-meter": {
-    slug: "custody-transfer-gas-flow-meter",
-    name: "Custody Transfer Gas Flow Meter",
-    category: "Flow Meter",
-    brand: "Texas Technical Services",
-    tagline: "Exact gas quantity detection – for precise billing",
-    heroImage: "/custody_transfer_gas_flow_meter.png",
-    paragraphs: [
-      "Every day, gas flows in great quantities through pipelines, often changing owners. Exact gas quantity measurement is of the utmost importance here, as even very small measurement errors could result in substantial economic loss.",
-      "Engineered ultrasonic gas flow meters that are both highly accurate and rugged — especially for custody transfer service, where reliability and precision are non-negotiable.",
-    ],
-    models: ["FLOWSIC600-XT", "FLOWSIC600", "FLOWSIC500"],
-    detailHref: "https://www.sick.com/in/en/flow-measurement-technology/gas-flow-meters/flowsic600-xt/c/g349351",
-  },
-
-  "non-custody-transfer-gas-flow-meter": {
-    slug: "non-custody-transfer-gas-flow-meter",
-    name: "Non-Custody Transfer Gas Flow Meter",
-    category: "Flow Meter",
-    brand: "Texas Technical Services",
-    tagline: "Reliable flow measurement of gaseous media",
-    heroImage: "/non_custody_transfer_gas_flow_meter.jpg",
-    paragraphs: [
-      "Whether for volume flow measurement, mass flow measurement or flow velocity measurement — the measuring tasks for determining gas flow are very diverse. On top of this, there are often rough ambient conditions in challenging areas such as flare gas measurement, tunnel monitoring or emission monitoring.",
-      "Industrial ultrasonic flare and gas flow meters built for extreme process conditions. In compliance with environmental and metrological standards, they reliably measure a wide range of gases tailored to specific industry requirements.",
-    ],
-    models: [
-      "FLOWSIC300 · FTMg",
-      "FLOWSIC30 · FLOWSIC600 DRU",
-      "FLOWSIC550",
-    ],
-  },
-
-  "clamp-on-meter": {
-    slug: "clamp-on-meter",
-    name: "Clamp ON Meter",
-    category: "Flow Meter",
-    brand: "Texas Technical Services · Ultrasonic Clamp-On",
-    heroImage: "/clamp_on_meter.png",
-    paragraphs: [
-      'The Minisonic P portable ultrasonic flowmeter operates on the proven “transit time” principle. This compact field instrument measures water of varying qualities, petroleum products, and process fluids across chemical and industrial facilities.',
-      "Thanks to a specific and efficient signal processing, this portable flowmeter offers high performance measurement capabilities, adapting to the conditions of each site.",
-    ],
-    models: [
-      "Portable flow meters",
-      "Flowmeters for liquids – full pipes",
-      "Flowmeters – free surface flows",
-      "Flowmeters – gas application",
-      "Flowmeters – ATEX certified",
-      "Scraper and pig detectors",
-      "Interface detectors",
-      "External probes",
-      "Intrusive probes",
-      "Wetted probes",
-      "ATEX certified probes",
-    ],
-    detailHref: "#",
-  },
-
-  "master-meter": {
-    slug: "master-meter",
-    name: "Master Meter",
-    category: "Flow Metering",
-    brand: "Texas Technical Services",
-    intro: "Discover the Ultimate Compact Proving Solution with Our Precision Master Meter!",
-    heroImage: "/master_meter.jpg",
-    paragraphs: [
-      "Experience a compact, complete field proving solution with our Precision Master Meter. This mobile assembly combines an integrated flow conditioner, calibrated upstream and downstream spools, and a precision master meter as an efficient alternative to stationary provers.",
-    ],
-    models: ["TZN"],
-  },
-
-  "flow-computer": {
-    slug: "flow-computer",
-    name: "Flow Computer",
-    category: "Flow Computer",
-    brand: "Texas Technical Services · Flow Computers",
-    intro:
-      '"Precision custody transfer flow computers engineered for the most demanding liquid and gas fiscal measurement applications."',
-    heroImage: "/flow_computer.png",
-    paragraphs: [],
-    subBlocks: [
-      {
-        id: "omni",
-        heading: "4000/7000 SERIES Custody Flow Computer",
-        tagline:
-          "Reducing Uncertainty and Increasing Reliability for Fiscal and Custody Transfer Flow Metering",
-        paragraphs: [
-          "When transferring high-value oil and gas, you need minimal measurement uncertainty and continuous reliability so revenue streams for all parties remain protected. You need a flow computer that acquires real-time telemetry from gas chromatographs, meters, provers, densitometers, sampler systems, and process transmitters using hardened security protocols in compliance with global metrological standards. The Series 4000/7000 custody flow computer delivers a highly secure, powerful, and flexible computation platform.",
-        ],
-        subHeading: "Verifiable factory programming and traceable field configurability",
-        subParagraphs: [
-          "The Series 4000/7000 flow computer delivers reliable, fully traceable measurement for gas and liquid applications, ideal for custody transfer and fiscal metering operations.",
-          "Built on over 25 years of fiscal metering architecture, the Series 4000/7000 is factory-programmed, pre-tested, and user-configurable — requiring only streamlined field parameterization to commission, operate, and maintain.",
-          "With full traceability from configuration to field operation, the Series 4000/7000 meets WELMEC WG7.2 Issue 6 Extension D validation requirements. Any parameter event is timestamped in tamper-resistant memory alongside high-capacity historical archives for streamlined reconciliation.",
-          "The Series 4000/7000 flow computer combines decades of metering expertise, verifiable factory configuration, and traceable auditability for mission-critical fiscal metering stations.",
-        ],
-        bulletSections: [
-          {
-            heading: "Benefits",
-            items: [
-              "Enhanced functionality with a simplified user interface and powerful software",
-              "Powerful, robust, embedded, real-time operating system",
-              "Fast access to critical data when you have remote connections like PLCs, DCSs, or SCADA systems",
-              "365+ days of batch storage",
-              "Searchable database",
-              "Enhanced security for protection against cyber intrusions",
-              "Individual user IDs and passwords for enhanced security",
-            ],
-          },
-        ],
-        image: "/omni_flow_computer.png",
-        imageAlt: "4000/7000 Series Custody Flow Computer",
-        detailHref: "https://omniflow.com/",
-      },
-      {
-        id: "flow-x",
-        heading: "Flow-X",
-        tagline: "High-precision flow computer engineered for multi-run gas and liquid metering stations",
-        paragraphs: [
-          "The Flow-X flow computer provides gas volume conversion, event logging, parameter logging, and reports using state-of-the-art technology. Identical modules are combined in different housings, offering a multi-stream version Flow-X/P for 1 – 4 measuring distances with a local touch screen, or the version Flow-X/S for smaller installations with one measuring distance.",
-          "Each module combines high-precision measurement technology, fast digital signal processing, abundant processing power, versatile data communication, and high storage capacity in a fully equipped flow computer. The Flow-X flow computer meets the requirements of even the most demanding applications and is the ideal partner for custody transfer gas metering solutions in installations with FLOWSIC600 ultrasonic gas flow meters.",
-        ],
-        bulletSections: [
-          {
-            heading: "At a Glance",
-            items: [
-              "MID approved configuration for gas metering streams with FLOWSIC600",
-              "Powerful modules for demanding applications",
-              "Each module features CPU, memory and equal in/outputs",
-              "Compelling 7″ graphic display with touch operation",
-              "Intuitive user interface for graphics display and web browser",
-              "True remote access via Ethernet",
-              "Station computer for multiple streams",
-            ],
-          },
-          {
-            heading: "Your Benefits",
-            items: [
-              "Reduced planning and installation costs through standard configurations",
-              "Very accurate volume conversion with multiple calculation cycles per second",
-              "High reliability through independent modules with their own volume conversion and storage of measured values, counter readings and events",
-              "Easy extension of installations with modules featuring equal in/outputs and 100% software configuration",
-              "Very simple operation through intuitive user interface featuring identical menus and displays on the device and in the control room",
-              "Reduced service and maintenance costs with tamper-proof remote maintenance",
-              "Cost-efficient and flexible system integration of multiple streams",
-            ],
-          },
-          {
-            heading: "Fields of Application",
-            items: [
-              "Custody gas metering with FLOWSIC600 gas meters",
-              "Demanding natural gas and process gas applications",
-              "Totals at base conditions for gas volume, mass and energy",
-              "For natural gas, special gases and steam",
-              "Gas metering with advanced diagnostics with FLOWSIC600 2plex",
-              "Redundant gas metering with FLOWSIC600 Quatro",
-            ],
-          },
-        ],
-        image: "/flow_x.png",
-        imageAlt: "FLOW-X Custody Flow Computer",
-        detailHref: "#",
-        downloadHref: "https://texastechserv.com/wp-content/uploads/2023/09/product_information_flow_x_flow_computers_en_im0056611.pdf",
-      },
-    ],
-    models: ["4000 Series", "6000 Series", "7000 Series", "FLOW-X"],
-    detailHrefs: ["https://omniflow.com/", "https://omniflow.com/4000-7000-flow-computers"],
-    faq: [
-      { q: "What is a flow computer?", a: "A flow computer is a specialized computing device that calculates flow rates, totals, and quality parameters from flow meters, pressure, temperature, and gas composition inputs. It is essential for custody transfer and fiscal metering in oil & gas applications." },
-      { q: "Which flow computer systems do you supply?", a: "We supply Panel-Mount 4000/7000 Series flow computers and Modular FLOW-X flow computers for liquid and gas custody transfer applications." },
-      { q: "What standards do 4000/7000 Series flow computers comply with?", a: "Our custody flow computers comply with API MPMS, AGA reports, and ISO standards, with WELMEC WG7.2 validation for traceability and fiscal measurement security." },
-      { q: "Can a flow computer integrate with ultrasonic gas meters?", a: "Yes. Our modular FLOW-X flow computer integrates directly with FLOWSIC600 ultrasonic gas meters and supervisory control skids for custody transfer gas metering." },
-      { q: "Do you provide flow computer configuration and commissioning?", a: "Yes. We configure, install, commission, and calibrate flow computers to ensure accurate, traceable, and compliant fiscal measurement operations." },
-    ],
-  },
-
-  "gas-analyzers": {
-    slug: "gas-analyzers",
-    name: "Gas Analyzers",
-    category: "Gas Analyzer",
-    brand: "Texas Technical Services",
-    heroImage: "/gas_analyzer.png",
-    paragraphs: [
-      "We provide a diverse portfolio of gas analyzers utilizing optical, IR, UV, and electrochemical principles — spanning both in-situ and extractive measurement architectures for complete plant coverage.",
-      "This architectural versatility enables tailored gas analysis systems engineered to handle demanding process and emissions measurement tasks reliably.",
-    ],
-    models: [
-      "GM32",
-      "GM35",
-      "GM700",
-      "ZIRKOR100",
-      "GM901",
-      "ZIRKOR200",
-      "ZIRKOR302",
-    ],
-    detailHref: "https://www.sick.com/ae/en/gas-analyzers/in-situ-gas-analyzers/gm32/c/g75251",
-    downloadHref: "https://cdn.sick.com/media/docs/5/95/195/product_information_gm32_en_im0030195.pdf",
-    faq: [
-      { q: "What are gas analyzers used for?", a: "Gas analyzers measure the concentration of gases such as O₂, CO, CO₂, NOₓ, SO₂, and hydrocarbons in process streams, stacks, and emissions points. They are used for process control, safety, and environmental compliance." },
-      { q: "What is the difference between in-situ and extractive gas analyzers?", a: "In-situ analyzers measure gas directly in the process duct or stack, while extractive analyzers draw a gas sample through a probe and conditioning system to an analyzer cabinet. The best choice depends on application temperature, pressure, dust load, and measurement requirements." },
-      { q: "Which gas analyzer models do you supply?", a: "We supply in-situ and extractive gas analyzers including GM32, GM35, GM700, ZIRKOR100, GM901, ZIRKOR200, and ZIRKOR302 for diverse process and emissions applications." },
-      { q: "Are gas analyzers used in CEMS?", a: "Yes. Gas analyzers are a core component of Continuous Emissions Monitoring Systems (CEMS) for measuring pollutants and demonstrating environmental compliance." },
-      { q: "Do you provide commissioning and maintenance for gas analyzers?", a: "Yes. We install, commission, calibrate, and maintain gas analyzers for clients across the GCC, including integration with CEMS and plant DCS/SCADA systems." },
-    ],
-  },
-
-  "extractive-gas-analyzers": {
-    slug: "extractive-gas-analyzers",
-    name: "Extractive Gas Analyzers",
-    category: "Gas Analyzer",
-    brand: "Texas Technical Services",
-    tagline: "Reliable gas analysis — even under harsh process conditions",
-    heroImage: "/extractive_gas_analyzer.jpg",
-    paragraphs: [
-      "Extractive gas analyzers serve a wide variety of industrial process and emissions applications by drawing a representative sample stream from the duct, conditioning it, and feeding it to precision analyzer modules under controlled conditions.",
-      "Every measurement subsystem — from heated sampling probes and sample gas conditioning to multi-component analyzer modules — is tailored to the target gas stream and site application.",
-    ],
-    models: [
-      "SIDOR",
-      "S700",
-      "MERCEM300Z",
-      "GMS800",
-      "GMS800 FIDOR",
-      "MCS300P",
-    ],
-    detailHref: "#",
-  },
-
-  "dust-analyzer": {
-    slug: "dust-analyzer",
-    name: "Dust Analyzer",
-    category: "Gas Analyzer",
-    brand: "Texas Technical Services",
-    heroImage: "/dust_analyzer.png",
-    paragraphs: [
-      "Engineered optical dust monitors deliver rugged, low-maintenance detection and monitoring of particulate concentrations, offering straightforward installation, fast commissioning, and intuitive operation.",
-    ],
-    models: [
-      "DUSTHUNTER T100",
-      "DUSTHUNTER T200",
-      "DUSTHUNTER SP30",
-      "DUSTHUNTER SP100",
-      "FWE200DH",
-    ],
-    detailHref: "#",
-  },
+const MERGED_PRODUCT_FAQS: Record<string, FaqItem[]> = {
+  "cems": [
+    { q: "What is a CEMS solution?", a: "A Continuous Emissions Monitoring System (CEMS) measures and reports pollutants such as SO2, NOx, CO, and particulates from industrial stacks. CEMS solutions from Texas Technical Services help power plants, refineries, and factories in Kuwait and the GCC meet environmental regulations with continuous, reliable emissions data." },
+    { q: "Which industries require CEMS?", a: "CEMS is required in power generation, oil & gas, refineries, petrochemicals, cement, and waste-to-energy plants where continuous emissions monitoring is mandated by environmental regulators." },
+    { q: "Do you provide CEMS installation and commissioning?", a: "Yes. We supply, install, commission, and maintain CEMS analyzers including extractive and in-situ systems, ensuring they are calibrated, validated, and integrated with plant DCS or SCADA." },
+    { q: "What CEMS analyzer models do you supply?", a: "We supply MCS200HW, MCS100FT, MARSIC280, MARSIC300, PowerCEMS50, PowerCEMS100, SIDOR, S700, and GMS800 solutions, along with shelters and complete turnkey CEMS packages." },
+    { q: "How do you ensure CEMS compliance with local regulations?", a: "We configure CEMS systems according to applicable national environmental permits, EU directives (EN 15267 QAL1 / EN 14181), and US EPA standards, providing documentation, calibration records, and validation support for compliance reporting." },
+  ],
+  "flow-metering-skid": [
+    { q: "What is a flow metering skid?", a: "A flow metering skid is a pre-engineered, factory-tested package containing flow meters, flow computers, valves, piping, instruments, and analyzers mounted on a steel frame for custody transfer and process metering in oil & gas applications." },
+    { q: "Why choose a skid-mounted metering system?", a: "Skid-mounted systems reduce site installation time, improve quality control through factory acceptance testing (FAT), simplify maintenance access, and provide a compact, standardized metering solution for refineries and pipelines." },
+    { q: "What standards do TTS metering skids meet?", a: "Our liquid and gas metering skids are engineered and fabricated according to API MPMS, OIML R117, AGA-9, ISO, DIN, ANSI, and ASME Class 150 to 2500 standards for Kuwait and GCC custody transfer." },
+    { q: "Can you integrate a gas chromatograph or prover into a metering skid?", a: "Yes. Metering skids can be integrated with gas chromatographs, online BS&W/densitometers, auto samplers, provers, and OMNI or Flow-X flow computers for complete fiscal measurement." },
+    { q: "Do you deliver turnkey metering skids in Kuwait and the GCC?", a: "Yes. We design, procure, assemble, hydrotest, FAT test, deliver, install, and commission turnkey liquid and gas metering skids across Kuwait, UAE, Saudi Arabia, Qatar, Oman, and Bahrain." },
+  ],
+  "fh-sonic": [
+    { q: "What is an ultrasonic liquid flow meter?", a: "The FH Sonic is a high-performance ultrasonic liquid flow meter that uses transit-time measurement to accurately measure liquid volume flow for custody transfer, pipeline leak detection, and process applications." },
+    { q: "How many measuring paths does the FH Sonic have?", a: "The standard FH Sonic integrates up to five parallel measuring paths arranged asymmetrically to optimize flow profile evaluation, plus a sixth embedded path dedicated to diagnostics." },
+    { q: "What liquids can the FH Sonic measure?", a: "The FH Sonic is suitable for crude oil, refined products, aviation fuel, chemicals, and other hydrocarbon and industrial liquids where high accuracy and custody transfer reliability are required." },
+    { q: "Do you provide calibration and proving support for ultrasonic liquid flow meters?", a: "Yes. We provide installation, commissioning, prover calibration, and validation support for ultrasonic liquid flow meters through our Kuwait and Dubai facilities." },
+  ],
+  "helical-tzn": [
+    { q: "What is a helical turbine meter?", a: "A helical turbine meter, such as the Heliflu TZN/TGM or SRZ series, uses a helical rotor designed for high-accuracy liquid measurement from light LPG and aviation fuel to heavy crude oils." },
+    { q: "What makes helical turbine meters suitable for custody transfer?", a: "Helical turbine meters offer ±0.15% linearity, wide flow rangeability, low pressure drop, and proven API MPMS / OIML R117 compliance in fiscal metering applications." },
+    { q: "Which products can the Heliflu TZN and TGM measure?", a: "They measure crude oil, refined products, Jet A-1 aviation fuel, LPG, and industrial liquids across varying viscosities and densities." },
+    { q: "Can Texas Technical Services repair and calibrate helical turbine meters?", a: "Yes. We provide helical turbine meter repair, refurbishment, Master Meter proving, and ISO 17025 traceable calibration services across the GCC." },
+  ],
+  "flare-meters": [
+    { q: "What is a flare gas flow meter used for?", a: "A flare meter measures the velocity, volumetric flow, and mass flow of gas sent to a flare stack for emissions reporting, steam-to-gas ratio optimization, and environmental compliance in refineries and petrochemical plants." },
+    { q: "What technologies are used for flare metering?", a: "We supply FLOWSIC100 Flare / Flare-XT ultrasonic flare gas meters (measuring near-zero up to 120+ m/s) as well as thermal mass flare meters for low-velocity and vent gas streams." },
+    { q: "Can flare meters handle varying gas compositions?", a: "Yes. Modern ultrasonic and thermal flare meters measure accurately even when molecular weight, temperature, and pressure vary significantly during plant upsets." },
+    { q: "Do you provide hot-tap installation and commissioning for flare meters?", a: "Yes. We supply, hot-tap install, commission, and maintain flare metering systems across the GCC oil & gas industry." },
+  ],
+  "flow-computer": [
+    { q: "What is a custody flow computer?", a: "A flow computer calculates compensated volume, mass, and energy totals from flow meters, pressure/temperature transmitters, densitometers, and gas chromatographs per API MPMS, AGA, and ISO standards." },
+    { q: "Which flow computer platforms do you supply?", a: "We supply OMNI Series 4000, 6000, and 7000 flow computers as well as Flow-X flow computers for liquid, gas, LNG, and aviation fuel custody transfer applications." },
+    { q: "What standards do OMNI and Flow-X flow computers comply with?", a: "OMNI flow computers comply with API MPMS 21.1/21.2, AGA reports, ISO standards, and WELMEC WG7.2 approval; Flow-X is MID MI-002/005 approved for gas and liquid fiscal metering." },
+    { q: "Do you provide flow computer configuration software and validation?", a: "Yes. We engineer, configure (OmniCom / FLOW-Xpert), commission, and perform API MPMS 21.1 validation for OMNI and Flow-X flow computers." },
+  ],
+  "gas-analyzers": [
+    { q: "What are industrial gas analyzers used for?", a: "Gas analyzers measure O2, CO, CO2, NOx, SO2, H2S, H2O, NH3, and hydrocarbons in process streams and stacks for combustion control, process safety, and environmental compliance." },
+    { q: "What is the difference between in-situ and extractive gas analyzers?", a: "In-situ analyzers measure directly inside the process duct or stack without sample extraction, while extractive analyzers condition a drawn sample for multi-component FTIR, NDIR, or GC measurement." },
+    { q: "Which gas analyzer technologies do you supply?", a: "We supply in-situ (GM32, GM35, ZIRKOR) and extractive analyzers (SIDOR, S700, GMS800), TDLAS/OA-ICOS laser gas analyzers (GM700, TRANSIC100LP), and process gas chromatographs." },
+    { q: "Do you provide commissioning and shelter integration for gas analyzers?", a: "Yes. We engineer analyzer packages and ATEX/IECEx shelters, install, commission, and maintain gas analyzers across Kuwait and the GCC." },
+  ],
 };
 
-export function getProduct(slug: string): ProductData | Product | undefined {
-  return PRODUCTS[slug] || products.find((p) => p.slug === slug);
+export function getProduct(slug: string): Product | undefined {
+  return products.find((p) => p.slug === slug);
 }
 
 export function getAllProductSlugs(): string[] {
-  return [...Object.keys(PRODUCTS), ...products.map((p) => p.slug)];
+  return products.map((p) => p.slug);
 }
 
 export function getProductFaq(product: { name: string; brand?: string; category?: string; faq?: FaqItem[] }): FaqItem[] {
@@ -485,6 +111,25 @@ export function getProductFaq(product: { name: string; brand?: string; category?
   return genericProductFaq(product.name, product.brand, product.category);
 }
 
+export type ProductSubModel = {
+  name: string;
+  tagline: string;
+  specs: string;
+  standards?: string;
+  pdfUrl?: string;
+};
+
+export type ProductDownload = {
+  title: string;
+  url: string;
+  fileType?: string;
+  description?: string;
+};
+
+export type ProductCrossLink = {
+  label: string;
+  href: string;
+};
 
 export type Product = {
   slug: string;
@@ -497,6 +142,8 @@ export type Product = {
     | "Frequency Inverters (VFD)"
     | "AC Servos"
     | "Custody Metering Solutions"
+    | "Provers & Calibration"
+    | "Sampling Systems"
     | "Flow Meters"
     | "Liquid Flow Meters"
     | "Flare Flow Meters"
@@ -506,12 +153,17 @@ export type Product = {
     | "Dust Analyzers"
     | "Gas Analyzers"
     | "Industrial Automation"
+    | "Industrial AI & Software"
     | "Control Room Interior & Console"
     | "Field Instruments";
   parentPath: string;
   image?: string;
   tag?: string;
   description?: string;
+  geoSummary?: string;
+  fluidPhase?: "Liquid" | "Gas" | "Steam / Flare" | "Multi-Phase" | "N/A";
+  measurementType?: string;
+  standards?: string[];
   keyApplications?: string[];
   keyBenefits?: string[];
   industries?: string[];
@@ -529,6 +181,14 @@ export type Product = {
   bulletSections?: { heading: string; items: string[] }[];
   gallery?: { src: string; alt: string }[];
   subBlocks?: SubBlock[];
+  quickFacts?: { label: string; value: string }[];
+  features?: { title: string; description: string; iconName?: string }[];
+  specs?: { parameter: string; value: string }[];
+  subModels?: ProductSubModel[];
+  downloads?: ProductDownload[];
+  relatedServices?: ProductCrossLink[];
+  relatedSolutions?: ProductCrossLink[];
+  faq?: FaqItem[];
   youtubeUrl?: string;
   models?: string[];
   downloadHref?: string;
@@ -541,7 +201,7 @@ export type Product = {
   tint?: { t1: string; t2: string };
 };
 
-export const products: Product[] = [
+const RAW_PRODUCTS: Product[] = [
   // ══ INDUSTRIAL SENSORS (22) ══════════════════════════════
   {
     slug: "radar-sensors",
@@ -576,7 +236,7 @@ export const products: Product[] = [
       "Infrastructure and Transportation",
     ],
         label: "RADAR SENSORS",
-    statement: "Non&#8209;contact <b>80 GHz radar sensors</b> for continuous level detection in harsh media.",
+    statement: "Rugged <b>industrial radar sensors</b> for port crane collision avoidance and outdoor distance.",
     externalLink:
       "https://www.sick.com/ae/en/radar-sensors/c/g575803?q=:Def_Type:ProductFamily",
     downloadLink:
@@ -2937,7 +2597,7 @@ export const products: Product[] = [
       "https://texastechserv.com/wp-content/uploads/2023/09/FT-Minisonic-Fixed-En.pdf",
   },
   {
-    slug: "miniosonic-ii",
+    slug: "minisonic-ii",
     label: "MINISONIC II",
     brand: "Texas Technical Services",
     series: "Ultrasonic",
@@ -3577,7 +3237,7 @@ export const products: Product[] = [
     image: "/images/cems/special_shelter/1.png",
     tag: "Turnkey Analyzer Shelter",
     description:
-      "The exact device specifications and performance data of the product may deviate from the information provided here, and depend on the application in which the product is being used and the relevant customer specifications. TTS will help you to select the optimum device configuration. Special shelter solutions for CEMS installations provide a controlled environment for emissions monitoring equipment. These shelters protect sensitive analysis equipment from harsh ambient conditions, ensuring reliable operation and accurate measurement data in outdoor and industrial environments.",
+      "Turnkey climate-controlled analyzer shelters and packages for CEMS, natural gas chromatographs (GC), and liquid/SWAS analytical systems. Built for harsh desert and coastal GCC conditions with redundant HVAC, sample conditioning racks, toxic/flammable gas detection, and ATEX / IECEx Zone 1 or Zone 2 hazardous area compliance.",
     keyApplications: [
       "Weather-protected housing for CEMS equipment",
       "Temperature-controlled environment for sensitive analyzers",
@@ -3611,7 +3271,7 @@ export const products: Product[] = [
 
   // ══ DUST ANALYZERS — SUB-PRODUCTS (2) ════════════════════
   {
-    slug: "dusthunder-t100",
+    slug: "dusthunter-t100",
     name: "DUSTHUNTER T100",
     category: "Dust Analyzers",
     parentPath: "/products/analyzers/dust-analyzers",
@@ -3855,19 +3515,6 @@ export const products: Product[] = [
     statement: "Managed <b>hardened Ethernet switches</b> for deterministic plant floor network rings.",
     
   },
-  {
-    slug: "industrial-consoles",
-    name: "Industrial Consoles",
-    category: "Industrial Automation",
-    parentPath: "/products/industrial-automation",
-    image: "/images/industrial_automation/industrial_consoles/1.jpg",
-    tag: "Control Room Solutions",
-    description:
-      "Texas Technical Services delivers turnkey Control Room Interiors and Ergonomic Command Centre Consoles. Their idea of a command centre is based on sustainable, safe and contemporary workspace for both the operators and the equipment. They are looking further to provide ultra-modern designs with strict adherence to international standards of Control Rooms Solutions & Control desks.",
-        label: "OPERATOR CONSOLES",
-    statement: "Ergonomic <b>modular operator consoles</b> engineered for continuous control room operations.",
-    externalLink: "https://www.pyrotechworkspace.com/expertise/control-room-console/",
-  },
 
   // ══ CONTROL ROOM INTERIOR & CONSOLE (9) ═════════════════
   {
@@ -4023,7 +3670,7 @@ export const products: Product[] = [
     downloadLink: "https://cdn.sick.com/media/familyoverview/6/06/306/familyOverview_Multi-Physics-Box_g569306_en.pdf",
   },
   {
-    slug: "pressure-sensors-2",
+    slug: "flow-sensors",
     name: "Flow Sensor",
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
@@ -4036,6 +3683,121 @@ export const products: Product[] = [
     externalLink: "https://www.sick.com/in/en/temperature-sensors/c/g173252?q=:Def_Type:ProductFamily",
   },
 ];
+
+const SICK_RANGING_PDF =
+  "https://cdn.sick.com/media/docs/0/30/930/product_segment_overview_detection_and_ranging_solutions_2d_laser_scanners_3d_laser_scanners_radar_sensors_en_im0063930.pdf";
+const SICK_SAFETY_PDF =
+  "https://cdn.sick.com/media/docs/9/79/379/product_segment_overview_opto_electronic_protective_devices_en_im0069379.pdf";
+const SICK_PHOTO_PDF =
+  "https://cdn.sick.com/media/familyoverview/5/65/765/familyOverview_W12_g555765_en.pdf";
+const MITSUBISHI_E800_PDF =
+  "https://emea.mitsubishielectric.com/fa/get-asset?asset=https%3A%2F%2Feu-assets.contentstack.com%2Fv3%2Fassets%2Fblt5412ff9af9aef77f%2Fbltf05aab0631486b43%2F64f59e1d8c754b9ceb16267e%2Fl06131engd_(3).pdf";
+const MITSUBISHI_SERVO_PDF =
+  "https://emea.mitsubishielectric.com/fa/get-asset?asset=https%3A%2F%2Feu-assets.contentstack.com%2Fv3%2Fassets%2Fblt5412ff9af9aef77f%2Fbltcf571e9202addd21%2F660e56710a59125ad21530cc%2Fl03086engh.pdf";
+
+function resolveSensorPdf(slug: string, existing?: string | null): string {
+  if (existing) return existing;
+  if (slug.includes("safety") || slug.includes("curtain")) return SICK_SAFETY_PDF;
+  if (slug.includes("distance") || slug.includes("motion") || slug.includes("radar") || slug.includes("encoder")) return SICK_RANGING_PDF;
+  return SICK_PHOTO_PDF;
+}
+
+function enrichProduct(base: Product): Product {
+  const override = PRODUCT_ENRICHMENTS[base.slug] || {};
+  const mergedFaq = override.faq || base.faq || MERGED_PRODUCT_FAQS[base.slug];
+  const p: Product = {
+    ...base,
+    ...override,
+    ...(mergedFaq ? { faq: mergedFaq } : {}),
+  };
+
+  if (p.category === "Industrial Sensors") {
+    const sensorPdf = resolveSensorPdf(p.slug, p.downloadLink);
+    if (!p.specs) {
+      p.specs = [
+        { parameter: "System Provider", value: "Texas Technical Services" },
+        { parameter: "Sensor Family", value: p.name },
+        { parameter: "Detection Principle", value: p.series || p.name },
+        { parameter: "Outputs & Bus", value: "IO-Link, PNP/NPN switching, 4–20 mA / Fieldbus" },
+        { parameter: "Enclosure Rating", value: "IP65 / IP67 / IP69K industrial rated" },
+        { parameter: "Regional Support", value: "Kuwait, UAE, KSA & GCC Supply + Engineering" },
+      ];
+    }
+    if (!p.standards) {
+      p.standards = p.slug.includes("safety") ? ["ISO 13849-1 PLe", "IEC 61508 SIL-3", "IP65/IP67"] : ["IO-Link", "IP67", "CE / UL"];
+    }
+    if (!p.downloadLink && !p.downloads) {
+      p.downloadLink = sensorPdf;
+      p.downloads = [
+        {
+          title: `${p.name} Product Line Overview`,
+          fileType: "PDF",
+          url: sensorPdf,
+          description: `Technical documentation covering ${p.name} models and electrical specifications.`,
+        },
+      ];
+    }
+  }
+
+  if (p.category === "Control Room Interior & Console") {
+    if (!p.standards) p.standards = ["ISO 11064", "GREENGUARD Gold", "BIFMA / SEFA", "ISO 9001"];
+    if (!p.specs) {
+      p.specs = [
+        { parameter: "System Provider", value: "Texas Technical Services" },
+        { parameter: "Ergonomic Standard", value: "ISO 11064-1 / 3 / 4 Control Center Compliance" },
+        { parameter: "Structure", value: "Modular extruded aluminum & cold-rolled steel chassis" },
+        { parameter: "Cable & Thermal Mgmt", value: "Segregated power/data raceways + ventilated equipment bays" },
+        { parameter: "Warranty", value: "10-year structural console warranty" },
+      ];
+    }
+    if (!p.keyApplications || p.keyApplications.length === 0) {
+      p.keyApplications = [
+        "24/7 Refinery & Petrochemical Central Control Rooms (CCR)",
+        "Power Generation & Grid Dispatch Consoles",
+        "Oil & Gas Pipeline & Terminal SCADA Workstations",
+      ];
+    }
+    if (!p.industries || p.industries.length === 0) {
+      p.industries = ["Oil & Gas", "Refineries & Petrochemicals", "Power & Water Utilities", "Defense & Security NOCs"];
+    }
+  }
+
+  if (p.category === "Frequency Inverters (VFD)" && !p.downloadLink && !p.downloads) {
+    p.downloadLink = MITSUBISHI_E800_PDF;
+    p.downloads = [
+      {
+        title: `${p.name} Technical Reference`,
+        fileType: "PDF",
+        url: MITSUBISHI_E800_PDF,
+        description: "Variable frequency drive technical specifications and wiring guide.",
+      },
+    ];
+  }
+  if (p.category === "AC Servos" && !p.downloadLink && !p.downloads) {
+    p.downloadLink = MITSUBISHI_SERVO_PDF;
+    p.downloads = [
+      {
+        title: `${p.name} Technical Catalog`,
+        fileType: "PDF",
+        url: MITSUBISHI_SERVO_PDF,
+        description: "AC servo amplifier and servomotor technical catalog.",
+      },
+    ];
+  }
+
+  return p;
+}
+
+const ALL_RAW_PRODUCTS: Product[] = [
+  ...RAW_PRODUCTS,
+  ...FLOW_METERS_ADDITIONS,
+  ...PROVERS_PRODUCTS,
+  ...SAMPLING_AND_SKIDS_PRODUCTS,
+  ...ANALYZERS_AND_INSTRUMENTS_PRODUCTS,
+  ...AUTOMATION_AND_CONTROL_ROOM_PRODUCTS,
+];
+
+export const products: Product[] = ALL_RAW_PRODUCTS.map(enrichProduct);
 
 export function getProductsByPath(parentPath: string): Product[] {
   const normalizedPath = parentPath.endsWith("/")

@@ -195,6 +195,24 @@ export const ANALYZERS_SHOWCASE_CONFIG: ProductShowcaseConfig = {
         { src: "/dust_analyzer.png", alt: "Dust Analyzer Stack Installation" },
       ],
     },
+    {
+      id: "liquid-water-analysis",
+      num: "(04)",
+      title: "Online SWAS & liquid quality analysis for power and refinery utilities.",
+      desc: "Continuous pH, conductivity, dissolved oxygen, silica, sodium, and turbidity analyzers for boiler feedwater, steam-water analysis systems (SWAS), and effluent compliance.",
+      bgColor: "#2c353d",
+      label: "Liquid & Water Analysis",
+      sublabel: "SWAS · pH · Conductivity · Turbidity",
+      btnText: "See liquid & water analyzers",
+      btnHref: "/portfolio/liquid-water-analysis/",
+      dockTip: "Liquid & Water Analysis",
+      dockIcon: "liquid",
+      thumbs: [
+        { src: "/images/cems/cems_das/1.png", alt: "Liquid and Water Quality Analyzer Panel" },
+        { src: "/images/gas_analyzers/gm32/1.jpg", alt: "Optical Analytical Spectrometer" },
+        { src: "/images/cems/mcs200hw/1.png", alt: "Integrated Analytical Shelter System" },
+      ],
+    },
   ],
   closing: {
     title: (

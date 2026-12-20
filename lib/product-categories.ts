@@ -15,8 +15,11 @@ export interface ProductCategoryData {
   eyebrow: string;
   heroTitle: string;
   subtitle: string;
+  geoSummary?: string;
+  standards?: string[];
   keywords: string[];
   subcategories: SubCategoryItem[];
+  faqs?: { q: string; a: string }[];
 }
 
 export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
@@ -42,7 +45,13 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "three phase motor controller",
       "motor control center systems"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Mitsubishi Electric MELSERVO-J5 and MELSERVO-JE AC servo amplifiers and high-response servomotors delivering 3.5 kHz bandwidth, CC-Link IE TSN synchronization, and battery-less absolute encoders.",
+    "standards": [
+      "CC-Link IE TSN",
+      "STO / SS1 Safety",
+      "26-bit Encoder"
+    ]
   },
   "analyzers/cems": {
     "key": "analyzers/cems",
@@ -66,7 +75,14 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "power plant CEMS GCC",
       "stack gas analysis Dubai"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Turnkey hot-wet, extractive, and FTIR continuous emissions monitoring systems (MCS100FT, MCS200HW, SIDOR, GM700, MERCEM300Z, MEAC300 DAS) engineered for EPA and EN 15267 QAL1 compliance across power plants, refineries, and incinerators.",
+    "standards": [
+      "EN 15267 QAL1",
+      "EN 14181",
+      "US EPA 40 CFR 60/75",
+      "MCERTS"
+    ]
   },
   "analyzers/dust-analyzers": {
     "key": "analyzers/dust-analyzers",
@@ -90,7 +106,14 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "particulate emissions analyzer",
       "industrial dust monitoring Dubai"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "In-situ optical transmission, scattered light, and triboelectric particulate monitors (DUSTHUNTER SP100, T100, T200, C200, SF100) for continuous baghouse, ESP, and stack emissions monitoring up to QAL1 low-dust limits.",
+    "standards": [
+      "EN 15267 QAL1",
+      "EN 13284-2",
+      "ATEX Zone 2/22",
+      "MCERTS"
+    ]
   },
   "analyzers/gas-analyzers": {
     "key": "analyzers/gas-analyzers",
@@ -116,7 +139,14 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "hazardous gas detection system",
       "industrial gas detection systems"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Process gas chromatographs (ISO 6974), laser TDLAS/OA-ICOS trace gas analyzers (H2S, NH3, H2O, HCl, O2), in-situ UV/IR GM32 & GM35 monitors, liquid/water SWAS analyzers, and Zone 1/2 analyzer shelters.",
+    "standards": [
+      "ISO 6974",
+      "GPA 2261",
+      "ATEX / IECEx Zone 1",
+      "SIL-2"
+    ]
   },
   "analyzers": {
     "key": "analyzers",
@@ -168,6 +198,19 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
         "image": "/dust_analyzer.png",
         "description": "Optical transmission and scattered light particulate monitors for stacks, cement kilns, and baghouse leak detection."
       }
+    ],
+    "geoSummary": "Comprehensive process and emissions analytical portfolio: SICK/Endress+Hauser CEMS (MCS100FT, MCS200HW, SIDOR, S700, GMS800), in-situ & laser TDLAS/OA-ICOS gas analyzers, DUSTHUNTER particulate monitors, natural gas Process GCs, liquid/water SWAS analyzers, and ATEX/IECEx shelters.",
+    "standards": [
+      "EN 15267 QAL1",
+      "EN 14181",
+      "MCERTS",
+      "ISO 6974 (GC)"
+    ],
+    "faqs": [
+      {
+        "q": "Can Texas Technical Services deliver complete turnkey CEMS or GC analyzer shelters?",
+        "a": "Yes. We design, build, and FAT-test air-conditioned Zone 1/Zone 2 analyzer shelters rated for 55 deg C GCC ambient conditions—integrating sample conditioning, carrier gas racks, CEMS/GC analyzers, and MEAC300 DAS."
+      }
     ]
   },
   "control-room-interior-and-console": {
@@ -191,7 +234,20 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "turnkey control room GCC",
       "control room interior design"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Turnkey ISO 11064 control room solutions from Pyrotech Workspace and PWS Floor Solutions—including 24/7 ergonomic operator consoles, motorized sit-stand multi-monitor workstations, video wall structures, ESD raised access flooring, acoustic ceilings, fire-rated wall panels, and UGR<16 LED lighting.",
+    "standards": [
+      "ISO 11064",
+      "GREENGUARD Gold",
+      "BIFMA / SEFA",
+      "EN 12825 ESD Floor"
+    ],
+    "faqs": [
+      {
+        "q": "What is included in a turnkey ISO 11064 control room fit-out?",
+        "a": "We deliver full sightline/reach ergonomic studies, 3D/VR walkthroughs, acoustic partitions, Class A fire-rated wall paneling, micro-perforated ceilings, UGR<16 DALI lighting, PWS ESD raised access flooring, video wall mounts, and Pyrotech 24/7 operator consoles."
+      }
+    ]
   },
   "custody-metering-solutions": {
     "key": "custody-metering-solutions",
@@ -216,7 +272,24 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "pipeline metering systems",
       "custody transfer skid fabrication"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Turnkey custody transfer metering skids (liquid & gas), OMNI 4000/6000/7000 and SICK Flow-X flow computers, TEXAFLOW supervisory control systems, truck/rail/marine loading skids, LPG bottling skids, chemical injection skids, and ASME skid conditioning components.",
+    "standards": [
+      "API MPMS Ch. 4/5/21",
+      "OIML R117",
+      "WELMEC 7.2",
+      "ASME Class 150-2500"
+    ],
+    "faqs": [
+      {
+        "q": "What is included in a turnkey TTS custody transfer metering package?",
+        "a": "Our turnkey packages integrate primary meters, strainers/air eliminators, DBB valves, OMNI or Flow-X flow computers, auto samplers, online BS&W/GC analyzers, prover connections, and our proprietary TEXAFLOW supervisory SCADA software—delivered FAT-tested to API MPMS and OIML standards."
+      },
+      {
+        "q": "Do you support OMNI and Flow-X configuration software and API 21.1 validation?",
+        "a": "Yes. Our metering engineers configure OmniCom and FLOW-Xpert software, perform full API MPMS 21.1 validation, and execute site commissioning across the GCC."
+      }
+    ]
   },
   "field-instruments": {
     "key": "field-instruments",
@@ -244,7 +317,20 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "wireless temperature logger",
       "temperature data acquisition system"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Complete mechanical and electronic field instrumentation: smart pressure & DP transmitters (with remote seals), Bourdon/DP gauges & switches, SIL-2 diaphragm seals, 2/3/5-way manifolds, RTD/thermocouple transmitters & thermowells, NOVUS signal conditioners/loggers, 80 GHz/GWR/magnetic level gauges, switches, and Ex junction boxes.",
+    "standards": [
+      "SIL-2 / SIL-3",
+      "ATEX / IECEx",
+      "ASME PTC 19.3 TW",
+      "HART 7 / IO-Link"
+    ],
+    "faqs": [
+      {
+        "q": "How is your Tank/Vessel Radar level range different from your Radar Sensors page?",
+        "a": "Our Field Instruments Radar & Guided-Wave Radar (GWR) transmitters measure continuous liquid and solid levels inside storage tanks and process vessels, whereas our Industrial Sensors Radar line is designed for outdoor port-crane and mobile equipment collision avoidance."
+      }
+    ]
   },
   "flow-meters/flare-meters": {
     "key": "flow-meters/flare-meters",
@@ -268,7 +354,20 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "refinery flare monitoring",
       "flare flow measurement Dubai"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Continuous flare gas and steam measurement from SICK (FLOWSIC100 Flare & Flare-XT ultrasonic) and Kurz Instruments (thermal mass flare meters), engineered for near-zero velocities up to 120+ m/s and changing flare gas compositions.",
+    "standards": [
+      "US EPA 40 CFR 60/63",
+      "ATEX Zone 1",
+      "IECEx",
+      "SIL-2"
+    ],
+    "faqs": [
+      {
+        "q": "Why combine ultrasonic and thermal technologies for flare gas monitoring?",
+        "a": "Ultrasonic flare meters (FLOWSIC100 Flare-XT) cover extreme turndown up to 120 m/s across large stacks with hot-tap retractable sensors, while thermal mass flare meters provide direct mass measurement on smaller or low-pressure vent headers."
+      }
+    ]
   },
   "flow-meters/gas-flow-meters": {
     "key": "flow-meters/gas-flow-meters",
@@ -292,7 +391,24 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "pipeline gas flow measurement",
       "gas metering systems Dubai"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Fiscal and process gas flow measurement from SICK (FLOWSIC600-XT, FLOWSIC600, FLOWSIC500, FLOWSIC300, FTMg), Kurz Instruments inline/insertion thermal mass meters, Tek-Trol Tek-Vor vortex & DP cone meters, plus ISO 5167 orifice runs and Venturi tubes.",
+    "standards": [
+      "AGA Report No. 9",
+      "ISO 17089",
+      "ISO 5167",
+      "OIML R137"
+    ],
+    "faqs": [
+      {
+        "q": "When are thermal mass or DP cone meters preferred over ultrasonic gas meters?",
+        "a": "FLOWSIC ultrasonic meters are ideal for clean high-pressure custody pipelines. Kurz thermal mass meters excel at direct mass flow on low-pressure air, biogas, and vent gas without P/T transmitters, while DP Cone meters handle wet/dirty gas with minimal 0-3D straight pipe runs."
+      },
+      {
+        "q": "Do you supply complete orifice meter runs and Venturi tubes?",
+        "a": "Yes. We engineer and supply ISO 5167 / AGA-3 dual-chamber and single-chamber orifice fittings, honed meter runs, Venturi tubes, and ASME flow nozzles up to Class 2500."
+      }
+    ]
   },
   "flow-meters/liquid-flow-meters": {
     "key": "flow-meters/liquid-flow-meters",
@@ -316,7 +432,24 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "petroleum flow measurement",
       "refinery liquid flow meters Dubai"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Complete liquid flow measurement portfolio covering Faure Herman Heliflu TZN/TGM helical turbines, FH Sonic & FH83 NEO ultrasonic meters, Master Meters, Ultraflux Minisonic clamp-on meters, KEM Küppers TRICOR Coriolis & ZHM gear meters, Euromag electromagnetic meters, rotameters, and chemical injection verification meters.",
+    "standards": [
+      "API MPMS Ch. 5",
+      "OIML R117",
+      "ISO 4064",
+      "ATEX Zone 1"
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between a chemical injection flowmeter and a metering pump?",
+        "a": "A chemical injection flowmeter (such as a micro-PD or low-flow Coriolis meter) independently verifies and totalizes the exact chemical dose injected into the line, whereas a metering pump (such as KEM VFF) generates the dosing pressure and flow."
+      },
+      {
+        "q": "Are your liquid meters suitable for aviation fuel (Jet A-1) and LPG?",
+        "a": "Yes. Faure Herman Heliflu TZN/TGM meters, Master Meters, and TRICOR Coriolis meters are widely deployed in aviation hydrant/refueler systems and pressurized LPG custody transfer."
+      }
+    ]
   },
   "flow-meters": {
     "key": "flow-meters",
@@ -372,6 +505,27 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
         "description": "Continuous ultrasonic flare stack meters operating accurately from near-zero velocities up to 120 m/s for EPA compliance.",
         "fit": "cover"
       }
+    ],
+    "geoSummary": "Texas Technical Services supplies custody transfer and process flow meters across liquid, gas, and flare/steam applications—featuring Faure Herman helical turbine & ultrasonic, SICK FLOWSIC gas/flare, KEM Küppers TRICOR Coriolis & gear, Kurz thermal mass, Euromag electromagnetic, Tek-Trol vortex/DP cone, and Ultraflux clamp-on meters.",
+    "standards": [
+      "API MPMS",
+      "AGA-9 / AGA-3",
+      "ISO 5167 / 17089",
+      "OIML R117 / R137"
+    ],
+    "faqs": [
+      {
+        "q": "How do I choose between ultrasonic, Coriolis, and helical turbine flow meters for custody transfer?",
+        "a": "Use multi-path ultrasonic (FLOWSIC600-XT / FH Sonic) for large-diameter pipelines requiring zero pressure drop; choose Coriolis (TRICOR / Tek-Cor) for direct mass/density measurement on LPG, LNG, and chemicals; and select Helical Turbine (Heliflu TZN / KEM SRZ) for wide viscosity crude, refined fuels, and Jet A-1 aviation fuel."
+      },
+      {
+        "q": "Which flow meters handle high-viscosity crude, wet gas, or short straight pipe runs?",
+        "a": "Positive displacement gear/vane meters (KEM ZHM) and Coriolis meters require zero straight pipe run and excel on viscous oils; DP Cone meters require only 0-3D upstream on wet or dirty gas; and Kurz thermal mass meters handle low-pressure flare and air ducts without P/T compensation."
+      },
+      {
+        "q": "Does Texas Technical Services provide flow meter calibration and proving in Kuwait and GCC?",
+        "a": "Yes. We supply Master Meters, Meter Engineers provers, and ISO 17025 traceable calibration, commissioning, and annual validation services across Kuwait, UAE, Saudi Arabia, Qatar, Oman, and Bahrain."
+      }
     ]
   },
   "frequency-inverter-vfd": {
@@ -398,7 +552,13 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "regenerative motor drive",
       "industrial motor controller"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Mitsubishi Electric FR-A800, FR-F800, FR-E800, and FR-D700 variable frequency drives alongside switchgear, soft starters, and engineered VFD panels for pumps, fans, compressors, and conveyors.",
+    "standards": [
+      "IEC 61800-5-2 STO",
+      "Harmonic Mitigated",
+      "BACnet / CC-Link IE"
+    ]
   },
   "got": {
     "key": "got",
@@ -423,7 +583,19 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "industrial display panel",
       "HMI engineering Kuwait"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Mitsubishi Electric GOT2000 (GT27, GT25, GT21) graphic operator terminals and industrial panel PCs deliver high-visibility IP67F touch visualization, built-in PLC diagnostics, and GOT Mobile tablet access across oil & gas, water, cement, and steel plants.",
+    "standards": [
+      "IP67F / NEMA 4X",
+      "GOT Mobile VNC",
+      "55 deg C Operating"
+    ],
+    "faqs": [
+      {
+        "q": "Can GOT2000 panels connect to non-Mitsubishi PLCs and mobile tablets?",
+        "a": "Yes. GOT2000 supports multi-vendor Ethernet/serial PLC drivers simultaneously and includes built-in VNC and GOT Mobile servers for secure remote viewing from tablets and browsers."
+      }
+    ]
   },
   "iconics": {
     "key": "iconics",
@@ -448,7 +620,20 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "real-time industrial monitoring",
       "SCADA integrator Kuwait"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "ICONICS GENESIS64 64-bit enterprise SCADA (with HTML5 WebHMI & MobileHMI), Hyper Historian, Energy AnalytiX, and Space AI industrial predictive maintenance—delivering IEC 62443 secure visualization for pipelines, utilities, refineries, and smart buildings.",
+    "standards": [
+      "OPC UA / Classic",
+      "IEC 62443",
+      "ISA-18.2 Alarms",
+      "ISO 50001"
+    ],
+    "faqs": [
+      {
+        "q": "Does GENESIS64 support web/mobile SCADA clients and enterprise historians?",
+        "a": "Yes. GENESIS64 includes zero-install HTML5 WebHMI and native iOS/Android MobileHMI clients alongside Hyper Historian for lossless high-speed 100,000+ tags/sec archival."
+      }
+    ]
   },
   "industrial-automation": {
     "key": "industrial-automation",
@@ -473,7 +658,14 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "motor control switchgear",
       "SCADA engineering integration"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Complete OT automation ecosystem spanning MELSEC PLCs, GOT2000 HMIs, ICONICS GENESIS64 SCADA, Space AI / MELSOFT Mailab predictive analytics, IIoT protocol gateways, BMS field devices, and RV/RH articulated industrial robots.",
+    "standards": [
+      "IEC 61131-3",
+      "OPC UA / MQTT",
+      "BACnet / Modbus",
+      "IEC 62443"
+    ]
   },
   "plc": {
     "key": "plc",
@@ -493,7 +685,19 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "compact micro programmable controller",
       "industrial PLC solutions"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Mitsubishi Electric MELSEC programmable logic controllers—spanning modular redundant MELSEC iQ-R, universal MELSEC-Q, and compact MELSEC iQ-F (FX5U, FX5UJ, FX5S) CPUs and remote I/O modules for skids, pump stations, and factory automation.",
+    "standards": [
+      "IEC 61131-3",
+      "CC-Link IE TSN",
+      "SIL-2 / SIL-3 Safety CPU"
+    ],
+    "faqs": [
+      {
+        "q": "Which Mitsubishi MELSEC PLC should I choose for redundant oil & gas skids vs. compact machines?",
+        "a": "Choose MELSEC iQ-R (redundant CPU/power/network) for critical process, water, and custody metering skids; choose MELSEC iQ-F FX5U/FX5UJ/FX5S for compact OEM machinery, booster pumps, and local sampler panels."
+      }
+    ]
   },
   "sensors": {
     "key": "sensors",
@@ -517,12 +721,304 @@ export const PRODUCT_CATEGORIES: Record<string, ProductCategoryData> = {
       "temperature data acquisition system",
       "level transmitter sensor"
     ],
-    "subcategories": []
+    "subcategories": [],
+    "geoSummary": "Industrial optical, LiDAR, safety light curtain, ultrasonic, inductive, magnetic cylinder, IO-Link flow, rotary encoder, RFID, and outdoor port-crane radar sensors from SICK.",
+    "standards": [
+      "SIL-2 / PL e",
+      "IO-Link 1.1",
+      "IP67 / IP69K",
+      "EN ISO 13849-1"
+    ]
+  },
+  "provers": {
+    "key": "provers",
+    "slugs": [
+      "provers"
+    ],
+    "path": "/products/provers/",
+    "metaTitle": "Meter Provers & Calibration Systems | Bidirectional, Piston & Mobile",
+    "metaDesc": "API MPMS Ch. 4.2 compliant bidirectional and unidirectional sphere provers, MagnaProve compact piston provers, mobile provers, and prover accessories.",
+    "eyebrow": "Texas Technical Services · Fiscal Proving",
+    "heroTitle": "Meter Provers & Calibration Systems",
+    "subtitle": "Bidirectional, Unidirectional, MagnaProve Compact Piston & Mobile Provers",
+    "geoSummary": "Texas Technical Services supplies API MPMS Chapter 4.2 compliant bidirectional and unidirectional sphere provers, MagnaProve small-volume piston provers, truck-mounted mobile provers, and genuine prover accessories from Meter Engineers USA across Kuwait, UAE, Saudi Arabia, and the GCC.",
+    "standards": [
+      "API MPMS Ch. 4.2",
+      "API MPMS Ch. 4.6",
+      "ISO 17025 Traceable",
+      "ASME Sec. VIII"
+    ],
+    "keywords": [
+      "bidirectional sphere prover Kuwait",
+      "unidirectional sphere prover GCC",
+      "MagnaProve small volume piston prover",
+      "mobile prover truck mounted",
+      "prover detector switches spheres 4-way valve",
+      "Meter Engineers distributor Middle East"
+    ],
+    "subcategories": [],
+    "faqs": [
+      {
+        "q": "When should I choose a bidirectional sphere prover vs. a compact piston prover (MagnaProve)?",
+        "a": "Bidirectional sphere provers are the gold standard for large-diameter crude and pipeline stations where space is available. MagnaProve small-volume piston provers save up to 75% footprint and excel on offshore platforms, LPG/NGL skids, and high-frequency multi-product terminals using API MPMS Ch. 4.6 double chronometry."
+      },
+      {
+        "q": "How does a unidirectional prover avoid interrupting pipeline flow?",
+        "a": "A unidirectional prover uses an automated sphere interchange chamber so the sphere always travels in the same direction as product flow, eliminating 4-way diverter reversals and minimizing hydraulic surges during marine tanker loading."
+      },
+      {
+        "q": "Do you supply prover spare parts and drive retrofits?",
+        "a": "Yes. We supply genuine detector switches, inflatable polyurethane/neoprene spheres, piston seals, 4-way diverter valve seals, and hydraulic/electric prover drive retrofits, backed by field commissioning and water-draw support."
+      }
+    ]
+  },
+  "sampling-systems": {
+    "key": "sampling-systems",
+    "slugs": [
+      "sampling-systems"
+    ],
+    "path": "/products/sampling-systems/",
+    "metaTitle": "Auto Sampling & Blending Systems | Jet-Mix, In-Line, Fast-Loop & LACT",
+    "metaDesc": "ISO 3171 and API MPMS 8.2 automatic sampling systems — jet-mix, in-line, fast-loop, LNG/condensate, LACT samplers, sample receivers, BS&W monitors, and blending packages.",
+    "eyebrow": "Texas Technical Services · ISO 3171 / API MPMS 8.2",
+    "heroTitle": "Auto Sampling & Blending Systems",
+    "subtitle": "Jet-Mix, In-Line, Fast-Loop, LNG, LACT Samplers, Online Quality & Blending",
+    "geoSummary": "Engineered automatic sampling and ratio-blending packages compliant with ISO 3171, API MPMS 8.2, and ISO 8943—spanning zero-pressure-drop jet-mix systems (0.4 to 8,000 cSt), pigging-compatible in-line samplers, fast-loop skids, LNG vaporizer samplers, LACT units, BS&W monitors, and PLC sampler controllers.",
+    "standards": [
+      "ISO 3171",
+      "API MPMS Ch. 8.2",
+      "ISO 8943 (LNG)",
+      "ATEX Zone 1"
+    ],
+    "keywords": [
+      "crude oil automatic sampling system Kuwait",
+      "jet-mix auto sampler ISO 3171",
+      "LACT sampling system GCC",
+      "LNG automatic sampling ISO 8943",
+      "online BS&W water-in-oil monitor",
+      "fast-loop sampling skid"
+    ],
+    "subcategories": [],
+    "faqs": [
+      {
+        "q": "What is the advantage of a jet-mix auto sampling system over a static mixer?",
+        "a": "Jet-mix systems circulate a small pumped stream through perpendicular mixing nozzles to homogenize water and sediment across viscosities from 0.4 to 8,000 cSt with virtually zero main-line pressure drop, even during low-flow periods where static mixers lose mixing energy."
+      },
+      {
+        "q": "Can in-line automatic samplers be used on pigged crude pipelines?",
+        "a": "Yes. We offer pigging-compatible retractable in-line samplers and hot-tap withdrawable probe locks so probes can be retracted prior to pig passage or inspected under line pressure."
+      },
+      {
+        "q": "Do your sampling packages integrate with OMNI flow computers and LACT skids?",
+        "a": "Yes. Our PLC-based sampler controllers accept flow-proportional pulses or Modbus inputs from OMNI / Flow-X flow computers and interlock directly with online BS&W monitors and 3-way bad-oil diverter valves."
+      }
+    ]
+  },
+  "flow-field-instrumentation": {
+    "key": "flow-field-instrumentation",
+    "slugs": [
+      "flow-field-instrumentation"
+    ],
+    "path": "/products/flow-field-instrumentation/",
+    "metaTitle": "Flow & Field Instrumentation | Custody Skids, Provers, Flow Meters & Sensors",
+    "metaDesc": "Custody transfer metering skids, meter provers, automatic sampling systems, ultrasonic/Coriolis/turbine flow meters, and hazardous-area field transmitters.",
+    "eyebrow": "Flow & Field",
+    "heroTitle": "Flow & Field Instrumentation",
+    "subtitle": "Custody Transfer Metering, Provers, Sampling Systems, Flow Meters & Field Transmitters",
+    "geoSummary": "Integrated custody transfer and process flow portfolio spanning turnkey metering skids, API MPMS Ch. 4.2 meter provers, ISO 3171 auto sampling systems, liquid/gas/flare flow meters, and hazardous-area pressure, level, and temperature instrumentation.",
+    "standards": [
+      "API MPMS",
+      "AGA-9 / AGA-3",
+      "ISO 3171",
+      "OIML R117"
+    ],
+    "keywords": [
+      "custody transfer metering skids Kuwait",
+      "flow meters GCC",
+      "meter provers calibration Kuwait",
+      "automatic sampling systems ISO 3171",
+      "field instrumentation transmitters ATEX"
+    ],
+    "subcategories": [
+      {
+        "title": "Custody Metering Solutions",
+        "href": "/products/custody-metering-solutions/",
+        "image": "/flow_metering_skid.jpg",
+        "description": "Turnkey liquid and gas fiscal metering skids, flow computers, loading racks, and TEXAFLOW supervisory control."
+      },
+      {
+        "title": "Meter Provers & Calibration",
+        "href": "/products/provers/",
+        "image": "/images/services/Banc-Calibr.webp",
+        "description": "Bidirectional and unidirectional sphere provers, MagnaProve compact piston provers, mobile provers, and spares."
+      },
+      {
+        "title": "Auto Sampling & Blending",
+        "href": "/products/sampling-systems/",
+        "image": "/images/services/metering.png",
+        "description": "ISO 3171 / API MPMS 8.2 jet-mix, in-line, fast-loop, LNG/LACT samplers, BS&W monitors, and blending skids."
+      },
+      {
+        "title": "Flow Meters",
+        "href": "/products/flow-meters/",
+        "image": "/images/services/flow-measurement.jpg",
+        "description": "Helical turbine, ultrasonic liquid/gas/flare, Coriolis mass, positive displacement, magmeters, thermal mass, vortex, and DP meters."
+      },
+      {
+        "title": "Field Instruments",
+        "href": "/products/field-instruments/",
+        "image": "/images/field_instruments/pressure_sensors/1.png",
+        "description": "Pressure transmitters, gauges, diaphragm seals, manifolds, temperature sensors, radar/GWR level, and Ex junction boxes."
+      }
+    ]
+  },
+  "analyzers-industrial-sensors": {
+    "key": "analyzers-industrial-sensors",
+    "slugs": [
+      "analyzers-industrial-sensors"
+    ],
+    "path": "/products/analyzers-industrial-sensors/",
+    "metaTitle": "Analyzers & Industrial Sensors | CEMS, Gas, Dust & Safety Sensors",
+    "metaDesc": "Continuous emissions monitoring (CEMS), process GCs, TDLAS laser gas analyzers, dust monitors, water SWAS analysis, and SICK industrial optical & safety sensors.",
+    "eyebrow": "Analyzers & Sensors",
+    "heroTitle": "Analyzers & Industrial Sensors",
+    "subtitle": "Continuous Emissions Monitoring (CEMS), Process Spectroscopy, Dust & Safety Detection",
+    "geoSummary": "Complete analytical and factory detection portfolio covering QAL1/MCERTS CEMS, process gas chromatographs, in-situ UV/IR & TDLAS laser gas analyzers, particulate dust monitors, water SWAS analyzers, and industrial photoelectric, LiDAR, safety, RFID, and encoder sensors.",
+    "standards": [
+      "EN 15267 QAL1",
+      "ISO 6974 (GC)",
+      "SIL-2 / PL e",
+      "ATEX / IECEx"
+    ],
+    "keywords": [
+      "CEMS continuous emissions monitoring Kuwait",
+      "process gas chromatograph GCC",
+      "laser gas analyzer TDLAS",
+      "dust particulate stack monitor",
+      "industrial safety light curtains sensors"
+    ],
+    "subcategories": [
+      {
+        "title": "Analyzers & CEMS",
+        "href": "/products/analyzers/",
+        "image": "/cems.webp",
+        "description": "Turnkey CEMS, process gas chromatographs, TDLAS/UV/IR gas analyzers, dust monitors, SWAS liquid analysis, and Zone 1/2 shelters."
+      },
+      {
+        "title": "Industrial Sensors",
+        "href": "/products/sensors/",
+        "image": "/images/sensors/Photoelectric Sensors.png",
+        "description": "Photoelectric, proximity, safety light curtains, laser scanners, distance/LiDAR, port radar, RFID, and rotary encoders."
+      }
+    ]
+  },
+  "automation-scada-control": {
+    "key": "automation-scada-control",
+    "slugs": [
+      "automation-scada-control"
+    ],
+    "path": "/products/automation-scada-control/",
+    "metaTitle": "Automation, SCADA & Control Rooms | PLC, HMI, AI & ISO 11064 Consoles",
+    "metaDesc": "MELSEC PLCs, ICONICS GENESIS64 SCADA, Space AI analytics, GOT2000 HMIs, industrial connectivity, BMS, robotics, and ISO 11064 turnkey control rooms.",
+    "eyebrow": "Automation & SCADA",
+    "heroTitle": "Automation, SCADA & Control Rooms",
+    "subtitle": "Programmable Controllers, Enterprise SCADA, HMIs, Industrial AI & ISO 11064 Consoles",
+    "geoSummary": "End-to-end OT automation architecture combining Mitsubishi MELSEC iQ-R/Q/iQ-F PLCs, GOT2000 HMIs, ICONICS GENESIS64 SCADA, Hyper Historian, Space AI predictive maintenance, industrial connectivity, robotics, and turnkey Pyrotech/PWS control room interiors and consoles.",
+    "standards": [
+      "IEC 61131-3",
+      "OPC UA / IEC 62443",
+      "ISO 11064",
+      "SIL-2 / SIL-3"
+    ],
+    "keywords": [
+      "industrial PLC SCADA systems Kuwait",
+      "GENESIS64 HMI SCADA GCC",
+      "ISO 11064 control room consoles",
+      "Space AI predictive maintenance",
+      "turnkey DCS panels automation"
+    ],
+    "subcategories": [
+      {
+        "title": "Industrial Automation Systems",
+        "href": "/products/industrial-automation/",
+        "image": "/images/services/automation.jpg",
+        "description": "Turnkey DCS/SIS control panels, distributed I/O, IIoT connectivity gateways, plant historians, BMS, and industrial robots."
+      },
+      {
+        "title": "Industrial AI & Space AI",
+        "href": "/portfolio/industrial-ai/",
+        "image": "/images/services/DigitalOilAndGas-1 (1).webp",
+        "description": "Space AI & MELSOFT Mailab predictive analytics, anomaly detection, and digital twins for critical rotating and flow assets."
+      },
+      {
+        "title": "PLC & Programmable Controllers",
+        "href": "/products/plc/",
+        "image": "/images/plc/MELSEC-iQ-R-Series.png",
+        "description": "Modular redundant MELSEC iQ-R, universal MELSEC-Q, and compact MELSEC iQ-F micro PLC platforms."
+      },
+      {
+        "title": "SCADA & IIoT Software",
+        "href": "/products/iconics/",
+        "image": "/images/control_room_interior_and_console/xlat_cyber/1.jpg",
+        "description": "ICONICS GENESIS64 64-bit enterprise SCADA, WebHMI/MobileHMI visualization, Hyper Historian, and Energy AnalytiX."
+      },
+      {
+        "title": "Graphic Operator Panels (HMI)",
+        "href": "/products/got/",
+        "image": "/images/got/GOT2000-Series.png",
+        "description": "GOT2000 industrial touch terminals with high-visibility HMI graphics, PLC diagnostics, and GOT Mobile remote access."
+      },
+      {
+        "title": "Control Room Interior & Console",
+        "href": "/products/control-room-interior-and-console/",
+        "image": "/images/control_room_interior_and_console/xlat/2.jpg",
+        "description": "ISO 11064 24/7 operator consoles, motorized sit-stand desks, video walls, ESD raised floors, acoustic ceilings, and DALI lighting."
+      }
+    ]
+  },
+  "drives-servo-motion": {
+    "key": "drives-servo-motion",
+    "slugs": [
+      "drives-servo-motion"
+    ],
+    "path": "/products/drives-servo-motion/",
+    "metaTitle": "Drives, Inverters & Motion Control | VFDs & AC Servos",
+    "metaDesc": "Mitsubishi Electric variable frequency drives (FR-A800, FR-F800, FR-E800, FR-D700) and MELSERVO-J5/JE AC servo amplifiers and motors.",
+    "eyebrow": "Drives & Motion",
+    "heroTitle": "Drives, Inverters & Motion",
+    "subtitle": "Variable Frequency Motor Drives (VFDs) & High-Precision AC Servo Systems",
+    "geoSummary": "High-efficiency motor speed regulation and synchronized multi-axis motion control featuring FR-A800/F800/E800/D700 variable frequency drives and MELSERVO-J5/JE AC servo amplifiers and servomotors.",
+    "standards": [
+      "IEC 61800-5-2 STO",
+      "CC-Link IE TSN",
+      "Harmonic Mitigated",
+      "26-bit Encoder"
+    ],
+    "keywords": [
+      "variable frequency drives VFD Kuwait",
+      "Mitsubishi FR-A800 FR-F800 inverter",
+      "AC servo drives motors GCC",
+      "MELSERVO JE JET motion control"
+    ],
+    "subcategories": [
+      {
+        "title": "Frequency Inverters (VFD)",
+        "href": "/products/frequency-inverter-vfd/",
+        "image": "/images/frequency-inverters/FR-A800.webp",
+        "description": "Energy-saving variable frequency drives, regenerative converters, and engineered VFD panels for pumps, fans, and compressors."
+      },
+      {
+        "title": "AC Servos & Motion",
+        "href": "/products/acservos/",
+        "image": "/images/acservos/MR-JE-Servo-Amplifier.webp",
+        "description": "High-response AC servo amplifiers and motors for synchronized positioning, packaging, and machine automation."
+      }
+    ]
   }
 };
 
 export function getProductCategoryData(slugs: string[] | string): ProductCategoryData | undefined {
-  const key = Array.isArray(slugs) ? slugs.join('/') : slugs.replace(/^\/?products\//, '').replace(/\/$/, '');
+  const key = Array.isArray(slugs) ? slugs.join("/") : slugs.replace(/^\/?products\//, "").replace(/\/$/, "");
   return PRODUCT_CATEGORIES[key];
 }
 

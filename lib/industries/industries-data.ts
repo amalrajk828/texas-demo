@@ -105,7 +105,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "CEMS",
         "name": "CEMS Solutions",
-        "slug": "cems-solutions",
+        "slug": "cems",
         "image": "/cems.png",
         "brand": "SICK",
         "desc": "SICK CEMS solutions tailored for cement kiln and clinker cooler stack emissions — continuously measuring NOₓ, SO₂, CO, HCl, HF, NH₃, dust, and O₂ to ensure compliance with environmental permit limits and IED/BAT requirements."
@@ -121,7 +121,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Gas Analyzer",
         "name": "Extractive Gas Analyzers",
-        "slug": "extractive-gas-analyzers",
+        "slug": "mcs100ft",
         "image": "/extractive_gas_analyzer.jpg",
         "brand": "SICK",
         "desc": "Reliable continuous extractive gas analysis for cement kiln stacks and raw mill exhausts under the harshest dust-laden, high-temperature conditions — conditioning the sample for precise, repeatable pollutant measurement independent of process upsets."
@@ -220,7 +220,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "CEMS",
         "name": "CEMS Solutions",
-        "slug": "cems-solutions",
+        "slug": "cems",
         "image": "/cems.png",
         "brand": "SICK",
         "desc": "SICK CEMS solutions for LNG facility emissions monitoring — measuring combustion gases, BOG (boil-off gas) venting, and process emissions to meet stringent environmental regulations at LNG terminals and plants."
@@ -236,7 +236,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Liquid Flow Meter",
-        "slug": "ultrasonic-liquid-flow-meter",
+        "slug": "fh-sonic",
         "image": "/ultrasonic_liquid_flow_meter.png",
         "brand": "FH Sonic",
         "desc": "High-accuracy multi-path ultrasonic flowmeter for LNG custody transfer — engineered for cryogenic liquid service at temperatures as low as -162 °C, delivering the precision required at ship loading and unloading terminals."
@@ -244,7 +244,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Gas Flow Meter",
-        "slug": "ultrasonic-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/ultrasonic_gas_flow_meter.jpg",
         "brand": "FH83NEO",
         "desc": "Full-bore ultrasonic gas measurement for LNG send-out, regasification, and distribution — no pressure drop, no moving parts, and proven accuracy for natural gas and BOG streams at LNG facilities."
@@ -252,7 +252,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Flare Meter",
-        "slug": "flare-meter",
+        "slug": "flowsic100-flare-xt",
         "image": "/flare_meter.png",
         "brand": "SICK",
         "desc": "Ultrasonic flare measurement for LNG plant safety and environmental reporting — handling the highly variable flow rates and gas compositions in LNG flare headers from near-zero to over 120 m/s.",
@@ -261,7 +261,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Custody Transfer Gas Flow Meter",
-        "slug": "custody-transfer-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/custody_transfer_gas_flow_meter.png",
         "brand": "SICK",
         "desc": "Fiscal-grade gas flow measurement for LNG send-out and regas custody points — where billing accuracy is critical and the economic stakes of even small measurement errors are substantial."
@@ -269,7 +269,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Non-Custody Transfer Gas Flow Meter",
-        "slug": "non-custody-transfer-gas-flow-meter",
+        "slug": "flowsic500",
         "image": "/non_custody_transfer_gas_flow_meter.jpg",
         "brand": "SICK",
         "desc": "Reliable gas flow measurement for internal LNG plant use — monitoring fuel gas, BOG recycle, and utility streams to optimise plant performance and support energy balance calculations."
@@ -277,7 +277,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Clamp ON Meter",
-        "slug": "clamp-on-meter",
+        "slug": "minisonic-ii",
         "image": "/clamp_on_meter.png",
         "brand": "Ultraflux · Minisonic P",
         "desc": "Portable non-invasive flowmeter for LNG facility maintenance checks and commissioning verification — measure pipeline flows without process interruption across gas, liquid, and cryogenic service lines."
@@ -301,7 +301,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Gas Analyzer",
         "name": "Extractive Gas Analyzers",
-        "slug": "extractive-gas-analyzers",
+        "slug": "mcs100ft",
         "image": "/extractive_gas_analyzer.jpg",
         "brand": "SICK",
         "desc": "Continuous extractive gas analysis for LNG terminal stacks and process streams — reliable measurement under the demanding pressure and temperature conditions found in liquefaction and regasification trains."
@@ -400,7 +400,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "CEMS",
         "name": "CEMS Solutions",
-        "slug": "cems-solutions",
+        "slug": "cems",
         "image": "/cems.png",
         "brand": "SICK",
         "desc": "SICK CEMS solutions for continuous emissions monitoring at blast furnaces, electric arc furnaces, and sinter plants — measuring CO, NOₓ, SO₂, HCl, dust, and O₂ to meet stringent environmental regulations and IED permit conditions."
@@ -408,7 +408,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Dust Analyzer",
         "name": "Dust Analyzer",
-        "slug": "dust-analyzer",
+        "slug": "dusthunter-t100",
         "image": "/gas_analyzer.png",
         "brand": "SICK",
         "desc": "SICK sets new standards in dust measurement with rugged, low-maintenance devices for metal and steel facilities — detecting and monitoring dust concentrations at furnace exhausts, dedusting systems, and material handling points with minimal maintenance burden."
@@ -424,7 +424,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Gas Analyzer",
         "name": "Extractive Gas Analyzers",
-        "slug": "extractive-gas-analyzers",
+        "slug": "mcs100ft",
         "image": "/extractive_gas_analyzer.jpg",
         "brand": "SICK",
         "desc": "Reliable extractive gas analysis for metal and steel stacks and process ducts under extreme dust, temperature, and corrosion conditions — conditioning and analysing samples with consistent accuracy for regulatory reporting and process optimisation."
@@ -527,7 +527,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "CEMS",
         "name": "CEMS Solutions",
-        "slug": "cems-solutions",
+        "slug": "cems",
         "image": "/cems.png",
         "brand": "SICK",
         "desc": "SICK CEMS solutions are tailored for emission measurement in power plants, industrial facilities, and ships — measuring pollutants and reference quantities in compliance with national and international regulations."
@@ -543,7 +543,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Liquid Flow Meter",
-        "slug": "ultrasonic-liquid-flow-meter",
+        "slug": "fh-sonic",
         "image": "/ultrasonic_liquid_flow_meter.png",
         "brand": "FH Sonic",
         "desc": "High-performance liquid volume flowmeter for custody transfer using the transit time measurement method. Integrates up to 5 parallel measuring paths for optimal flow profile evaluation."
@@ -551,7 +551,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Gas Flow Meter",
-        "slug": "ultrasonic-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/ultrasonic_gas_flow_meter.jpg",
         "brand": "FH83NEO",
         "desc": "Ultrasonic flowmeter for full bore measuring element without pressure drop — engineered for precision gas flow measurement in demanding oil and gas environments."
@@ -559,7 +559,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Helical Turbine Meter",
-        "slug": "helical-turbine-meter",
+        "slug": "helical-tzn",
         "image": "/helical_turbine_meter.png",
         "brand": "Heliflu TZN",
         "desc": "The leading meter for custody transfer. Designed for high accuracy liquid measurement from very light LPG products to heavy crude oils — securing your revenues while reducing operational costs."
@@ -567,7 +567,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Flare Meter",
-        "slug": "flare-meter",
+        "slug": "flowsic100-flare-xt",
         "image": "/flare_meter.png",
         "brand": "SICK",
         "desc": "Ultrasonic flow meters for flare stack management, accurately measuring gas velocities from near-zero to over 120 m/s — ensuring optimal combustion control and environmental compliance.",
@@ -576,7 +576,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Custody Transfer Gas Flow Meter",
-        "slug": "custody-transfer-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/custody_transfer_gas_flow_meter.png",
         "brand": "SICK",
         "desc": "Exact gas quantity detection for precise billing. SICK gas flow meters are absolutely accurate and rugged — built specifically for custody transfer where even small errors cause substantial loss."
@@ -584,7 +584,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Non-Custody Transfer Gas Flow Meter",
-        "slug": "non-custody-transfer-gas-flow-meter",
+        "slug": "flowsic500",
         "image": "/non_custody_transfer_gas_flow_meter.jpg",
         "brand": "SICK",
         "desc": "Reliable measurement of gaseous media for volume flow, mass flow, or flow velocity — even in challenging environments like flare gas measurement, tunnel monitoring, and emission monitoring."
@@ -592,7 +592,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Clamp ON Meter",
-        "slug": "clamp-on-meter",
+        "slug": "minisonic-ii",
         "image": "/clamp_on_meter.png",
         "brand": "Ultraflux · Minisonic P",
         "desc": "Portable ultrasonic flowmeter on the transit time principle — measuring water, petroleum products, and chemical industry fluids with high performance signal processing adapted to each site."
@@ -624,7 +624,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Gas Analyzer",
         "name": "Extractive Gas Analyzers",
-        "slug": "extractive-gas-analyzers",
+        "slug": "mcs100ft",
         "image": "/extractive_gas_analyzer.jpg",
         "brand": "SICK",
         "desc": "Reliable gas analysis under harsh process conditions — extracting a partial gas flow, conditioning it, and feeding it to an analyzer module under constant, controlled conditions."
@@ -723,7 +723,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "CEMS",
         "name": "CEMS Solutions",
-        "slug": "cems-solutions",
+        "slug": "cems",
         "image": "/cems.png",
         "brand": "SICK",
         "desc": "SICK CEMS solutions for continuous emissions monitoring in petrochemical facilities — measuring NOₓ, SO₂, CO, VOCs, and particulates at stacks and process vents to maintain environmental permit compliance."
@@ -739,7 +739,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Liquid Flow Meter",
-        "slug": "ultrasonic-liquid-flow-meter",
+        "slug": "fh-sonic",
         "image": "/ultrasonic_liquid_flow_meter.png",
         "brand": "FH Sonic",
         "desc": "Multi-path transit-time liquid flow meter for custody transfer of petrochemical products — handling aromatics, olefins, and other chemical liquids with high accuracy across wide viscosity ranges."
@@ -747,7 +747,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Gas Flow Meter",
-        "slug": "ultrasonic-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/ultrasonic_gas_flow_meter.jpg",
         "brand": "FH83NEO",
         "desc": "Full-bore ultrasonic measurement of petrochemical process gas streams — ethylene, propylene, natural gas liquids, and synthesis gas — with zero pressure drop and no moving parts to maintain."
@@ -755,7 +755,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Helical Turbine Meter",
-        "slug": "helical-turbine-meter",
+        "slug": "helical-tzn",
         "image": "/helical_turbine_meter.png",
         "brand": "Heliflu TZN",
         "desc": "The industry's leading custody transfer meter for liquid petrochemical products — from light LPG to heavy aromatics. Robust construction handles the wide product range and varying flow rates in petrochemical plants."
@@ -763,7 +763,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Flare Meter",
-        "slug": "flare-meter",
+        "slug": "flowsic100-flare-xt",
         "image": "/flare_meter.png",
         "brand": "SICK",
         "desc": "Ultrasonic flare measurement for petrochemical plant relief and disposal systems — accurately quantifying combustible gas from near-zero to over 120 m/s to support environmental reporting and process safety.",
@@ -772,7 +772,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Custody Transfer Gas Flow Meter",
-        "slug": "custody-transfer-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/custody_transfer_gas_flow_meter.png",
         "brand": "SICK",
         "desc": "Fiscal-grade gas measurement at petrochemical plant battery limits and transfer points — delivering the precision required where feedstock and product ownership changes hands and billing accuracy is paramount."
@@ -780,7 +780,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Non-Custody Transfer Gas Flow Meter",
-        "slug": "non-custody-transfer-gas-flow-meter",
+        "slug": "flowsic500",
         "image": "/non_custody_transfer_gas_flow_meter.jpg",
         "brand": "SICK",
         "desc": "Process gas flow measurement for internal petrochemical plant use — monitoring fuel gas, utility streams, and intermediate process flows to optimise unit performance and energy consumption."
@@ -788,7 +788,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Clamp ON Meter",
-        "slug": "clamp-on-meter",
+        "slug": "minisonic-ii",
         "image": "/clamp_on_meter.png",
         "brand": "Ultraflux · Minisonic P",
         "desc": "Non-invasive portable flowmeter for petrochemical plant surveys and commissioning verification — clamp onto existing pipework without shutdown to measure chemicals, solvents, and process fluids on demand."
@@ -820,7 +820,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Gas Analyzer",
         "name": "Extractive Gas Analyzers",
-        "slug": "extractive-gas-analyzers",
+        "slug": "mcs100ft",
         "image": "/extractive_gas_analyzer.jpg",
         "brand": "SICK",
         "desc": "Continuous extractive gas analysis for petrochemical stacks and reactors under aggressive conditions — conditioning the sample for precise, repeatable analysis independent of process pressure and temperature swings."
@@ -919,7 +919,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "CEMS",
         "name": "CEMS Solutions",
-        "slug": "cems-solutions",
+        "slug": "cems",
         "image": "/cems.png",
         "brand": "SICK",
         "desc": "SICK CEMS solutions for continuous stack emissions monitoring at power plants — measuring NOₓ, SO₂, CO, CO₂, and particulates to demonstrate regulatory compliance and optimise combustion efficiency across all generation types."
@@ -935,7 +935,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Liquid Flow Meter",
-        "slug": "ultrasonic-liquid-flow-meter",
+        "slug": "fh-sonic",
         "image": "/ultrasonic_liquid_flow_meter.png",
         "brand": "FH Sonic",
         "desc": "Multi-path transit-time liquid flowmeter for power plant cooling water, condensate, and liquid fuel measurement — delivering reliable accuracy in high-temperature and high-flow applications across the generation cycle."
@@ -943,7 +943,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Gas Flow Meter",
-        "slug": "ultrasonic-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/ultrasonic_gas_flow_meter.jpg",
         "brand": "FH83NEO",
         "desc": "Full-bore ultrasonic gas measurement for power plant fuel gas, steam, and process gas streams — no pressure drop, no moving parts, and robust accuracy for demanding turbine and boiler fuel monitoring applications."
@@ -951,7 +951,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Flare Meter",
-        "slug": "flare-meter",
+        "slug": "flowsic100-flare-xt",
         "image": "/flare_meter.png",
         "brand": "SICK",
         "desc": "Ultrasonic flare measurement for power plant safety relief and venting systems — handling wide flow rate swings from near-zero to over 120 m/s to support accurate environmental reporting and safety management.",
@@ -960,7 +960,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Custody Transfer Gas Flow Meter",
-        "slug": "custody-transfer-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/custody_transfer_gas_flow_meter.png",
         "brand": "SICK",
         "desc": "Fiscal-grade gas measurement at power plant battery limits — providing the billing accuracy required where fuel ownership changes hands and where small measurement errors directly impact generation operating costs."
@@ -968,7 +968,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Non-Custody Transfer Gas Flow Meter",
-        "slug": "non-custody-transfer-gas-flow-meter",
+        "slug": "flowsic500",
         "image": "/non_custody_transfer_gas_flow_meter.jpg",
         "brand": "SICK",
         "desc": "Reliable internal gas flow measurement for power plant fuel distribution, burner management, and utility monitoring — covering volume, mass flow, and velocity across diverse gas types and operating conditions."
@@ -976,7 +976,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Clamp ON Meter",
-        "slug": "clamp-on-meter",
+        "slug": "minisonic-ii",
         "image": "/clamp_on_meter.png",
         "brand": "Ultraflux · Minisonic P",
         "desc": "Non-invasive portable flowmeter for power plant maintenance surveys and commissioning — clamp onto cooling water lines, fuel pipes, or process lines without shutdown for instant, accurate flow readings."
@@ -1000,7 +1000,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Gas Analyzer",
         "name": "Extractive Gas Analyzers",
-        "slug": "extractive-gas-analyzers",
+        "slug": "mcs100ft",
         "image": "/extractive_gas_analyzer.jpg",
         "brand": "SICK",
         "desc": "Continuous extractive stack gas analysis for power plants — conditioning the flue gas sample for precise, repeatable measurement of pollutants and combustion parameters regardless of stack pressure or temperature."
@@ -1095,7 +1095,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "CEMS",
         "name": "CEMS Solutions",
-        "slug": "cems-solutions",
+        "slug": "cems",
         "image": "/cems.png",
         "brand": "SICK",
         "desc": "SICK CEMS solutions designed for refinery emission measurement — accurately monitoring stack emissions, flue gas, and process vents to ensure compliance with environmental regulations and permit requirements."
@@ -1111,7 +1111,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Liquid Flow Meter",
-        "slug": "ultrasonic-liquid-flow-meter",
+        "slug": "fh-sonic",
         "image": "/ultrasonic_liquid_flow_meter.png",
         "brand": "FH Sonic",
         "desc": "High-performance custody transfer flowmeter for refined liquid products — crude oil, distillates, and intermediate streams — using multi-path transit time technology for maximum accuracy at battery limits."
@@ -1119,7 +1119,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Gas Flow Meter",
-        "slug": "ultrasonic-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/ultrasonic_gas_flow_meter.jpg",
         "brand": "FH83NEO",
         "desc": "Full-bore ultrasonic gas flow measurement without pressure drop — ideal for refinery fuel gas, hydrogen, and process gas streams where pressure loss impacts process efficiency."
@@ -1127,7 +1127,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Helical Turbine Meter",
-        "slug": "helical-turbine-meter",
+        "slug": "helical-tzn",
         "image": "/helical_turbine_meter.png",
         "brand": "Heliflu TZN",
         "desc": "The leading custody transfer meter for refined petroleum products — from light LPG to heavy fuel oils. The Heliflu TZN's advanced design handles viscosity variations across the full refinery product slate."
@@ -1135,7 +1135,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Flare Meter",
-        "slug": "flare-meter",
+        "slug": "flowsic100-flare-xt",
         "image": "/flare_meter.png",
         "brand": "SICK",
         "desc": "Ultrasonic flare measurement for refinery flare headers and individual unit flares — measuring from near-zero to over 120 m/s, enabling accurate flare gas accounting and minimising uncontrolled emissions.",
@@ -1144,7 +1144,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Custody Transfer Gas Flow Meter",
-        "slug": "custody-transfer-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/custody_transfer_gas_flow_meter.png",
         "brand": "SICK",
         "desc": "Accurate custody transfer gas measurement at refinery battery limits and product transfer points — where billing accuracy is critical and even small measurement errors result in significant financial loss."
@@ -1152,7 +1152,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Non-Custody Transfer Gas Flow Meter",
-        "slug": "non-custody-transfer-gas-flow-meter",
+        "slug": "flowsic500",
         "image": "/non_custody_transfer_gas_flow_meter.jpg",
         "brand": "SICK",
         "desc": "Reliable measurement of refinery fuel gas, hydrogen, and process gas streams for volume flow, mass flow, or flow velocity — built to handle the harsh ambient conditions and wide range of gas compositions found in refinery operations."
@@ -1160,7 +1160,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Clamp ON Meter",
-        "slug": "clamp-on-meter",
+        "slug": "minisonic-ii",
         "image": "/clamp_on_meter.png",
         "brand": "Ultraflux · Minisonic P",
         "desc": "Non-intrusive portable flowmeter for refinery maintenance and verification — clamp onto any pipe without process interruption to measure hydrocarbons, water, and process fluids across the unit."
@@ -1192,7 +1192,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Gas Analyzer",
         "name": "Extractive Gas Analyzers",
-        "slug": "extractive-gas-analyzers",
+        "slug": "mcs100ft",
         "image": "/extractive_gas_analyzer.jpg",
         "brand": "SICK",
         "desc": "Reliable continuous gas analysis for refinery stacks and process ducts under harsh conditions — extractive measurement technology conditions the sample before analysis, ensuring consistent and accurate readings."
@@ -1299,7 +1299,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Custody Transfer Gas Flow Meter",
-        "slug": "custody-transfer-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/custody_transfer_gas_flow_meter.png",
         "brand": "SICK",
         "desc": "Exact gas quantity detection for precise billing at water treatment facilities — where accurate fuel gas measurement directly impacts operational cost control and energy management across the plant."
@@ -1315,7 +1315,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Gas Flow Meter",
-        "slug": "ultrasonic-gas-flow-meter",
+        "slug": "flowsic600-xt",
         "image": "/ultrasonic_gas_flow_meter.jpg",
         "brand": "FH83NEO",
         "desc": "Full-bore ultrasonic flowmeter for water treatment plant gas streams — no pressure drop, no moving parts, and zero maintenance burden across aeration gas, biogas, and fuel gas applications."
@@ -1323,7 +1323,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Non-Custody Transfer Gas Flow Meter",
-        "slug": "non-custody-transfer-gas-flow-meter",
+        "slug": "flowsic500",
         "image": "/non_custody_transfer_gas_flow_meter.jpg",
         "brand": "SICK",
         "desc": "Reliable gas flow measurement for internal water treatment plant operations — monitoring biogas, aeration air, and utility streams for volume, mass flow, and velocity across diverse process conditions."
@@ -1331,7 +1331,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "CEMS",
         "name": "CEMS Solutions",
-        "slug": "cems-solutions",
+        "slug": "cems",
         "image": "/cems.png",
         "brand": "SICK",
         "desc": "SICK CEMS solutions for continuous emissions monitoring at water treatment plants — accurately measuring pollutants and reference quantities from incineration, biogas combustion, and process vents in compliance with regulations."
@@ -1339,7 +1339,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Dust Analyzer",
         "name": "Dust Analyzer",
-        "slug": "dust-analyzer",
+        "slug": "dusthunter-t100",
         "image": "/dust_analyzer.png",
         "brand": "SICK",
         "desc": "SICK sets new standards in dust measurement with rugged, low-maintenance devices for detecting and monitoring dust concentrations at water treatment facilities — easy to integrate, install, and commission with user-friendly operation."
@@ -1347,7 +1347,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Clamp ON Meter",
-        "slug": "clamp-on-meter",
+        "slug": "minisonic-ii",
         "image": "/clamp_on_meter.png",
         "brand": "Ultraflux · Minisonic P",
         "desc": "Portable transit-time ultrasonic flowmeter ideal for water treatment — measuring water of variable quality, process fluids, and chemical dosing lines without pipe penetration or process interruption."
@@ -1355,7 +1355,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetailData> = {
       {
         "category": "Flow Meter",
         "name": "Ultrasonic Liquid Flow Meter",
-        "slug": "ultrasonic-liquid-flow-meter",
+        "slug": "fh-sonic",
         "image": "/ultrasonic_liquid_flow_meter.png",
         "brand": "FH Sonic",
         "desc": "High-performance multi-path liquid flowmeter for water treatment custody transfer — integrating up to 5 asymmetric measuring paths for accurate flow profile correction across raw water, treated water, and effluent streams."

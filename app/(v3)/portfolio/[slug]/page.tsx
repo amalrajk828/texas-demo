@@ -10,6 +10,7 @@ import {
 import RedesignedProductDetailTemplate, {
   type RedesignedProductData,
   type DetailFeature,
+  type DetailQuickFact,
 } from "@/components/v3/portfolio/RedesignedProductDetailTemplate";
 import type { SpecRow } from "@/components/v3";
 import productDetailsJson from "@/data/product-details.json";
@@ -33,15 +34,26 @@ function buildRedesignedProductData(
   product: ProductItem,
   richDetail?: RedesignedProductData
 ): RedesignedProductData {
+  const p = product as Record<string, any>;
+
   if (richDetail) {
     return {
       ...richDetail,
       brand: BRAND_UMBRELLA,
-      badge: `${BRAND_UMBRELLA} · ${richDetail.category}`,
+      badge: richDetail.category,
+      geoSummary: richDetail.geoSummary || p.geoSummary,
+      standards: richDetail.standards || p.standards,
+      subModels: richDetail.subModels || p.subModels,
+      relatedServices: richDetail.relatedServices || p.relatedServices,
+      relatedSolutions: richDetail.relatedSolutions || p.relatedSolutions,
+      faqs: richDetail.faqs || p.faq || p.faqs,
+      downloads:
+        richDetail.downloads && richDetail.downloads.length > 0
+          ? richDetail.downloads
+          : p.downloads,
     };
   }
 
-  const p = product as Record<string, any>;
   const brand = BRAND_UMBRELLA;
   const category = p.category || "Industrial Hardware";
   const heroImage =
@@ -50,11 +62,17 @@ function buildRedesignedProductData(
       ? p.heroImage
       : "/images/plc/MELSEC-iQ-R-Series.png");
 
-  // Build clean feature list from keyBenefits, bulletSections, or generate meaningful items
+  // Build clean feature list from p.features, keyBenefits, bulletSections, or generate meaningful items
   const iconOptions = ["Gauge", "Layers", "Zap", "ShieldCheck", "Activity", "Cpu"];
   let keyFeatures: DetailFeature[] = [];
 
-  if (p.keyBenefits && Array.isArray(p.keyBenefits) && p.keyBenefits.length > 0) {
+  if (p.features && Array.isArray(p.features) && p.features.length > 0) {
+    keyFeatures = p.features.slice(0, 4).map((f: any, idx: number) => ({
+      title: f.title || "Engineered Capability",
+      description: f.description || "",
+      iconName: f.iconName || iconOptions[idx % iconOptions.length],
+    }));
+  } else if (p.keyBenefits && Array.isArray(p.keyBenefits) && p.keyBenefits.length > 0) {
     keyFeatures = p.keyBenefits.slice(0, 4).map((b: string, idx: number) => {
       let title = b;
       let desc = b;
@@ -102,12 +120,28 @@ function buildRedesignedProductData(
     ];
   }
 
-  // Build specifications table (guaranteed at least 4-7 rows, never 2 rows!)
+  // Build specifications table (merging custom specs with guaranteed core rows)
   const specifications: SpecRow[] = [
     { parameter: "System Provider", value: BRAND_UMBRELLA },
     { parameter: "Equipment Category", value: category },
     { parameter: "Series / Model", value: p.series || p.label || p.name },
   ];
+
+  if (p.specs && Array.isArray(p.specs) && p.specs.length > 0) {
+    p.specs.forEach((s: SpecRow) => {
+      const param = s?.parameter;
+      const val = s?.value;
+      if (
+        param &&
+        val &&
+        !specifications.some(
+          (row) => (row.parameter || "").toLowerCase() === param.toLowerCase()
+        )
+      ) {
+        specifications.push({ parameter: param, value: val });
+      }
+    });
+  }
 
   if (p.models && Array.isArray(p.models) && p.models.length > 0) {
     specifications.push({
@@ -160,15 +194,49 @@ function buildRedesignedProductData(
 
   const downloadUrl = p.downloadLink || p.downloadHref;
 
+  const downloadsList: RedesignedProductData["downloads"] =
+    p.downloads && Array.isArray(p.downloads) && p.downloads.length > 0
+      ? p.downloads
+      : downloadUrl
+      ? [
+          {
+            title: `${p.name} Technical Datasheet`,
+            fileType: "PDF",
+            url: downloadUrl,
+            description: "Official technical specifications and engineering documentation.",
+          },
+        ]
+      : undefined;
+
+  const quickFactsList: DetailQuickFact[] =
+    p.quickFacts && Array.isArray(p.quickFacts) && p.quickFacts.length > 0
+      ? [
+          { label: "System Provider", value: BRAND_UMBRELLA },
+          ...p.quickFacts.filter(
+            (q: DetailQuickFact) =>
+              q.label.toLowerCase() !== "system provider" &&
+              q.label.toLowerCase() !== "manufacturer"
+          ),
+        ]
+      : [
+          { label: "System Provider", value: BRAND_UMBRELLA },
+          { label: "Equipment Category", value: category },
+          { label: "Series / Model", value: p.series || p.label || p.name },
+          { label: "Target Sector", value: "Industrial, Oil & Gas, Utilities" },
+          { label: "Regional Support", value: "Kuwait & Regional GCC" },
+        ];
+
   return {
     slug,
     name: p.name,
     brand,
     category,
-    badge: `${BRAND_UMBRELLA} · ${category}`,
+    badge: category,
     parentPath: p.parentPath || "/portfolio/",
     shortDescription,
     longDescription,
+    geoSummary: p.geoSummary,
+    standards: p.standards,
     highlightChips,
     heroImage,
     tint: "#ffffff",
@@ -178,27 +246,16 @@ function buildRedesignedProductData(
         alt: `${p.name} Hardware`,
       },
     ],
-    quickFacts: [
-      { label: "System Provider", value: BRAND_UMBRELLA },
-      { label: "Equipment Category", value: category },
-      { label: "Series / Model", value: p.series || p.label || p.name },
-      { label: "Target Sector", value: "Industrial, Oil & Gas, Utilities" },
-      { label: "Regional Support", value: "Kuwait & Regional GCC" },
-    ],
+    quickFacts: quickFactsList,
     keyFeatures,
     specifications,
+    subModels: p.subModels,
     applications: p.keyApplications || [],
     industries: p.industries || [],
-    downloads: downloadUrl
-      ? [
-          {
-            title: `${p.name} Technical Datasheet`,
-            fileType: "PDF",
-            url: downloadUrl,
-            description: "Official technical specifications and engineering documentation.",
-          },
-        ]
-      : undefined,
+    relatedServices: p.relatedServices,
+    relatedSolutions: p.relatedSolutions,
+    faqs: p.faq || p.faqs,
+    downloads: downloadsList,
   };
 }
 
