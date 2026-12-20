@@ -47,11 +47,7 @@ export const serviceCrossLinks: Record<string, CrossLink[]> = {
     { slug: "radiographic-testing-rt", label: "Radiographic Testing (RT)" },
   ],
   "hose-test": [
-    { slug: "hose-test-2", label: "Hose Test — Curtain Wall & Facade Water Check" },
     { slug: "water-penetration-test", label: "Water Penetration Test" },
-  ],
-  "hose-test-2": [
-    { slug: "hose-test", label: "Hose Test — Curtain Wall & Facade Water Check" },
     { slug: "air-permeability-test", label: "Air Permeability Test" },
   ],
 
@@ -91,11 +87,7 @@ export const serviceCrossLinks: Record<string, CrossLink[]> = {
 
   // Inspection Services
   "lifting-equipment-inspection": [
-    { slug: "lifting-equipment-inspection-2", label: "Lifting Equipment Inspection" },
     { slug: "specialized-inspection-service", label: "Specialized Inspection Service" },
-  ],
-  "lifting-equipment-inspection-2": [
-    { slug: "lifting-equipment-inspection", label: "Lifting Equipment Inspection" },
     { slug: "exterior-windows-doors-curtain-wall-testing", label: "Exterior Windows, Doors & Curtain Wall Testing" },
   ],
   "exterior-windows-doors-curtain-wall-testing": [
@@ -103,20 +95,12 @@ export const serviceCrossLinks: Record<string, CrossLink[]> = {
     { slug: "water-penetration-test", label: "Water Penetration Test" },
   ],
   "air-permeability-test": [
-    { slug: "air-permeability-test-2", label: "Air Permeability Test" },
     { slug: "water-penetration-test", label: "Water Penetration Test" },
-  ],
-  "air-permeability-test-2": [
-    { slug: "air-permeability-test", label: "Air Permeability Test" },
     { slug: "exterior-windows-doors-curtain-wall-testing", label: "Exterior Windows, Doors & Curtain Wall Testing" },
   ],
   "water-penetration-test": [
-    { slug: "water-penetration-test-2", label: "Water Penetration Test" },
     { slug: "hose-test", label: "Hose Test — Curtain Wall & Facade Water Check" },
-  ],
-  "water-penetration-test-2": [
-    { slug: "water-penetration-test", label: "Water Penetration Test" },
-    { slug: "air-permeability-test-2", label: "Air Permeability Test" },
+    { slug: "air-permeability-test", label: "Air Permeability Test" },
   ],
 
   // Flow Measurement
@@ -154,17 +138,13 @@ export const serviceCrossLinks: Record<string, CrossLink[]> = {
   ],
 
   // Corrosion & Metallurgy
-  "corrosion-control-services-2": [
+  "corrosion-control-services": [
     { slug: "metallurgical-services", label: "Metallurgical Services — Positive Material Identification (PMI)" },
     { slug: "heat-treatment-services", label: "Heat Treatment Services" },
   ],
   "metallurgical-services": [
-    { slug: "metallurgical-services-2", label: "Metallurgical Services — Positive Material Identification (PMI)" },
-    { slug: "corrosion-control-services-2", label: "Corrosion Control Services" },
-  ],
-  "metallurgical-services-2": [
-    { slug: "metallurgical-services", label: "Metallurgical Services — Positive Material Identification (PMI)" },
-    { slug: "corrosion-control-services-2", label: "Corrosion Control Services" },
+    { slug: "corrosion-control-services", label: "Corrosion Control Services" },
+    { slug: "heat-treatment-services", label: "Heat Treatment Services" },
   ],
 
   // Training
@@ -195,20 +175,12 @@ export const serviceCrossLinks: Record<string, CrossLink[]> = {
     { slug: "heat-treatment-services", label: "Heat Treatment Services" },
   ],
   "heat-treatment-services": [
-    { slug: "heat-treatment-services-2", label: "Heat Treatment Services" },
     { slug: "torque-tightening-bolt-tensioning", label: "Torque Tightening & Bolt Tensioning" },
-  ],
-  "heat-treatment-services-2": [
-    { slug: "heat-treatment-services", label: "Heat Treatment Services" },
-    { slug: "corrosion-control-services-2", label: "Corrosion Control Services" },
+    { slug: "corrosion-control-services", label: "Corrosion Control Services" },
   ],
   "torque-tightening-bolt-tensioning": [
-    { slug: "torque-tightening-bolt-tensioning-2", label: "Torque Tightening & Bolt Tensioning" },
     { slug: "heat-treatment-services", label: "Heat Treatment Services" },
-  ],
-  "torque-tightening-bolt-tensioning-2": [
-    { slug: "torque-tightening-bolt-tensioning", label: "Torque Tightening & Bolt Tensioning" },
-    { slug: "heat-treatment-services-2", label: "Heat Treatment Services" },
+    { slug: "lifting-equipment-inspection", label: "Lifting Equipment Inspection" },
   ],
 
   // Electrical & Automation

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import {
@@ -8,103 +8,51 @@ import {
   SOLUTIONS_CATALOG,
   type SolutionMainCategoryId,
 } from "@/lib/solutions-catalog";
+import { useCategoryHashFilter } from "@/lib/useCategoryHashFilter";
+import CategoryFilterBar from "@/components/v3/CategoryFilterBar";
 import { ProductHierarchyIcon } from "@/components/v3/productIcons";
-import SectionHeading from "@/components/v3/SectionHeading";
 import "@/components/v3/service/cap-card-pinned.css";
 
-export default function SolutionsHubCatalog() {
-  const [activeCategory, setActiveCategory] = useState<SolutionMainCategoryId | "all">("all");
+const SOLUTION_CATEGORY_IDS = SOLUTION_MAIN_CATEGORIES.map((c) => c.id);
 
-  const visibleGroups =
+export default function SolutionsHubCatalog() {
+  const { activeCategory, selectCategory } = useCategoryHashFilter<SolutionMainCategoryId>({
+    validIds: SOLUTION_CATEGORY_IDS,
+    containerId: "all-solutions",
+    basePath: "/solutions/",
+  });
+
+  const visibleSolutions =
     activeCategory === "all"
-      ? SOLUTION_MAIN_CATEGORIES
-      : SOLUTION_MAIN_CATEGORIES.filter((g) => g.id === activeCategory);
+      ? SOLUTIONS_CATALOG
+      : SOLUTIONS_CATALOG.filter((s) => s.mainCategoryId === activeCategory);
 
   return (
-    <div id="all-solutions" className="space-y-12 sm:space-y-16">
-      {/* Category Filter Pills — matching /products/ catalog rhythm */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/[0.06]">
-        <div
-          role="tablist"
-          aria-label="Filter solutions by business domain"
-          className="flex flex-wrap items-center gap-2.5"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === "all"}
-            onClick={() => setActiveCategory("all")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border ${
-              activeCategory === "all"
-                ? "bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-sm"
-                : "bg-white text-[#3d3d3a] border-black/[0.1] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
-            }`}
-          >
-            All Solutions ({SOLUTIONS_CATALOG.length})
-          </button>
+    <div id="all-solutions" className="space-y-12 sm:space-y-16 scroll-mt-28">
+      {/* Category Filter Bar — mobile Filter button + desktop pills */}
+      <CategoryFilterBar<SolutionMainCategoryId>
+        ariaLabel="Filter solutions by business domain"
+        allLabel="All Solutions"
+        totalCount={SOLUTIONS_CATALOG.length}
+        countSummary={`${SOLUTIONS_CATALOG.length} Turnkey Solutions Cataloged`}
+        categories={SOLUTION_MAIN_CATEGORIES.map((cat) => ({
+          id: cat.id,
+          label: cat.shortTitle,
+          count: SOLUTIONS_CATALOG.filter((s) => s.mainCategoryId === cat.id).length,
+          iconKey: cat.iconKey,
+        }))}
+        activeCategory={activeCategory}
+        onSelectCategory={selectCategory}
+      />
 
-          {SOLUTION_MAIN_CATEGORIES.map((cat) => {
-            const count = SOLUTIONS_CATALOG.filter((s) => s.mainCategoryId === cat.id).length;
-            const isSelected = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border ${
-                  isSelected
-                    ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
-                    : "bg-white text-[#3d3d3a] border-black/[0.1] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
-                }`}
-              >
-                <ProductHierarchyIcon iconKey={cat.iconKey} size={14} />
-                <span>
-                  {cat.shortTitle} ({count})
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <span className="text-[12px] font-mono text-[#6b7280] shrink-0">
-          {SOLUTIONS_CATALOG.length} Turnkey Solutions Cataloged
-        </span>
-      </div>
-
-      {/* Grouped Category Sections — Pinned-Note Card Design adapted from Service Pages */}
-      <div className="space-y-16 sm:space-y-20">
-        {visibleGroups.map((group) => {
-          const items = SOLUTIONS_CATALOG.filter((s) => s.mainCategoryId === group.id);
-          return (
-            <section
-              key={group.id}
-              id={group.id}
-              aria-labelledby={`heading-${group.id}`}
-              className="scroll-mt-28 cap-section--pinned"
-            >
-              <SectionHeading
-                eyebrow={group.badge}
-                title={group.title}
-                description={group.description}
-                align="left"
-                className="mb-8 sm:mb-10"
-              />
-
-              <div
-                className={`cap-card-grid${
-                  items.length === 2 || items.length === 4 ? " cap-card-grid--two" : ""
-                }`}
-              >
-                {items.map((item, idx) => {
-                  const formattedNum = String(idx + 1).padStart(2, "0");
+      {/* Unified Solutions Card Grid — Pinned-Note Card Design adapted from Service Pages */}
+      <div className="cap-section--pinned">
+        <div className="cap-card-grid">
+          {visibleSolutions.map((item, idx) => {
+            const formattedNum = String(idx + 1).padStart(2, "0");
 
                   const pinnedCard = (
                     <div className="cap-card--pinned group/cap" data-palette={idx % 5}>
-                      {/* Glossy 3D Crimson Push Pin */}
-                      <span className="cap-pin" aria-hidden="true" />
-
                       {/* Inner Frosted Slate-Glass Panel */}
                       <div className="cap-card-panel">
                         {/* Top row: Large light number, icon chip, and arrow badge */}
@@ -180,7 +128,7 @@ export default function SolutionsHubCatalog() {
                   );
 
                   const mobileConnector =
-                    idx < items.length - 1 ? (
+                    idx < visibleSolutions.length - 1 ? (
                       <svg
                         className="cap-card-connector"
                         viewBox="0 0 112 44"
@@ -206,10 +154,7 @@ export default function SolutionsHubCatalog() {
                     </div>
                   );
                 })}
-              </div>
-            </section>
-          );
-        })}
+        </div>
       </div>
     </div>
   );

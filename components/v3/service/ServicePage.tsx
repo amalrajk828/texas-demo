@@ -21,7 +21,9 @@ import ServiceRelatedCards from "./ServiceRelatedCards";
 import type { ServicePageData } from "./types";
 import ServiceHero from "./ServiceHero";
 import ServiceCta from "./ServiceCta";
+import { ProductShowcaseGrid } from "@/components/v3/product/ProductCard";
 import { getServiceHeroImage } from "@/lib/services/hero-images";
+import { resolveLinkedCardVisual } from "@/lib/card-image-resolver";
 
 interface ServicePageProps {
   data: ServicePageData;
@@ -197,7 +199,7 @@ export default function ServicePage({ data }: ServicePageProps) {
                       </div>
                     )}
 
-                    <div className="pt-2">
+                    <div className="pt-2 flex justify-center lg:justify-start">
                       <Link
                         href={primaryCta.href}
                         className="btn-primary inline-flex items-center gap-2 text-white font-bold text-[13px] sm:text-[14px] uppercase tracking-[0.03em] px-7 py-3.5 rounded-full transition-all duration-200"
@@ -211,9 +213,9 @@ export default function ServicePage({ data }: ServicePageProps) {
               </div>
             ) : (
               /* If no image: single centred column */
-              <div className="max-w-[48rem] mx-auto">
+              <div className="max-w-[1120px] mx-auto">
                 <FadeUp>
-                  <div className="space-y-4 text-[15px] sm:text-[16.5px] text-[#595956] leading-[1.8] mb-8 text-left sm:text-center">
+                  <div className="space-y-4 text-[15px] sm:text-[16.5px] text-[#595956] leading-[1.75] mb-8 text-left sm:text-center">
                     {overview.paragraphs.map((p, pIdx) => (
                       <p key={pIdx}>{p}</p>
                     ))}
@@ -260,6 +262,31 @@ export default function ServicePage({ data }: ServicePageProps) {
               description={capabilities.description}
             />
 
+            {(() => {
+              const linkedVisuals = capabilities.items.map((item) =>
+                item.href ? resolveLinkedCardVisual(item.href, item.title) : null
+              );
+              const showImageCards = capabilities.items.every((item, idx) =>
+                Boolean(item.href && linkedVisuals[idx])
+              );
+
+              if (showImageCards) {
+                return (
+                  <ProductShowcaseGrid
+                    items={capabilities.items.map((item, idx) => ({
+                      key: `${item.href}-${idx}`,
+                      href: item.href!,
+                      title: item.title,
+                      imageSrc: linkedVisuals[idx]!.imageSrc,
+                      imageAlt: item.title,
+                      description: item.description,
+                      variant: linkedVisuals[idx]!.variant,
+                    }))}
+                  />
+                );
+              }
+
+              return (
             <CardGrid max={3}>
               {capabilities.items.map((item, idx) => {
                 const ItemIcon = item.icon;
@@ -321,6 +348,8 @@ export default function ServicePage({ data }: ServicePageProps) {
                 );
               })}
             </CardGrid>
+              );
+            })()}
           </Container>
         </Section>
       )}
@@ -334,7 +363,7 @@ export default function ServicePage({ data }: ServicePageProps) {
               title={process.title}
               description={process.description}
             />
-            <ServiceProcessSteps steps={process.steps} />
+            <ServiceProcessSteps steps={process.steps} variant="blue-glass" showTopBar={false} />
           </Container>
         </Section>
       )}

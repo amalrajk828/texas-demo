@@ -271,6 +271,8 @@
   min-height: 44px;
   padding: 8px 10px;
   border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
   border: 1px solid transparent;
   background: transparent;
   color: #1a1a1a;

@@ -30,11 +30,11 @@ export default function SpecTable({
 
   return (
     <div
-      className={`rounded-[20px] bg-white/80 backdrop-blur-md border border-black/[0.08] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.06)] overflow-hidden ${className}`}
+      className={`card-glass-static rounded-[20px] overflow-hidden ${className}`}
     >
       {caption && (
         <div
-          className="px-6 py-4 bg-black/[0.02] border-b border-black/[0.06] text-[13px] font-bold uppercase tracking-wider"
+          className="px-6 py-4 bg-white/35 border-b border-[rgba(125,144,158,0.3)] text-[13px] font-bold uppercase tracking-wider"
           style={{ color: "var(--brand-action, #8a302f)" }}
         >
           {caption}
@@ -66,20 +66,20 @@ export default function SpecTable({
               )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-black/[0.05]">
+          <tbody className="divide-y divide-[rgba(125,144,158,0.28)]">
             {rows.map((row, idx) => (
               <tr
                 key={idx}
-                className="transition-colors duration-200 hover:bg-[#8a302f]/[0.045] focus-within:bg-[#8a302f]/[0.055]"
+                className="transition-colors duration-200 hover:bg-[#8a302f]/[0.05] focus-within:bg-[#8a302f]/[0.06]"
               >
-                <td className="py-3.5 px-6 font-semibold text-[#1a1a1a]">
+                <td className="py-3.5 px-6 font-semibold text-[#111827]">
                   {row.parameter || row.label}
                 </td>
-                <td className="py-3.5 px-6 text-[#595956]">
+                <td className="py-3.5 px-6 text-[#1a1a1a]/90">
                   {row.value}
                 </td>
                 {hasNotes && (
-                  <td className="py-3.5 px-6 text-[13px] text-[#595956]">
+                  <td className="py-3.5 px-6 text-[13px] text-[#334155]">
                     {row.notes || "—"}
                   </td>
                 )}

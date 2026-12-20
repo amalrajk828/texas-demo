@@ -1,15 +1,24 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MAIN_NAV, NavItem, NavChild } from "@/lib/navigation";
-import { getProgressiveMenuConfig } from "@/lib/nav-hierarchies";
 import { LiquidGlassNav } from "@/components/ui/liquid-glass-nav";
-import NavDropdownPanel from "./NavDropdownPanel";
-import MobileProductsMenu from "./MobileProductsMenu";
+import "./nav-dd.css";
+
+const PROGRESSIVE_MENU_LABELS = new Set(["Products", "Services", "Industries", "Solutions"]);
+
+const NavDropdownPanel = dynamic(() => import("./NavDropdownPanel"), {
+  ssr: false,
+});
+
+const MobileProductsMenu = dynamic(() => import("./MobileProductsMenu"), {
+  ssr: false,
+});
 
 export type { NavItem, NavChild };
 
@@ -390,11 +399,10 @@ export default function GlassNavbar({
                   {/* Hover / open highlight for non-active links (no layoutId to keep active pill pinned) */}
                   {!active && (
                     <span
-                      className={`absolute inset-0 pointer-events-none transition-all duration-200 ${
-                        isHoveredOrOpen
-                          ? "bg-[rgba(138,48,47,0.08)] opacity-100"
-                          : "bg-transparent opacity-0"
-                      }`}
+                      className={`absolute inset-0 pointer-events-none transition-all duration-200 ${isHoveredOrOpen
+                        ? "bg-[rgba(138,48,47,0.08)] opacity-100"
+                        : "bg-transparent opacity-0"
+                        }`}
                       style={{ borderRadius: "999px" }}
                       aria-hidden="true"
                     />
@@ -439,15 +447,13 @@ export default function GlassNavbar({
                         setActiveDropdown(null);
                       }
                     }}
-                    className={`relative z-10 flex items-center whitespace-nowrap pl-2 xl:pl-3 ${
-                      hasChildren ? "pr-0.5 xl:pr-1" : "pr-2 xl:pr-3"
-                    } py-1.5 rounded-full text-[13px] xl:text-[13.5px] transition-colors duration-150 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] ${
-                      active
+                    className={`relative z-10 flex items-center whitespace-nowrap pl-2 xl:pl-3 ${hasChildren ? "pr-0.5 xl:pr-1" : "pr-2 xl:pr-3"
+                      } py-1.5 rounded-full text-[13px] xl:text-[13.5px] transition-colors duration-150 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] ${active
                         ? "active text-white font-semibold"
                         : isHoveredOrOpen
-                        ? "text-[#8a302f] font-medium"
-                        : "text-[#3d2a1e] font-medium hover:text-[#8a302f]"
-                    }`}
+                          ? "text-[#8a302f] font-medium"
+                          : "text-[#3d2a1e] font-medium hover:text-[#8a302f]"
+                      }`}
                   >
                     <span>{item.label}</span>
                   </Link>
@@ -483,13 +489,12 @@ export default function GlassNavbar({
                           setActiveDropdown(null);
                         }
                       }}
-                      className={`relative z-10 mr-1 xl:mr-1.5 p-1 rounded-full transition-colors outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] shrink-0 ${
-                        active
-                          ? "active text-white"
-                          : isHoveredOrOpen
+                      className={`relative z-10 mr-1 xl:mr-1.5 p-1 rounded-full transition-colors outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] shrink-0 ${active
+                        ? "active text-white"
+                        : isHoveredOrOpen
                           ? "text-[#8a302f]"
                           : "text-[#3d2a1e] opacity-70 hover:opacity-100 hover:text-[#8a302f]"
-                      }`}
+                        }`}
                     >
                       <svg
                         width="11"
@@ -500,9 +505,8 @@ export default function GlassNavbar({
                         strokeWidth="2.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className={`transition-transform duration-200 ${
-                          isDropdownOpen ? "rotate-180" : "rotate-0"
-                        }`}
+                        className={`transition-transform duration-200 ${isDropdownOpen ? "rotate-180" : "rotate-0"
+                          }`}
                         aria-hidden="true"
                       >
                         <path d="m6 9 6 6 6-6" />
@@ -625,31 +629,43 @@ export default function GlassNavbar({
                 if (hasChildren) {
                   return (
                     <div key={item.id} className="shrink-0 flex flex-col rounded-2xl overflow-hidden">
-                      <button
-                        type="button"
-                        onClick={() => setMobileExpanded((prev) => (prev === item.label ? null : item.label))}
-                        aria-expanded={isExpanded}
-                        className={`shrink-0 flex items-center justify-between px-4 py-3 rounded-2xl text-[15px] font-semibold transition-all outline-none focus:outline-none ${active
+                      <div
+                        className={`shrink-0 flex items-center justify-between rounded-2xl transition-all ${active
                           ? "bg-[#8B0000]/10 text-[#8B0000] font-bold"
-                          : "text-[#2a2a28] hover:bg-black/[0.04] active:bg-black/[0.08]"
+                          : "text-[#2a2a28] hover:bg-black/[0.04]"
                           }`}
                       >
-                        <span>{item.label}</span>
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className={`transition-transform duration-200 shrink-0 ${isExpanded ? "rotate-180 text-[#8B0000]" : "rotate-0 text-black/40"
-                            }`}
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="flex-1 min-w-0 px-4 py-3 text-[15px] font-semibold active:bg-black/[0.08] rounded-l-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f]"
                         >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </button>
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setMobileExpanded((prev) => (prev === item.label ? null : item.label))}
+                          aria-expanded={isExpanded}
+                          aria-label={`Toggle ${item.label} options`}
+                          className="w-12 h-11 flex items-center justify-center shrink-0 rounded-r-2xl hover:bg-black/[0.05] active:bg-black/[0.10] outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] cursor-pointer"
+                        >
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            className={`transition-transform duration-200 shrink-0 ${isExpanded ? "rotate-180 text-[#8B0000]" : "rotate-0 text-black/40"
+                              }`}
+                          >
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </button>
+                      </div>
 
                       {/* Accordion Sub-items */}
                       <AnimatePresence initial={false}>
@@ -661,18 +677,14 @@ export default function GlassNavbar({
                             transition={{ duration: 0.22, ease: [0.25, 1, 0.5, 1] }}
                             className="shrink-0 overflow-hidden flex flex-col gap-1 pl-3 pr-1 py-1"
                           >
-                            {(() => {
-                              const mobileConfig = getProgressiveMenuConfig(item.label);
-                              if (mobileConfig) {
-                                return (
-                                  <MobileProductsMenu
-                                    config={mobileConfig}
-                                    pathname={pathname}
-                                    onNavigate={() => setMobileOpen(false)}
-                                  />
-                                );
-                              }
-                              return item.children?.map((child: NavChild, cIdx: number) => {
+                            {PROGRESSIVE_MENU_LABELS.has(item.label) ? (
+                              <MobileProductsMenu
+                                menuLabel={item.label}
+                                pathname={pathname}
+                                onNavigate={() => setMobileOpen(false)}
+                              />
+                            ) : (
+                              item.children?.map((child: NavChild, cIdx: number) => {
                                 const isChildActive =
                                   pathname === child.href ||
                                   (child.href !== "/" && pathname.startsWith(child.href));
@@ -723,8 +735,8 @@ export default function GlassNavbar({
                                     <span className="text-xs text-[#8a302f] shrink-0 ml-2">→</span>
                                   </Link>
                                 );
-                              });
-                            })()}
+                              })
+                            )}
                           </motion.div>
                         )}
                       </AnimatePresence>

@@ -88,7 +88,7 @@
   overflow: hidden;
   background:
     radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.1) 72%),
-    linear-gradient(160deg, var(--t1, #c9c1ad), var(--t2, #efebdf));
+    linear-gradient(160deg, var(--t1, #dedede), var(--t2, #f5f5f5));
   box-sizing: border-box;
   flex-shrink: 0;
 }

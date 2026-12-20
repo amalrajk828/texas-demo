@@ -9,6 +9,7 @@ import {
   CTASection,
 } from "@/components/v3";
 import ServicesAllGrid from "@/components/service/ServicesAllGrid";
+import { SERVICES_ALL_COUNT } from "@/lib/services-listing";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import HangingStatCards from "@/components/v3/service/HangingStatCards";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
-  { value: "60+", label: "Engineering Services" },
+  { value: `${SERVICES_ALL_COUNT}`, label: "Engineering Services" },
   { value: "18+", label: "Years Experience" },
   { value: "200+", label: "Completed Skids" },
   { value: "ISO", label: "Certified Operations" },

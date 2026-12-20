@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { preload } from "react-dom";
 import { HeroPeekProvider } from "@/components/home/HeroPeekContext";
 import { HeroThemeProvider } from "@/components/home/HeroThemeContext";
@@ -38,7 +39,7 @@ export default function HomePage() {
     as: "image",
     media: "(min-width: 768px) and (max-width: 1366px) and (max-aspect-ratio: 29/20)",
   });
-  preload("/videos/texas-hero-desktop-poster.jpg?v=6", {
+  preload("/videos/texas-hero-desktop-poster.jpg?v=8", {
     as: "image",
     media:
       "(orientation: landscape) and (max-width: 767px), (min-width: 768px) and (min-aspect-ratio: 3/2), (min-width: 1367px)",
@@ -53,6 +54,14 @@ export default function HomePage() {
             <HomeSections />
           </AboutPeekCard>
         </div>
+        <Script
+          id="home-early-scroll"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var d=document.documentElement;var s=function(){if(window.scrollY>80){d.classList.add('home-early-scroll');}};s();window.addEventListener('scroll',s,{passive:true});window.__ttsStopEarlyScroll=function(){window.removeEventListener('scroll',s);};}catch(e){}})();",
+          }}
+        />
       </HeroPeekProvider>
     </HeroThemeProvider>
   );

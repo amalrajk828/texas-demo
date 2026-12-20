@@ -4057,7 +4057,7 @@ content: `
         Texas Technical Services (TTS) provides comprehensive Positive Material Identification (PMI) services, utilizing handheld XRF and mobile OES analyzers. Our inspection teams verify piping systems, completed welds, and alloy stock in compliance with API 578 and ASME B31.3 standards. 
       </p>
       <p>
-        TTS ensures your installed metals are certified, verified, and traceably documented. Learn more about our <a href="/service/metallurgical-services-2/">metallurgical services</a> and <a href="/service/inspection-testing/">inspection &amp; testing</a> solutions.
+        TTS ensures your installed metals are certified, verified, and traceably documented. Learn more about our <a href="/service/metallurgical-services/">metallurgical services</a> and <a href="/service/inspection-testing/">inspection &amp; testing</a> solutions.
       </p>
 
       <h2>Frequently Asked Questions (FAQ)</h2>
@@ -5941,7 +5941,7 @@ content: `
         Texas Technical Services (TTS) provides localized and furnace heat treatment, stress-relieving, and post-PWHT testing services. Our engineers design heat profiles, place thermocouples, and perform hardness testing in compliance with <strong>ASME Section VIII Div. 1</strong>, <strong>ASME B31.3</strong>, and <strong>API 1104</strong> codes. 
       </p>
       <p>
-        TTS ensures your welding and fabrication heat cycles are controlled and compliant. Contact TTS for PWHT and heat treatment services. Learn more about our <a href="/service/heat-treatment-services-2/">heat treatment services</a> and our <a href="/service/mechanical-testing/">mechanical testing solutions</a>.
+        TTS ensures your welding and fabrication heat cycles are controlled and compliant. Contact TTS for PWHT and heat treatment services. Learn more about our <a href="/service/heat-treatment-services/">heat treatment services</a> and our <a href="/service/mechanical-testing/">mechanical testing solutions</a>.
       </p>
 
       <h2>Frequently Asked Questions (FAQ)</h2>
@@ -6056,7 +6056,7 @@ content: `
         Texas Technical Services (TTS) provides comprehensive lifting gear inspection, non-destructive testing, and load test certification services. Our competent inspectors perform thorough examinations in compliance with <strong>LOLER 1998</strong>, <strong>ASME B30</strong> series, and <strong>ISO 9001:2015</strong> codes. 
       </p>
       <p>
-        TTS ensures your lifting equipment is certified and safe for operations. Contact TTS for lifting equipment inspection and certification. Explore our <a href="/service/lifting-equipment-inspection-2/">lifting equipment inspection services</a> and our <a href="/service/inspection-testing/">overall testing solutions</a>.
+        TTS ensures your lifting equipment is certified and safe for operations. Contact TTS for lifting equipment inspection and certification. Explore our <a href="/service/lifting-equipment-inspection/">lifting equipment inspection services</a> and our <a href="/service/inspection-testing/">overall testing solutions</a>.
       </p>
 
       <h2>Frequently Asked Questions (FAQ)</h2>
@@ -10351,7 +10351,7 @@ content: `
         Texas Technical Services (TTS) provides comprehensive engineering, procedure design, localized PWHT, and mechanical verification services for industrial steel fabricators. Our engineering team designs thermal recipes, installs monitoring systems, and performs hardness surveys in compliance with <strong>ASME Section VIII Div.1</strong> and <strong>AWS D1.1</strong> standards.
       </p>
       <p>
-        TTS provides ongoing field support, including calibration audits and documentation reporting, to support your fabrication QA program. Contact TTS for heat treatment services. Learn more about our <a href="/service/heat-treatment-services-2/">heat treatment capabilities</a> and explore our <a href="/service/mechanical-testing/">mechanical testing services details</a>.
+        TTS provides ongoing field support, including calibration audits and documentation reporting, to support your fabrication QA program. Contact TTS for heat treatment services. Learn more about our <a href="/service/heat-treatment-services/">heat treatment capabilities</a> and explore our <a href="/service/mechanical-testing/">mechanical testing services details</a>.
       </p>
 
       <h2>Frequently Asked Questions (FAQ)</h2>

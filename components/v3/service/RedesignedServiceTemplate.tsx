@@ -24,8 +24,15 @@ import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
 import ServiceFaqAccordion from "./ServiceFaqAccordion";
 import HangingStatCards, { HangingCardChrome } from "./HangingStatCards";
 import FlowMeterVideoCard from "@/components/v3/product/FlowMeterVideoCard";
+import { ProductShowcaseGrid } from "@/components/v3/product/ProductCard";
 import type { ServicePageData } from "./types";
 import { getServiceHeroImage } from "@/lib/services/hero-images";
+import { resolveLinkedCardVisual } from "@/lib/card-image-resolver";
+import {
+  isTexasServiceCoverImage,
+  isWhiteCutoutServiceCard,
+  resolveServiceCardThumbnail,
+} from "@/lib/services/service-image-overrides";
 import "./cap-card-pinned.css";
 
 interface RedesignedServiceTemplateProps {
@@ -46,7 +53,7 @@ const DEFAULT_CTA_DESCRIPTION =
   "Speak directly with our flow measurement and process automation engineers in Kuwait and Dubai for custom technical sizing, compliance audits, and commercial proposals.";
 
 const CARD_TINT_PALETTE = [
-  { t1: "#c9c1ad", t2: "#efebdf" }, // unified warm sand matching product cards
+  { t1: "#dedede", t2: "#f5f5f5" }, // unified light studio grey matching product cards
 ] as const;
 
 const INDUSTRY_IMAGES: Record<string, string> = {
@@ -58,7 +65,25 @@ const INDUSTRY_IMAGES: Record<string, string> = {
   "water-treatment": "/water_treatment.webp",
   cement: "/cement_industry.jpg",
   "metal-steel": "/metal_and_steel.jpg",
+  pipelines: "/oil_and_gas.jpg",
+  "terminals-depots": "/refinery.webp",
+  "aviation-fuel": "/refinery.webp",
+  chemicals: "/petrochemical.webp",
+  manufacturing: "/metal_and_steel.jpg",
+  utilities: "/water_treatment.webp",
+  "security-public-safety": "/power_plant.jpg",
 };
+
+const LIVE_INDUSTRY_SLUGS = new Set([
+  "oil-gas",
+  "refinery",
+  "petrochemicals",
+  "lng",
+  "power-plant",
+  "water-treatment",
+  "cement",
+  "metal-steel",
+]);
 
 const RELATED_SERVICE_IMAGES: Record<string, { src: string; cutout?: boolean }> = {
   "flow-computer-configuration": {
@@ -138,6 +163,7 @@ export default function RedesignedServiceTemplate({
       : undefined;
   const isHeroCutout = Boolean(
     resolvedHeroVisual &&
+      !isTexasServiceCoverImage(resolvedHeroVisual.src) &&
       (("fit" in resolvedHeroVisual && resolvedHeroVisual.fit === "contain") ||
         resolvedHeroVisual.src.endsWith(".png"))
   );
@@ -311,7 +337,7 @@ export default function RedesignedServiceTemplate({
               eyebrow={overview.eyebrow || "Overview & Engineering Scope"}
               title={overview.heading}
               align="center"
-              className="max-w-[54rem] mx-auto mb-10 sm:mb-14"
+              className="max-w-[64rem] mx-auto mb-8 sm:mb-10"
             />
 
             {overview.image ? (
@@ -370,8 +396,8 @@ export default function RedesignedServiceTemplate({
                 </div>
               </div>
             ) : (
-              <div className="max-w-[48rem] mx-auto mb-10 sm:mb-12">
-                <div className="space-y-4 text-[15.5px] sm:text-[16.5px] text-[#595956] leading-[1.8] text-left sm:text-center">
+              <div className="max-w-[1120px] mx-auto mb-8 sm:mb-10">
+                <div className="space-y-4 text-[15.5px] sm:text-[16.5px] text-[#595956] leading-[1.75] text-left sm:text-center">
                   {overview.paragraphs.map((paragraph, pIdx) => (
                     <p key={pIdx}>{paragraph}</p>
                   ))}
@@ -380,7 +406,7 @@ export default function RedesignedServiceTemplate({
             )}
 
             {overview.checklist && overview.checklist.length > 0 && (
-              <div className="max-w-[52rem] mx-auto rounded-[26px] bg-[#ffffff] border border-[#e5e5e5] p-6 sm:p-7 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.07)] mb-8">
+              <div className="max-w-[1120px] mx-auto rounded-[26px] bg-[#ffffff] border border-[#e5e5e5] p-6 sm:p-7 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.07)] mb-8">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-x-8">
                   {overview.checklist.map((item, cIdx) => (
                     <div key={cIdx} className="flex items-start gap-2.5">
@@ -434,13 +460,32 @@ export default function RedesignedServiceTemplate({
                 </span>
               </div>
 
-              <div
-                className={`cap-card-grid${
-                  capabilities.items.length === 2 || capabilities.items.length === 4
-                    ? " cap-card-grid--two"
-                    : ""
-                }`}
-              >
+              {(() => {
+                const linkedVisuals = capabilities.items.map((item) =>
+                  item.href ? resolveLinkedCardVisual(item.href, item.title) : null
+                );
+                const showImageCards = capabilities.items.every((item, idx) =>
+                  Boolean(item.href && linkedVisuals[idx])
+                );
+
+                if (showImageCards) {
+                  return (
+                    <ProductShowcaseGrid
+                      items={capabilities.items.map((item, idx) => ({
+                        key: `${item.href}-${idx}`,
+                        href: item.href!,
+                        title: item.title,
+                        imageSrc: linkedVisuals[idx]!.imageSrc,
+                        imageAlt: item.title,
+                        description: item.description,
+                        variant: linkedVisuals[idx]!.variant,
+                      }))}
+                    />
+                  );
+                }
+
+                return (
+              <div className="cap-card-grid">
                 {capabilities.items.map((item, idx) => {
                   const ItemIcon = item.icon || Layers;
                   const formattedNum = String(idx + 1).padStart(2, "0");
@@ -451,9 +496,6 @@ export default function RedesignedServiceTemplate({
                       className="cap-card--pinned group/cap"
                       data-palette={idx % 5}
                     >
-                      {/* Glossy 3D Push Pin */}
-                      <span className="cap-pin" aria-hidden="true" />
-
                       {/* Inner Tinted Pastel Panel */}
                       <div className="cap-card-panel">
                         {/* Top row: Large light number, icon chip, and arrow badge */}
@@ -542,6 +584,8 @@ export default function RedesignedServiceTemplate({
                   );
                 })}
               </div>
+                );
+              })()}
             </div>
           </Container>
         </Section>
@@ -572,13 +616,8 @@ export default function RedesignedServiceTemplate({
                   return (
                     <div
                       key={step.title || idx}
-                      className="group relative flex flex-col h-full rounded-[30px] bg-[#ffffff] border border-[#e5e5e5] p-6 sm:p-7 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#8a302f]/40 hover:shadow-[0_24px_44px_-18px_rgba(0,0,0,0.14)] overflow-hidden"
+                      className="card-glass-interactive group relative flex flex-col h-full rounded-[30px] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
                     >
-                      <div
-                        className="absolute top-0 inset-x-0 h-[3px] bg-[#8a302f] scale-x-[0.25] group-hover:scale-x-100 origin-left transition-transform duration-300"
-                        aria-hidden="true"
-                      />
-
                       <div className="flex items-center justify-between mb-5">
                         <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#8a302f]/[0.08] text-[#8a302f] font-mono text-[11px] font-bold uppercase tracking-[0.08em]">
                           STEP {num}
@@ -592,7 +631,7 @@ export default function RedesignedServiceTemplate({
                         {step.title}
                       </h3>
 
-                      <p className="text-[14px] text-[#595956] leading-[1.65] flex-1">
+                      <p className="text-[14px] text-[#1a1a1a]/90 leading-[1.65] flex-1">
                         {step.description}
                       </p>
 
@@ -668,14 +707,20 @@ export default function RedesignedServiceTemplate({
                       )}
 
                       <div className="relative w-full h-16 sm:h-[72px] shrink-0 flex items-center justify-center">
-                        <Image
-                          src={partner.logo}
-                          alt={`${partner.name} emblem`}
-                          fill
-                          loading="eager"
-                          className="service-hanging-card-logo object-contain"
-                          sizes="(max-width: 640px) 260px, (max-width: 1024px) 260px, 240px"
-                        />
+                        {partner.logo ? (
+                          <Image
+                            src={partner.logo}
+                            alt={`${partner.name} emblem`}
+                            fill
+                            loading="eager"
+                            className="service-hanging-card-logo object-contain"
+                            sizes="(max-width: 640px) 260px, (max-width: 1024px) 260px, 240px"
+                          />
+                        ) : (
+                          <div className="px-3.5 py-2.5 rounded-xl border border-[#8a302f]/20 bg-white/80 font-mono text-[11.5px] font-bold tracking-[0.06em] uppercase text-[#8a302f] leading-tight">
+                            {partner.name}
+                          </div>
+                        )}
                       </div>
 
                       <div className="w-full">
@@ -737,7 +782,8 @@ export default function RedesignedServiceTemplate({
                 } gap-6 items-stretch`}
               >
                 {industriesServed.items.map((ind, idx) => {
-                  const indHref = `/industries/${ind.slug}/`;
+                  const hasDedicatedPage = LIVE_INDUSTRY_SLUGS.has(ind.slug);
+                  const indHref = hasDedicatedPage ? `/industries/${ind.slug}/` : "/industries/";
                   const indImage = INDUSTRY_IMAGES[ind.slug];
 
                   return (
@@ -821,11 +867,16 @@ export default function RedesignedServiceTemplate({
                   const itemHref = `/service/${item.slug}/`;
                   const visual = RELATED_SERVICE_IMAGES[item.slug];
                   const fallback = !visual ? getServiceHeroImage(item.slug, item.label) : undefined;
-                  const imageSrc = visual?.src || fallback?.src;
+                  const baseImageSrc = visual?.src || fallback?.src;
+                  const imageSrc = baseImageSrc ? resolveServiceCardThumbnail(item.slug, baseImageSrc) : resolveServiceCardThumbnail(item.slug, "");
+                  const isWhiteCard = isWhiteCutoutServiceCard(imageSrc);
                   const isCutout = Boolean(
-                    visual?.cutout ||
-                      (fallback && "fit" in fallback && fallback.fit === "contain") ||
-                      imageSrc?.endsWith(".png")
+                    imageSrc &&
+                      !isTexasServiceCoverImage(imageSrc) &&
+                      (isWhiteCard ||
+                        visual?.cutout ||
+                        (fallback && "fit" in fallback && fallback.fit === "contain") ||
+                        imageSrc.endsWith(".png"))
                   );
 
                   return (
@@ -850,7 +901,13 @@ export default function RedesignedServiceTemplate({
                             src={imageSrc}
                             alt={item.label}
                             loading="lazy"
-                            className={isCutout ? "cutout-img" : "cover-img"}
+                            className={
+                              isCutout
+                                ? isWhiteCard
+                                  ? "cutout-img cutout-multiply"
+                                  : "cutout-img"
+                                : "cover-img"
+                            }
                           />
                         ) : (
                           <div className="w-full h-full flex flex-col items-center justify-center text-[#525252]">

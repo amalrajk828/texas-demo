@@ -9,6 +9,7 @@ import {
   Button,
 } from "@/components/v3";
 import { blogMetadata } from "@/lib/blogMetadata";
+import { SERVICES_ALL_COUNT } from "@/lib/services-listing";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -19,7 +20,7 @@ const POPULAR_SERVICES = [
   { title: "Flow Measurement Solutions", href: "/service/flow-measurement-solutions/" },
   { title: "Inspection & Testing", href: "/service/inspection-testing/" },
   { title: "Industrial Automation", href: "/service/industrial-automation/" },
-  { title: "View All 60+ Services", href: "/services/" },
+  { title: `View All ${SERVICES_ALL_COUNT} Services`, href: "/services/" },
 ];
 
 const POPULAR_PRODUCTS = [
