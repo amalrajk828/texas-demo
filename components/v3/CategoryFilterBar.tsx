@@ -80,11 +80,10 @@ export default function CategoryFilterBar<T extends string>({
             aria-expanded={mobileOpen}
             aria-haspopup="listbox"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`inline-flex items-center justify-between gap-2.5 flex-1 min-w-0 px-4 py-2.5 rounded-full text-[13px] font-semibold border transition-all duration-200 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.99] ${
-              activeCategory !== "all"
-                ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
-                : "bg-white text-[#1a1a1a] border-black/[0.12] shadow-sm hover:border-[#8a302f]/40"
-            }`}
+            className={`inline-flex items-center justify-between gap-2.5 flex-1 min-w-0 px-4 py-2.5 rounded-full text-[13px] font-semibold border transition-all duration-200 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.99] ${activeCategory !== "all"
+              ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
+              : "bg-white text-[#1a1a1a] border-black/[0.12] shadow-sm hover:border-[#8a302f]/40"
+              }`}
           >
             <span className="inline-flex items-center gap-2 min-w-0">
               <SlidersHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -92,9 +91,8 @@ export default function CategoryFilterBar<T extends string>({
               <span className="truncate font-bold">{activeText}</span>
             </span>
             <ChevronDown
-              className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
-                mobileOpen ? "rotate-180" : ""
-              }`}
+              className={`w-4 h-4 shrink-0 transition-transform duration-200 ${mobileOpen ? "rotate-180" : ""
+                }`}
               aria-hidden="true"
             />
           </button>
@@ -111,11 +109,10 @@ export default function CategoryFilterBar<T extends string>({
               role="option"
               aria-selected={activeCategory === "all"}
               onClick={() => handleSelect("all")}
-              className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-left transition-colors cursor-pointer ${
-                activeCategory === "all"
-                  ? "bg-[#1a1a1a] text-white"
-                  : "text-[#3d3d3a] hover:bg-black/[0.04]"
-              }`}
+              className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-left transition-colors cursor-pointer ${activeCategory === "all"
+                ? "bg-[#1a1a1a] text-white"
+                : "text-[#3d3d3a] hover:bg-black/[0.04]"
+                }`}
             >
               <span>
                 {allLabel} ({totalCount})
@@ -132,11 +129,10 @@ export default function CategoryFilterBar<T extends string>({
                   role="option"
                   aria-selected={isSelected}
                   onClick={() => handleSelect(cat.id)}
-                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-left transition-colors cursor-pointer ${
-                    isSelected
-                      ? "bg-[#8a302f] text-white"
-                      : "text-[#3d3d3a] hover:bg-black/[0.04] hover:text-[#8a302f]"
-                  }`}
+                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-left transition-colors cursor-pointer ${isSelected
+                    ? "bg-[#8a302f] text-white"
+                    : "text-[#3d3d3a] hover:bg-black/[0.04] hover:text-[#8a302f]"
+                    }`}
                 >
                   <span className="inline-flex items-center gap-2 min-w-0">
                     {cat.iconKey && <ProductHierarchyIcon iconKey={cat.iconKey} size={14} />}
@@ -163,11 +159,10 @@ export default function CategoryFilterBar<T extends string>({
           role="tab"
           aria-selected={activeCategory === "all"}
           onClick={() => onSelectCategory("all")}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
-            activeCategory === "all"
-              ? "bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-sm"
-              : "bg-white text-[#3d3d3a] border-black/[0.1] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
-          }`}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${activeCategory === "all"
+            ? "bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-sm"
+            : "bg-white text-[#3d3d3a] border-black/[0.1] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
+            }`}
         >
           {allLabel} ({totalCount})
         </button>
@@ -181,11 +176,10 @@ export default function CategoryFilterBar<T extends string>({
               role="tab"
               aria-selected={isSelected}
               onClick={() => onSelectCategory(cat.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
-                isSelected
-                  ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
-                  : "bg-white text-[#3d3d3a] border-black/[0.1] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
-              }`}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${isSelected
+                ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
+                : "bg-white text-[#3d3d3a] border-black/[0.1] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
+                }`}
             >
               {cat.iconKey && <ProductHierarchyIcon iconKey={cat.iconKey} size={14} />}
               <span>
@@ -199,6 +193,81 @@ export default function CategoryFilterBar<T extends string>({
       <span className="text-[12px] font-mono text-[#6b7280] shrink-0">
         {countSummary}
       </span>
+    </div>
+  );
+}
+
+export interface SubcategoryFilterOption {
+  id: string;
+  label: string;
+  count: number;
+  iconKey?: NavHierarchyIconKey;
+}
+
+interface SubcategoryFilterBarProps {
+  ariaLabel: string;
+  allLabel: string;
+  subcategories: SubcategoryFilterOption[];
+  activeSubcategory: string | "all";
+  onSelectSubcategory: (subId: string | "all") => void;
+  className?: string;
+}
+
+/**
+ * Secondary horizontal pill row for sub-categories displayed directly below `CategoryFilterBar`.
+ */
+export function SubcategoryFilterBar({
+  ariaLabel,
+  allLabel,
+  subcategories,
+  activeSubcategory,
+  onSelectSubcategory,
+  className = "mb-8",
+}: SubcategoryFilterBarProps) {
+  if (subcategories.length === 0) return null;
+
+  return (
+    <div
+      role="tablist"
+      aria-label={ariaLabel}
+      className={`flex flex-wrap items-center gap-2 pb-6 border-b border-black/[0.06] ${className}`}
+    >
+      <button
+        type="button"
+        role="tab"
+        aria-selected={activeSubcategory === "all"}
+        onClick={() => onSelectSubcategory("all")}
+        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
+          activeSubcategory === "all"
+            ? "bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-sm"
+            : "bg-[#faf9f8] text-[#3d3d3a] border-black/[0.09] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
+        }`}
+      >
+        <span>{allLabel}</span>
+      </button>
+
+      {subcategories.map((sub) => {
+        const isSelected = activeSubcategory === sub.id;
+        return (
+          <button
+            key={sub.id}
+            type="button"
+            role="tab"
+            aria-selected={isSelected}
+            onClick={() => onSelectSubcategory(sub.id)}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
+              isSelected
+                ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
+                : "bg-[#faf9f8] text-[#3d3d3a] border-black/[0.09] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
+            }`}
+          >
+            {sub.iconKey && <ProductHierarchyIcon iconKey={sub.iconKey} size={13} />}
+            <span>
+              {sub.label} ({sub.count})
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }

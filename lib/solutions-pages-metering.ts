@@ -15,9 +15,9 @@ export const METERING_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Consult Metering Engineers", href: "/contacts/" },
     secondaryCta: { label: "Explore TEXAFLOW SCADA", href: "/solutions/texaflow/" },
     heroImage: {
-      src: "/flow_metering_skid.jpg",
+      src: "/images/solutions/cutouts/01-custody-transfer-fiscal-metering-systems.png",
       alt: "Custody transfer liquid and gas fiscal metering skid package",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "API MPMS", label: "Fiscal Standards", note: "Ch. 4, 5, 11, 12 & 21" },
@@ -45,9 +45,9 @@ export const METERING_SOLUTIONS_DATA: SolutionDataMap = {
         "On-site erection, hot commissioning, live proving (SAT) & handover",
       ],
       image: {
-        src: "/gas_metering_skid.png",
+        src: "/images/solutions/16x9/01-custody-transfer-fiscal-metering-systems.png",
         alt: "Multi-run fiscal metering skid assembly",
-        fit: "contain",
+        fit: "cover",
       },
       badge: {
         title: "TURNKEY SKIDS",
@@ -203,9 +203,9 @@ export const METERING_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Book Upgrade Assessment", href: "/contacts/" },
     secondaryCta: { label: "Upgrade Service Scope", href: "/service/upgrade-of-metering-control-system/" },
     heroImage: {
-      src: "/images/services/metering-upgrade.png",
+      src: "/images/solutions/cutouts/03-metering-control-system-upgrades.png",
       alt: "Modernized metering control system panels and flow computer upgrade",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "Minimal", label: "Cutover Downtime", note: "Parallel Hot-Swap Plans" },
@@ -231,9 +231,9 @@ export const METERING_SOLUTIONS_DATA: SolutionDataMap = {
         "Preservation of existing field cabling and primary flow elements",
       ],
       image: {
-        src: "/images/services/flow-computer.png",
+        src: "/images/solutions/16x9/03-metering-control-system-upgrades.png",
         alt: "Modern fiscal flow computer migration cabinet",
-        fit: "contain",
+        fit: "cover",
       },
       badge: {
         title: "BROWNFIELD UPGRADE",
@@ -357,9 +357,9 @@ export const METERING_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Request Proving Support", href: "/contacts/" },
     secondaryCta: { label: "Flow Calibration Service", href: "/service/flow-meter-calibration/" },
     heroImage: {
-      src: "/images/services/Banc-Calibr.jpg",
-      alt: "ISO 17025 flow meter proving and calibration bench",
-      objectPosition: "center 40%",
+      src: "/images/solutions/cutouts/04-meter-proving-calibration-systems.png",
+      alt: "ISO 17025 flow meter proving and calibration unit",
+      objectPosition: "center center",
     },
     stats: [
       { value: "±0.02%", label: "Prover Repeatability", note: "API MPMS Chapter 4" },
@@ -385,7 +385,7 @@ export const METERING_SOLUTIONS_DATA: SolutionDataMap = {
         "ILAC / COFRAC ISO 17025 accredited hydrocarbon & multi-brand lab calibration",
       ],
       image: {
-        src: "/master_meter.jpg",
+        src: "/images/solutions/16x9/04-meter-proving-calibration-systems.png",
         alt: "Precision flow meter calibration and master meter skid",
         fit: "cover",
       },
@@ -529,9 +529,9 @@ export const METERING_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Request Sampling Proposal", href: "/contacts/" },
     secondaryCta: { label: "Custody Metering Skids", href: "/solutions/custody-fiscal-metering/" },
     heroImage: {
-      src: "/images/services/metering.png",
+      src: "/images/solutions/cutouts/05-automatic-sampling-blending-systems.png",
       alt: "Automatic crude oil sampling and blending skid system",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "ISO 3171", label: "Sampling Compliance", note: "API MPMS Ch. 8.2 / 8.3" },
@@ -557,9 +557,9 @@ export const METERING_SOLUTIONS_DATA: SolutionDataMap = {
         "ISO 3171, API MPMS Chapter 8.2 / 8.3 & ASTM D4177 water-draw verifiable",
       ],
       image: {
-        src: "/flow_run.png",
+        src: "/images/solutions/16x9/05-automatic-sampling-blending-systems.png",
         alt: "Fast-loop sampling and conditioning skid pipework",
-        fit: "contain",
+        fit: "cover",
       },
       badge: {
         title: "ISO 3171 · API Ch. 8",
@@ -700,9 +700,9 @@ export const METERING_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Discuss Terminal Automation", href: "/contacts/" },
     secondaryCta: { label: "Explore TEXAFLOW SCADA", href: "/solutions/texaflow/" },
     heroImage: {
-      src: "/images/services/commissioning.png",
+      src: "/images/solutions/cutouts/06-loading-unloading-automation.png",
       alt: "Automated terminal truck, rail, and marine loading metering skid",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "Multi-Mode", label: "Transfer Platforms", note: "Truck, Rail & Marine Skids" },
@@ -728,7 +728,7 @@ export const METERING_SOLUTIONS_DATA: SolutionDataMap = {
         "Automated driver check-in, bay allocation, BOL printing & ERP billing export",
       ],
       image: {
-        src: "/images/services/20220524_110650-scaled.jpg",
+        src: "/images/solutions/16x9/06-loading-unloading-automation.png",
         alt: "Packaged industrial product loading control rack",
         fit: "cover",
       },

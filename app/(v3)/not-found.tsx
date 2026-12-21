@@ -17,9 +17,9 @@ export const metadata: Metadata = {
 };
 
 const POPULAR_SERVICES = [
-  { title: "Flow Measurement Solutions", href: "/service/flow-measurement-solutions/" },
-  { title: "Inspection & Testing", href: "/service/inspection-testing/" },
-  { title: "Industrial Automation", href: "/service/industrial-automation/" },
+  { title: "Flow Measurement Solutions", href: "/services/#sub-flow-measurement-services" },
+  { title: "Inspection & Testing", href: "/services/#inspection-testing" },
+  { title: "Industrial Automation", href: "/services/#sub-industrial-automation-services" },
   { title: `View All ${SERVICES_ALL_COUNT} Services`, href: "/services/" },
 ];
 

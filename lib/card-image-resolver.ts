@@ -185,7 +185,7 @@ export function resolveLinkedCardVisual(
     if (sol?.heroImage?.src) {
       return {
         imageSrc: sol.heroImage.src,
-        variant: inferVariant(sol.heroImage.src, "cover"),
+        variant: inferVariant(sol.heroImage.src),
       };
     }
     const catSolImg = SOLUTION_IMAGE_BY_SLUG.get(slug);

@@ -41,6 +41,7 @@ export default function MobileProductsMenu({
     null,
     resolvedConfig.defaultViewAllHref
   );
+  const [activeHash, setActiveHash] = useState<string>("");
   const [expandedPillarId, setExpandedPillarId] = useState<string | null>(
     matchedPillar?.id || resolvedConfig.pillars[0]?.id || null
   );
@@ -49,6 +50,7 @@ export default function MobileProductsMenu({
   useEffect(() => {
     const syncFromHash = () => {
       const cleanHash = window.location.hash.replace(/^#/, "").trim();
+      setActiveHash(cleanHash);
       const matched = findProgressivePillarForPath(
         resolvedConfig.pillars,
         pathname,
@@ -127,11 +129,18 @@ export default function MobileProductsMenu({
             {isPillarOpen && (
               <div className="flex flex-col gap-1 px-2.5 pb-2.5 pt-1 border-t border-black/[0.05]">
                 {pillar.subcategories.map((sub) => {
-                  const subBase = sub.href.split("#")[0];
+                  const subBase = normalizeProductPath(sub.href.split("#")[0]);
+                  const hubNorm = normalizeProductPath(resolvedConfig.defaultViewAllHref);
                   const hasTier3 = sub.items.length > 0;
+                  const isHashMatch = Boolean(
+                    activeHash &&
+                      (sub.id === activeHash || sub.href.endsWith(`#${activeHash}`))
+                  );
                   const isSubActive =
-                    pathname !== null &&
-                    (normPath === subBase || sub.matchPaths.includes(normPath));
+                    isHashMatch ||
+                    (pathname !== null &&
+                      ((subBase !== hubNorm && normPath === subBase) ||
+                        sub.matchPaths.includes(normPath)));
                   const isSubOpen = hasTier3 && expandedSubId === sub.id;
 
                   return (

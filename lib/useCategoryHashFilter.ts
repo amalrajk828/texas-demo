@@ -7,21 +7,25 @@ interface UseCategoryHashFilterOptions<T extends string> {
   containerId: string;
   basePath: string;
   allHashes?: readonly string[];
+  subCategoryParentMap?: Record<string, T>;
 }
 
 /**
- * Shared category filter state synced with URL hashes (`/#<category-id>`) and
- * navbar dropdown clicks (`tts-filter-category` custom event).
+ * Shared category + optional subcategory filter state synced with URL hashes
+ * (`/#<category-id>` or `/#<sub-id>`) and navbar dropdown clicks (`tts-filter-category`).
  */
 export function useCategoryHashFilter<T extends string>({
   validIds,
   containerId,
   basePath,
   allHashes = [],
+  subCategoryParentMap = {},
 }: UseCategoryHashFilterOptions<T>) {
   const [activeCategory, setActiveCategory] = useState<T | "all">("all");
+  const [activeSubcategory, setActiveSubcategory] = useState<string | "all">("all");
   const validSetRef = useRef(new Set<string>(validIds));
   const allHashSetRef = useRef(new Set<string>(allHashes));
+  const subParentMapRef = useRef<Record<string, T>>(subCategoryParentMap);
 
   useEffect(() => {
     validSetRef.current = new Set<string>(validIds);
@@ -30,6 +34,10 @@ export function useCategoryHashFilter<T extends string>({
   useEffect(() => {
     allHashSetRef.current = new Set<string>(allHashes);
   }, [allHashes]);
+
+  useEffect(() => {
+    subParentMapRef.current = subCategoryParentMap;
+  }, [subCategoryParentMap]);
 
   const scrollToContainer = useCallback(() => {
     requestAnimationFrame(() => {
@@ -54,9 +62,15 @@ export function useCategoryHashFilter<T extends string>({
       if (!clean) return;
       if (validSetRef.current.has(clean)) {
         setActiveCategory(clean as T);
+        setActiveSubcategory("all");
+        if (shouldScroll) scrollToContainer();
+      } else if (subParentMapRef.current[clean]) {
+        setActiveCategory(subParentMapRef.current[clean]);
+        setActiveSubcategory(clean);
         if (shouldScroll) scrollToContainer();
       } else if (clean === containerId || allHashSetRef.current.has(clean)) {
         setActiveCategory("all");
+        setActiveSubcategory("all");
         if (shouldScroll) scrollToContainer();
       }
     },
@@ -89,22 +103,46 @@ export function useCategoryHashFilter<T extends string>({
     };
   }, [applyHash]);
 
-  const selectCategory = useCallback(
-    (next: T | "all") => {
-      setActiveCategory(next);
-      if (typeof window !== "undefined") {
-        const normalizedBase = basePath.endsWith("/") ? basePath : `${basePath}/`;
-        const nextUrl = next === "all" ? normalizedBase : `${normalizedBase}#${next}`;
-        window.history.replaceState(null, "", nextUrl);
-        window.dispatchEvent(
-          new CustomEvent("tts-filter-category", {
-            detail: { hash: next === "all" ? containerId : next },
-          })
-        );
-      }
+  const pushHashState = useCallback(
+    (hashId: string | "all") => {
+      if (typeof window === "undefined") return;
+      const normalizedBase = basePath.endsWith("/") ? basePath : `${basePath}/`;
+      const nextUrl = hashId === "all" ? normalizedBase : `${normalizedBase}#${hashId}`;
+      window.history.replaceState(null, "", nextUrl);
+      window.dispatchEvent(
+        new CustomEvent("tts-filter-category", {
+          detail: { hash: hashId === "all" ? containerId : hashId },
+        })
+      );
     },
     [basePath, containerId]
   );
 
-  return { activeCategory, selectCategory };
+  const selectCategory = useCallback(
+    (next: T | "all") => {
+      setActiveCategory(next);
+      setActiveSubcategory("all");
+      pushHashState(next);
+    },
+    [pushHashState]
+  );
+
+  const selectSubcategory = useCallback(
+    (subId: string | "all") => {
+      if (subId === "all") {
+        setActiveSubcategory("all");
+        pushHashState(activeCategory);
+        return;
+      }
+      const parent = subParentMapRef.current[subId];
+      if (parent) {
+        setActiveCategory(parent);
+      }
+      setActiveSubcategory(subId);
+      pushHashState(subId);
+    },
+    [activeCategory, pushHashState]
+  );
+
+  return { activeCategory, activeSubcategory, selectCategory, selectSubcategory };
 }

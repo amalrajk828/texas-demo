@@ -2,6 +2,7 @@ import {
   SERVICES_CATALOG,
   type ServiceMainCategoryId,
 } from "@/lib/services-catalog";
+import type { NavHierarchyIconKey } from "@/components/v3/productIcons";
 import { resolveServiceCardThumbnail } from "@/lib/services/service-image-overrides";
 
 export interface LegacyServiceItem {
@@ -15,6 +16,26 @@ export interface LegacyServiceItem {
 
 export interface ServiceItem extends LegacyServiceItem {
   mainCategoryId: ServiceMainCategoryId;
+  subcategoryId: string;
+  subcategoryTitle: string;
+}
+
+export interface ServiceSubcategoryOption {
+  id: string;
+  label: string;
+  mainCategoryId: ServiceMainCategoryId;
+  iconKey: NavHierarchyIconKey;
+  count: number;
+}
+
+const CATALOG_ENTRY_BY_HREF = new Map<string, (typeof SERVICES_CATALOG)[number]>();
+for (const entry of SERVICES_CATALOG) {
+  CATALOG_ENTRY_BY_HREF.set(entry.href, entry);
+  if (entry.extraMatchPaths) {
+    for (const extra of entry.extraMatchPaths) {
+      CATALOG_ENTRY_BY_HREF.set(extra, entry);
+    }
+  }
 }
 
 const CATALOG_MAIN_BY_HREF = new Map<string, ServiceMainCategoryId>();
@@ -76,16 +97,45 @@ const EXTRA_FROM_CATALOG: ServiceItem[] = SERVICES_CATALOG
     title: c.label,
     category: c.subcategoryTitle,
     mainCategoryId: c.mainCategoryId,
+    subcategoryId: c.subcategoryId,
+    subcategoryTitle: c.subcategoryTitle,
     image: c.image,
     href: c.href,
     body: c.description,
   }));
 
-const LEGACY_WITH_MAIN: ServiceItem[] = LEGACY_AND_CORE_SERVICES.map((s) => ({
-  ...s,
-  image: resolveServiceCardThumbnail(s.href, s.image),
-  mainCategoryId: resolveServiceMainCategory(s.href, s.category),
-}));
+const LEGACY_WITH_MAIN: ServiceItem[] = LEGACY_AND_CORE_SERVICES.map((s) => {
+  const catalogEntry = CATALOG_ENTRY_BY_HREF.get(s.href);
+  return {
+    ...s,
+    image: resolveServiceCardThumbnail(s.href, s.image),
+    mainCategoryId: resolveServiceMainCategory(s.href, s.category),
+    subcategoryId: catalogEntry?.subcategoryId || "",
+    subcategoryTitle: catalogEntry?.subcategoryTitle || s.category,
+  };
+});
 
 export const ALL_SERVICES: ServiceItem[] = [...LEGACY_WITH_MAIN, ...EXTRA_FROM_CATALOG];
 export const SERVICES_ALL_COUNT = ALL_SERVICES.length;
+
+const subOptionMap = new Map<string, ServiceSubcategoryOption>();
+for (const entry of SERVICES_CATALOG) {
+  const existing = subOptionMap.get(entry.subcategoryId);
+  if (existing) {
+    existing.count += 1;
+  } else {
+    subOptionMap.set(entry.subcategoryId, {
+      id: entry.subcategoryId,
+      label: entry.subcategoryTitle,
+      mainCategoryId: entry.mainCategoryId,
+      iconKey: entry.iconKey,
+      count: 1,
+    });
+  }
+}
+
+export const SERVICE_SUBCATEGORIES: ServiceSubcategoryOption[] = Array.from(subOptionMap.values());
+export const SERVICE_SUBCATEGORY_PARENT_MAP: Record<string, ServiceMainCategoryId> = {};
+for (const sub of SERVICE_SUBCATEGORIES) {
+  SERVICE_SUBCATEGORY_PARENT_MAP[sub.id] = sub.mainCategoryId;
+}

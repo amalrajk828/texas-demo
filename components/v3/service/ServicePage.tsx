@@ -294,9 +294,6 @@ export default function ServicePage({ data }: ServicePageProps) {
 
                 const cardInner = (
                   <div className="glass-card service-capability-card group/card relative flex flex-col h-full flex-1 text-center items-center overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#8a302f]/40 hover:shadow-[0_20px_40px_-10px_rgba(138,48,47,0.16)]">
-                    {/* Thin 3px #8a302f accent bar at the top of each card that animates on hover */}
-                    <div className="absolute top-0 inset-x-0 h-[3px] bg-[#8a302f] transition-all duration-300 transform scale-x-0 group-hover/card:scale-x-100 origin-left z-10" />
-
                     <div className="glass-layer flex flex-col h-full flex-1 w-full text-center items-center">
                       <div className="w-full flex items-center justify-between mb-4">
                         {ItemIcon ? (

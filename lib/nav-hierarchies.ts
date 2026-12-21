@@ -88,7 +88,7 @@ const SERVICES_PROGRESSIVE_PILLARS: ProgressivePillar[] = SERVICE_MAIN_CATEGORIE
       return {
         id: subId,
         label: lead.subcategoryTitle,
-        href: lead.subcategoryHref,
+        href: subMap.size > 1 ? `/services/#${subId}` : `/services/#${group.id}`,
         desc: SERVICE_SUBCATEGORY_DESCRIPTIONS[subId] || group.description,
         iconKey: lead.iconKey,
         countLabel: `${children.length} ${children.length === 1 ? "Service" : "Services"}`,
@@ -329,7 +329,9 @@ export function findProgressivePillarForPath(
 ): ProgressivePillar | undefined {
   const cleanHash = hash ? hash.replace(/^#/, "").trim() : "";
   if (cleanHash) {
-    const byHash = pillars.find((p) => p.id === cleanHash);
+    const byHash = pillars.find(
+      (p) => p.id === cleanHash || p.subcategories.some((sub) => sub.id === cleanHash)
+    );
     if (byHash) return byHash;
   }
 
