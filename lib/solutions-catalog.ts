@@ -93,7 +93,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "TURNKEY SYSTEMS",
     href: "/solutions/custody-fiscal-metering/",
     iconKey: "boxes",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/solutions/cutouts/01-custody-transfer-fiscal-metering-systems.png",
     tagline: "Liquid & Gas Custody Transfer Metering Packages",
     description:
       "End-to-end fiscal metering skids integrating flow meters, flow computers, provers, automatic sampling, and supervisory control from design through FAT and commissioning.",
@@ -115,7 +115,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "SUPERVISORY CONTROL",
     href: "/solutions/texaflow/",
     iconKey: "gauge",
-    image: "/images/services/metering-control-integration.jpg",
+    image: "/images/solutions/cutouts/02-metering-control-system-texaflow.png",
     tagline: "Proprietary Custody Metering SCADA & Control",
     description:
       "TTS proprietary custody metering control and SCADA platform uniting real-time flow computer integration, automated proving sequences, multi-product batching, and API/OIML reports.",
@@ -137,7 +137,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "MIGRATION",
     href: "/solutions/metering-control-upgrades/",
     iconKey: "sliders",
-    image: "/images/services/metering-upgrade.png",
+    image: "/images/solutions/cutouts/03-metering-control-system-upgrades.png",
     tagline: "Brownfield Control & Flow Computer Modernization",
     description:
       "Zero-disruption upgrades replacing obsolete PLC/RTU hardware, migrating legacy flow computers, and modernizing HMI reporting to current fiscal audit standards.",
@@ -159,7 +159,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "PROVERS · ISO 17025",
     href: "/solutions/proving-calibration/",
     iconKey: "wrench",
-    image: "/images/services/Banc-Calibr.jpg",
+    image: "/images/solutions/cutouts/04-meter-proving-calibration-systems.png",
     tagline: "Fixed, Compact, Mobile Provers & Lab Calibration",
     description:
       "High-repeatability unidirectional and bidirectional sphere provers, compact piston provers, mobile proving units, automated proving control, and ISO 17025 calibration.",
@@ -181,7 +181,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "CRUDE & PRODUCTS",
     href: "/solutions/sampling-blending/",
     iconKey: "droplets",
-    image: "/images/services/metering.png",
+    image: "/images/solutions/cutouts/05-automatic-sampling-blending-systems.png",
     tagline: "Representative Fiscal Sampling & Ratio Blending",
     description:
       "Flow-proportional jet-mix, in-line, and fast-loop automatic samplers with portable/stationary receivers, BS&W/density analyzers, and automated blending skids.",
@@ -203,7 +203,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "TRUCK · RAIL · MARINE",
     href: "/solutions/loading-automation/",
     iconKey: "workflow",
-    image: "/images/services/commissioning.png",
+    image: "/images/solutions/cutouts/06-loading-unloading-automation.png",
     tagline: "Automated Terminal Batching & Loading Skids",
     description:
       "Turnkey truck gantry, railcar, and marine jetty loading/unloading skids featuring preset batch controllers, additive dosing, grounding interlocks, and terminal management.",
@@ -227,7 +227,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "COMPLIANCE",
     href: "/solutions/cems/",
     iconKey: "wind",
-    image: "/cems.png",
+    image: "/images/solutions/cutouts/08-continuous-emission-monitoring-cems.png",
     tagline: "Continuous Stack Emission & Dust Compliance",
     description:
       "Complete CEMS packages combining multi-component gas analyzers, optical dust monitors, heated sample probes, air-conditioned shelters, and regulatory DAS reporting.",
@@ -249,7 +249,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "GC · LASER ANALYSIS",
     href: "/solutions/gas-quality-energy/",
     iconKey: "flame",
-    image: "/gas_analyzer.png",
+    image: "/images/solutions/cutouts/09-natural-gas-quality-energy-measurement.png",
     tagline: "Natural Gas Composition, BTU & Contaminant Analysis",
     description:
       "Online gas chromatographs, TDLAS/OA-ICOS laser analyzers for trace H2S, H2O, and CO2, and conditioning systems calculating calorific value and Wobbe Index.",
@@ -271,7 +271,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "SWAS · GC SHELTERS",
     href: "/solutions/analyzer-shelters/",
     iconKey: "building",
-    image: "/images/services/validation.jpg",
+    image: "/images/solutions/cutouts/07-analyzer-systems-shelters.png",
     tagline: "Integrated Analyzer Houses, SWAS & Conditioning",
     description:
       "Turnkey climate-controlled analyzer shelters with fast-loop sample conditioning, GC houses, Steam & Water Analysis Systems (SWAS), water quality racks, and Zone HVAC.",
@@ -295,7 +295,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "PLC · SCADA · VFD",
     href: "/solutions/process-automation/",
     iconKey: "cpu",
-    image: "/images/services/automation_full.jpg",
+    image: "/images/solutions/cutouts/10-process-plant-automation.png",
     tagline: "Vendor-Neutral PLC, HMI, Drive & SCADA Systems",
     description:
       "Turnkey process plant automation spanning PLC/DCS engineering, high-availability SCADA, HMI visualization, VFD motor drives, control panels, and custom plant reporting.",
@@ -322,7 +322,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "MULTI-VENDOR",
     href: "/solutions/system-integration/",
     iconKey: "layers",
-    image: "/images/services/DigitalOilAndGas-1 (1).webp",
+    image: "/images/solutions/cutouts/11-control-system-integration-legacy-upgrades.png",
     tagline: "Multi-Vendor Modernization, Historian & ISA-95",
     description:
       "Seamless legacy PLC/SCADA migrations, multi-vendor protocol bridging, high-speed Plant Historians, and ISA-95 enterprise connectivity with zero plant disruption.",
@@ -344,7 +344,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "ASSET HEALTH",
     href: "/solutions/industrial-ai/",
     iconKey: "brain",
-    image: "/about/space-ai.jpg",
+    image: "/images/solutions/cutouts/12-industrial-ai-predictive-maintenance.png",
     tagline: "Anomaly Detection, RUL & Energy / ESG Intelligence",
     description:
       "Industrial AI and machine learning platforms delivering multivariate anomaly detection, remaining-useful-life (RUL) forecasting, digital twin tuning, and ESG energy tracking.",
@@ -373,7 +373,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "DOSING SKIDS",
     href: "/solutions/chemical-injection/",
     iconKey: "pipette",
-    image: "/images/services/helical-repair.webp",
+    image: "/images/solutions/cutouts/15-chemical-injection-packages.png",
     tagline: "Precision Chemical Dosing & Flow Metering Skids",
     description:
       "Self-contained chemical dosing skids pairing low-flow positive displacement/Coriolis meters, high-pressure dosing pumps, tanks, and automated PLC ratio controls.",
@@ -395,7 +395,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "UP TO SIL 3",
     href: "/solutions/engineered-packages/",
     iconKey: "sliders",
-    image: "/images/services/torque.png",
+    image: "/images/solutions/cutouts/16-engineered-packages.png",
     tagline: "Wellhead Control Panels, HIPPS & Hydraulic Power",
     description:
       "Custom-engineered mechanical, hydraulic, and safety control packages covering single/multi-well WHCPs, High Integrity Pressure Protection (HIPPS), and HPUs up to SIL 3 scope.",
@@ -417,7 +417,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "ISO 11064",
     href: "/solutions/turnkey-control-rooms/",
     iconKey: "monitor",
-    image: "/about/overview-control-room.jpg",
+    image: "/images/solutions/cutouts/13-turnkey-control-rooms.png",
     tagline: "Mission-Critical Control Centers & Command Suites",
     description:
       "Complete design, build, and maintenance of ISO 11064 control rooms — ergonomic studies, 24/7 consoles, raised floors, ceilings, acoustics, lighting, video walls, AV/KVM, and HVAC.",
@@ -447,7 +447,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     greyTag: "NDT · CERTIFICATION",
     href: "/solutions/inspection-qa/",
     iconKey: "shield",
-    image: "/images/services/inspection-testing.jpg",
+    image: "/images/solutions/cutouts/14-third-party-inspection-quality-assurance.png",
     tagline: "Independent QA Plans, NDT, Material Lab & Witnessing",
     description:
       "Impartial third-party quality assurance encompassing ITP execution, conventional and specialized NDT, mechanical testing laboratories, and regulatory equipment certification.",

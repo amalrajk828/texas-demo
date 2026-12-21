@@ -39,9 +39,9 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
       href: "/service/metering-control-system-integration/",
     },
     heroImage: {
-      src: "/images/services/metering-control-integration.jpg",
-      alt: "Texaflow custody metering integrated control system architecture",
-      objectPosition: "center 40%",
+      src: "/images/solutions/cutouts/02-metering-control-system-texaflow.png",
+      alt: "Texaflow custody metering integrated control system cabinet",
+      objectPosition: "center center",
     },
     stats: [
       { value: "API MPMS", label: "Proving Standards", note: "Chapter 4 Compliant" },
@@ -69,7 +69,7 @@ export const SOLUTIONS_PAGE_DATA: SolutionDataMap = {
         "Secure remote monitoring with role-based access control",
       ],
       image: {
-        src: "/images/flow_metering_control_system/1.jpg",
+        src: "/images/solutions/16x9/02-metering-control-system-texaflow.png",
         alt: "Texaflow metering control panel and supervisory terminal",
         fit: "cover",
       },

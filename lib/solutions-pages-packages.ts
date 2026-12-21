@@ -15,9 +15,9 @@ export const PACKAGE_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Request Dosing Skid Quote", href: "/contacts/" },
     secondaryCta: { label: "Explore Flow Meters", href: "/products/flow-meters/liquid-flow-meters/" },
     heroImage: {
-      src: "/images/services/helical-repair.webp",
+      src: "/images/solutions/cutouts/15-chemical-injection-packages.png",
       alt: "Precision skid-mounted chemical injection and low-flow metering package",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "API 675", label: "Pump Accuracy", note: "±1% Steady-State Flow" },
@@ -43,9 +43,9 @@ export const PACKAGE_SOLUTIONS_DATA: SolutionDataMap = {
         "Turnkey hydrotesting, PMI alloy checking, flushing & Witnessed FAT",
       ],
       image: {
-        src: "/images/services/METERING-1.png",
+        src: "/images/solutions/16x9/15-chemical-injection-packages.png",
         alt: "Precision metered dosing manifold and instrument control assembly",
-        fit: "contain",
+        fit: "cover",
       },
       badge: {
         title: "ENGINEERED SKIDS",
@@ -166,9 +166,9 @@ export const PACKAGE_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Discuss Custom Package Scope", href: "/contacts/" },
     secondaryCta: { label: "Process Automation Solutions", href: "/solutions/process-automation/" },
     heroImage: {
-      src: "/images/services/torque.png",
+      src: "/images/solutions/cutouts/16-engineered-packages.png",
       alt: "Engineered wellhead control panels, HIPPS, and hydraulic power unit assemblies",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "WHCP", label: "Wellhead Panels", note: "Single & Multi-Well" },
@@ -196,7 +196,7 @@ export const PACKAGE_SOLUTIONS_DATA: SolutionDataMap = {
         "SS316L weatherproof sun-shield cabinets with full pneumatic/hydro proof test",
       ],
       image: {
-        src: "/images/services/audits-1500x750-1.jpeg",
+        src: "/images/solutions/16x9/16-engineered-packages.png",
         alt: "Engineered industrial hydraulic and safety instrumentation assembly",
         fit: "cover",
       },
@@ -320,9 +320,9 @@ export const PACKAGE_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Start Control Room Study", href: "/contacts/" },
     secondaryCta: { label: "Explore Console Lineup", href: "/products/control-room-interior-and-console/" },
     heroImage: {
-      src: "/about/overview-control-room.jpg",
+      src: "/images/solutions/cutouts/13-turnkey-control-rooms.png",
       alt: "Turnkey ISO 11064 industrial control room interior, consoles, and video wall",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "ISO 11064", label: "Ergonomic Study", note: "Sightline & Human Factors" },
@@ -348,7 +348,7 @@ export const PACKAGE_SOLUTIONS_DATA: SolutionDataMap = {
         "Large-format LED/LCD command video walls, multi-PC AV/KVM switching & precision HVAC",
       ],
       image: {
-        src: "/about/control-room.jpg",
+        src: "/images/solutions/16x9/13-turnkey-control-rooms.png",
         alt: "Command center console ergonomics and video wall array",
         fit: "cover",
       },
@@ -500,9 +500,9 @@ export const PACKAGE_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Schedule QA Inspection", href: "/contacts/" },
     secondaryCta: { label: "Explore Testing Services", href: "/service/inspection-testing/" },
     heroImage: {
-      src: "/images/services/inspection-testing.jpg",
+      src: "/images/solutions/cutouts/14-third-party-inspection-quality-assurance.png",
       alt: "Independent third-party industrial NDT inspection and QA testing",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "ISO / ASNT", label: "Accredited Staff", note: "Level II & III Certified" },
@@ -528,7 +528,7 @@ export const PACKAGE_SOLUTIONS_DATA: SolutionDataMap = {
         "Lifting equipment statutory load certification & curtain-wall facade testing",
       ],
       image: {
-        src: "/images/services/Usinage-2.jpg",
+        src: "/images/solutions/16x9/14-third-party-inspection-quality-assurance.png",
         alt: "Precision material specimen inspection and QA laboratory setup",
         fit: "cover",
       },

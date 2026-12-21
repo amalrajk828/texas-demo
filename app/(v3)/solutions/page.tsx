@@ -84,7 +84,7 @@ export default function SolutionsPage() {
       </section>
 
       {/* ── 2. All 16 Solutions Grouped by Business Domain ── */}
-      <Section tone="light" className="cap-section--pinned">
+      <Section tone="light">
         <Container>
           <SectionHeading
             eyebrow="Complete Solutions Portfolio"

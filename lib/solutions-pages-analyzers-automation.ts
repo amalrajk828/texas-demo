@@ -15,9 +15,9 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Discuss CEMS Compliance", href: "/contacts/" },
     secondaryCta: { label: "Explore CEMS Hardware", href: "/products/analyzers/cems/" },
     heroImage: {
-      src: "/cems.png",
-      alt: "Continuous Emission Monitoring System (CEMS) analyzer shelter and stack probe",
-      objectPosition: "center 45%",
+      src: "/images/solutions/cutouts/08-continuous-emission-monitoring-cems.png",
+      alt: "Continuous Emission Monitoring System (CEMS) analyzer cabinet and stack probe",
+      objectPosition: "center center",
     },
     stats: [
       { value: "EPA / EN 14181", label: "Regulatory Alignment", note: "QAL1 · QAL2 · QAL3 Ready" },
@@ -43,9 +43,9 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
         "EPA/GCC environmental authority CEMS DAS servers & automated reporting",
       ],
       image: {
-        src: "/dust_analyzer.png",
+        src: "/images/solutions/16x9/08-continuous-emission-monitoring-cems.png",
         alt: "Optical stack particulate and dust analyzer hardware",
-        fit: "contain",
+        fit: "cover",
       },
       badge: {
         title: "EMISSIONS COMPLIANCE",
@@ -186,9 +186,9 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Consult Gas Analytical Team", href: "/contacts/" },
     secondaryCta: { label: "Custody Metering Skids", href: "/solutions/custody-fiscal-metering/" },
     heroImage: {
-      src: "/gas_analyzer.png",
+      src: "/images/solutions/cutouts/09-natural-gas-quality-energy-measurement.png",
       alt: "Natural gas quality chromatography and laser analysis system",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "C6+ / C9+", label: "GC Composition", note: "BTU & Wobbe Index" },
@@ -214,9 +214,9 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
         "Turnkey Zone 1 / Zone 2 Ex-certified analyzer cabinets and houses",
       ],
       image: {
-        src: "/extractive_gas_analyzer.jpg",
+        src: "/images/solutions/16x9/09-natural-gas-quality-energy-measurement.png",
         alt: "Extractive laser and process gas quality analysis rack",
-        fit: "contain",
+        fit: "cover",
       },
       badge: {
         title: "ENERGY & PURITY",
@@ -338,9 +338,9 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Consult Shelter Engineers", href: "/contacts/" },
     secondaryCta: { label: "View Shelter Hardware", href: "/portfolio/special-shelter/" },
     heroImage: {
-      src: "/images/services/validation.jpg",
+      src: "/images/solutions/cutouts/07-analyzer-systems-shelters.png",
       alt: "Turnkey climate-controlled process analyzer shelter and SWAS integration",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "Zone 1 / Zone 2", label: "Shelter Classification", note: "Positive Pressure Purged" },
@@ -366,9 +366,9 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
         "Complete internal marshalling, DCS signal integration & witnessed shelter FAT",
       ],
       image: {
-        src: "/cems.png",
+        src: "/images/solutions/16x9/07-analyzer-systems-shelters.png",
         alt: "Integrated analyzer house interior and conditioning panels",
-        fit: "contain",
+        fit: "cover",
       },
       badge: {
         title: "EX-CERTIFIED CABINS",
@@ -491,9 +491,9 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Consult Automation Engineers", href: "/contacts/" },
     secondaryCta: { label: "Automation Service Scope", href: "/service/industrial-automation/" },
     heroImage: {
-      src: "/images/services/automation_full.jpg",
+      src: "/images/solutions/cutouts/10-process-plant-automation.png",
       alt: "Process plant automation PLC, SCADA, and control panel architecture",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "Multi-Platform", label: "Vendor Neutrality", note: "PLC, DCS & Open SCADA" },
@@ -519,7 +519,7 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
         "Custom SQL/ERP reporting engines for shift KPIs, OEE, and quality logs",
       ],
       image: {
-        src: "/images/services/automation.jpg",
+        src: "/images/solutions/16x9/10-process-plant-automation.png",
         alt: "Plant automation engineering and SCADA control workstation",
         fit: "cover",
       },
@@ -673,9 +673,9 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Request Integration Audit", href: "/contacts/" },
     secondaryCta: { label: "Software Upgrade Service", href: "/service/system-software-upgrade/" },
     heroImage: {
-      src: "/images/services/DigitalOilAndGas-1 (1).webp",
+      src: "/images/solutions/cutouts/11-control-system-integration-legacy-upgrades.png",
       alt: "Multi-vendor legacy PLC SCADA migration and ISA-95 integration",
-      objectPosition: "center 45%",
+      objectPosition: "center center",
     },
     stats: [
       { value: "Multi-Vendor", label: "Protocol Bridges", note: "Unified OT Architecture" },
@@ -701,9 +701,9 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
         "Synchronized alarm rationalization across previously isolated unit HMIs",
       ],
       image: {
-        src: "/images/services/metering-control-integration.png",
+        src: "/images/solutions/16x9/11-control-system-integration-legacy-upgrades.png",
         alt: "Integrated control system workstation and PLC migration bay",
-        fit: "contain",
+        fit: "cover",
       },
       badge: {
         title: "MULTI-VENDOR OT",
@@ -827,9 +827,9 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
     primaryCta: { label: "Launch 90-Day AI Pilot", href: "/contacts/" },
     secondaryCta: { label: "Explore Space AI Platform", href: "/solutions/space-ai/" },
     heroImage: {
-      src: "/about/space-ai.jpg",
-      alt: "Industrial AI anomaly detection, RUL prediction, and energy ESG dashboard",
-      objectPosition: "center 45%",
+      src: "/images/solutions/cutouts/12-industrial-ai-predictive-maintenance.png",
+      alt: "Industrial AI anomaly detection, RUL prediction, and edge analytics hardware",
+      objectPosition: "center center",
     },
     stats: [
       { value: "Up to 50%", label: "Downtime Cut", note: "Early Anomaly Alerts" },
@@ -855,7 +855,7 @@ export const ANALYZER_AUTOMATION_SOLUTIONS_DATA: SolutionDataMap = {
         "On-premise air-gapped edge appliances or private enterprise fleet deployment",
       ],
       image: {
-        src: "/images/control-room-1200.webp",
+        src: "/images/solutions/16x9/12-industrial-ai-predictive-maintenance.png",
         alt: "Real-time predictive analytics and energy dashboard suite",
         fit: "cover",
       },
