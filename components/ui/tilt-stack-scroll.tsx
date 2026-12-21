@@ -147,20 +147,21 @@ export function TiltStackScroll({
     const stageRef = useRef<HTMLDivElement>(null);
     const progressBarRef = useRef<HTMLDivElement>(null);
     const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+    const mobileSentinelRefs = useRef<(HTMLDivElement | null)[]>([]);
 
     const [activeIndex, setActiveIndex] = useState(0);
+    const [mobileActiveIndex, setMobileActiveIndex] = useState(0);
 
     const applyPoses = useCallback(
-        (currentP: number, reducedMotion: boolean, compactMobile: boolean) => {
+        (currentP: number, reducedMotion: boolean) => {
             cards.forEach((_, idx) => {
                 const el = cardRefs.current[idx];
                 if (!el) return;
-                const currentPose = pose(currentP, idx, reducedMotion, compactMobile);
+                const currentPose = pose(currentP, idx, reducedMotion, false);
                 el.style.transform = toTransform(currentPose);
                 el.style.opacity = currentPose.opacity.toFixed(3);
-                el.style.filter = compactMobile
-                    ? "none"
-                    : `brightness(${currentPose.brightness.toFixed(3)})`;
+                el.style.visibility = currentPose.opacity <= 0.01 ? "hidden" : "visible";
+                el.style.filter = `brightness(${currentPose.brightness.toFixed(3)})`;
                 el.style.zIndex = String(currentPose.zIndex);
 
                 // Allow interaction only on active or nearly active card
@@ -171,109 +172,306 @@ export function TiltStackScroll({
         [cards]
     );
 
+    // Desktop (>= 768px): 3D GSAP ScrollTrigger stack
     useEffect(() => {
         if (typeof window === "undefined" || !trackRef.current) return;
 
+        const desktopMq = window.matchMedia("(min-width: 768px)");
+        let ctx: gsap.Context | undefined;
         let idleTimer: ReturnType<typeof setTimeout> | undefined;
-        let lastActive = 0;
+        let cleanupLenis: (() => void) | undefined;
 
-        let reduced = false;
-        let isCompactMobile = false;
-        try {
-            reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            isCompactMobile =
-                window.innerWidth < 768 ||
-                window.matchMedia("(pointer: coarse)").matches;
-            ScrollTrigger.config({ ignoreMobileResize: true });
-        } catch {
-            reduced = false;
-            isCompactMobile = false;
-        }
+        const mountDesktopTrigger = () => {
+            if (!trackRef.current || !desktopMq.matches) return;
 
-        // Set initial poses and initial active card attribute
-        applyPoses(0, reduced, isCompactMobile);
-        cardRefs.current.forEach((el, i) =>
-            el?.setAttribute("data-active", String(i === 0))
-        );
-        if (progressBarRef.current) {
-            progressBarRef.current.style.width = "8%";
-        }
+            let lastActive = 0;
+            let reduced = false;
+            try {
+                reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            } catch {
+                reduced = false;
+            }
 
-        // Sync with smooth scroll (Lenis) if present
-        const win = window as any;
-        const lenis = win.__lenis || win.lenis;
-        const handleLenisScroll = () => {
-            ScrollTrigger.update();
-        };
-        if (lenis && typeof lenis.on === "function") {
-            lenis.on("scroll", handleLenisScroll);
-        }
+            applyPoses(0, reduced);
+            cardRefs.current.forEach((el, i) =>
+                el?.setAttribute("data-active", String(i === 0))
+            );
+            if (progressBarRef.current) {
+                progressBarRef.current.style.width = "8%";
+            }
 
-        const ctx = gsap.context(() => {
-            ScrollTrigger.create({
-                trigger: trackRef.current,
-                start: "top top",
-                end: "bottom bottom",
-                scrub: isCompactMobile ? true : 0.5,
-                ...(isCompactMobile
-                    ? {}
-                    : {
-                          snap: {
-                              snapTo: 1 / Math.max(1, cards.length - 1),
-                              duration: { min: 0.25, max: 0.6 },
-                              ease: "power2.out",
-                              delay: 0.08,
-                          },
-                      }),
-                onUpdate: (self) => {
-                    trackRef.current?.classList.add("tss-scrolling");
-                    clearTimeout(idleTimer);
-                    idleTimer = setTimeout(() => {
-                        trackRef.current?.classList.remove("tss-scrolling");
-                    }, 180);
-
-                    if (progressBarRef.current) {
-                        progressBarRef.current.style.width = `${Math.max(8, self.progress * 100).toFixed(1)}%`;
+            const win = window as any;
+            const lenis = win.__lenis || win.lenis;
+            const handleLenisScroll = () => {
+                ScrollTrigger.update();
+            };
+            if (lenis && typeof lenis.on === "function") {
+                lenis.on("scroll", handleLenisScroll);
+                cleanupLenis = () => {
+                    if (typeof lenis.off === "function") {
+                        lenis.off("scroll", handleLenisScroll);
                     }
+                };
+            }
 
-                    const rawP = self.progress * (cards.length - 1);
-                    const currentActive = Math.min(
-                        cards.length - 1,
-                        Math.max(0, Math.round(rawP))
-                    );
-                    if (currentActive !== lastActive) {
-                        lastActive = currentActive;
-                        setActiveIndex(currentActive);
-                        cardRefs.current.forEach((el, i) =>
-                            el?.setAttribute("data-active", String(i === currentActive))
+            ctx = gsap.context(() => {
+                ScrollTrigger.create({
+                    trigger: trackRef.current,
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 0.5,
+                    snap: {
+                        snapTo: 1 / Math.max(1, cards.length - 1),
+                        duration: { min: 0.25, max: 0.6 },
+                        ease: "power2.out",
+                        delay: 0.08,
+                    },
+                    onUpdate: (self) => {
+                        trackRef.current?.classList.add("tss-scrolling");
+                        clearTimeout(idleTimer);
+                        idleTimer = setTimeout(() => {
+                            trackRef.current?.classList.remove("tss-scrolling");
+                        }, 180);
+
+                        if (progressBarRef.current) {
+                            progressBarRef.current.style.width = `${Math.max(8, self.progress * 100).toFixed(1)}%`;
+                        }
+
+                        const rawP = self.progress * (cards.length - 1);
+                        const currentActive = Math.min(
+                            cards.length - 1,
+                            Math.max(0, Math.round(rawP))
                         );
-                    }
-                    applyPoses(rawP, reduced, isCompactMobile);
-                },
-            });
-        }, trackRef);
+                        if (currentActive !== lastActive) {
+                            lastActive = currentActive;
+                            setActiveIndex(currentActive);
+                            cardRefs.current.forEach((el, i) =>
+                                el?.setAttribute("data-active", String(i === currentActive))
+                            );
+                        }
+                        applyPoses(rawP, reduced);
+                    },
+                });
+            }, trackRef);
+        };
+
+        const teardownDesktopTrigger = () => {
+            clearTimeout(idleTimer);
+            cleanupLenis?.();
+            cleanupLenis = undefined;
+            ctx?.revert();
+            ctx = undefined;
+        };
+
+        mountDesktopTrigger();
+
+        const handleMqChange = () => {
+            teardownDesktopTrigger();
+            mountDesktopTrigger();
+        };
+        desktopMq.addEventListener("change", handleMqChange);
 
         return () => {
-            clearTimeout(idleTimer);
-            if (lenis && typeof lenis.off === "function") {
-                lenis.off("scroll", handleLenisScroll);
-            }
-            ctx.revert();
+            desktopMq.removeEventListener("change", handleMqChange);
+            teardownDesktopTrigger();
         };
     }, [cards, applyPoses]);
 
+    // Mobile (< 768px): Passive IntersectionObserver updates active step without any scroll handler
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const desktopMq = window.matchMedia("(min-width: 768px)");
+        if (desktopMq.matches || !("IntersectionObserver" in window)) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        const rawIdx = entry.target.getAttribute("data-card-index");
+                        if (rawIdx !== null) {
+                            const idx = Number(rawIdx);
+                            if (!Number.isNaN(idx)) {
+                                setMobileActiveIndex(idx);
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                rootMargin: "-38% 0px -52% 0px",
+                threshold: 0,
+            }
+        );
+
+        mobileSentinelRefs.current.forEach((el) => {
+            if (el) observer.observe(el);
+        });
+
+        return () => observer.disconnect();
+    }, [cards.length]);
+
     const totalCards = cards.length;
     const currentFormatted = String(activeIndex + 1).padStart(2, "0");
+    const mobileCurrentFormatted = String(mobileActiveIndex + 1).padStart(2, "0");
     const totalFormatted = String(totalCards).padStart(2, "0");
+    const mobileProgressPct =
+        totalCards <= 1 ? 100 : Math.max(8, (mobileActiveIndex / (totalCards - 1)) * 100);
+
+    const renderCardContent = (card: TiltStackCard, idx: number) => {
+        const hasImage = Boolean(card.image);
+        return (
+            <div
+                className={`capability-card--solid relative w-full h-full select-none ${hasImage ? "has-bg-image text-white" : "text-[#1a1a1a]"}`}
+            >
+                <div className="capability-card-highlight" aria-hidden="true" />
+
+                {hasImage && (
+                    <>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={card.image}
+                            alt={card.title}
+                            className="absolute inset-0 w-full h-full object-cover z-0"
+                            loading="eager"
+                            decoding="async"
+                        />
+                        <div
+                            className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/40 z-1"
+                            aria-hidden="true"
+                        />
+                    </>
+                )}
+
+                <div className="capability-card-num" aria-hidden="true">
+                    ({String(idx + 1).padStart(2, "0")})
+                </div>
+
+                <div className="capability-card-main">
+                    {card.kicker && (
+                        <div className="capability-card-kicker">{card.kicker}</div>
+                    )}
+                    <h3 className="capability-card-title">{card.title}</h3>
+                    <p className="capability-card-desc">{card.description}</p>
+                </div>
+
+                <div className="capability-card-meta">
+                    <b className="capability-card-meta-label">{card.kicker || "CAPABILITY"}</b>
+                    <span className="capability-card-meta-sub">
+                        Capability {String(idx + 1).padStart(2, "0")} · Approved Engineering
+                    </span>
+                </div>
+
+                <div className="capability-card-action">
+                    {card.tags && card.tags.length > 0 && (
+                        <div className="capability-card-tags">
+                            {card.tags.map((tag) => (
+                                <span key={tag} className="capability-card-tag">
+                                    <span className="capability-card-tag-dot" aria-hidden="true" />
+                                    {tag}
+                                </span>
+                            ))}
+                        </div>
+                    )}
+
+                    <div className="capability-card-icon" aria-hidden="true">
+                        {card.icon ? (
+                            card.icon
+                        ) : (
+                            <span className="font-mono font-bold text-base">
+                                {String(idx + 1).padStart(2, "0")}
+                            </span>
+                        )}
+                    </div>
+                </div>
+            </div>
+        );
+    };
 
     return (
-        <section
-            ref={trackRef}
-            className={`tss-track relative w-full ${className}`}
-            style={{
-                ["--tss-cards" as string]: Math.max(1, totalCards),
-            }}
-        >
+        <>
+            {/* ── MOBILE (< 768px): Zero-JS Pure CSS Native Compositor Sticky Stack ── */}
+            <section
+                className={`md:hidden relative w-full bg-white py-10 ${className}`}
+                aria-label={heading || "Core Capabilities"}
+            >
+                {/* Sticky Header Row */}
+                <div className="sticky top-0 z-20 bg-white/95 pt-[76px] pb-4 px-4 border-b border-black/[0.04]">
+                    {eyebrow && (
+                        <div className="inline-block text-[#9b2c2c] text-[11px] font-bold uppercase tracking-[0.16em] mb-1.5">
+                            {eyebrow}
+                        </div>
+                    )}
+                    {heading && (
+                        <h2 className="font-heading text-2xl font-extrabold text-[#1a1a1a] tracking-tight leading-tight">
+                            {heading}
+                        </h2>
+                    )}
+
+                    <div className="mt-2.5 flex items-center justify-between gap-4">
+                        <div className="flex items-baseline font-mono text-2xl font-extrabold tracking-tight">
+                            <span className="text-[#9b2c2c]">{mobileCurrentFormatted}</span>
+                            <span className="text-neutral-400 font-normal text-base mx-1.5">/</span>
+                            <span className="text-neutral-400 text-base">{totalFormatted}</span>
+                        </div>
+
+                        <div
+                            className="w-28 h-1.5 bg-neutral-300/80 rounded-full overflow-hidden relative"
+                            aria-hidden="true"
+                        >
+                            <div
+                                className="h-full bg-[#9b2c2c] rounded-full transition-[width] duration-200 ease-out"
+                                style={{ width: `${mobileProgressPct.toFixed(1)}%` }}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                {/* Native Sticky Stacking Cards — 100% browser compositor thread, 0 frame drops */}
+                <div className="relative px-4 pt-5 pb-8 flex flex-col gap-5">
+                    {cards.map((card, idx) => (
+                        <div
+                            key={card.title || idx}
+                            ref={(el) => {
+                                mobileSentinelRefs.current[idx] = el;
+                            }}
+                            data-card-index={idx}
+                            className="tss-mobile-card-slot sticky"
+                            style={{
+                                top: `${188 + Math.min(idx, 5) * 8}px`,
+                                zIndex: 10 + idx,
+                            }}
+                        >
+                            {renderCardContent(card, idx)}
+                        </div>
+                    ))}
+                </div>
+
+                {/* Bottom Indicator Hint */}
+                <div className="px-4 pt-2 flex items-center justify-between text-[11px] text-neutral-500 font-medium">
+                    <span>Scroll to explore capabilities</span>
+                    <div className="flex items-center gap-1.5">
+                        {cards.map((_, i) => (
+                            <span
+                                key={i}
+                                className={`h-1.5 rounded-full transition-all duration-200 ${i === mobileActiveIndex
+                                    ? "w-6 bg-[#9b2c2c]"
+                                    : "w-1.5 bg-neutral-300"
+                                    }`}
+                                aria-hidden="true"
+                            />
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── DESKTOP (>= 768px): 3D GSAP ScrollTrigger Stack ── */}
+            <section
+                ref={trackRef}
+                className={`hidden md:block tss-track relative w-full ${className}`}
+                style={{
+                    ["--tss-cards" as string]: Math.max(1, totalCards),
+                }}
+            >
             {/* ── Sticky Stage: 100svh viewport pinned while track scrolls ── */}
             <div
                 ref={stageRef}
@@ -342,98 +540,22 @@ export function TiltStackScroll({
                         perspectiveOrigin: "50% 65%",
                     }}
                 >
-                    {cards.map((card, idx) => {
-                        const hasImage = Boolean(card.image);
-
-                        return (
-                            <div
-                                key={card.title || idx}
-                                ref={(el) => {
-                                    cardRefs.current[idx] = el;
-                                }}
-                                className="tss-card absolute left-4 right-4 sm:left-6 sm:right-6 mx-auto w-auto max-w-[880px] h-[min(450px,calc(100%-24px))]"
-                                style={{
-                                    transformOrigin: "50% 90%",
-                                    backfaceVisibility: "hidden",
-                                    willChange: "transform, opacity",
-                                }}
-                            >
-                                {/* ── Card Box (Unified Frosted Slate-Blue Glass Texture) ── */}
-                                <div
-                                    className={`capability-card--solid relative w-full h-full select-none ${hasImage ? "has-bg-image text-white" : "text-[#1a1a1a]"}`}
-                                >
-                                    {/* Soft Radial Highlight in top-left (matching Products card .flow-card::before) */}
-                                    <div className="capability-card-highlight" aria-hidden="true" />
-
-                                    {hasImage && (
-                                        <>
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img
-                                                src={card.image}
-                                                alt={card.title}
-                                                className="absolute inset-0 w-full h-full object-cover z-0"
-                                                loading="eager"
-                                                decoding="async"
-                                            />
-                                            <div
-                                                className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/40 z-1"
-                                                aria-hidden="true"
-                                            />
-                                        </>
-                                    )}
-
-                                    {/* ── Top-Right Slide Number (matching Products card .flow-num) ── */}
-                                    <div className="capability-card-num" aria-hidden="true">
-                                        ({String(idx + 1).padStart(2, "0")})
-                                    </div>
-
-                                    {/* ── Top-Left: Label (kicker), Heading, Description ── */}
-                                    <div className="capability-card-main">
-                                        {card.kicker && (
-                                            <div className="capability-card-kicker">
-                                                {card.kicker}
-                                            </div>
-                                        )}
-                                        <h3 className="capability-card-title">{card.title}</h3>
-                                        <p className="capability-card-desc">{card.description}</p>
-                                    </div>
-
-                                    {/* ── Bottom-Left: Small text meta (matching Products card .flow-meta) ── */}
-                                    <div className="capability-card-meta">
-                                        <b className="capability-card-meta-label">{card.kicker || "CAPABILITY"}</b>
-                                        <span className="capability-card-meta-sub">
-                                            Capability {String(idx + 1).padStart(2, "0")} · Approved Engineering
-                                        </span>
-                                    </div>
-
-                                    {/* ── Bottom-Right: Action Area (Tags pills + Translucent Icon box) ── */}
-                                    <div className="capability-card-action">
-                                        {card.tags && card.tags.length > 0 && (
-                                            <div className="capability-card-tags">
-                                                {card.tags.map((tag) => (
-                                                    <span key={tag} className="capability-card-tag">
-                                                        <span className="capability-card-tag-dot" aria-hidden="true" />
-                                                        {tag}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        )}
-
-                                        {/* Translucent white icon box with rounded corners */}
-                                        <div className="capability-card-icon" aria-hidden="true">
-                                            {card.icon ? (
-                                                card.icon
-                                            ) : (
-                                                <span className="font-mono font-bold text-base">
-                                                    {String(idx + 1).padStart(2, "0")}
-                                                </span>
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })}
+                    {cards.map((card, idx) => (
+                        <div
+                            key={card.title || idx}
+                            ref={(el) => {
+                                cardRefs.current[idx] = el;
+                            }}
+                            className="tss-card absolute left-4 right-4 sm:left-6 sm:right-6 mx-auto w-auto max-w-[880px] h-[min(450px,calc(100%-24px))]"
+                            style={{
+                                transformOrigin: "50% 90%",
+                                backfaceVisibility: "hidden",
+                                willChange: "transform, opacity",
+                            }}
+                        >
+                            {renderCardContent(card, idx)}
+                        </div>
+                    ))}
                 </div>
 
                 {/* ── Bottom Indicator Hint ── */}
@@ -453,6 +575,7 @@ export function TiltStackScroll({
                     </div>
                 </div>
             </div>
+            </section>
 
             <style>{`
         .tss-track {
@@ -464,21 +587,32 @@ export function TiltStackScroll({
         }
 
         @media (max-width: 767px) {
-          .tss-track {
-            height: calc(var(--tss-cards, 6) * 72svh);
+          .tss-mobile-card-slot {
+            transform: translateZ(0);
+            contain: layout paint;
           }
 
-          .tss-card {
-            transform-style: flat;
+          .capability-card--solid,
+          .capability-card-tag,
+          .capability-card-icon {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
           }
 
           .capability-card--solid {
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
             background-image: linear-gradient(180deg, #e7edf1 0%, #dce4ea 100%);
+            min-height: 292px;
             box-shadow:
               inset 0 1px 0 rgba(255, 255, 255, 0.9),
-              0 16px 34px -18px rgba(15, 23, 42, 0.22);
+              0 10px 24px -14px rgba(15, 23, 42, 0.22);
+          }
+
+          .capability-card-tag {
+            background: rgba(255, 255, 255, 0.92);
+          }
+
+          .capability-card-icon {
+            background: rgba(255, 255, 255, 0.95);
           }
         }
 
@@ -779,7 +913,7 @@ export function TiltStackScroll({
           }
         }
       `}</style>
-        </section>
+        </>
     );
 }
 

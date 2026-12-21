@@ -354,12 +354,19 @@ function ProgressiveMegaPanel({
           <div className="nav-dd-prod-col nav-dd-prod-col--bordered nav-dd-prod-col--reveal">
             <div className="nav-dd-prod-scroll" data-lenis-prevent="true">
               {activePillar.subcategories.map((sub) => {
-                const subBase = sub.href.split("#")[0];
+                const subBase = normalizeProductPath(sub.href.split("#")[0]);
+                const hubNorm = normalizeProductPath(config.defaultViewAllHref);
                 const hasTier3 = sub.items.length > 0;
-                const isSelected = activeSub?.id === sub.id;
+                const isHashSelected = Boolean(
+                  activeHash &&
+                    (sub.id === activeHash || sub.href.endsWith(`#${activeHash}`))
+                );
+                const isSelected = activeSub?.id === sub.id || (!activeSub && isHashSelected);
                 const isCurrentRoute =
-                  pathname !== null &&
-                  (normPath === subBase || sub.matchPaths.includes(normPath));
+                  isHashSelected ||
+                  (pathname !== null &&
+                    ((subBase !== hubNorm && normPath === subBase) ||
+                      sub.matchPaths.includes(normPath)));
 
                 return (
                   <div

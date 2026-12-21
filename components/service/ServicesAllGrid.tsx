@@ -11,9 +11,11 @@ import {
 import {
   ALL_SERVICES,
   SERVICES_ALL_COUNT,
+  SERVICE_SUBCATEGORIES,
+  SERVICE_SUBCATEGORY_PARENT_MAP,
 } from "@/lib/services-listing";
 import { isWhiteCutoutServiceCard } from "@/lib/services/service-image-overrides";
-import CategoryFilterBar from "@/components/v3/CategoryFilterBar";
+import CategoryFilterBar, { SubcategoryFilterBar } from "@/components/v3/CategoryFilterBar";
 import { useCategoryHashFilter } from "@/lib/useCategoryHashFilter";
 
 const SERVICE_MAIN_CATEGORY_IDS = SERVICE_MAIN_CATEGORIES.map((c) => c.id);
@@ -25,12 +27,17 @@ export default function ServicesAllGrid({ initialPage = 1 }: { initialPage?: num
   const [searchQuery, setSearchQuery] = useState("");
   const searchRef = useRef<HTMLDivElement>(null);
 
-  const { activeCategory, selectCategory } =
-    useCategoryHashFilter<ServiceMainCategoryId>({
-      validIds: SERVICE_MAIN_CATEGORY_IDS,
-      containerId: "all-services",
-      basePath: "/services/",
-    });
+  const {
+    activeCategory,
+    activeSubcategory,
+    selectCategory,
+    selectSubcategory,
+  } = useCategoryHashFilter<ServiceMainCategoryId>({
+    validIds: SERVICE_MAIN_CATEGORY_IDS,
+    containerId: "all-services",
+    basePath: "/services/",
+    subCategoryParentMap: SERVICE_SUBCATEGORY_PARENT_MAP,
+  });
 
   // Sync page with initialPage after mount / props change to avoid render side-effects
   useEffect(() => {
@@ -39,10 +46,32 @@ export default function ServicesAllGrid({ initialPage = 1 }: { initialPage?: num
 
   useEffect(() => {
     setPage(1);
+  }, [activeCategory, activeSubcategory]);
+
+  const activeCategoryMeta = useMemo(
+    () => SERVICE_MAIN_CATEGORIES.find((c) => c.id === activeCategory) || null,
+    [activeCategory]
+  );
+
+  const subCategoriesForActive = useMemo(() => {
+    if (activeCategory === "all") return [];
+    const list = SERVICE_SUBCATEGORIES.filter((s) => s.mainCategoryId === activeCategory);
+    return list.length > 1 ? list : [];
   }, [activeCategory]);
+
+  const activeCategoryTotal = useMemo(
+    () =>
+      activeCategory === "all"
+        ? ALL_SERVICES.length
+        : ALL_SERVICES.filter((s) => s.mainCategoryId === activeCategory).length,
+    [activeCategory]
+  );
 
   const filteredServices = useMemo(() => ALL_SERVICES.filter((svc) => {
     if (activeCategory !== "all" && svc.mainCategoryId !== activeCategory) {
+      return false;
+    }
+    if (activeSubcategory !== "all" && svc.subcategoryId !== activeSubcategory) {
       return false;
     }
     const query = searchQuery.toLowerCase().trim();
@@ -52,7 +81,7 @@ export default function ServicesAllGrid({ initialPage = 1 }: { initialPage?: num
       svc.body.toLowerCase().includes(query) ||
       svc.category.toLowerCase().includes(query)
     );
-  }), [searchQuery, activeCategory]);
+  }), [searchQuery, activeCategory, activeSubcategory]);
 
   const totalPages = Math.ceil(filteredServices.length / PER_PAGE);
   const start = (page - 1) * PER_PAGE;
@@ -103,7 +132,19 @@ export default function ServicesAllGrid({ initialPage = 1 }: { initialPage?: num
             selectCategory(cat);
             setPage(1);
           }}
-          className="mb-8"
+          className={subCategoriesForActive.length > 0 ? "mb-4" : "mb-8"}
+        />
+
+        {/* Sub-category Filter Pills (shown below primary filter when category has multiple groups) */}
+        <SubcategoryFilterBar
+          ariaLabel={`Filter ${activeCategoryMeta?.shortTitle || "service"} sub-categories`}
+          allLabel={`All ${activeCategoryMeta?.shortTitle} (${activeCategoryTotal})`}
+          subcategories={subCategoriesForActive}
+          activeSubcategory={activeSubcategory}
+          onSelectSubcategory={(subId) => {
+            selectSubcategory(subId);
+            setPage(1);
+          }}
         />
 
         {/* Search Bar */}

@@ -41,21 +41,21 @@ export interface NavItem {
 export const SERVICES_CHILDREN: NavChild[] = [
   {
     label: "Flow Measurement & Custody Transfer",
-    href: "/service/flow-measurement-solutions/",
+    href: "/services/#flow-measurement-calibration",
     desc: "Turnkey fiscal metering skids, prover loops & batch auditing",
     icon: Gauge,
     group: "Core Services",
   },
   {
     label: "Inspection & Testing (NDT)",
-    href: "/service/inspection-testing/",
+    href: "/services/#inspection-testing",
     desc: "UT, RT, MT, PT, structural testing & welder certification",
     icon: ShieldCheck,
     group: "Core Services",
   },
   {
     label: "Industrial Automation & SCADA",
-    href: "/service/industrial-automation/",
+    href: "/services/#automation-engineering",
     desc: "PLC, DCS, SCADA & Safety Instrumented Systems (SIS)",
     icon: Cpu,
     group: "Core Services",

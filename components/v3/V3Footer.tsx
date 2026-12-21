@@ -208,9 +208,9 @@ export default function Footer() {
             <div className="v2-col">
               <h4 className="v2-col-title">Services</h4>
               <ul className="v2-col-list">
-                <li><Link href="/service/flow-measurement-solutions/">Flow Measurement Solutions</Link></li>
-                <li><Link href="/service/industrial-automation/">Industrial Automation</Link></li>
-                <li><Link href="/service/inspection-testing/">Inspection &amp; Testing</Link></li>
+                <li><Link href="/services/#flow-measurement-calibration">Flow Measurement Solutions</Link></li>
+                <li><Link href="/services/#automation-engineering">Industrial Automation</Link></li>
+                <li><Link href="/services/#inspection-testing">Inspection &amp; Testing</Link></li>
                 <li><Link href="/plc-scada-systems-integration/">PLC &amp; SCADA Integration</Link></li>
                 <li><Link href="/service/flow-meter-calibration/">Flow Meter Calibration</Link></li>
                 <li><Link href="/service/plant-automation/">Plant Automation</Link></li>

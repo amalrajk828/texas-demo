@@ -843,9 +843,32 @@ const RAW_SERVICES_CATALOG: ServiceCatalogEntry[] = [
   },
 ];
 
-export const SERVICES_CATALOG: ServiceCatalogEntry[] = RAW_SERVICES_CATALOG.map((entry) => ({
-  ...entry,
-  image: resolveServiceCardThumbnail(entry.href, entry.image),
-}));
+const SUBCATEGORY_COUNTS = new Map<string, number>();
+for (const entry of RAW_SERVICES_CATALOG) {
+  SUBCATEGORY_COUNTS.set(
+    entry.mainCategoryId,
+    (SUBCATEGORY_COUNTS.get(entry.mainCategoryId) || 0) + 1
+  );
+}
+
+const SUBCATEGORIES_PER_MAIN = new Map<string, Set<string>>();
+for (const entry of RAW_SERVICES_CATALOG) {
+  if (!SUBCATEGORIES_PER_MAIN.has(entry.mainCategoryId)) {
+    SUBCATEGORIES_PER_MAIN.set(entry.mainCategoryId, new Set());
+  }
+  SUBCATEGORIES_PER_MAIN.get(entry.mainCategoryId)!.add(entry.subcategoryId);
+}
+
+export const SERVICES_CATALOG: ServiceCatalogEntry[] = RAW_SERVICES_CATALOG.map((entry) => {
+  const subCount = SUBCATEGORIES_PER_MAIN.get(entry.mainCategoryId)?.size || 1;
+  return {
+    ...entry,
+    subcategoryHref:
+      subCount > 1
+        ? `/services/#${entry.subcategoryId}`
+        : `/services/#${entry.mainCategoryId}`,
+    image: resolveServiceCardThumbnail(entry.href, entry.image),
+  };
+});
 
 export const SERVICES_CATALOG_COUNT = SERVICES_CATALOG.length; // 43

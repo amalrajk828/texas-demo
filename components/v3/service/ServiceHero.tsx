@@ -11,9 +11,9 @@ import s from "./ServiceHero.module.css";
 const emptySubscribe = () => () => {};
 
 const disciplines = [
-  { label: "Flow measurement", category: "Precision in every measurement", image: "/images/services/Banc-Calibr.jpg", alt: "Industrial flow calibration bench and metering pipework", href: "/service/flow-measurement-solutions/", Icon: Gauge },
-  { label: "Inspection & testing", category: "Confidence in every inspection", image: "/images/services/inspection-testing.jpg", alt: "Industrial inspection and testing equipment", href: "/service/inspection-testing/", Icon: ShieldCheck },
-  { label: "Industrial automation", category: "Intelligence behind every process", image: "/images/services/automation_full.jpg", alt: "Industrial automation and process control systems", href: "/service/industrial-automation/", Icon: Cpu },
+  { label: "Flow measurement", category: "Precision in every measurement", image: "/images/services/Banc-Calibr.jpg", alt: "Industrial flow calibration bench and metering pipework", href: "/services/#sub-flow-measurement-services", Icon: Gauge },
+  { label: "Inspection & testing", category: "Confidence in every inspection", image: "/images/services/inspection-testing.jpg", alt: "Industrial inspection and testing equipment", href: "/services/#inspection-testing", Icon: ShieldCheck },
+  { label: "Industrial automation", category: "Intelligence behind every process", image: "/images/services/automation_full.jpg", alt: "Industrial automation and process control systems", href: "/services/#sub-industrial-automation-services", Icon: Cpu },
   { label: "Construction", category: "Expertise from concept to completion", image: "/images/services/construction.jpg", alt: "Industrial construction and structural engineering", href: "/service/constructions/", Icon: HardHat },
 ];
 

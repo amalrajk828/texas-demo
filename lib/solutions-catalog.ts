@@ -89,7 +89,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Metering & Custody",
     subcategoryId: "sub-custody-control",
     subcategoryTitle: "Custody & Control",
-    subcategoryHref: "/solutions/#metering-custody",
+    subcategoryHref: "/solutions/#sub-custody-control",
     greyTag: "TURNKEY SYSTEMS",
     href: "/solutions/custody-fiscal-metering/",
     iconKey: "boxes",
@@ -111,7 +111,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Metering & Custody",
     subcategoryId: "sub-custody-control",
     subcategoryTitle: "Custody & Control",
-    subcategoryHref: "/solutions/#metering-custody",
+    subcategoryHref: "/solutions/#sub-custody-control",
     greyTag: "SUPERVISORY CONTROL",
     href: "/solutions/texaflow/",
     iconKey: "gauge",
@@ -133,7 +133,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Metering & Custody",
     subcategoryId: "sub-custody-control",
     subcategoryTitle: "Custody & Control",
-    subcategoryHref: "/solutions/#metering-custody",
+    subcategoryHref: "/solutions/#sub-custody-control",
     greyTag: "MIGRATION",
     href: "/solutions/metering-control-upgrades/",
     iconKey: "sliders",
@@ -155,7 +155,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Metering & Custody",
     subcategoryId: "sub-proving-sampling-loading",
     subcategoryTitle: "Proving, Sampling & Loading",
-    subcategoryHref: "/solutions/#metering-custody",
+    subcategoryHref: "/solutions/#sub-proving-sampling-loading",
     greyTag: "PROVERS · ISO 17025",
     href: "/solutions/proving-calibration/",
     iconKey: "wrench",
@@ -177,7 +177,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Metering & Custody",
     subcategoryId: "sub-proving-sampling-loading",
     subcategoryTitle: "Proving, Sampling & Loading",
-    subcategoryHref: "/solutions/#metering-custody",
+    subcategoryHref: "/solutions/#sub-proving-sampling-loading",
     greyTag: "CRUDE & PRODUCTS",
     href: "/solutions/sampling-blending/",
     iconKey: "droplets",
@@ -199,7 +199,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Metering & Custody",
     subcategoryId: "sub-proving-sampling-loading",
     subcategoryTitle: "Proving, Sampling & Loading",
-    subcategoryHref: "/solutions/#metering-custody",
+    subcategoryHref: "/solutions/#sub-proving-sampling-loading",
     greyTag: "TRUCK · RAIL · MARINE",
     href: "/solutions/loading-automation/",
     iconKey: "workflow",
@@ -223,7 +223,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Analyzers & Environment",
     subcategoryId: "sub-emissions-gas-quality",
     subcategoryTitle: "Emissions & Gas Quality",
-    subcategoryHref: "/solutions/#analyzers-environment",
+    subcategoryHref: "/solutions/#sub-emissions-gas-quality",
     greyTag: "COMPLIANCE",
     href: "/solutions/cems/",
     iconKey: "wind",
@@ -245,7 +245,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Analyzers & Environment",
     subcategoryId: "sub-emissions-gas-quality",
     subcategoryTitle: "Emissions & Gas Quality",
-    subcategoryHref: "/solutions/#analyzers-environment",
+    subcategoryHref: "/solutions/#sub-emissions-gas-quality",
     greyTag: "GC · LASER ANALYSIS",
     href: "/solutions/gas-quality-energy/",
     iconKey: "flame",
@@ -267,7 +267,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Analyzers & Environment",
     subcategoryId: "sub-analyzer-packages",
     subcategoryTitle: "Analyzer Packages",
-    subcategoryHref: "/solutions/#analyzers-environment",
+    subcategoryHref: "/solutions/#sub-analyzer-packages",
     greyTag: "SWAS · GC SHELTERS",
     href: "/solutions/analyzer-shelters/",
     iconKey: "building",
@@ -291,7 +291,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Automation & Digital",
     subcategoryId: "sub-process-automation",
     subcategoryTitle: "Process Automation",
-    subcategoryHref: "/solutions/#automation-digital",
+    subcategoryHref: "/solutions/#sub-process-automation",
     greyTag: "PLC · SCADA · VFD",
     href: "/solutions/process-automation/",
     iconKey: "cpu",
@@ -318,7 +318,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Automation & Digital",
     subcategoryId: "sub-process-automation",
     subcategoryTitle: "Process Automation",
-    subcategoryHref: "/solutions/#automation-digital",
+    subcategoryHref: "/solutions/#sub-process-automation",
     greyTag: "MULTI-VENDOR",
     href: "/solutions/system-integration/",
     iconKey: "layers",
@@ -340,7 +340,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Automation & Digital",
     subcategoryId: "sub-industrial-ai",
     subcategoryTitle: "Industrial AI",
-    subcategoryHref: "/solutions/#automation-digital",
+    subcategoryHref: "/solutions/#sub-industrial-ai",
     greyTag: "ASSET HEALTH",
     href: "/solutions/industrial-ai/",
     iconKey: "brain",
@@ -369,7 +369,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Packages, Control Rooms & QA",
     subcategoryId: "sub-engineered-packages",
     subcategoryTitle: "Engineered Packages",
-    subcategoryHref: "/solutions/#packages-control-rooms-qa",
+    subcategoryHref: "/solutions/#sub-engineered-packages",
     greyTag: "DOSING SKIDS",
     href: "/solutions/chemical-injection/",
     iconKey: "pipette",
@@ -391,7 +391,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Packages, Control Rooms & QA",
     subcategoryId: "sub-engineered-packages",
     subcategoryTitle: "Engineered Packages",
-    subcategoryHref: "/solutions/#packages-control-rooms-qa",
+    subcategoryHref: "/solutions/#sub-engineered-packages",
     greyTag: "UP TO SIL 3",
     href: "/solutions/engineered-packages/",
     iconKey: "sliders",
@@ -413,7 +413,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Packages, Control Rooms & QA",
     subcategoryId: "sub-control-rooms",
     subcategoryTitle: "Control Rooms",
-    subcategoryHref: "/solutions/#packages-control-rooms-qa",
+    subcategoryHref: "/solutions/#sub-control-rooms",
     greyTag: "ISO 11064",
     href: "/solutions/turnkey-control-rooms/",
     iconKey: "monitor",
@@ -443,7 +443,7 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     mainCategoryTitle: "Packages, Control Rooms & QA",
     subcategoryId: "sub-inspection-qa",
     subcategoryTitle: "Inspection & QA",
-    subcategoryHref: "/solutions/#packages-control-rooms-qa",
+    subcategoryHref: "/solutions/#sub-inspection-qa",
     greyTag: "NDT · CERTIFICATION",
     href: "/solutions/inspection-qa/",
     iconKey: "shield",
@@ -457,6 +457,38 @@ export const SOLUTIONS_CATALOG: SolutionCatalogEntry[] = [
     ],
   },
 ];
+
+export interface SolutionSubcategoryGroup {
+  id: string;
+  label: string;
+  mainCategoryId: SolutionMainCategoryId;
+  iconKey: NavHierarchyIconKey;
+  count: number;
+}
+
+export const SOLUTION_SUBCATEGORIES: SolutionSubcategoryGroup[] = (() => {
+  const map = new Map<string, SolutionSubcategoryGroup>();
+  for (const entry of SOLUTIONS_CATALOG) {
+    const existing = map.get(entry.subcategoryId);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      map.set(entry.subcategoryId, {
+        id: entry.subcategoryId,
+        label: entry.subcategoryTitle,
+        mainCategoryId: entry.mainCategoryId,
+        iconKey: entry.iconKey,
+        count: 1,
+      });
+    }
+  }
+  return Array.from(map.values());
+})();
+
+export const SOLUTION_SUBCATEGORY_PARENT_MAP: Record<string, SolutionMainCategoryId> =
+  Object.fromEntries(
+    SOLUTION_SUBCATEGORIES.map((sub) => [sub.id, sub.mainCategoryId])
+  ) as Record<string, SolutionMainCategoryId>;
 
 export function getSolutionsByCategory(categoryId: SolutionMainCategoryId): SolutionCatalogEntry[] {
   return SOLUTIONS_CATALOG.filter((item) => item.mainCategoryId === categoryId);

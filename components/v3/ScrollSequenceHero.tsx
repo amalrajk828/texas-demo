@@ -198,7 +198,7 @@ export const SHOWCASE_SLIDES = [
     panelDesc:
       "Where flow measurement challenges meet solutions. Expert metering consultants with in-depth knowledge of API, AGA, and custody metering standards.",
     panelCtaLabel: "Know More",
-    panelCtaHref: "/service/flow-measurement-solutions/",
+    panelCtaHref: "/services/#sub-flow-measurement-services",
   },
   {
     index: 2,
@@ -214,7 +214,7 @@ export const SHOWCASE_SLIDES = [
     panelDesc:
       "Your partner in inspecting excellence and testing confidence. ISO 14001:2015, ISO 45001:2018, and ISO 9001:2015 certified inspection and NDT services.",
     panelCtaLabel: "Know More",
-    panelCtaHref: "/service/inspection-testing/",
+    panelCtaHref: "/services/#inspection-testing",
   },
   {
     index: 3,
@@ -229,7 +229,7 @@ export const SHOWCASE_SLIDES = [
     panelDesc:
       "Empowering industries through industrial automation. PLC SCADA systems, control integration, and commissioning for oil & gas, manufacturing, and power generation.",
     panelCtaLabel: "Know More",
-    panelCtaHref: "/service/industrial-automation/",
+    panelCtaHref: "/services/#sub-industrial-automation-services",
   },
 ];
 
@@ -237,7 +237,7 @@ const SERVICE_ITEMS = [
   {
     number: "01",
     title: "Flow Measurement & Control",
-    href: "/service/flow-measurement-solutions/",
+    href: "/services/#sub-flow-measurement-services",
     desc: "Custody transfer fiscal metering, ultrasonic flow computers & automated skids.",
     rotation: -2.5,
     offsetX: 0,
@@ -251,7 +251,7 @@ const SERVICE_ITEMS = [
   {
     number: "02",
     title: "Inspection & Testing",
-    href: "/service/inspection-testing/",
+    href: "/services/#inspection-testing",
     desc: "Certified NDT, advanced ultrasonic, statutory crane & lifting compliance.",
     rotation: 0,
     offsetX: 0,
@@ -266,7 +266,7 @@ const SERVICE_ITEMS = [
   {
     number: "03",
     title: "Industrial Automation",
-    href: "/service/industrial-automation/",
+    href: "/services/#sub-industrial-automation-services",
     desc: "Turnkey PLC/SCADA systems, telemetry, HMI & Mitsubishi Electric engineering.",
     rotation: 2.5,
     offsetX: 0,

@@ -289,7 +289,7 @@ const serviceCards = [
     title: "Flow Measurement & Control System Solutions",
     description:
       "Custody transfer fiscal metering, flow computer configuration, calibration, and turnkey control system integration across upstream and downstream facilities.",
-    href: "/service/flow-measurement-solutions/",
+    href: "/services/#sub-flow-measurement-services",
     index: "01",
     tags: ["Custody Transfer", "Calibration", "Flow Computers"],
   },
@@ -298,7 +298,7 @@ const serviceCards = [
     title: "Inspection and Testing Solutions",
     description:
       "Advanced Non-Destructive Testing (NDT), lifting equipment inspection, metallurgical analysis (PMI), and pressure vessel certification to international standards.",
-    href: "/service/inspection-testing/",
+    href: "/services/#inspection-testing",
     index: "02",
     tags: ["NDT", "PMI", "Pressure Vessels"],
   },
@@ -307,7 +307,7 @@ const serviceCards = [
     title: "Industrial Process Automation Solutions",
     description:
       "Complete PLC SCADA integration, HMI design, distributed telemetry, and factory automation powered by authorized partnerships with Mitsubishi Electric and ICONICS.",
-    href: "/service/industrial-automation/",
+    href: "/services/#sub-industrial-automation-services",
     index: "03",
     tags: ["PLC", "SCADA", "HMI"],
   },

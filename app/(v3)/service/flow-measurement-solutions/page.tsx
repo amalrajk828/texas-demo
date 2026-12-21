@@ -1,9 +1,5 @@
-import type { Metadata } from "next";
-import { RedesignedServiceTemplate } from "@/components/v3/service";
-import { flowMeasurementData } from "@/lib/services/flow-measurement-solutions";
-
-export const metadata: Metadata = flowMeasurementData.meta;
+import { redirect } from "next/navigation";
 
 export default function FlowMeasurementPage() {
-  return <RedesignedServiceTemplate data={flowMeasurementData} />;
+  redirect("/services/#flow-measurement-calibration");
 }

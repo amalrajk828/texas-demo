@@ -1,34 +1,66 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import {
   SOLUTION_MAIN_CATEGORIES,
+  SOLUTION_SUBCATEGORIES,
+  SOLUTION_SUBCATEGORY_PARENT_MAP,
   SOLUTIONS_CATALOG,
   type SolutionMainCategoryId,
 } from "@/lib/solutions-catalog";
 import { useCategoryHashFilter } from "@/lib/useCategoryHashFilter";
-import CategoryFilterBar from "@/components/v3/CategoryFilterBar";
+import CategoryFilterBar, { SubcategoryFilterBar } from "@/components/v3/CategoryFilterBar";
 import { ProductHierarchyIcon } from "@/components/v3/productIcons";
 import "@/components/v3/service/cap-card-pinned.css";
 
 const SOLUTION_CATEGORY_IDS = SOLUTION_MAIN_CATEGORIES.map((c) => c.id);
 
 export default function SolutionsHubCatalog() {
-  const { activeCategory, selectCategory } = useCategoryHashFilter<SolutionMainCategoryId>({
+  const {
+    activeCategory,
+    activeSubcategory,
+    selectCategory,
+    selectSubcategory,
+  } = useCategoryHashFilter<SolutionMainCategoryId>({
     validIds: SOLUTION_CATEGORY_IDS,
     containerId: "all-solutions",
     basePath: "/solutions/",
+    subCategoryParentMap: SOLUTION_SUBCATEGORY_PARENT_MAP,
   });
 
-  const visibleSolutions =
-    activeCategory === "all"
-      ? SOLUTIONS_CATALOG
-      : SOLUTIONS_CATALOG.filter((s) => s.mainCategoryId === activeCategory);
+  const activeCategoryMeta = useMemo(
+    () => SOLUTION_MAIN_CATEGORIES.find((c) => c.id === activeCategory) || null,
+    [activeCategory]
+  );
+
+  const subCategoriesForActive = useMemo(() => {
+    if (activeCategory === "all") return [];
+    const list = SOLUTION_SUBCATEGORIES.filter((s) => s.mainCategoryId === activeCategory);
+    return list.length > 1 ? list : [];
+  }, [activeCategory]);
+
+  const activeCategoryTotal = useMemo(
+    () =>
+      activeCategory === "all"
+        ? SOLUTIONS_CATALOG.length
+        : SOLUTIONS_CATALOG.filter((s) => s.mainCategoryId === activeCategory).length,
+    [activeCategory]
+  );
+
+  const visibleSolutions = useMemo(
+    () =>
+      SOLUTIONS_CATALOG.filter((s) => {
+        if (activeCategory !== "all" && s.mainCategoryId !== activeCategory) return false;
+        if (activeSubcategory !== "all" && s.subcategoryId !== activeSubcategory) return false;
+        return true;
+      }),
+    [activeCategory, activeSubcategory]
+  );
 
   return (
-    <div id="all-solutions" className="space-y-12 sm:space-y-16 scroll-mt-28">
+    <div id="all-solutions" className="scroll-mt-28">
       {/* Category Filter Bar — mobile Filter button + desktop pills */}
       <CategoryFilterBar<SolutionMainCategoryId>
         ariaLabel="Filter solutions by business domain"
@@ -43,6 +75,17 @@ export default function SolutionsHubCatalog() {
         }))}
         activeCategory={activeCategory}
         onSelectCategory={selectCategory}
+        className={subCategoriesForActive.length > 0 ? "mb-4" : "mb-10 sm:mb-12"}
+      />
+
+      {/* Sub-category Filter Pills (shown below primary filter when domain has multiple groups) */}
+      <SubcategoryFilterBar
+        ariaLabel={`Filter ${activeCategoryMeta?.shortTitle || "solution"} sub-categories`}
+        allLabel={`All ${activeCategoryMeta?.shortTitle} (${activeCategoryTotal})`}
+        subcategories={subCategoriesForActive}
+        activeSubcategory={activeSubcategory}
+        onSelectSubcategory={selectSubcategory}
+        className="mb-10 sm:mb-12"
       />
 
       {/* Unified Solutions Card Grid — Pinned-Note Card Design adapted from Service Pages */}

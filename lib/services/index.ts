@@ -24,11 +24,36 @@ const STATIC_SERVICES: Record<string, ServicePageData> = {
 // Typed registry data
 const registry = rawRegistry as Record<string, ServicePageData>;
 
-function withHeroImageOverride(data: ServicePageData): ServicePageData {
+const CATEGORY_BREADCRUMB_TO_FILTER: Record<string, string> = {
+  "/service/flow-measurement-solutions/": "/services/#sub-flow-measurement-services",
+  "/service/inspection-testing/": "/services/#inspection-testing",
+  "/service/industrial-automation/": "/services/#sub-industrial-automation-services",
+};
+
+function withNormalizedServiceData(data: ServicePageData): ServicePageData {
   const overrideSrc = resolveServiceHeroImage(data.slug, "");
-  if (!overrideSrc) return data;
+  const normalizedBreadcrumbs = data.breadcrumbs?.map((crumb, idx) => {
+    if (!crumb.href) return crumb;
+    if (CATEGORY_BREADCRUMB_TO_FILTER[crumb.href]) {
+      return { ...crumb, href: CATEGORY_BREADCRUMB_TO_FILTER[crumb.href] };
+    }
+    if (
+      idx < (data.breadcrumbs?.length || 0) - 1 &&
+      crumb.href === "/service/flow-meter-calibration/" &&
+      data.slug !== "flow-meter-calibration"
+    ) {
+      return { ...crumb, href: "/services/#sub-flow-calibration-lab" };
+    }
+    return crumb;
+  });
+
+  if (!overrideSrc) {
+    return normalizedBreadcrumbs ? { ...data, breadcrumbs: normalizedBreadcrumbs } : data;
+  }
+
   return {
     ...data,
+    breadcrumbs: normalizedBreadcrumbs || data.breadcrumbs,
     heroImage: {
       src: overrideSrc,
       alt: data.heroImage?.alt || `${data.title} engineering services`,
@@ -38,7 +63,7 @@ function withHeroImageOverride(data: ServicePageData): ServicePageData {
 
 export function getServiceData(slug: string): ServicePageData | undefined {
   if (STATIC_SERVICES[slug]) {
-    return withHeroImageOverride(STATIC_SERVICES[slug]);
+    return withNormalizedServiceData(STATIC_SERVICES[slug]);
   }
 
   const raw = registry[slug];
@@ -56,7 +81,7 @@ export function getServiceData(slug: string): ServicePageData | undefined {
     };
   }
 
-  return withHeroImageOverride(
+  return withNormalizedServiceData(
     applyServiceUpdates({
       ...raw,
       capabilities,
@@ -64,10 +89,18 @@ export function getServiceData(slug: string): ServicePageData | undefined {
   );
 }
 
+const REDIRECTED_SERVICE_HUBS = new Set([
+  "flow-measurement-solutions",
+  "inspection-testing",
+  "industrial-automation",
+]);
+
 export function getAllServiceSlugs(): string[] {
   const staticSlugs = Object.keys(STATIC_SERVICES);
   const dynamicSlugs = Object.keys(registry);
-  return Array.from(new Set([...staticSlugs, ...dynamicSlugs]));
+  return Array.from(new Set([...staticSlugs, ...dynamicSlugs])).filter(
+    (slug) => !REDIRECTED_SERVICE_HUBS.has(slug)
+  );
 }
 
 export function getMigratedServiceSlugs(): string[] {
