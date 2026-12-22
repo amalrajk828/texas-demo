@@ -288,8 +288,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     label: "Products",
-    // Automatically targets first dropdown child
-    href: PRODUCTS_CHILDREN[0]?.href || "/products/",
+    href: "/products/",
     id: "link-products",
     sectionId: "products",
     children: PRODUCTS_CHILDREN,
