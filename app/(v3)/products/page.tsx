@@ -266,7 +266,7 @@ export default function ProductsPage() {
         flatBg={true}
       />
 
-      {/* ── 2. Product Catalog Layout Switcher (Method 1 vs Method 2 Preview) ── */}
+      {/* ── 2. Product Catalog Layout Switcher (Original + Preview Modes) ── */}
       <Section tone="light" className="!bg-[#ffffff] !pt-8">
         <Container>
           <ProductsPreviewSwitcher

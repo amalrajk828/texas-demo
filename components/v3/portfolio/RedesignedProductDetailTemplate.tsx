@@ -371,63 +371,64 @@ export default function RedesignedProductDetailTemplate({
         </Container>
       </nav>
 
-      {/* ── 2. Overview (Long Description + Quick Facts Card) ── */}
+      {/* ── 2. Overview (Centered Heading -> Paragraphs -> Quick Specs Table) ── */}
       {(product.longDescription || product.geoSummary) && (
         <div id="overview">
           <Section tone="light">
             <Container>
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                {/* Left: Detailed Overview */}
-                <div className="lg:col-span-7">
-                  <SectionHeading
-                    eyebrow="Overview"
-                    title="System Architecture & Performance"
-                    className="!mb-5 text-left"
-                  />
-                  {product.longDescription ? (
-                    <div className="space-y-4 text-[15px] sm:text-[16px] text-[#4b5563] leading-relaxed">
-                      {product.longDescription.split("\n\n").map((para, idx) => (
-                        <p key={idx}>{para}</p>
-                      ))}
-                    </div>
-                  ) : (
-                    product.geoSummary && (
-                      <p className="text-[15px] sm:text-[16px] text-[#4b5563] leading-relaxed">
-                        {product.geoSummary}
-                      </p>
-                    )
-                  )}
-                </div>
+              <SectionHeading
+                eyebrow="Overview"
+                title="System Architecture & Performance"
+                align="center"
+                className="max-w-[54rem] mx-auto mb-6"
+              />
 
-                {/* Right: Quick Facts Card */}
-                {product.quickFacts && product.quickFacts.length > 0 && (
-                  <div className="lg:col-span-5">
-                    <div className="card-glass-static rounded-[30px] p-7">
-                      <div className="flex items-center gap-2 pb-4 mb-4 border-b border-black/[0.08]">
-                        <div className="w-8 h-8 rounded-[10px] bg-white/85 border border-black/[0.06] flex items-center justify-center text-[#8a302f] shadow-2xs">
-                          <CheckCircle2 className="w-4 h-4" />
-                        </div>
-                        <h3 className="font-heading text-[17px] font-bold text-[#111827]">
-                          Quick Specifications
-                        </h3>
-                      </div>
-
-                      <dl className="space-y-3.5 text-[14px]">
-                        {product.quickFacts.map((fact, idx) => (
-                          <div key={idx} className="flex justify-between items-center py-1 border-b border-black/[0.06] last:border-b-0">
-                            <dt className="text-[#374151] font-mono text-[12.5px] uppercase tracking-wider">
-                              {fact.label}
-                            </dt>
-                            <dd className="font-semibold text-[#111827] text-right">
-                              {fact.value}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
+              <div className="max-w-[880px] mx-auto text-left sm:text-center mb-10">
+                {product.longDescription ? (
+                  <div className="space-y-4 text-[15px] sm:text-[16px] text-[#4b5563] leading-relaxed">
+                    {product.longDescription.split("\n\n").map((para, idx) => (
+                      <p key={idx}>{para}</p>
+                    ))}
                   </div>
+                ) : (
+                  product.geoSummary && (
+                    <p className="text-[15px] sm:text-[16px] text-[#4b5563] leading-relaxed">
+                      {product.geoSummary}
+                    </p>
+                  )
                 )}
               </div>
+
+              {product.quickFacts && product.quickFacts.length > 0 && (
+                <div className="max-w-[760px] mx-auto">
+                  <div className="card-glass-static rounded-[30px] p-7">
+                    <div className="flex items-center gap-2 pb-4 mb-4 border-b border-black/[0.08]">
+                      <div className="w-8 h-8 rounded-[10px] bg-white/85 border border-black/[0.06] flex items-center justify-center text-[#8a302f] shadow-2xs">
+                        <CheckCircle2 className="w-4 h-4" />
+                      </div>
+                      <h3 className="font-heading text-[17px] font-bold text-[#111827]">
+                        Quick Specifications
+                      </h3>
+                    </div>
+
+                    <dl className="space-y-3.5 text-[14px]">
+                      {product.quickFacts.map((fact, idx) => (
+                        <div
+                          key={idx}
+                          className="flex justify-between items-center gap-4 py-1 border-b border-black/[0.06] last:border-b-0"
+                        >
+                          <dt className="text-[#374151] font-mono text-[12.5px] uppercase tracking-wider">
+                            {fact.label}
+                          </dt>
+                          <dd className="font-semibold text-[#111827] text-right">
+                            {fact.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
+              )}
             </Container>
           </Section>
         </div>
@@ -504,40 +505,61 @@ export default function RedesignedProductDetailTemplate({
         <div id="models">
           <Section tone="light" className="!pt-0">
             <Container size="narrow">
-              <div className="rounded-3xl border border-black/[0.08] bg-white overflow-hidden shadow-xs">
-                <div className="px-6 py-4 bg-[#171717] text-white flex items-center justify-between">
-                  <h3 className="font-heading text-[16px] font-bold">
+              <div className="card-glass-static rounded-[20px] overflow-hidden">
+                <div className="px-6 py-4 bg-white/35 border-b border-[rgba(125,144,158,0.3)] flex items-center justify-between gap-3">
+                  <h3
+                    className="!font-heading text-[13px] font-bold uppercase tracking-wider"
+                    style={{ color: "var(--brand-action, #8a302f)" }}
+                  >
                     Model &amp; Series Selection Matrix
                   </h3>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-white/75">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#334155]">
                     {product.subModels.length} Configurations
                   </span>
                 </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse text-[13.5px]">
+                <div className="overflow-x-auto focus-within:ring-2 focus-within:ring-[#8a302f]/20">
+                  <table className="tts-data-table w-full text-left border-collapse text-[14px]">
                     <thead>
-                      <tr className="bg-[#f8f7f5] border-b border-black/[0.08] text-[11.5px] font-mono uppercase tracking-wider text-[#595956]">
-                        <th className="py-3 px-5">Model / Series</th>
-                        <th className="py-3 px-5">Application &amp; Architecture</th>
-                        <th className="py-3 px-5">Key Rating</th>
+                      <tr className="border-none" style={{ backgroundColor: "var(--brand-action, #8a302f)" }}>
+                        <th
+                          className="py-3.5 px-6 text-[11px] font-bold uppercase tracking-[0.08em] text-white"
+                          style={{ backgroundColor: "var(--brand-action, #8a302f)" }}
+                        >
+                          Model / Series
+                        </th>
+                        <th
+                          className="py-3.5 px-6 text-[11px] font-bold uppercase tracking-[0.08em] text-white"
+                          style={{ backgroundColor: "var(--brand-action, #8a302f)" }}
+                        >
+                          Application &amp; Architecture
+                        </th>
+                        <th
+                          className="py-3.5 px-6 text-[11px] font-bold uppercase tracking-[0.08em] text-white"
+                          style={{ backgroundColor: "var(--brand-action, #8a302f)" }}
+                        >
+                          Key Rating
+                        </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-black/[0.06]">
+                    <tbody className="divide-y divide-[rgba(125,144,158,0.28)]">
                       {product.subModels.map((m) => (
-                        <tr key={m.name} className="hover:bg-[#f8f7f5]/60">
-                          <td className="py-3.5 px-5 font-heading font-bold text-[#171717]">
+                        <tr
+                          key={m.name}
+                          className="transition-colors duration-200 hover:bg-[#8a302f]/[0.05] focus-within:bg-[#8a302f]/[0.06]"
+                        >
+                          <td className="py-3.5 px-6 font-semibold text-[#111827]">
                             <div>{m.name}</div>
                             {m.standards && (
-                              <span className="text-[11px] font-mono font-normal text-[#6b7280] block mt-0.5">
+                              <span className="text-[11px] font-mono font-normal text-[#475569] block mt-0.5">
                                 {m.standards}
                               </span>
                             )}
                           </td>
-                          <td className="py-3.5 px-5 text-[#374151]">
-                            <div className="font-medium text-[#171717] mb-0.5">{m.tagline}</div>
-                            <div className="text-[12.5px] text-[#595956]">{m.specs}</div>
+                          <td className="py-3.5 px-6 text-[#1a1a1a]/90">
+                            <div className="font-medium text-[#111827] mb-0.5">{m.tagline}</div>
+                            <div className="text-[13px] text-[#334155]">{m.specs}</div>
                           </td>
-                          <td className="py-3.5 px-5 font-mono text-[12px] font-semibold text-[#8a302f] whitespace-nowrap">
+                          <td className="py-3.5 px-6 font-mono text-[12px] font-semibold text-[#8a302f] whitespace-nowrap">
                             {m.pdfUrl ? (
                               <a
                                 href={m.pdfUrl}

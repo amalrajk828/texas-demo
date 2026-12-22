@@ -33,7 +33,7 @@ export default function ProductsPreviewSwitcher({
   products,
   categoryShortcuts,
 }: ProductsPreviewSwitcherProps) {
-  const [activeMethod, setActiveMethod] = useState<PreviewMethod>("disciplines");
+  const [activeMethod, setActiveMethod] = useState<PreviewMethod>("original");
 
   // Sync ?preview=... query param cleanly without synchronous setState in effect
   useEffect(() => {
@@ -78,7 +78,7 @@ export default function ProductsPreviewSwitcher({
             {activeMethod === "disciplines"
               ? "Recommended: 6 visual discipline cards (homepage frosted slate + Texas logo prism) with a simple 75-product catalog directly below."
               : activeMethod === "original"
-              ? "Original: All 15 product line Mountain Cards grouped under 4 pillars with Direct Sub-Categories pill boxes."
+              ? "Catalog · 75 Products: All 75 Excel product families with 2-tier pillar/category filters, search, pagination, and Services-style cards."
               : activeMethod === "method1"
               ? "Method 1: Clean 4 Main Pillar cards matching your top Navbar + instant quick search across all live models."
               : "Method 2: Unified 9-category SaaS overview with Cmd+K palette, Featured Bento, and Industry filtering."}
@@ -93,6 +93,21 @@ export default function ProductsPreviewSwitcher({
           <button
             type="button"
             role="tab"
+            aria-selected={activeMethod === "original"}
+            onClick={() => selectMethod("original")}
+            className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${
+              activeMethod === "original"
+                ? "bg-[#8a302f] text-white shadow-xs"
+                : "text-[#4a4846] hover:text-[#8a302f] hover:bg-[#f8f7f5]"
+            }`}
+          >
+            <History className="w-4 h-4" aria-hidden="true" />
+            <span>Catalog · 75 Products</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
             aria-selected={activeMethod === "disciplines"}
             onClick={() => selectMethod("disciplines")}
             className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${
@@ -103,21 +118,6 @@ export default function ProductsPreviewSwitcher({
           >
             <Compass className="w-4 h-4" aria-hidden="true" />
             <span>6 Disciplines · Visual Catalog</span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeMethod === "original"}
-            onClick={() => selectMethod("original")}
-            className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${
-              activeMethod === "original"
-                ? "bg-[#4a4846] text-white shadow-xs"
-                : "text-[#4a4846] hover:text-[#171717] hover:bg-[#f8f7f5]"
-            }`}
-          >
-            <History className="w-4 h-4" aria-hidden="true" />
-            <span>Original · 15 Lines</span>
           </button>
 
           <button
@@ -160,18 +160,18 @@ export default function ProductsPreviewSwitcher({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-[12px] font-mono uppercase tracking-wider text-[#8b1e1e] font-bold block mb-1">
-                Equipment Spectrum
+                Complete Equipment Spectrum
               </span>
               <h2 className="font-heading text-[28px] sm:text-[40px] font-bold text-[#171717] leading-tight">
-                Explore 15 Specialized Product Lines
+                Explore All 75 Industrial Products
               </h2>
             </div>
             <span className="text-[#7a7773] text-[13px] font-mono font-medium">
-              15 Product Categories &amp; Flagship Lines Cataloged
+              75 Product Families Across 4 Pillars &amp; 13 Categories
             </span>
           </div>
 
-          <ProductsPillarDirectory categories={categories} />
+          <ProductsPillarDirectory categories={categories} products={products} />
         </>
       ) : activeMethod === "method1" ? (
         <ProductsMethod1View

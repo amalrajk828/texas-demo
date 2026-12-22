@@ -181,6 +181,7 @@ export interface ProductCardProps {
   tint?: CardTint;
   radialColor?: string;
   variant?: "cutout" | "cover";
+  cutoutMultiply?: boolean;
   dataTags?: string;
   className?: string;
 }
@@ -203,6 +204,7 @@ export default function ProductCard({
   tint,
   radialColor = "#ffffff",
   variant = "cover",
+  cutoutMultiply = false,
   dataTags,
   className = "",
 }: ProductCardProps) {
@@ -214,7 +216,8 @@ export default function ProductCard({
   const radialBg = `radial-gradient(circle at 50% 38%, ${hexToRgba(radialColor, 0.65)} 0%, ${hexToRgba(radialColor, 0.1)} 72%), linear-gradient(160deg, ${resolvedTint.t1}, ${resolvedTint.t2})`;
 
   const resolvedSrc = imageSrc?.trim() || "";
-  const isWhiteStudioCutout = resolvedSrc.startsWith("/images/texas-services-cards/");
+  const isWhiteStudioCutout =
+    cutoutMultiply || resolvedSrc.startsWith("/images/texas-services-cards/");
 
   return (
     <Link
@@ -311,8 +314,10 @@ export interface ProductShowcaseGridItem {
   imageSrc?: string | null;
   imageAlt?: string;
   description?: string | null;
+  statementHtml?: string | null;
   highlightTerms?: string[];
   variant?: "cutout" | "cover";
+  cutoutMultiply?: boolean;
 }
 
 interface ProductShowcaseGridProps {
@@ -393,12 +398,14 @@ export function ProductShowcaseGrid({ items, className = "" }: ProductShowcaseGr
         >
           <ProductCard
             variant={item.variant || "cover"}
+            cutoutMultiply={item.cutoutMultiply}
             href={item.href}
             title={item.title}
             label={item.label}
             imageSrc={item.imageSrc}
             imageAlt={item.imageAlt}
             description={item.description}
+            statementHtml={item.statementHtml}
             highlightTerms={item.highlightTerms}
             index={idx}
             isVisible={visibleKeys.has(item.key)}
