@@ -134,8 +134,9 @@ export function resolveLinkedCardVisual(
   if (route.startsWith("/portfolio/") && route !== "/portfolio/") {
     const slug = route.replace(/^\/portfolio\//, "").replace(/\/$/, "");
     const prod = getProductBySlug(slug);
-    if (prod?.heroImage) {
-      return { imageSrc: prod.heroImage, variant: inferVariant(prod.heroImage, prod.fit) };
+    const imgSrc = prod?.image || prod?.heroImage;
+    if (imgSrc) {
+      return { imageSrc: imgSrc, variant: inferVariant(imgSrc, prod.fit) };
     }
     return null;
   }

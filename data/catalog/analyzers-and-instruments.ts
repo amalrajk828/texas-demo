@@ -1,4 +1,4 @@
-﻿import type { Product } from "@/lib/products";
+import type { Product } from "@/lib/products";
 
 export const ANALYZERS_AND_INSTRUMENTS_PRODUCTS: Product[] = [
   // ══ FIELD INSTRUMENTS ADDITIONS ══
@@ -7,7 +7,7 @@ export const ANALYZERS_AND_INSTRUMENTS_PRODUCTS: Product[] = [
     name: "Pressure Gauges & Switches",
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
-    image: "/images/field_instruments/pressure_sensors/1.png",
+    image: "/images/product-photos/25-pressure-gauges-switches.png",
     tag: "Autocontrol · Process Instrumentation",
     brand: "Autocontrol · Multi-OEM",
     series: "Bourdon · DP · Diaphragm",
@@ -40,7 +40,7 @@ export const ANALYZERS_AND_INSTRUMENTS_PRODUCTS: Product[] = [
     name: "Diaphragm Seals (Direct-Mount & Capillary, SIL-2)",
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
-    image: "/images/field_instruments/pressure_sensors/1.png",
+    image: "/images/product-photos/26-diaphragm-seals.png",
     tag: "Process Isolation · SIL-2",
     brand: "Autocontrol · Multi-OEM",
     series: "Flanged · Threaded · Capillary",
@@ -72,7 +72,7 @@ export const ANALYZERS_AND_INSTRUMENTS_PRODUCTS: Product[] = [
     name: "Instrument Valves & Manifolds (2/3/5-Way)",
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
-    image: "/images/services/torque.png",
+    image: "/images/product-photos/27-instrument-valves-manifolds.png",
     tag: "Autocontrol · Instrumentation Valves",
     brand: "Autocontrol · Multi-OEM",
     series: "2-Way · 3-Way · 5-Way Manifolds",
@@ -104,7 +104,7 @@ export const ANALYZERS_AND_INSTRUMENTS_PRODUCTS: Product[] = [
     name: "Temperature Gauges & Barstock Thermowells",
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
-    image: "/images/field_instruments/temperature_sensors/2.png",
+    image: "/images/product-photos/29-temperature-gauges-thermowells.png",
     tag: "ASME PTC 19.3 TW · Bimetal & Gas-Filled",
     brand: "Autocontrol · Multi-OEM",
     series: "Bimetal · Gas-Filled · Thermowells",
@@ -136,7 +136,7 @@ export const ANALYZERS_AND_INSTRUMENTS_PRODUCTS: Product[] = [
     name: "Signal Conditioners, PID Controllers & Data Loggers",
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
-    image: "/images/industrial_automation/converters/1.png",
+    image: "/images/product-photos/30-signal-conditioners-controllers-data-loggers.png",
     tag: "NOVUS Automation",
     brand: "NOVUS Automation",
     series: "FieldLogger · LogBox · N1050/N1200",
@@ -168,7 +168,7 @@ export const ANALYZERS_AND_INSTRUMENTS_PRODUCTS: Product[] = [
     name: "Magnetostrictive, Laser & Magnetic Level Gauges",
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
-    image: "/images/field_instruments/level_sensors/1.png",
+    image: "/images/product-photos/32-magnetostrictive-laser-magnetic-level-gauges.png",
     tag: "Magnetic · Magnetostrictive · Laser",
     brand: "Tek-Trol · SICK · Multi-OEM",
     series: "MLG · Magnetostrictive · Laser",
