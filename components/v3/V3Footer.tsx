@@ -12,7 +12,6 @@ const PARTNER_LOGOS = [
   { name: "Rockwin Flowmeters", src: "/about/rockwin.jpg" },
   { name: "Faure Herman", src: "/about/faure-herman.jpg" },
   { name: "Euromag", src: "/about/euromag.jpg" },
-  { name: "HMS Networks", src: "/about/hms-networks.jpg" },
   { name: "KEM Kuppers", src: "/about/kem-kuppers.png" },
   { name: "Omni Flow Computers", src: "/about/omni.png" },
   { name: "Pyrotech", src: "/about/pyrotech.jpg" },

@@ -295,33 +295,6 @@ export const PARTNERS: Partner[] = [
     ],
   },
   {
-    slug: "hms-networks",
-    name: "HMS Networks",
-    logo: "/about/hms-networks.jpg",
-    country: "SWE",
-    relationship: "Distributor",
-    product: "Industrial Comms & IIoT",
-    description:
-      "Hardware meets software — Anybus gateways, Ewon remote solutions (Talk2M, Cosy+ VPN), Intesis building automation, IXXAT CAN/safety, and Red Lion networking.",
-    href: "/service/industrial-automation/",
-    features: [
-      "Anybus protocol gateways & converters",
-      "Ewon remote VPN access (Talk2M, Cosy+)",
-      "Intesis building automation integration",
-      "IXXAT CAN bus & safety communication",
-      "Red Lion industrial networking & HMI",
-      "IIoT edge connectivity platforms",
-    ],
-    applications: [
-      "Industrial machine connectivity",
-      "Remote monitoring & diagnostics",
-      "Building management system integration",
-      "Legacy PLC network modernization",
-      "CAN bus & safety network bridging",
-      "SCADA data acquisition over IP",
-    ],
-  },
-  {
     slug: "pyrotech-workspace",
     name: "Pyrotech Workspace",
     logo: "/about/pyrotech.jpg",
@@ -435,7 +408,7 @@ export const STRATEGIC_PARTNERS: Partner[] = [
   {
     slug: "texaflow",
     name: "Texaflow",
-    logo: "/about/texaflow.svg",
+    logo: "/about/texaflow-logo.svg",
     country: "UAE",
     relationship: "Proprietary Solution",
     product: "Integrated Custody Transfer Control System",

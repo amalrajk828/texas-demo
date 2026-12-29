@@ -87,14 +87,6 @@
     "spread": 1,
     "reason": "edge-median"
   },
-  "hms-networks": {
-    "name": "HMS Networks",
-    "logo": "/about/hms-networks.jpg",
-    "bg": "#FFFFFF",
-    "fallback": false,
-    "spread": 0,
-    "reason": "edge-median"
-  },
   "pyrotech-workspace": {
     "name": "Pyrotech Workspace",
     "logo": "/about/pyrotech.jpg",
@@ -129,8 +121,8 @@
   },
   "texaflow": {
     "name": "Texaflow",
-    "logo": "/about/texaflow.svg",
-    "bg": "#A11E22",
+    "logo": "/about/texaflow-logo.svg",
+    "bg": "#FFFFFF",
     "fallback": false,
     "spread": 0,
     "reason": "edge-median"

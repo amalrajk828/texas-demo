@@ -153,7 +153,7 @@ export default function ProductsPillarDirectory({
     });
     categories.forEach((c) => {
       const norm = normalizeProductPath(c.href);
-      if (!byParent.has(norm)) byParent.set(norm, c.image);
+      byParent.set(norm, c.image);
     });
 
     const parentMap: Record<string, string> = {};
@@ -379,7 +379,9 @@ export default function ProductsPillarDirectory({
         <div className="mb-14 scroll-mt-[88px]">
           <ProductShowcaseGrid
             items={currentItems.map(({ fam, image, description }) => {
-              const isTransparent = TRANSPARENT_CUTOUT_PATHS.has(image);
+              const isTransparent =
+                TRANSPARENT_CUTOUT_PATHS.has(image) ||
+                (image.startsWith("/images/product-photos/") && image.endsWith(".png"));
               const isWhiteCutout = WHITE_BG_CUTOUT_PATHS.has(image);
               return {
                 key: `${fam.no}-${fam.href}-${page}`,

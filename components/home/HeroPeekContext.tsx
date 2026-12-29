@@ -24,11 +24,13 @@ export interface HeroPeekContextValue {
   isReducedMotion: boolean;
   heroCtaVisible: boolean;
   userHasScrolledPastTop: boolean;
+  restartCount: number;
   enterPeek: () => void;
   markPeekSettled: () => void;
   startRestart: () => void;
   completeRestart: () => void;
   resetForMediaSwap: () => void;
+  restartFromHome: () => void;
 }
 
 const HeroPeekContext = createContext<HeroPeekContextValue | null>(null);
@@ -40,6 +42,7 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
   const [isPeekSettled, setIsPeekSettled] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
   const [userHasScrolledPastTop, setUserHasScrolledPastTop] = useState(false);
+  const [restartCount, setRestartCount] = useState(0);
 
   const phaseRef = useRef<HeroPhase>("playing");
   const nearTopRef = useRef(true);
@@ -89,6 +92,33 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
     setIsPeekSettled(false);
     updatePhase("playing");
   }, [updatePhase]);
+
+  const restartFromHome = useCallback(() => {
+    nearTopRef.current = true;
+    setIsNearTop(true);
+    setUserHasScrolledPastTop(false);
+    setShouldBounce(false);
+    setIsPeekSettled(false);
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.remove("home-early-scroll");
+    }
+    if (phaseRef.current === "peek") {
+      updatePhase("restarting");
+    } else if (phaseRef.current === "playing") {
+      setRestartCount((c) => c + 1);
+    }
+  }, [updatePhase]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onHomeRestart = () => {
+      restartFromHome();
+    };
+    window.addEventListener("tts:home-restart", onHomeRestart);
+    return () => {
+      window.removeEventListener("tts:home-restart", onHomeRestart);
+    };
+  }, [restartFromHome]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -177,11 +207,13 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
       isReducedMotion,
       heroCtaVisible,
       userHasScrolledPastTop,
+      restartCount,
       enterPeek,
       markPeekSettled,
       startRestart,
       completeRestart,
       resetForMediaSwap,
+      restartFromHome,
     }),
     [
       phase,
@@ -192,11 +224,13 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
       isReducedMotion,
       heroCtaVisible,
       userHasScrolledPastTop,
+      restartCount,
       enterPeek,
       markPeekSettled,
       startRestart,
       completeRestart,
       resetForMediaSwap,
+      restartFromHome,
     ]
   );
 

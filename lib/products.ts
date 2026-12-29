@@ -1200,7 +1200,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "GENESIS64",
     category: "SCADA & HMI",
     parentPath: "/products/iconics",
-    image: "/images/iconics/GENESIS64.webp",
+    image: "/images/product-photos/scada-historian-cutout.png",
     tag: "SCADA & IIoT Supervision",
     description:
       "GENESIS64 is an enterprise 64-bit, web-enabled SCADA and HMI software suite designed for real-time visualization, monitoring, and control of industrial processes. Built on a modern, scalable architecture, GENESIS64 provides advanced analytics, alarm management, historical data logging, and analytics. It supports seamless integration with PLCs, DCS, and field devices, making it suitable for industrial, infrastructure, and energy applications.",
@@ -1895,7 +1895,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "Flow Metering Skid",
     category: "Custody Metering Solutions",
     parentPath: "/products/custody-metering-solutions",
-    image: "/images/flow_metering_skid/1.png",
+    image: "/images/product-photos/skid-custody-cutout.png",
     tag: "Turnkey Metering Skid",
     description:
       "FLOWSKID flow metering systems provide a complete turnkey gas metering solution engineered for fiscal custody transfer applications. Each skid is engineered and pre-assembled to deliver accurate, repeatable, and fully compliant custody transfer measurement for natural gas and process gas applications — reducing on-site integration effort, minimizing project risk, and accelerating commissioning.",
@@ -1931,7 +1931,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "Flow Computer",
     category: "Custody Metering Solutions",
     parentPath: "/products/custody-metering-solutions",
-    image: "/images/flow_computer/1.png",
+    image: "/images/product-photos/18-flow-computers.png",
     tag: "4000/7000 Series · Flow Computer",
     description:
       "The 4000/7000 Series Custody Flow Computers are designed to reduce uncertainty and deliver trusted, auditable results across custody transfer applications. They combine proven calculation algorithms, comprehensive audit trails, and flexible communication capabilities to support the most demanding oil, gas, and multi-stream metering requirements.",
@@ -2117,7 +2117,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "FLOWSIC600 XT",
     category: "Gas Flow Meters",
     parentPath: "/products/flow-meters/gas-flow-meters",
-    image: "/images/gas_flow_meters/flowsic600_xt/1.png",
+    image: "/images/product-photos/04-ultrasonic-flowmeters-gas.png",
     tag: "FLOWSIC600-XT",
     description:
       "The perfect ultrasonic gas flow meter for CUSTODY METERING. Every ultrasonic gas flow meter of the FLOWSIC600-XT product family is designed for custody transfer gas flow measurement. The device family satisfies national and international standards and guidelines for metrology (for example MID, OIML R137, AGA9, ISO17089), explosion protection (for example ATEX, IECEX, NEC, GOST) and pressure devices (ASME, EN2014/68/EU). Four device variants are available, whereby every gas flow meter satisfies very special performance requirements. The requirements on a gas flow meter are not always the same. This performance-oriented classification of the FLOWSIC600-XT, – XT Forte, -XT 2plex and -XT Quatro is therefore helpful as the first step in focusing and solving tasks and meeting customer requirements in a unique manner. No matter which version you chose, every FLOWSIC600-XT can be easily installed into all custody transfer applications with a nominal width between 3 and 48 inches. Connection to all conventional Flow computers on the market is also easy. As the follow-up to the successful FLOWSIC600, the FLOWSIC600-XT ultrasonic gas flow measuring device is setting new standards in its market segment. The FLOWSIC600-XT is available in variants with 4, 4+1, 4+4, and 8 measurement paths to meet the requirements of every application. It contains i-diagnostics® – an intelligent application diagnostics function – and PowerIn Technology®, which enables continuous measurement operation for up to three weeks in the event of a mains voltage failure.",
@@ -2354,7 +2354,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "HELICAL TZN",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
-    image: "/images/products-cutout/Liquid%20Flow%20Meters/helical_tzn.webp",
+    image: "/images/product-photos/02-helical-turbine-flowmeters.png",
     tag: "Custody Liquid Flow",
     description:
       "The innovative design and extended product range of helical turbine meters address your highest flow metering requirements. Our measurement solutions provide you the greatest flexibility to address flow rate changes with a minimum impact on your facilities and rig piping design. The Heliflu TZN helical turbine flowmeter is designed for high accuracy liquid measurement from very light LPG products to heavy crude oils. The advanced design and robust construction of the Heliflu TZN helical turbine meter is the perfect choice to secure your revenues while reducing your operational costs across various industries.",
@@ -2480,7 +2480,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "FH SONIC",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
-    image: "/images/liquid_flow_meters/fh_sonic/1.png",
+    image: "/images/product-photos/05-ultrasonic-flowmeters-liquid.png",
     tag: "Custody Liquid Flow",
     description:
       "The FH Sonic is a high-performance liquid volume flowmeter for demanding applications such as custody transfer using the transit time measurement method. In the standard version, the FH Sonic integrates up to 5 parallel measuring paths arranged asymmetrically in the measuring section to optimize the evaluation of the flow profile for measurement correction, a 6th path being embedded and dedicated to diagnostics purpose. Adding a second set of 5 paths, symmetrically arranged in the horizontal plane, reinforce the analysis and correction capacity of the flow profile or have a second meter (pay & check) in the same unit.",
@@ -2606,7 +2606,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "MINISONIC II",
     category: "Liquid Flow Meters",
     parentPath: "/products/flow-meters/liquid-flow-meters",
-    image: "/images/liquid_flow_meters/minisonic_2/1.jpg",
+    image: "/images/product-photos/06-clamp-on-ultrasonic-flowmeters.png",
     tag: "Compact Ultrasonic Flow",
     description:
       "The MINISONIC II is a next-generation compact ultrasonic clamp-on flowmeter offering enhanced accuracy, live diagnostics, and flexible integration for non-intrusive liquid flow measurement. Designed for industrial process control and monitoring, it delivers reliable performance with low maintenance requirements across a wide range of applications.",
@@ -2897,7 +2897,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "FLOWSIC100-Flare-XT",
     category: "Flare Flow Meters",
     parentPath: "/products/flow-meters/flare-meters",
-    image: "/images/flare_meters/flowsic100_flare_xt/1.png",
+    image: "/images/product-photos/14-flare-gas-flowmeters.png",
     tag: "Ultrasonic Flare Meter",
     description:
       "Reliable gas flow measurement on flare stacks in petroleum refineries, chemical plants and natural gas processing with rugged ultrasonic flare gas flow meters. Ready for the future: ultrasonic gas flow measurement for flare gas systems. The FLOWSIC100 Flare-XT is characterized by a unique flow-optimized sensor design that provides reliable gas flow measurement and monitoring at extremely high speeds and changing gas compositions. The rugged design guarantees uninterrupted availability of measurements even under adverse conditions. The FLOWSIC100 Flare-XT takes into account a wide range of applicable standards worldwide and is suitable for use in new and existing plants. The measurement and diagnostic data can be easily visualized with the FLOWgate® software. Thanks to the intelligent i-diagnostics® function, the system is able to monitor itself and independently report the need for maintenance. For upstream requirements, e.g. in fracking applications, the FLOWSIC100 Flare-XT transmitter is the right choice as it is rugged and reliable without recalibration. Powerful. Reliable. Robust.",
@@ -2989,7 +2989,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "CEMS",
     category: "Analyzers",
     parentPath: "/products/analyzers",
-    image: "/images/cems/1.jpg",
+    image: "/images/product-photos/37-cems-emission-analyzers.png",
     tag: "Continuous Emissions Monitoring",
     description:
       "Continuous emissions monitoring of all pollutant components in exhaust gases. Environmental regulations stipulate that certain pollutants in the exhaust gas of waste incineration plants, as well as the reference parameters, must be monitored continuously. Our CEMS solutions provide reliable, accurate, and compliant monitoring of all regulated emissions components.",
@@ -3234,7 +3234,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "Special Shelter",
     category: "CEMS",
     parentPath: "/products/analyzers/cems",
-    image: "/images/cems/special_shelter/1.png",
+    image: "/images/product-photos/40-analyzer-packages-shelters.jpg",
     tag: "Turnkey Analyzer Shelter",
     description:
       "Turnkey climate-controlled analyzer shelters and packages for CEMS, natural gas chromatographs (GC), and liquid/SWAS analytical systems. Built for harsh desert and coastal GCC conditions with redundant HVAC, sample conditioning racks, toxic/flammable gas detection, and ATEX / IECEx Zone 1 or Zone 2 hazardous area compliance.",
@@ -3275,7 +3275,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "DUSTHUNTER T100",
     category: "Dust Analyzers",
     parentPath: "/products/analyzers/dust-analyzers",
-    image: "/images/dust_analyzers/dusthunder_t100/1.png",
+    image: "/images/product-photos/38-dust-particulate-monitors.png",
     tag: "DUSTHUNTER T100",
     description:
       "The type approved transmissiometer with emission monitoring. The DUSTHUNTER T100 is a measuring device for dust at medium to high concentrations. Basic measuring value is transmittance. Opacity and extinction can be calculated and displayed as well as the dust concentration after gravimetric calibration. The device has an integrated contamination check. The DUSTHUNTER T100 is approved according to EN 15267.",
@@ -3620,7 +3620,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "Temperature Sensors",
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
-    image: "/images/field_instruments/temperature_sensors/1.png",
+    image: "/images/product-photos/28-temperature-transmitters-sensors.png",
     tag: "Field Process Instruments",
     description:
       "Precision contact temperature measurement instruments for liquids and gases, encompassing screw-in and insertion resistance thermometers, along with temperature switches. With various insertion lengths and flexible mechanical configuration options, these devices can be perfectly tailored to meet individual requirements.",
@@ -3633,7 +3633,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "Level Sensors",
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
-    image: "/images/field_instruments/level_sensors/1.png",
+    image: "/images/product-photos/31-radar-guided-wave-radar-transmitters.png",
     tag: "Field Process Instruments",
     description:
       "Versatile process level instrumentation covering both continuous level monitoring and point level detection. Engineered to optimize plant safety and efficiency across varying mounting geometries, process media, and harsh ambient conditions.",
@@ -3647,7 +3647,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "Pressure Sensors",
     category: "Field Instruments",
     parentPath: "/products/field-instruments",
-    image: "/images/field_instruments/pressure_sensors/1.png",
+    image: "/images/product-photos/24-pressure-dp-transmitters.png",
     tag: "Field Process Instruments",
     description:
       "Rugged electronic pressure transmitters and switches built for demanding industrial environments, featuring flexible process connections, corrosion-resistant wetted materials, and intuitive commissioning.",

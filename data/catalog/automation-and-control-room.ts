@@ -1,4 +1,4 @@
-﻿import type { Product } from "@/lib/products";
+import type { Product } from "@/lib/products";
 
 export const AUTOMATION_AND_CONTROL_ROOM_PRODUCTS: Product[] = [
   // ══ INDUSTRIAL AUTOMATION, CONNECTIVITY, AI & HISTORIAN ══
@@ -79,7 +79,7 @@ export const AUTOMATION_AND_CONTROL_ROOM_PRODUCTS: Product[] = [
     name: "Plant Historian & Operational Analytics (Hyper Historian)",
     category: "Industrial Automation",
     parentPath: "/products/iconics",
-    image: "/images/iconics/GENESIS64.webp",
+    image: "/images/product-photos/scada-historian-cutout.png",
     tag: "ICONICS · Hyper Historian & AnalytiX",
     brand: "ICONICS",
     series: "Hyper Historian · AnalytiX",
@@ -143,7 +143,7 @@ export const AUTOMATION_AND_CONTROL_ROOM_PRODUCTS: Product[] = [
     name: "Industrial Robots (Articulated & SCARA)",
     category: "Industrial Automation",
     parentPath: "/products/industrial-automation",
-    image: "/images/services/automation.jpg",
+    image: "/images/product-photos/45-industrial-robots.png",
     tag: "Mitsubishi Electric MELFA",
     brand: "Mitsubishi Electric",
     series: "MELFA RV (6-Axis) · RH (SCARA)",

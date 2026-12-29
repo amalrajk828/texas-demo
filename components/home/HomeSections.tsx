@@ -19,7 +19,7 @@ export default function HomeSections() {
             <div className="section-header">
               <span className="section-eyebrow">About Texas Technical Services</span>
               <h2 className="section-title">
-                Why Was Texas Technical Services Established in 2008?
+                Your Measurement &amp; Automation Partner Since 2008
               </h2>
               <p className="section-subtitle">
                 Texas Technical Service Company is an ISO 9001:2015 certified company established in
@@ -182,7 +182,7 @@ export default function HomeSections() {
           <Reveal>
             <div className="section-header">
               <span className="section-eyebrow">Modular Engineering Packages</span>
-              <h2 className="section-title">Turnkey Solutions &amp; Technical Specifications</h2>
+              <h2 className="section-title">Turnkey Solutions</h2>
               <p className="section-subtitle">
                 Engineered, fabricated, wired, and tested in accordance with stringent API, ASME,
                 and IEC specifications in collaboration with premier European and American
@@ -190,70 +190,6 @@ export default function HomeSections() {
               </p>
             </div>
           </Reveal>
-
-          <div className="products-preview-grid">
-            <Reveal delay={0}>
-              <div className="product-spec-unified-table">
-                {/* Master Columns Header Bar (Matching Reference Spec Table Exactly) */}
-                <div className="product-spec-columns-bar">
-                  <span className="product-spec-col-key">PARAMETER</span>
-                  <span className="product-spec-col-val">SPECIFICATION DETAIL</span>
-                </div>
-
-                <div className="product-spec-list">
-                  <div className="spec-row">
-                    <span className="spec-key">Piping &amp; Fabrication Standards</span>
-                    <span className="spec-val">
-                      <strong>ASME B31.3 / B31.4 / B31.8&bull;</strong> NACE MR0175 sour service compliance
-                    </span>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-key">Line Sizes &amp; Flow Capacity</span>
-                    <span className="spec-val">
-                      <strong>DN50 &ndash; DN1200</strong> (2&rdquo; through 48&rdquo;) &bull; Up to{" "}
-                      <strong>8,500 m&sup3;/hr</strong> liquid / <strong>50 MMSCFD</strong> gas
-                    </span>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-key">Fluid Compatibility</span>
-                    <span className="spec-val">
-                      Crude Oil, Wet Gas, Condensate, Refined Hydrocarbons, High H2S Sour Streams
-                    </span>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-key">Measurement Accuracy</span>
-                    <span className="spec-val">
-                      <strong>&plusmn;0.15 %</strong> of measured volume (repeatability &le; &plusmn;0.02 % to API MPMS Ch. 5.8)
-                    </span>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-key">Operating Pressure Rating</span>
-                    <span className="spec-val">
-                      Up to <strong>420 bar</strong> (ANSI Class 150 to Class 2500 / API 10,000 psi)
-                    </span>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-key">NDT &amp; Quality Verification</span>
-                    <span className="spec-val">
-                      <strong>100% RT / UT</strong> flange &amp; weld verification &bull; FAT / SAT at Ahmadi Facility
-                    </span>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-key">Signal &amp; Telemetry Outputs</span>
-                    <span className="spec-val">
-                      Modbus TCP/RTU, OPC UA, HART 4–20 mA, PROFIBUS DP, Dual Pulse (API 5.5)
-                    </span>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-key">Standards &amp; Certifications</span>
-                    <span className="spec-val">
-                      API MPMS, AGA Report No. 9, OIML R117 / R137, ATEX / IECEx Zone 1 Ex d IIC T6
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
 
           <Reveal delay={0.1}>
             <div style={{ textAlign: "center", marginTop: "36px" }}>

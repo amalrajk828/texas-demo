@@ -1,4 +1,4 @@
-﻿import type { Product } from "@/lib/products";
+import type { Product } from "@/lib/products";
 
 export const PROVERS_PRODUCTS: Product[] = [
   {
@@ -6,7 +6,7 @@ export const PROVERS_PRODUCTS: Product[] = [
     name: "Bidirectional Sphere Provers",
     category: "Provers & Calibration",
     parentPath: "/products/provers",
-    image: "/images/services/Banc-Calibr.webp",
+    image: "/images/product-photos/19-bidirectional-sphere-provers.jpg",
     tag: "Meter Engineers USA",
     brand: "Meter Engineers",
     series: "Bi-Directional Sphere",
@@ -46,7 +46,7 @@ export const PROVERS_PRODUCTS: Product[] = [
     name: "Unidirectional Sphere Provers",
     category: "Provers & Calibration",
     parentPath: "/products/provers",
-    image: "/images/services/calibration.jpg",
+    image: "/images/product-photos/20-unidirectional-sphere-provers.jpg",
     tag: "Meter Engineers USA",
     brand: "Meter Engineers",
     series: "Uni-Directional Sphere",
@@ -83,7 +83,7 @@ export const PROVERS_PRODUCTS: Product[] = [
     name: "Small-Volume / Compact Piston Provers (MagnaProve)",
     category: "Provers & Calibration",
     parentPath: "/products/provers",
-    image: "/images/services/metering-control-integration.jpg",
+    image: "/images/product-photos/21-small-volume-compact-piston-provers.png",
     tag: "Meter Engineers · MagnaProve",
     brand: "Meter Engineers",
     series: "MagnaProve SVP",
@@ -121,7 +121,7 @@ export const PROVERS_PRODUCTS: Product[] = [
     name: "Mobile Provers (Truck & Trailer Mounted)",
     category: "Provers & Calibration",
     parentPath: "/products/provers",
-    image: "/images/services/metering-experts.jpg",
+    image: "/images/product-photos/22-mobile-provers.png",
     tag: "Meter Engineers USA",
     brand: "Meter Engineers",
     series: "Mobile Piston & Sphere",
@@ -157,7 +157,7 @@ export const PROVERS_PRODUCTS: Product[] = [
     name: "Prover Accessories, Spheres & Retrofit Kits",
     category: "Provers & Calibration",
     parentPath: "/products/provers",
-    image: "/images/services/helical-repair.webp",
+    image: "/images/product-photos/23-prover-accessories.png",
     tag: "Meter Engineers · Spares & Retrofits",
     brand: "Meter Engineers",
     series: "Switches · Spheres · 4-Way Valves",

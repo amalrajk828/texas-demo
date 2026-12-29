@@ -50,7 +50,7 @@ const CATEGORIES = [
     label: "Custody Transfer",
     statement: "High&#8209;accuracy <b>fiscal metering packages</b> for custody transfer of oil, gas, and LNG.",
     href: "/products/custody-metering-solutions/",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/product-photos/skid-custody-cutout.png",
     meta: "Fiscal Metering Skids",
   },
   {
@@ -82,7 +82,7 @@ const CATEGORIES = [
     label: "Environmental Compliance",
     statement: "<b>Continuous emissions monitoring</b> systems, dust detection, and process gas analysis.",
     href: "/products/analyzers/",
-    image: "/cems.webp",
+    image: "/images/product-photos/37-cems-emission-analyzers.png",
     meta: "CEMS · Gas · Dust",
   },
   {
@@ -130,7 +130,7 @@ const CATEGORIES = [
     label: "PAC / PLC Controllers",
     statement: "<b>Modular and compact PLC systems</b> engineered for ultra&#8209;fast, reliable machine and process automation.",
     href: "/products/plc/",
-    image: "/images/plc/MELSEC-iQ-R-Series.png",
+    image: "/images/product-photos/41-plc-programmable-logic-controllers.png",
     meta: "PAC / PLC Controllers",
   },
   {
@@ -146,7 +146,7 @@ const CATEGORIES = [
     label: "Industrial Touch HMIs",
     statement: "<b>Industrial graphic touch</b> screen interfaces with high&#8209;visibility operation and diagnostics.",
     href: "/products/got/",
-    image: "/images/got/GOT2000-Series.png",
+    image: "/images/product-photos/42-hmi-operator-terminals.png",
     meta: "Touch HMIs",
   },
   {
@@ -154,7 +154,7 @@ const CATEGORIES = [
     label: "Drives & Motor Control",
     statement: "<b>Variable frequency drives</b> for energy&#8209;saving speed regulation and torque control.",
     href: "/products/frequency-inverter-vfd/",
-    image: "/images/frequency-inverters/FR-A800.webp",
+    image: "/images/product-photos/43-variable-frequency-drives-vfd.png",
     meta: "Motor Inverters",
   },
   {
@@ -162,7 +162,7 @@ const CATEGORIES = [
     label: "Precision Motion Control",
     statement: "<b>High-precision AC servo drives</b> and servomotors engineered for accurate industrial positioning.",
     href: "/products/acservos/",
-    image: "/images/acservos/MR-JE-Servo-Amplifier.webp",
+    image: "/images/product-photos/44-ac-servos-motion-control.png",
     meta: "Precision Motion",
   },
 ];

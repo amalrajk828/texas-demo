@@ -869,11 +869,14 @@ export default function RedesignedServiceTemplate({
                   const fallback = !visual ? getServiceHeroImage(item.slug, item.label) : undefined;
                   const baseImageSrc = visual?.src || fallback?.src;
                   const imageSrc = baseImageSrc ? resolveServiceCardThumbnail(item.slug, baseImageSrc) : resolveServiceCardThumbnail(item.slug, "");
-                  const isWhiteCard = isWhiteCutoutServiceCard(imageSrc);
+                  const isWhiteCard =
+                    isWhiteCutoutServiceCard(imageSrc) &&
+                    !imageSrc?.endsWith("-cutout.png");
                   const isCutout = Boolean(
                     imageSrc &&
                       !isTexasServiceCoverImage(imageSrc) &&
                       (isWhiteCard ||
+                        imageSrc.endsWith("-cutout.png") ||
                         visual?.cutout ||
                         (fallback && "fit" in fallback && fallback.fit === "contain") ||
                         imageSrc.endsWith(".png"))

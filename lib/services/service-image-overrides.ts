@@ -55,20 +55,35 @@ const SLUG_TO_FILENAME: Record<string, string> = {
   "remote-monitoring": "43-remote-monitoring.png",
 };
 
-function buildImageMap(baseDir: string): Record<string, string> {
+const HERO_FILENAME_OVERRIDES: Record<string, string> = {
+  "repair-upgrades-for-helical-flow-meters": "04-helical-flow-meter-repair-upgrades-workshop.png",
+  "flow-meter-calibration": "09-accredited-flow-meter-calibration-lab.png",
+  "genuine-spare-parts": "38-genuine-spare-parts-kit.png",
+};
+
+const CARD_FILENAME_OVERRIDES: Record<string, string> = {
+  "flow-meter-calibration": "09-accredited-flow-meter-calibration-lab.jpg",
+};
+
+function buildImageMap(
+  baseDir: string,
+  overrides: Record<string, string> = {}
+): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [slug, file] of Object.entries(SLUG_TO_FILENAME)) {
-    out[slug] = `${baseDir}/${file}`;
+    out[slug] = `${baseDir}/${overrides[slug] || file}`;
   }
   return out;
 }
 
 export const TEXAS_SERVICE_IMAGE_BY_SLUG: Record<string, string> = buildImageMap(
-  "/images/texas-services"
+  "/images/texas-services",
+  HERO_FILENAME_OVERRIDES
 );
 
 export const TEXAS_SERVICE_CARD_IMAGE_BY_SLUG: Record<string, string> = buildImageMap(
-  "/images/texas-services-cards"
+  "/images/texas-services-cards",
+  CARD_FILENAME_OVERRIDES
 );
 
 function extractSlug(slugOrHref: string): string {
@@ -97,5 +112,9 @@ export function isTexasServiceCoverImage(src?: string): boolean {
 }
 
 export function isWhiteCutoutServiceCard(src?: string): boolean {
-  return Boolean(src && src.startsWith("/images/texas-services-cards/"));
+  return Boolean(
+    src &&
+      src.startsWith("/images/texas-services-cards/") &&
+      !src.endsWith("-lab.jpg")
+  );
 }
