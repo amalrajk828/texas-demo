@@ -1200,7 +1200,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "GENESIS64",
     category: "SCADA & HMI",
     parentPath: "/products/iconics",
-    image: "/images/iconics/GENESIS64.webp",
+    image: "/images/product-photos/scada-historian-cutout.png",
     tag: "SCADA & IIoT Supervision",
     description:
       "GENESIS64 is an enterprise 64-bit, web-enabled SCADA and HMI software suite designed for real-time visualization, monitoring, and control of industrial processes. Built on a modern, scalable architecture, GENESIS64 provides advanced analytics, alarm management, historical data logging, and analytics. It supports seamless integration with PLCs, DCS, and field devices, making it suitable for industrial, infrastructure, and energy applications.",
@@ -1895,7 +1895,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "Flow Metering Skid",
     category: "Custody Metering Solutions",
     parentPath: "/products/custody-metering-solutions",
-    image: "/images/flow_metering_skid/1.png",
+    image: "/images/product-photos/skid-custody-cutout.png",
     tag: "Turnkey Metering Skid",
     description:
       "FLOWSKID flow metering systems provide a complete turnkey gas metering solution engineered for fiscal custody transfer applications. Each skid is engineered and pre-assembled to deliver accurate, repeatable, and fully compliant custody transfer measurement for natural gas and process gas applications — reducing on-site integration effort, minimizing project risk, and accelerating commissioning.",
@@ -2989,7 +2989,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "CEMS",
     category: "Analyzers",
     parentPath: "/products/analyzers",
-    image: "/images/cems/1.jpg",
+    image: "/images/product-photos/37-cems-emission-analyzers.png",
     tag: "Continuous Emissions Monitoring",
     description:
       "Continuous emissions monitoring of all pollutant components in exhaust gases. Environmental regulations stipulate that certain pollutants in the exhaust gas of waste incineration plants, as well as the reference parameters, must be monitored continuously. Our CEMS solutions provide reliable, accurate, and compliant monitoring of all regulated emissions components.",
@@ -3234,7 +3234,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "Special Shelter",
     category: "CEMS",
     parentPath: "/products/analyzers/cems",
-    image: "/images/cems/special_shelter/1.png",
+    image: "/images/product-photos/40-analyzer-packages-shelters.jpg",
     tag: "Turnkey Analyzer Shelter",
     description:
       "Turnkey climate-controlled analyzer shelters and packages for CEMS, natural gas chromatographs (GC), and liquid/SWAS analytical systems. Built for harsh desert and coastal GCC conditions with redundant HVAC, sample conditioning racks, toxic/flammable gas detection, and ATEX / IECEx Zone 1 or Zone 2 hazardous area compliance.",
@@ -3275,7 +3275,7 @@ const RAW_PRODUCTS: Product[] = [
     name: "DUSTHUNTER T100",
     category: "Dust Analyzers",
     parentPath: "/products/analyzers/dust-analyzers",
-    image: "/images/dust_analyzers/dusthunder_t100/1.png",
+    image: "/images/product-photos/38-dust-particulate-monitors.png",
     tag: "DUSTHUNTER T100",
     description:
       "The type approved transmissiometer with emission monitoring. The DUSTHUNTER T100 is a measuring device for dust at medium to high concentrations. Basic measuring value is transmittance. Opacity and extinction can be calculated and displayed as well as the dust concentration after gravimetric calibration. The device has an integrated contamination check. The DUSTHUNTER T100 is approved according to EN 15267.",

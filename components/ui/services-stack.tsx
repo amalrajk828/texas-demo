@@ -813,7 +813,7 @@ export const defaultServices: Service[] = [
       "Metering Skids",
       "API / OIML Audits",
     ],
-    bg: "/about/overview-flow-meter.jpg",
+    bg: "/about/overview-flow-meter.png",
     href: "/service/flow-measurement-solutions/",
     ctaLabel: "Explore Flow Measurement",
   },

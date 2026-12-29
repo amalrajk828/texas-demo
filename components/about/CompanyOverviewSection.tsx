@@ -16,6 +16,7 @@ export interface OverviewSlide {
   image: string;
   imageAlt: string;
   imagePosition?: string;
+  imageFit?: "cover" | "contain";
   linkText: string;
   linkHref: string;
   stats: Array<{
@@ -95,9 +96,10 @@ export const OVERVIEW_SLIDES: OverviewSlide[] = [
         by a UASL accredited body, ensuring every project meets rigorous standards.
       </>
     ),
-    image: "/about/overview-flow-meter.jpg",
-    imageAlt: "Refinery skyline at dusk seen from control room",
+    image: "/about/overview-flow-meter.png",
+    imageAlt: "Precision helical turbine liquid flowmeter",
     imagePosition: "50% 50%",
+    imageFit: "contain",
     linkText: "View Certifications",
     linkHref: "/about-us/#certificates",
     stats: [
@@ -200,7 +202,18 @@ export default function CompanyOverviewSection() {
                 <img
                   src={slide.image}
                   alt={slide.imageAlt}
-                  style={slide.imagePosition ? { objectPosition: slide.imagePosition } : undefined}
+                  style={
+                    slide.imageFit === "contain"
+                      ? {
+                          objectFit: "contain",
+                          padding: "20px",
+                          transform: "none",
+                          objectPosition: slide.imagePosition || "50% 50%",
+                        }
+                      : slide.imagePosition
+                        ? { objectPosition: slide.imagePosition }
+                        : undefined
+                  }
                   loading={i === 0 ? "eager" : "lazy"}
                 />
                 <div className="overview-badge">

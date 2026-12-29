@@ -27,10 +27,10 @@ interface NetworkInformationLike {
 const MOBILE_MEDIA_QUERY = "(max-width: 767px) and (orientation: portrait)";
 const TABLET_MEDIA_QUERY =
   "(min-width: 768px) and (max-width: 1366px) and (max-aspect-ratio: 29/20)";
-const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop-before.mp4?v=12";
+const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop-before.mp4?v=13";
 const TABLET_VIDEO_SRC = "/videos/texas-hero-ipad.mp4?v=3";
 const MOBILE_VIDEO_SRC = "/videos/texas-hero-mobile.mp4?v=4";
-const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg?v=8";
+const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg?v=9";
 const TABLET_POSTER_SRC = "/videos/texas-hero-ipad-poster.jpg?v=3";
 const MOBILE_POSTER_SRC = "/videos/texas-hero-mobile-poster.jpg?v=3";
 
@@ -106,6 +106,7 @@ export default function HeroVideoOriginal({
     isAtPeek,
     isReducedMotion,
     heroCtaVisible,
+    restartCount,
     enterPeek,
     startRestart,
     resetForMediaSwap,
@@ -148,6 +149,19 @@ export default function HeroVideoOriginal({
   useEffect(() => {
     phaseRef.current = phase;
   }, [phase]);
+
+  // Clear fallback / cycle state when Home is clicked while already on "/"
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onHomeRestart = () => {
+      setFallbackMode(false);
+      setCycleKey((k) => k + 1);
+    };
+    window.addEventListener("tts:home-restart", onHomeRestart);
+    return () => {
+      window.removeEventListener("tts:home-restart", onHomeRestart);
+    };
+  }, []);
 
   // Handle breakpoint swap (desktop <-> mobile)
   useEffect(() => {
@@ -268,7 +282,7 @@ export default function HeroVideoOriginal({
       window.clearTimeout(autoplayWatchTimer);
       clearFallbackTimer();
     };
-  }, [mode, phase, isDataSaver, fallbackMode, enterPeek]);
+  }, [mode, phase, restartCount, isDataSaver, fallbackMode, enterPeek]);
 
   // Pause active video on tab hide and resume when visible
   useEffect(() => {

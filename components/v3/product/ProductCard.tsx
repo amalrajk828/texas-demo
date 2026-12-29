@@ -217,7 +217,9 @@ export default function ProductCard({
 
   const resolvedSrc = imageSrc?.trim() || "";
   const isWhiteStudioCutout =
-    cutoutMultiply || resolvedSrc.startsWith("/images/texas-services-cards/");
+    cutoutMultiply ||
+    (resolvedSrc.startsWith("/images/texas-services-cards/") &&
+      !resolvedSrc.endsWith("-cutout.png"));
 
   return (
     <Link

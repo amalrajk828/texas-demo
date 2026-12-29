@@ -153,7 +153,7 @@ export default function ProductsPillarDirectory({
     });
     categories.forEach((c) => {
       const norm = normalizeProductPath(c.href);
-      if (!byParent.has(norm)) byParent.set(norm, c.image);
+      byParent.set(norm, c.image);
     });
 
     const parentMap: Record<string, string> = {};

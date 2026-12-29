@@ -16,8 +16,8 @@ export interface ResolvedLinkedCardVisual {
 
 const STANDALONE_ROUTE_VISUALS: Record<string, ResolvedLinkedCardVisual> = {
   "/flow-meter-calibration-services-kuwait/": {
-    imageSrc: "/images/texas-services-cards/09-accredited-flow-meter-calibration.png",
-    variant: "cutout",
+    imageSrc: "/images/texas-services-cards/09-accredited-flow-meter-calibration-lab.jpg",
+    variant: "cover",
   },
   "/industrial-automation-services-kuwait/": {
     imageSrc: "/images/texas-services-cards/23-control-system-design-implementation.png",

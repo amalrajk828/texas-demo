@@ -1,4 +1,4 @@
-﻿import type { Product } from "@/lib/products";
+import type { Product } from "@/lib/products";
 
 export const SAMPLING_AND_SKIDS_PRODUCTS: Product[] = [
   // ══ AUTO SAMPLING & BLENDING CATEGORY (/products/sampling-systems) ══
@@ -136,7 +136,7 @@ export const SAMPLING_AND_SKIDS_PRODUCTS: Product[] = [
     name: "LACT Sampling Systems",
     category: "Sampling Systems",
     parentPath: "/products/sampling-systems",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/product-photos/skid-sampling-blending-cutout.png",
     tag: "API MPMS Ch. 6.1 & 8.2 · LACT",
     brand: "Multi-OEM / Engineered Package",
     series: "LACT Custody Sampling",
@@ -264,7 +264,7 @@ export const SAMPLING_AND_SKIDS_PRODUCTS: Product[] = [
     name: "In-Line Blending & Ratio Mixing Packages",
     category: "Sampling Systems",
     parentPath: "/products/sampling-systems",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/product-photos/skid-sampling-blending-cutout.png",
     tag: "Turnkey Blending & Sampling",
     brand: "Texas Technical Services · Multi-OEM",
     series: "Ratio Blending Skids",
@@ -298,7 +298,7 @@ export const SAMPLING_AND_SKIDS_PRODUCTS: Product[] = [
     name: "Loading & Unloading Skids (Truck, Rail & Marine)",
     category: "Custody Metering Solutions",
     parentPath: "/products/custody-metering-solutions",
-    image: "/images/flow_metering_skid/1.png",
+    image: "/images/product-photos/skid-custody-cutout.png",
     tag: "Rockwin · Texas Technical Services",
     brand: "Rockwin Flowmeter · TTS",
     series: "Gantry & Marine Loading",
@@ -331,7 +331,7 @@ export const SAMPLING_AND_SKIDS_PRODUCTS: Product[] = [
     name: "LPG Metering & Bottling Skids",
     category: "Custody Metering Solutions",
     parentPath: "/products/custody-metering-solutions",
-    image: "/images/flow_metering_skid/3.png",
+    image: "/images/product-photos/skid-lpg-cutout.png",
     tag: "Rockwin · LPG Fiscal Skids",
     brand: "Rockwin Flowmeter",
     series: "LPG Custody & Bottling",
@@ -395,7 +395,7 @@ export const SAMPLING_AND_SKIDS_PRODUCTS: Product[] = [
     name: "Skid Components (Air Eliminators, Strainers & Filters)",
     category: "Custody Metering Solutions",
     parentPath: "/products/custody-metering-solutions",
-    image: "/flow_run.png",
+    image: "/images/product-photos/skid-components-cutout.png",
     tag: "Custody Skid Conditioning Hardware",
     brand: "Multi-OEM / Engineered Package",
     series: "ASME Class 150–1500",

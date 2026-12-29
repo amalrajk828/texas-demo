@@ -209,13 +209,6 @@ export const industrialAutomationData: ServicePageData = {
         url: "/products/analyzers/cems/",
       },
       {
-        name: "HMS Networks (Ewon)",
-        logo: "/about/hms-networks.jpg",
-        category: "Remote Telemetry",
-        description: "Secure industrial remote connectivity and VPN telemetry gateways.",
-        url: "/partners/hms-networks/",
-      },
-      {
         name: "Novus Automation",
         logo: "/about/novus-automation.jpg",
         category: "Process Control & I/O",
@@ -223,7 +216,7 @@ export const industrialAutomationData: ServicePageData = {
       },
       {
         name: "TEXAFLOW Supervisory",
-        logo: "/about/texaflow.svg",
+        logo: "/about/texaflow-logo.svg",
         category: "Metering SCADA",
         description: "TTS supervisory control platform for custody transfer and batching.",
         url: "/solutions/texaflow/",

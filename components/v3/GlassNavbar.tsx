@@ -223,6 +223,22 @@ export default function GlassNavbar({
     setActiveDropdown((prev) => (prev === label ? null : label));
   };
 
+  // When already on "/", Home clicks scroll to top and restart the hero video from 0
+  const handleHomeClickIfCurrent = (e: React.MouseEvent, href: string) => {
+    if (href !== "/" || pathname !== "/") return;
+    e.preventDefault();
+    const w = window as unknown as {
+      __lenis?: {
+        scrollTo?: (target: number, opts?: { immediate?: boolean; force?: boolean }) => void;
+      };
+    };
+    if (w.__lenis && typeof w.__lenis.scrollTo === "function") {
+      w.__lenis.scrollTo(0, { immediate: true, force: true });
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+    window.dispatchEvent(new CustomEvent("tts:home-restart"));
+  };
+
   // Ensure keyboard ArrowDown reliably moves focus into the animated dropdown once mounted
   useEffect(() => {
     const targetLabel = pendingFocusLabelRef.current;
@@ -320,9 +336,10 @@ export default function GlassNavbar({
           {/* Left Brand: Texas Logo & Identity */}
           <Link
             href="/"
-            onClick={() => {
+            onClick={(e) => {
               setMobileOpen(false);
               setActiveDropdown(null);
+              handleHomeClickIfCurrent(e, "/");
             }}
             className="flex items-center gap-2.5 lg:gap-3 group outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B0000] focus-visible:ring-offset-2 rounded-full py-1 pr-2 shrink-0 select-none"
             aria-label="Texas Technical Services Home"
@@ -429,6 +446,7 @@ export default function GlassNavbar({
                       }
                       setActiveDropdown(null);
                       setMobileOpen(false);
+                      handleHomeClickIfCurrent(e, item.href);
                     }}
                     onKeyDown={(e) => {
                       if (hasChildren && (e.key === "ArrowDown" || e.key === " ")) {
@@ -748,7 +766,10 @@ export default function GlassNavbar({
                   <Link
                     key={item.id}
                     href={item.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => {
+                      setMobileOpen(false);
+                      handleHomeClickIfCurrent(e, item.href);
+                    }}
                     className={`shrink-0 flex items-center justify-between px-4 py-3 rounded-2xl text-[15px] font-semibold transition-all outline-none focus:outline-none ${active
                       ? "bg-[#8B0000]/10 text-[#8B0000] font-bold"
                       : "text-[#2a2a28] hover:bg-black/[0.04] active:bg-black/[0.08]"
