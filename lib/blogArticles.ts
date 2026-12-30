@@ -28,7 +28,7 @@ export const blogArticles: Record<string, BlogArticle> = {
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Learn the critical principles of custody transfer metering, including API and AGA compliance, flow meter selection, and calibration for the Oil & Gas industry.",
     keywords: "custody transfer metering, API MPMS, flow measurement standards",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/blog/custody-transfer-metering-guide.jpg",
     imageAlt: "An industrial custody transfer flow metering skid with piping, valves, and measuring instruments.",
 content: `
       <p>
@@ -224,7 +224,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Learn when to upgrade your legacy SCADA system. Explore the 5 critical signs of obsolescence, cybersecurity requirements under IEC 62443, and migration best practices.",
     keywords: "SCADA upgrade, legacy system modernization, control architecture",
-    image: "/images/control_room_interior_and_console/dynamic_m/1.jpg",
+    image: "/images/blog/scada-system-upgrade-guide.jpg",
     imageAlt: "A modern industrial control room with multiple SCADA computer monitors displaying real-time process data grids.",
 content: `
       <p>
@@ -369,7 +369,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Continuous Emissions Monitoring Systems (CEMS) compliance guide for industrial plants — covering extractive, in-situ, calibration gas, and EPA regulations.",
     keywords: "CEMS, emissions monitoring, environmental compliance",
-    image: "/cems.webp",
+    image: "/images/blog/cems-continuous-emissions-monitoring-guide.jpg",
     imageAlt: "A Continuous Emissions Monitoring System (CEMS) cabinet with analysis modules and digital readouts.",
 content: `
       <p>
@@ -490,7 +490,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Learn how to select the right flow meter for liquid and gas systems in petrochemical plants. Compare Coriolis, ultrasonic, and turbine meters.",
     keywords: "liquid flow meters, gas flow meters, flow meter selection",
-    image: "/images/services/flow-measurement.jpg",
+    image: "/images/blog/liquid-vs-gas-flow-meters.jpg",
     imageAlt: "A multi-path ultrasonic flow meter installed on an industrial gas pipeline.",
 content: `
       <p>
@@ -633,7 +633,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Learn how to validate and maintain custody metering skids. Read about FAT/SAT scope, loop calibrations, and GUM uncertainty calculation procedures.",
     keywords: "custody metering skid, ISO 9001, metering validation",
-    image: "/images/services/METERING-1.png",
+    image: "/images/blog/custody-metering-skid-validation.jpg",
     imageAlt: "Technicians validating calibration parameters on a large custody transfer oil metering run.",
 content: `
       <p>
@@ -757,7 +757,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Learn key requirements for custody transfer flow computer configuration, API MPMS Chapter 21 compliance, and calculation algorithm checks.",
     keywords: "flow computer, API MPMS 21, flow computation",
-    image: "/flow_computer.png",
+    image: "/images/blog/flow-computer-configuration.jpg",
     imageAlt: "An electronic flow computer module with a digital LCD screen mounted in an automation cabinet.",
 content: `
       <p>
@@ -881,7 +881,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Learn how to execute a legacy metering control system upgrade. Read about parallel running, cutover strategies, and flow computer modernization.",
     keywords: "metering control upgrade, legacy system migration, control automation",
-    image: "/omni_flow_computer.png",
+    image: "/images/blog/metering-control-system-upgrade.jpg",
     imageAlt: "An upgraded Omni flow computer system panel with process variables displayed on the interface screen.",
 content: `
       <p>
@@ -1000,7 +1000,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Learn how flare meter calibration ensures EPA and ISO 14001 compliance. Compare ultrasonic insertion and thermal mass flow meters.",
     keywords: "flare meter calibration, environmental compliance, flare gas measurement",
-    image: "/flare_meter.webp",
+    image: "/images/blog/flare-meter-calibration.jpg",
     imageAlt: "A specialized ultrasonic flare gas flow meter sensor assembly installed on a heavy industrial stack header.",
 content: `
       <p>
@@ -1134,7 +1134,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Learn preventive and corrective maintenance guidelines for helical flow meters. Read about rotor assembly wear, viscosity corrections, and rebuild steps.",
     keywords: "helical flow meter, preventive maintenance, flow meter upkeep",
-    image: "/helical_turbine_meter.png",
+    image: "/images/blog/helical-flow-meter-maintenance.jpg",
     imageAlt: "A precision helical turbine flow meter showing the internal rotor blades during inspection.",
 content: `
       <p>
@@ -1269,7 +1269,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Learn how to calculate measurement uncertainty in custody transfer. Study GUM uncertainty budgets, Type A/B errors, and API compliance.",
     keywords: "measurement uncertainty, GUM methodology, custody transfer accuracy",
-    image: "/images/services/Banc-Calibr.jpg",
+    image: "/images/blog/measurement-uncertainty-custody-transfer.jpg",
     imageAlt: "A metrologist configuring high-accuracy reference instrumentation on a calibration test bench.",
 content: `
       <p>
@@ -1407,7 +1407,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Prepare for custody metering audits. Review API metering checklists, audit trails, and documentation requirements for operations.",
     keywords: "custody metering audit, oil and gas, metering compliance",
-    image: "/images/services/metering-experts.jpg",
+    image: "/images/blog/custody-metering-audit.jpg",
     imageAlt: "Metering system auditors reviewing calibration reports and validation logs next to an oil metering skid.",
 content: `
       <p>
@@ -1535,7 +1535,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Explore unique technical challenges of LNG custody transfer. Compare cryogenic Coriolis meters, energy calculation methods, and GIIGNL guidelines.",
     keywords: "LNG custody transfer, cryogenic measurement, LNG metering",
-    image: "/lng.jpg",
+    image: "/images/blog/lng-custody-transfer-measurement.jpg",
     imageAlt: "A large liquefied natural gas (LNG) carrier ship docked alongside a terminal with loading arms.",
 content: `
       <p>
@@ -1662,7 +1662,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Compare PLC and PAC architectures for oil & gas industrial automation — performance, scalability, cybersecurity, and total cost of ownership.",
     keywords: "PLC vs PAC, oil and gas automation, controller selection",
-    image: "/images/plc/MELSEC-iQ-R-Series.png",
+    image: "/images/blog/plc-vs-pac-oil-gas-automation.jpg",
     imageAlt: "A modular MELSEC iQ-R series programmable logic controller (PLC) rack with input-output modules.",
 content: `
       <p>
@@ -1790,7 +1790,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Learn how ICONICS SCADA software and Mitsubishi GOT graphic operator panels integrate for real-time process monitoring in oil & gas and power plants.",
     keywords: "ICONICS SCADA, GOT HMI, industrial monitoring",
-    image: "/images/got/GOT2000-Series.png",
+    image: "/images/blog/iconics-scada-got-hmi-integration.jpg",
     imageAlt: "A Mitsubishi GOT2000 HMI touch panel displaying process flow diagrams in an automation control loop.",
 content: `
       <p>
@@ -1917,7 +1917,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Technical guide to selecting and applying variable frequency drives (VFDs) in industrial automation — motor control, energy savings, and integration with PLC/SCADA.",
     keywords: "VFD applications, frequency inverter, motor control",
-    image: "/images/frequency-inverters/FR-A800.webp",
+    image: "/images/blog/vfd-frequency-inverter-industrial-applications.jpg",
     imageAlt: "A heavy-duty Mitsubishi FR-A800 variable frequency drive (VFD) inverter unit mounted on a panel.",
 content: `
       <p>
@@ -2051,7 +2051,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "A practical guide to industrial cybersecurity for SCADA and PLC systems — covering IEC 62443 zone-and-conduit architecture, threat assessment, and hardening measures.",
     keywords: "industrial cybersecurity, IEC 62443, SCADA security",
-    image: "/images/control_room_interior_and_console/xlat_cyber/1.jpg",
+    image: "/images/blog/industrial-cybersecurity-scada-iec62443.jpg",
     imageAlt: "Network server racks with fiber optic patch cords blinking inside an industrial automation cybersecurity center.",
 content: `
       <p>
@@ -2193,7 +2193,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Technical guide to AC servo motor and drive selection for high-precision industrial manufacturing — covering torque, speed, feedback, and PLC integration.",
     keywords: "AC servo systems, manufacturing automation, precision control",
-    image: "/images/acservos/MR-JE-Servo-Amplifier.webp",
+    image: "/images/blog/ac-servo-systems-manufacturing-guide.jpg",
     imageAlt: "A high-precision Mitsubishi MR-JE servo amplifier drive unit designed for accurate motion control.",
 content: `
       <p>
@@ -2322,7 +2322,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "How to select pressure, temperature, and flow field instruments for extreme industrial environments — covering SIL ratings, process connections, and material selection.",
     keywords: "field instruments, pressure temperature level, instrument selection",
-    image: "/images/field_instruments/pressure_sensors/1.png",
+    image: "/images/blog/industrial-field-instruments-selection-guide.jpg",
     imageAlt: "An explosion-proof industrial pressure transmitter sensor with a digital local display screen.",
 content: `
       <p>
@@ -2468,7 +2468,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Practical guide to industrial control room design — covering ergonomic console layout, HMI screen design, alarm management, and ISO 11064 compliance.",
     keywords: "control room design, ergonomics, HMI optimization",
-    image: "/images/control_room_interior_and_console/xlat/2.jpg",
+    image: "/images/blog/control-room-design-ergonomics-hmi.jpg",
     imageAlt: "Ergonomically designed console desks in a 24/7 petrochemical plant operations room.",
 content: `
       <p>
@@ -2591,7 +2591,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Comprehensive guide to industrial sensors for process control — proximity, level, temperature, pressure, and flow sensors with selection criteria and standards.",
     keywords: "industrial sensors, sensor types, process monitoring",
-    image: "/images/sensors/Photoelectric Sensors.png",
+    image: "/images/blog/industrial-sensors-types-applications.jpg",
     imageAlt: "Industrial photoelectric distance sensors mounted on a manufacturing conveyor line.",
 content: `
       <p>
@@ -2716,7 +2716,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "A step-by-step guide to commissioning industrial automation systems — from factory acceptance testing through site commissioning, loop testing, and operational handover.",
     keywords: "automation commissioning, FAT, plant handover",
-    image: "/images/services/automation.jpg",
+    image: "/images/blog/industrial-automation-commissioning-guide.jpg",
     imageAlt: "Commissioning engineers inspecting wiring terminations and loops inside an automation control panel.",
 content: `
       <p>
@@ -2844,7 +2844,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Comprehensive guide to NDT methods — Visual Inspection, Ultrasonic Testing, Magnetic Particle, Radiographic Testing, and Penetrant Testing with standards references.",
     keywords: "NDT methods, non-destructive testing, inspection techniques",
-    image: "/images/services/ndt.jpg",
+    image: "/images/blog/ndt-methods-complete-guide.jpg",
     imageAlt: "A non-destructive testing (NDT) technician preparing a weld seam on a steel pipeline for inspection.",
 content: `
       <p>
@@ -2968,7 +2968,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Technical guide to Phased Array Ultrasonic Testing (PAUT) — how it works, advantages over conventional UT, and applications in weld and corrosion inspection.",
     keywords: "phased array UT, PAUT, weld inspection",
-    image: "/images/services/phased-array.jpg",
+    image: "/images/blog/phased-array-ultrasonic-testing-guide.jpg",
     imageAlt: "An inspector scanning a structural steel weld using a phased array ultrasonic testing (PAUT) probe.",
 content: `
       <p>
@@ -3096,7 +3096,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Learn how TOFD ultrasonic inspection works, when to use it, and how it compares to PAUT and radiography for weld and pressure vessel inspection.",
     keywords: "TOFD, time of flight diffraction, weld inspection",
-    image: "/images/services/time-of-flight-diffraction-tofd-ultrasonic-testing.jpg",
+    image: "/images/blog/tofd-time-of-flight-diffraction-guide.jpg",
     imageAlt: "A dual-probe TOFD scanner positioned on a welded plate for advanced internal defect detection.",
 content: `
       <p>
@@ -3218,7 +3218,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Comprehensive guide to Magnetic Particle Inspection (MPI) — wet fluorescent, dry powder techniques, yoke magnetization, and weld inspection standards.",
     keywords: "magnetic particle inspection, MPI, surface defect detection",
-    image: "/images/services/Magnetic-Particle-Inspection.jpg",
+    image: "/images/blog/magnetic-particle-inspection-guide.jpg",
     imageAlt: "Technicians applying magnetic dust to reveal surface cracks on a metal component under an electromagnetic yoke.",
 content: `
       <p>
@@ -3344,7 +3344,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "An authoritative guide to radiographic testing in industrial inspection. Compare X-ray vs gamma ray, film vs digital radiography, and safety requirements.",
     keywords: "radiographic testing, RT inspection, X-ray gamma ray",
-    image: "/images/services/rgt.webp",
+    image: "/images/blog/radiographic-testing-industrial-inspection.jpg",
     imageAlt: "An industrial radiographic x-ray crawler system positioned inside a large diameter pipeline section.",
 content: `
       <p>
@@ -3502,7 +3502,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Learn how Eddy Current Testing (ECT) works, probe types, heat exchanger tube inspections, and surface crack detection with ASTM and ASME standards.",
     keywords: "eddy current testing, tube inspection, surface inspection",
-    image: "/images/services/Eddy-Current-Testing.jpg",
+    image: "/images/blog/eddy-current-testing-tube-inspection.jpg",
     imageAlt: "An ECT probe being inserted into a condenser tube sheet to detect wall loss and cracks.",
 content: `
       <p>
@@ -3623,7 +3623,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Comprehensive guide to mechanical testing of materials — tensile, hardness, impact, bend, and fracture toughness testing.",
     keywords: "mechanical testing, material testing, engineering properties",
-    image: "/images/services/mechanical-testing.jpg",
+    image: "/images/blog/mechanical-testing-materials.jpg",
     imageAlt: "A computerized universal tensile testing machine pulling a metal specimen to measure yield strength.",
 content: `
       <p>
@@ -3745,7 +3745,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Understand weld inspection standards — ASME, AWS, and API requirements for welding engineers, QA/QC managers, and inspectors.",
     keywords: "weld inspection, ASME AWS standards, weld quality",
-    image: "/images/services/inspection-testing.jpg",
+    image: "/images/blog/weld-inspection-standards.jpg",
     imageAlt: "A quality inspector checking weld profile parameters on structural piping using a weld gauge.",
 content: `
       <p>
@@ -3865,7 +3865,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Understand MFL testing for storage tanks and pipelines. Compare MFL vs UT for corrosion detection and learn about API 653 inspections.",
     keywords: "MFL testing, pipeline inspection, storage tank inspection",
-    image: "/images/services/Magnetic-Flux-Leakage.jpg",
+    image: "/images/blog/magnetic-flux-leakage-pipeline-inspection.jpg",
     imageAlt: "A magnetic flux leakage (MFL) tool scanning the floor plates of a bulk liquid storage tank.",
 content: `
       <p>
@@ -3977,7 +3977,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Learn why Positive Material Identification (PMI) is required for safety. Compare XRF vs OES and see how API 578 dictates alloy verification.",
     keywords: "PMI, material identification, positive material verification",
-    image: "/images/services/Macro-and-Micro-Test.jpg",
+    image: "/images/blog/positive-material-identification-pmi.jpg",
     imageAlt: "Metallurgists examining structural microstructures in a quality control laboratory.",
 content: `
       <p>
@@ -4087,7 +4087,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Dust analyzer selection and emission compliance guide for cement and steel plants — comparing transmissometry, forward scatter, and backward scatter systems.",
     keywords: "dust analyzer, cement plant, particulate monitoring",
-    image: "/dust_analyzer.png",
+    image: "/images/blog/dust-analyzer-cement-plant.jpg",
     imageAlt: "A laser-based stack dust analyzer transceiver unit mounted on an industrial exhaust stack duct.",
 content: `
       <p>
@@ -4206,7 +4206,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Process gas analyzer selection, safety, and control guide for petrochemical refineries — covering H2S, O2, gas chromatographs, and analyzer shelters.",
     keywords: "gas analyzers, petrochemical, refinery analytics",
-    image: "/gas_analyzer.png",
+    image: "/images/blog/gas-analyzers-petrochemical-refinery.jpg",
     imageAlt: "An extractive multi-gas analyzer system installed inside an instrumentation enclosure.",
 content: `
       <p>
@@ -4315,7 +4315,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Technical comparison of in-situ vs extractive CEMS — covering sample transport, cold wet, hot wet, dilution extractive, and cross-stack lasers.",
     keywords: "in-situ CEMS, extractive CEMS, emissions monitoring",
-    image: "/extractive_gas_analyzer.jpg",
+    image: "/images/blog/in-situ-vs-extractive-cems.jpg",
     imageAlt: "An extractive gas analysis system displaying concentration curves on a laboratory monitor.",
 content: `
       <p>
@@ -4468,7 +4468,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Technical breakdown of custody metering solutions — including flow computers, metering skid components, and overall system architecture design.",
     keywords: "custody metering solutions, metering system architecture, flow measurement",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/blog/custody-metering-solutions-architecture.jpg",
     imageAlt: "A complete custody transfer flow metering skid with liquid turbine meters and a proving run.",
 content: `
       <p>
@@ -4572,7 +4572,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Technical application and integration guide for SICK analyzers in the oil & gas industry — covering gas analyzers, CEMS, and process optimization.",
     keywords: "SICK analyzers, oil gas, process integration",
-    image: "/images/cems/1.jpg",
+    image: "/images/blog/sick-analyzers-oil-gas-integration.jpg",
     imageAlt: "A shelter housing integrated SICK process gas analyzers in an oil and gas refining plant.",
 content: `
       <p>
@@ -4671,7 +4671,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "How to select and manage calibration gas mixtures for Continuous Emissions Monitoring Systems (CEMS) compliance and QA/QC audits.",
     keywords: "calibration gas, CEMS standards, emissions compliance",
-    image: "/images/cems/mcs100ft/1.png",
+    image: "/images/blog/calibration-gas-cems-standards.jpg",
     imageAlt: "High-pressure calibration gas cylinders connected to a CEMS gas conditioning panel.",
 content: `
       <p>
@@ -4783,7 +4783,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Preventive and corrective maintenance guide for flue gas analyzers — covering sensor drift, sample chilling, filter replacement, and troubleshooting.",
     keywords: "flue gas analyzer, maintenance, calibration",
-    image: "/images/gas_analyzers/gm32/1.jpg",
+    image: "/images/blog/flue-gas-analyzer-maintenance-guide.jpg",
     imageAlt: "A process technician calibrating an in-situ gas analyzer transceiver on a hot duct flange.",
 content: `
       <p>
@@ -4898,7 +4898,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "How process gas chromatographs (PGC) verify composition and calculate heating value (GCV) for natural gas custody transfer.",
     keywords: "gas chromatograph, custody transfer, natural gas analysis",
-    image: "/images/cems/mcs200hw/2.png",
+    image: "/images/blog/gas-chromatograph-custody-transfer.jpg",
     imageAlt: "An industrial process gas chromatograph system executing natural gas composition analyses.",
 content: `
       <p>
@@ -5002,7 +5002,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Comprehensive guide to power plant environmental monitoring — covering CEMS integration, dust analyzers, water quality, and EPA compliance.",
     keywords: "power plant CEMS, environmental monitoring, emissions",
-    image: "/power_plant.webp",
+    image: "/images/blog/power-plant-environmental-monitoring-cems.jpg",
     imageAlt: "Cooling towers and emissions stacks of a modern coal-fired thermal power generation station.",
 content: `
       <p>
@@ -5106,7 +5106,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Comprehensive guide to flow measurement in upstream oil and gas — covering wellhead allocation metering, multiphase meters, and pipeline entry systems.",
     keywords: "upstream flow measurement, wellhead metering, oil and gas production",
-    image: "/oil_and_gas.webp",
+    image: "/images/blog/flow-measurement-upstream-oil-gas.jpg",
     imageAlt: "An offshore oil and gas production platform wellhead manifold configuration in deep water.",
 content: `
       <p>
@@ -5252,7 +5252,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Comprehensive guide to custody transfer in pipeline operations — covering meter station design, proving frequency, ticketing, and dispute prevention.",
     keywords: "custody transfer pipeline, pipeline metering, transfer operations",
-    image: "/refinery.webp",
+    image: "/images/blog/custody-transfer-pipeline-operations.jpg",
     imageAlt: "An aerial view of an oil refinery pipeline junction and distillation columns at sunset.",
 content: `
       <p>
@@ -5381,7 +5381,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Comprehensive guide to NDT in oil and gas refineries — covering failure modes, Risk-Based Inspection (RBI), turnaround planning, and API standards.",
     keywords: "NDT oil gas, refinery inspection, asset integrity",
-    image: "/images/services/Non-Destructive-Testing-NDT.jpg.webp",
+    image: "/images/blog/ndt-oil-gas-refineries.jpg",
     imageAlt: "A qualified NDT inspector conducting ultrasonic testing on a refinery pressure vessel weld.",
 content: `
       <p>
@@ -5493,7 +5493,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Comprehensive guide to SCADA integration on offshore platforms — covering communication protocols, RTUs, and IEC 62443 security.",
     keywords: "SCADA offshore, oil gas platforms, remote monitoring",
-    image: "/images/control_room_interior_and_console/xlat_cyber/2.jpg",
+    image: "/images/blog/scada-offshore-oil-gas-platforms.jpg",
     imageAlt: "SCADA server racks with status indicators flashing inside an offshore platform controls enclosure.",
 content: `
       <p>
@@ -5622,7 +5622,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Comprehensive guide to corrosion control in oil and gas — covering cathodic protection, coatings, chemical inhibitors, and monitoring technologies.",
     keywords: "corrosion control, oil gas infrastructure, corrosion prevention",
-    image: "/images/services/maxresdefault.jpg",
+    image: "/images/blog/corrosion-control-oil-gas-infrastructure.jpg",
     imageAlt: "Corrosion control and protection services for industrial facilities — Texas Technical Services.",
 content: `
       <p>
@@ -5738,7 +5738,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Comprehensive guide to Safety Instrumented Systems (SIS) in oil and gas — covering IEC 61511 compliance, SIL determination, SIS architecture, and proof testing.",
     keywords: "safety instrumented systems, IEC 61511, oil gas safety",
-    image: "/images/industrial_automation/industrial_control_panels/1.jpg",
+    image: "/images/blog/safety-instrumented-systems-oil-gas.jpg",
     imageAlt: "A safety-instrumented system (SIS) safety PLC cabinet with dual-redundant power supplies.",
 content: `
       <p>
@@ -5856,7 +5856,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "PWHT and stress relieving guide for oil and gas fabrication — covering ASME codes, heating rates, soak times, and post-PWHT hardness testing.",
     keywords: "heat treatment, PWHT, oil gas fabrication",
-    image: "/images/services/Heat-Treatment-Services.jpeg",
+    image: "/images/blog/heat-treatment-oil-gas-fabrication.jpg",
     imageAlt: "Electrical resistance heating pads wrapped around a pipe weld joint for pre-heating.",
 content: `
       <p>
@@ -5970,7 +5970,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "LOLER and ASME B30 guidelines for lifting equipment safety in oil and gas — covering inspection categories, load testing intervals, and non-conformances.",
     keywords: "lifting equipment safety, oil gas, regulatory compliance",
-    image: "/images/services/lifting_eq_inspection.jpg",
+    image: "/images/blog/lifting-equipment-safety-oil-gas.jpg",
     imageAlt: "A crane hook and steel cable slings undergoing magnetic particle inspection for stress cracking.",
 content: `
       <p>
@@ -6085,7 +6085,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Hydrostatic pressure testing guide for pipelines — covering test pressure calculations, fill & vent procedures, safety precautions, and documentation.",
     keywords: "hydrotest, pressure testing, pipeline integrity",
-    image: "/images/services/HOSE-TEST.jpg",
+    image: "/images/blog/hydrotest-pipelines.jpg",
     imageAlt: "A high-pressure hydrostatic test pump assembly connected to a pipeline section for pressure testing.",
 content: `
       <p>
@@ -6199,7 +6199,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Mill test certificate and EN 10204 compliance guide for oil and gas materials — covering NACE MR0175, ASTM standards, and PMI verification.",
     keywords: "material certification, NACE ASTM API, material compliance",
-    image: "/images/services/Macro-and-Micro-Test.jpg",
+    image: "/images/blog/material-certification-oil-gas.jpg",
     imageAlt: "A QA/QC manager examining alloy microstructure in a metallurgical laboratory.",
 content: `
       <p>
@@ -6311,7 +6311,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Flow meter selection guide for power plants — covering steam flow meters, feedwater measurement, fuel gas metering, and ASME PTC 19.5 compliance.",
     keywords: "power plant flow measurement, steam metering, power generation",
-    image: "/images/services/flow-measurement.jpg",
+    image: "/images/blog/flow-measurement-power-plants.jpg",
     imageAlt: "An ultrasonic liquid flow meter with clamp-on transducers measuring boiler feed water flow.",
 content: `
       <p>
@@ -6415,7 +6415,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Compliance and technology selection guide for power plant CEMS — covering coal vs gas configurations, EPA Part 75, RATA testing, and ISO 14001.",
     keywords: "CEMS coal gas, power plant emissions, EPA compliance",
-    image: "/cems.webp",
+    image: "/images/blog/cems-coal-gas-fired-power-plants.jpg",
     imageAlt: "A power plant stack continuous emissions monitoring system (CEMS) analytical rack.",
 content: `
       <p>
@@ -6531,7 +6531,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Automation architecture guide for power plants — comparing PLCs and DCS, redundancy requirements, and integration with metering and CEMS.",
     keywords: "PLC SCADA, power plant automation, process control",
-    image: "/images/control_room_interior_and_console/dynamic_m/2.jpg",
+    image: "/images/blog/plc-scada-automation-power-plants.jpg",
     imageAlt: "A power station control room console featuring human-machine interface (HMI) screens.",
 content: `
       <p>
@@ -6630,7 +6630,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "ASME and NBIC compliance guide for power plant boiler NDT — covering tube thinning, creep damage, outage planning, and testing methods.",
     keywords: "NDT power plant, boiler inspection, ASME code",
-    image: "/images/services/ndt.jpg",
+    image: "/images/blog/ndt-power-plant-boilers.jpg",
     imageAlt: "An inspector scanning boiler waterwall tubes inside a power generation boiler during shutdown.",
 content: `
       <p>
@@ -6750,7 +6750,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Variable Frequency Drive (VFD) guide for power plants — covering ID/FD fan control, boiler feed pump speed regulation, and harmonic mitigation.",
     keywords: "VFD power plant, fan pump control, energy efficiency",
-    image: "/images/frequency-inverters/FR-A800.webp",
+    image: "/images/blog/vfd-power-plant-fan-pump-control.jpg",
     imageAlt: "A heavy-capacity variable frequency drive cabinet controlling a large boiler draft fan motor.",
 content: `
       <p>
@@ -6858,7 +6858,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Guide to selecting turbine flow meters for steam measurement in power plants — covering applications, limitations, and vortex/DP alternatives.",
     keywords: "turbine flow meters, steam measurement, power generation flow",
-    image: "/helical_turbine_meter.png",
+    image: "/images/blog/turbine-flow-meters-steam-measurement.jpg",
     imageAlt: "A heavy-duty gas turbine flow meter used for steam and process fluid volume monitoring.",
 content: `
       <p>
@@ -6962,7 +6962,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Design and maintenance guide for power plant electrical instrumentation — covering protection relays, CT/PT accuracy, and IEC 61850 compliance.",
     keywords: "electrical instrumentation, power plant design, maintenance",
-    image: "/images/services/electrical-inst.png",
+    image: "/images/blog/electrical-instrumentation-power-plants.jpg",
     imageAlt: "An electrician installing terminal blocks inside a power plant instrumentation junction cabinet.",
 content: `
       <p>
@@ -7066,7 +7066,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Boiler and power plant control room design guide — covering ISO 11064 ergonomics, HMI layouts, operator workload, and environmental factors.",
     keywords: "power plant control room, ISO 11064, operator efficiency",
-    image: "/images/control_room_interior_and_console/xlat/1.jpg",
+    image: "/images/blog/control-room-design-power-plants.jpg",
     imageAlt: "A modern control room layout with curved screens displaying electrical grid load balances.",
 content: `
       <p>
@@ -7170,7 +7170,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Regulatory and technology compliance guide for thermal power plants — covering SO2, NOx, dust analyzers, FGD/SCR integration, and EPA standards.",
     keywords: "thermal power emissions, SO2 NOx monitoring, EPA",
-    image: "/power_plant.webp",
+    image: "/images/blog/thermal-power-plant-emissions-compliance.jpg",
     imageAlt: "Cooling towers emitting steam alongside a flue gas stack at a thermal power plant.",
 content: `
       <p>
@@ -7269,7 +7269,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Sensor selection and implementation guide for power plant predictive maintenance — covering vibration monitoring, thermal imaging, and ISO 10816 standards.",
     keywords: "predictive maintenance, power plant sensors, analytics",
-    image: "/images/services/inspection-testing.jpg",
+    image: "/images/blog/predictive-maintenance-power-plants.jpg",
     imageAlt: "An engineer using a portable vibration analyzer on a large high-pressure turbine housing.",
 content: `
       <p>
@@ -7397,7 +7397,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Cryogenic flow meter selection guide for LNG terminals — comparing Coriolis and ultrasonic meters, material selection, and density calculations.",
     keywords: "LNG terminal flow, cryogenic metering, LNG measurement",
-    image: "/lng.jpg",
+    image: "/images/blog/lng-terminal-flow-measurement.jpg",
     imageAlt: "A cryogenic Liquefied Natural Gas (LNG) carrier ship docked at an import/export terminal.",
 content: `
       <p>
@@ -7506,7 +7506,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Guide to LNG custody transfer ship-to-shore measurement — covering tank gauging, vapor return calculations, GIIGNL protocols, and certificate preparation.",
     keywords: "LNG ship-to-shore, custody transfer protocol, LNG loading",
-    image: "/lng.jpg",
+    image: "/images/blog/lng-custody-transfer-ship-to-shore.jpg",
     imageAlt: "An LNG tanker terminal loading area showing cryogenic piping manifolds and custody transfer skids.",
 content: `
       <p>
@@ -7638,7 +7638,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "CEMS and environmental compliance guide for LNG facilities — covering combustion turbines, flare gas monitoring, LDAR, and EPA Part 60 standards.",
     keywords: "CEMS LNG, environmental monitoring, LNG compliance",
-    image: "/cems.webp",
+    image: "/images/blog/cems-lng-facilities.jpg",
     imageAlt: "A CEMS analyzer cabinet designed for monitoring stack emissions at an LNG liquefaction facility.",
 content: `
       <p>
@@ -7737,7 +7737,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "ASME and API 620 compliance guide for NDT on LNG storage tanks — covering 9% nickel steel inspection, acoustic emission testing, and weld testing.",
     keywords: "NDT LNG tanks, cryogenic inspection, storage tank integrity",
-    image: "/images/services/ndt.jpg",
+    image: "/images/blog/ndt-lng-storage-tanks.jpg",
     imageAlt: "Technicians performing ultrasonic weld inspections on a cryogenic LNG storage tank wall.",
 content: `
       <p>
@@ -7846,7 +7846,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Functional safety and SIS design guide for LNG plants — covering ESD systems, F&G detection, HIPPS, and IEC 61511 lifecycle compliance.",
     keywords: "safety systems, LNG plants, IEC 61511 SIS",
-    image: "/images/control_room_interior_and_console/xlat_cyber/1.jpg",
+    image: "/images/blog/safety-systems-lng-plants.jpg",
     imageAlt: "High-integrity safety instrumented systems and ESD panel indicators inside an LNG control room.",
 content: `
       <p>
@@ -7960,7 +7960,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Flow control and automation guide for LNG vaporizers — comparing ORV, SCV, and AAV systems, loop design, and turndown management.",
     keywords: "LNG vaporizer, flow control, cryogenic instrumentation",
-    image: "/images/services/flow-measurement.jpg",
+    image: "/images/blog/lng-vaporizer-flow-control.jpg",
     imageAlt: "An ultrasonic flow meter tracking boil-off gas rates on cryogenic vaporizer piping.",
 content: `
       <p>
@@ -8059,7 +8059,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Guide to Boil-Off Gas (BOG) flow measurement in LNG terminals — covering BOG recovery compressors, flare gas metering, and meter selection.",
     keywords: "boil-off gas measurement, LNG terminals, BOG monitoring",
-    image: "/images/services/DigitalOilAndGas-1 (1).webp",
+    image: "/images/blog/boil-off-gas-measurement-lng.jpg",
     imageAlt: "An industrial gas metering run processing boil-off gas (BOG) in an LNG storage facility.",
 content: `
       <p>
@@ -8158,7 +8158,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Cryogenic design guide for LNG truck loading metering skids — covering Coriolis selection, batch controllers, safety interlocks, and NFPA 59A.",
     keywords: "LNG truck loading, metering skid, LNG distribution",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/blog/lng-truck-loading-metering-skid.jpg",
     imageAlt: "A specialized skid system with Coriolis flow meters designed for fiscal LNG truck loading.",
 content: `
       <p>
@@ -8257,7 +8257,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Automation integration guide for LNG plants — covering multi-vendor PLC strategies, SCADA databases, safety interfaces, and IEC 61511.",
     keywords: "LNG plant automation, PLC SCADA, cryogenic control",
-    image: "/images/control_room_interior_and_console/dynamic_xe/2.jpg",
+    image: "/images/blog/lng-plant-automation-plc-scada.jpg",
     imageAlt: "Dual-redundant PLC automation panels controlling gas purification loops at an LNG plant.",
 content: `
       <p>
@@ -8357,7 +8357,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Leak detection and Fire & Gas (F&G) system guide for LNG facilities — covering open-path detectors, cryogenic spill monitoring, and voting logic.",
     keywords: "leak detection, LNG facilities, safety monitoring",
-    image: "/images/services/Non-Destructive-Testing-NDT.jpg.webp",
+    image: "/images/blog/leak-detection-lng-facilities.jpg",
     imageAlt: "An NDT technician checking cryogenic piping connections for structural leaks using ultrasonic probes.",
 content: `
       <p>
@@ -8461,7 +8461,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Guide to flow meter selection in water treatment plants — covering electromagnetic flow meters, open channel measurement, and partially-full pipes.",
     keywords: "water treatment flow measurement, municipal water, flow meters",
-    image: "/water_treatment.webp",
+    image: "/images/blog/flow-measurement-water-treatment.jpg",
     imageAlt: "Large circular clarification and sedimentation tanks in a wastewater treatment facility.",
 content: `
       <p>
@@ -8565,7 +8565,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Centralized SCADA and PLC automation guide for water utilities — covering lift station monitoring, alarm systems, and IEC 62443 compliance.",
     keywords: "SCADA automation, water wastewater treatment, process control",
-    image: "/images/control_room_interior_and_console/dynamic_m/3.jpg",
+    image: "/images/blog/scada-water-wastewater-treatment.jpg",
     imageAlt: "SCADA systems displaying pump and aeration basin status in a water reclamation control center.",
 content: `
       <p>
@@ -8665,7 +8665,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Guide to chemical dosing flow meters and instrumentation — covering Coriolis low-flow meters, paced dosing, and calibration practices.",
     keywords: "chemical dosing control, flow meters, water treatment instrumentation",
-    image: "/images/field_instruments/flow_sensor/1.png",
+    image: "/images/blog/chemical-dosing-control-flow-meters.jpg",
     imageAlt: "A high-precision chemical dosing flow sensor mounted on a water treatment process line.",
 content: `
       <p>
@@ -8769,7 +8769,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Guide to water quality analyzers — covering online turbidity meters, chlorine residual analyzers, pH analyzers, and calibration frequencies.",
     keywords: "water quality analyzers, pH turbidity, water monitoring",
-    image: "/images/services/inspection-testing.jpg",
+    image: "/images/blog/water-quality-analyzers-ph-turbidity-chlorine.jpg",
     imageAlt: "An analytical technician testing water samples for pH, turbidity, and chemical content.",
 content: `
       <p>
@@ -8873,7 +8873,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Guide to variable frequency drives (VFD) in water pump control — covering Affinity laws, sizing, harmonic mitigation, and IEEE 519 compliance.",
     keywords: "VFD water pump, energy savings, water treatment",
-    image: "/images/frequency-inverters/FR-A800.webp",
+    image: "/images/blog/vfd-water-pump-control.jpg",
     imageAlt: "Mitsubishi variable frequency drives (VFD) controlling water distribution pump motors.",
 content: `
       <p>
@@ -8972,7 +8972,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "ASME and NDT inspection guide for water treatment infrastructure — covering pipe wall thickness, corrosion checks, and pressure vessel testing.",
     keywords: "NDT water treatment, pipe vessel inspection, infrastructure",
-    image: "/images/services/ndt.jpg",
+    image: "/images/blog/ndt-water-treatment-infrastructure.jpg",
     imageAlt: "An inspector conducting NDT ultrasonic tests on high-pressure water mains and tanks.",
 content: `
       <p>
@@ -9071,7 +9071,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Ultrasonic flow meter selection guide for water distribution — comparing clamp-on vs inline sensors, DMA setups, and ISO 4064 standards.",
     keywords: "ultrasonic flow meters, water distribution, municipal metering",
-    image: "/clamp_on_meter.png",
+    image: "/images/blog/ultrasonic-flow-meters-water-distribution.jpg",
     imageAlt: "A clamp-on transit-time ultrasonic liquid flow meter installed on a municipal water main.",
 content: `
       <p>
@@ -9175,7 +9175,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Guide to SCADA and telemetry for water utilities — comparing cellular and radio options, alarm systems, and IEC 62443 security.",
     keywords: "remote monitoring, SCADA, water utilities automation",
-    image: "/images/control_room_interior_and_console/xlat/3.jpg",
+    image: "/images/blog/remote-monitoring-scada-water-utilities.jpg",
     imageAlt: "Operators monitoring pump stations and reservoir levels via SCADA screens in a utility room.",
 content: `
       <p>
@@ -9274,7 +9274,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Instrumentation and material selection guide for desalination plants — covering RO membrane monitoring, high pressure meters, and salinity sensors.",
     keywords: "desalination instrumentation, flow pressure measurement, desalination",
-    image: "/water_treatment.webp",
+    image: "/images/blog/desalination-plant-instrumentation.jpg",
     imageAlt: "Reverse osmosis filter racks and pressure gauges in a sea water desalination plant.",
 content: `
       <p>
@@ -9377,7 +9377,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Guide to corrosion monitoring in water treatment — covering coupons, ER probes, Langelier Saturation Index (LSI), and NACE SP0169.",
     keywords: "corrosion monitoring, water treatment, corrosion prevention",
-    image: "/images/services/Magnetic-Flux-Leakage.jpg",
+    image: "/images/blog/corrosion-monitoring-water-treatment.jpg",
     imageAlt: "An inspector using magnetic flux leakage (MFL) to check structural steel tank bottoms for corrosion.",
 content: `
       <p>
@@ -9475,7 +9475,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Compliance guide for cement plant emissions monitoring — covering kiln CEMS, continuous dust analyzers, baghouse leaks, and EN 15267 compliance.",
     keywords: "cement plant emissions, CEMS, dust monitoring",
-    image: "/cement_industry.webp",
+    image: "/images/blog/cement-plant-emissions-monitoring.jpg",
     imageAlt: "Emissions stack and rotary kiln assembly of a dry-process cement manufacturing plant.",
 content: `
       <p>
@@ -9595,7 +9595,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Flow meter selection guide for cement plants — covering kiln combustion air, process gas flow, cement slurry metering, and material wear resistance.",
     keywords: "cement plant flow measurement, air flow, slurry metering",
-    image: "/images/services/flow-measurement.jpg",
+    image: "/images/blog/flow-measurement-cement-manufacturing.jpg",
     imageAlt: "An industrial flow meter tracking air flow rates on large baghouse dust collectors in a cement mill.",
 content: `
       <p>
@@ -9711,7 +9711,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Kiln control automation guide for cement plants — covering preheater loops, alternative fuel feed controls, and PLC configurations.",
     keywords: "PLC automation, cement kiln control, process optimization",
-    image: "/images/plc/MELSEC-iQ-R-Series.png",
+    image: "/images/blog/plc-automation-cement-kiln.jpg",
     imageAlt: "PLC systems controlling raw material feed and burner temperatures in a cement rotary kiln.",
 content: `
       <p>
@@ -9825,7 +9825,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "ASME and ASTM A435 compliance guide for NDT in steel manufacturing — covering rolled steel products, weld testing, laminations, and inclusions.",
     keywords: "NDT steel manufacturing, weld inspection, material testing",
-    image: "/metal_and_steel.jpg",
+    image: "/images/blog/ndt-steel-manufacturing.jpg",
     imageAlt: "An industrial furnace processing structural steel sheets in a manufacturing plant.",
 content: `
       <p>
@@ -9939,7 +9939,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Mechanical testing compliance guide for steel fabrication — covering tensile tests, bend tests, PQR qualification, and ASME IX requirements.",
     keywords: "steel fabrication QC, mechanical testing, quality control",
-    image: "/images/services/Structural-Steel-Work.webp",
+    image: "/images/blog/steel-fabrication-quality-control.jpg",
     imageAlt: "Quality inspectors examining weld seams on structural steel beams in a fabrication shop.",
 content: `
       <p>
@@ -10052,7 +10052,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Guide to variable frequency drives (VFD) in cement plants — covering raw/cement mills, kiln fans, medium-voltage drives, and IEEE 519.",
     keywords: "VFD drives, cement plant, fan mill control",
-    image: "/images/frequency-inverters/FR-A800.webp",
+    image: "/images/blog/vfd-cement-plant-fan-mill.jpg",
     imageAlt: "High-capacity variable speed drive units controlling cement kiln exhaust fan motors.",
 content: `
       <p>
@@ -10167,7 +10167,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Structural steel NDT inspection guide — covering weld testing, magnetic particle testing, ultrasonic testing, and AWS D1.1 compliance.",
     keywords: "structural steel inspection, NDT methods, steel standards",
-    image: "/images/services/ndt.jpg",
+    image: "/images/blog/structural-steel-inspection-ndt.jpg",
     imageAlt: "An NDT inspector scanning structural steel columns using an ultrasonic testing device.",
 content: `
       <p>
@@ -10277,7 +10277,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Guide to heat treatment in steel fabrication — comparing PWHT, annealing, and normalizing under ASME VIII and AWS D1.1 codes.",
     keywords: "heat treatment steel, PWHT annealing, fabrication processes",
-    image: "/images/services/Heat-Treatment-Services.jpeg",
+    image: "/images/blog/heat-treatment-steel-fabrication.jpg",
     imageAlt: "Preheating structural steel beams using induction coils before post-weld heat treatment.",
 content: `
       <p>
@@ -10380,7 +10380,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Particulate emissions monitoring guide for metal processing — covering baghouse checks, opacity monitors, and EN 15267 compliance.",
     keywords: "dust control, metal processing, environmental monitoring",
-    image: "/dust_analyzer.png",
+    image: "/images/blog/dust-control-monitoring-metal-processing.jpg",
     imageAlt: "A stack dust analyzer sensor checking particulate levels in a steel mill exhaust stack.",
 content: `
       <p>
@@ -10479,7 +10479,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Sensor selection guide for steel plant process control — covering high-temp pyrometers, thermocouples, radar level sensors, and position encoders.",
     keywords: "industrial sensors, steel plant, process monitoring",
-    image: "/images/sensors/Photoelectric Sensors.png",
+    image: "/images/blog/industrial-sensors-steel-plant.jpg",
     imageAlt: "Heavy-duty industrial proximity and distance sensors installed on a steel rolling mill table.",
 content: `
       <p>
@@ -10584,7 +10584,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Technical guide to custody transfer metering skid design — covering piping configurations, prover loops, flow computers, and API MPMS compliance.",
     keywords: "custody transfer metering skid, metering components, flow measurement",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/blog/custody-transfer-metering-skid.jpg",
     imageAlt: "A liquid hydrocarbon custody transfer metering skid with turbine flow meters and a prover.",
 content: `
       <p>
@@ -10716,7 +10716,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Technical overview of Faure Herman helical turbine flow meters — covering operating principles, custody transfer performance, and API MPMS 5.",
     keywords: "Faure Herman flow meters, helical turbine, custody transfer",
-    image: "/helical_turbine_meter.png",
+    image: "/images/blog/faure-herman-helical-flow-meters.jpg",
     imageAlt: "A Faure Herman helical turbine flow meter installed in an oil pipeline run.",
 content: `
       <p>
@@ -10830,7 +10830,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Liquid flow meter selection guide for crude oil and refined products — comparing Coriolis, turbine, and PD meters under API MPMS 5.",
     keywords: "liquid flow meters, crude oil metering, refined products",
-    image: "/ultrasonic_liquid_flow_meter.png",
+    image: "/images/blog/liquid-flow-meters-crude-oil-refined-products.jpg",
     imageAlt: "A multi-path ultrasonic liquid flow meter designed for crude oil custody transfer.",
 content: `
       <p>
@@ -10930,7 +10930,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Gas flow meter selection guide — covering ultrasonic (AGA-9), orifice (AGA-3), turbine (AGA-7) standards, and custody transfer criteria.",
     keywords: "gas flow meters, AGA standards, gas measurement",
-    image: "/custody_transfer_gas_flow_meter.png",
+    image: "/images/blog/gas-flow-meters-aga-standards.jpg",
     imageAlt: "A high-capacity custody transfer ultrasonic gas flow meter installed on a pipeline.",
 content: `
       <p>
@@ -11035,7 +11035,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Guide to flare gas flow meters — covering ultrasonic systems, low-flow capabilities, header installations, and EPA 40 CFR 60 compliance.",
     keywords: "flare gas flow meters, environmental compliance, flare monitoring",
-    image: "/flare_meter.webp",
+    image: "/images/blog/flare-gas-flow-meters.jpg",
     imageAlt: "An ultrasonic flare gas meter sensor assembly mounted on a flare header stack.",
 content: `
       <p>
@@ -11141,7 +11141,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Configuration guide for Omni flow computers in custody transfer — covering calculation standards, audit trails, and API MPMS Ch.21 compliance.",
     keywords: "Omni flow computers, custody transfer, flow computation",
-    image: "/omni_flow_computer.png",
+    image: "/images/blog/omni-flow-computers-custody-transfer.jpg",
     imageAlt: "An Omni 6000 flow computer system panel processing custody transfer calculations.",
 content: `
       <p>
@@ -11249,7 +11249,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Coriolis vs turbine flow meters head-to-head comparison — covering measurement principles, bearing wear, multi-variable outputs, and API MPMS 5.",
     keywords: "Coriolis vs turbine, flow meter comparison, meter selection",
-    image: "/helical_turbine_meter.png",
+    image: "/images/blog/coriolis-vs-turbine-flow-meters.jpg",
     imageAlt: "A side-by-side comparison setup of a Coriolis mass flow meter and a turbine flow meter.",
 content: `
       <p>
@@ -11388,7 +11388,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Installation guide for ultrasonic liquid flow meters — covering straight-run requirements, multi-path arrays, and API MPMS Ch.5.8 compliance.",
     keywords: "ultrasonic liquid flow meters, installation guide, performance",
-    image: "/clamp_on_meter.png",
+    image: "/images/blog/ultrasonic-liquid-flow-meters-installation.jpg",
     imageAlt: "Transducer alignment on an ultrasonic clamp-on liquid flow meter pipe installation.",
 content: `
       <p>
@@ -11493,7 +11493,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Comparison guide for meter proving systems — comparing pipe provers and small volume provers (SVP) under API MPMS Chapter 4.",
     keywords: "meter proving, pipe prover, small volume prover",
-    image: "/images/services/METERING-1.png",
+    image: "/images/blog/meter-proving-systems-pipe-prover-small-volume-prover.jpg",
     imageAlt: "A bi-directional pipe prover system validating flow meter factors on-site.",
 content: `
       <p>
@@ -11621,7 +11621,7 @@ content: `
     pillar: "Pillar 4: Commissioning & After-Sales Support",
     description: "Factory acceptance test (FAT) guide for metering skids — covering hydrostatic checks, loop tests, functional checks, and ISO 9001:2015 compliance.",
     keywords: "metering skid FAT, factory acceptance testing, pre-delivery testing",
-    image: "/images/flow_metering_skid/1.png",
+    image: "/images/blog/metering-skid-fat-testing.jpg",
     imageAlt: "Factory acceptance testing (FAT) of a completed custody metering skid in a workshop.",
 content: `
       <p>
@@ -11749,7 +11749,7 @@ content: `
     pillar: "Pillar 2: Inspection & Testing",
     description: "UT vs RT NDT comparison — covering principles, defect detection capabilities, thickness range, speed, cost, safety, and application-specific recommendations.",
     keywords: "UT vs RT, ultrasonic testing, radiographic testing, NDT comparison",
-    image: "/images/services/Non-Destructive-Testing-NDT.jpg.webp",
+    image: "/images/blog/ut-vs-rt-ndt-comparison.jpg",
     imageAlt: "Ultrasonic thickness testing of pressure vessel — Texas Technical Services Kuwait.",
 content: `
       <p>
@@ -11892,7 +11892,7 @@ content: `
     pillar: "Pillar 2: Inspection & Testing",
     description: "Magnetic particle vs liquid penetrant testing comparison — covering material requirements, defect types, sensitivity, speed, cost, and application guidance.",
     keywords: "magnetic particle testing, liquid penetrant testing, MT vs PT, NDT surface inspection",
-    image: "/images/services/Magnetic-Particle-Inspection.jpg",
+    image: "/images/blog/mt-vs-pt-ndt-comparison.jpg",
     imageAlt: "Magnetic particle inspection of ferromagnetic weld — TTS Kuwait.",
 content: `
       <p>
@@ -12029,7 +12029,7 @@ content: `
     pillar: "Pillar 3: Industrial Automation",
     description: "PLC vs DCS comparison — covering architecture, scalability, programming, redundancy, use cases, and cost for industrial automation platforms.",
     keywords: "PLC vs DCS, industrial automation, process control, distributed control system",
-    image: "/images/control_room_interior_and_console/dynamic_m/1.jpg",
+    image: "/images/blog/plc-vs-dcs-automation-comparison.jpg",
     imageAlt: "Industrial control room displaying both PLC-based and DCS-based process control systems on multiple monitors.",
 content: `
       <p>
@@ -12163,7 +12163,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Coriolis vs ultrasonic flow meters comparison — covering measurement principles, accuracy, maintenance, applications, and custody transfer suitability.",
     keywords: "Coriolis vs ultrasonic flow meter, flow meter comparison, custody transfer",
-    image: "/images/services/flow-measurement.jpg",
+    image: "/images/blog/coriolis-vs-ultrasonic-flow-comparison.jpg",
     imageAlt: "A Coriolis mass flow meter and an ultrasonic flow meter side by side on an industrial pipeline.",
 content: `
       <p>
@@ -12300,7 +12300,7 @@ content: `
     pillar: "Pillar 4: Analyzers & Inspection",
     description: "In-situ vs extractive CEMS comparison — covering measurement principles, installation, maintenance, accuracy, and environmental compliance.",
     keywords: "in-situ CEMS, extractive CEMS, continuous emissions monitoring, CEMS comparison",
-    image: "/cems.webp",
+    image: "/images/blog/in-situ-vs-extractive-cems-comparison.jpg",
     imageAlt: "Comparison of in-situ CEMS probe mounted on stack and extractive CEMS analyzer shelter system.",
 content: `
       <p>
@@ -12447,7 +12447,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Discover how TTS delivers precision metering, rigorous inspection, and smart automation across the Middle East's toughest industrial sectors.",
     keywords: "flow measurement, custody metering, inspection testing, industrial automation, SCADA, PLC, Kuwait, UAE, oil and gas",
-    image: "/blog/core-services-banner.png",
+    image: "/images/blog/metering-inspection-automation-core-services.jpg",
     imageAlt: "Three-panel industrial banner showing flow meters on a pipeline, a technician inspecting a pipe, and a SCADA control room.",
     content: `
       <p>
@@ -12524,7 +12524,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Modernizing your industrial automation infrastructure doesn't have to mean shutting down production. Discover how strategic system integration minimizes risk and maximizes efficiency.",
     keywords: "SCADA upgrade, PLC modernization, industrial automation, control system upgrade, manufacturing downtime, HMI development",
-    image: "/blog/scada-plc-upgrade.jpg",
+    image: "/images/blog/scada-plc-upgrade-without-downtime.jpg",
     imageAlt: "An engineer inspecting and working on an open industrial PLC control panel with wiring.",
     content: `
       <p>
@@ -12588,7 +12588,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "How fractional measurement errors silently erode plant profitability — and what modern metering technology can do to stop the leak.",
     keywords: "legacy flow measurement, custody metering upgrade, flow computer, ultrasonic flow meter, oil and gas metering, measurement drift",
-    image: "/blog/legacy-flow-costs.jpg",
+    image: "/images/blog/hidden-costs-legacy-flow-measurement.jpg",
     imageAlt: "A sprawling oil refinery operating at twilight with illuminated distillation towers and industrial piping.",
     content: `
       <p>
@@ -12667,7 +12667,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Precision-engineered custody transfer systems — turnkey skids, OMNI flow computers, API/AGA compliance, and validation services from TTS.",
     keywords: "custody transfer metering, FLOWSKID, OMNI flow computer, API AGA compliance, custody metering skid, fiscal transfer",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/blog/zero-error-fiscal-transfer-custody-metering.jpg",
     imageAlt: "An industrial custody transfer flow metering skid with piping, valves, and measuring instruments.",
     content: `
       <p>
@@ -12750,7 +12750,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "From precision custody transfer metering to cutting-edge industrial automation, discover how TTS equips modern heavy industries for success.",
     keywords: "industrial products, custody metering, flow meters, CEMS, analyzers, PLC, SCADA, control room consoles, industrial automation",
-    image: "/blog/product-portfolio.jpg",
+    image: "/images/blog/tts-product-portfolio-deep-dive.jpg",
     imageAlt: "Industrial operations driving efficiency and safety across heavy industries.",
     content: `
       <p>
@@ -12843,7 +12843,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Why engineered facade access and skylight gantry systems are essential for the safety and upkeep of modern architecture.",
     keywords: "building maintenance unit, BMU, skylight gantry, facade access, high-rise maintenance, construction solutions, Kuwait, Dubai",
-    image: "/blog/bmu-rooftop.jpg",
+    image: "/images/blog/building-maintenance-units-high-altitude.jpg",
     imageAlt: "A permanently installed Building Maintenance Unit crane platform on the rooftop of a high-rise glass building.",
     content: `
       <p>
@@ -12915,7 +12915,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "How modern control systems, SCADA integration, and PLC programming are transforming the industrial floor.",
     keywords: "industrial process automation, SCADA integration, PLC programming, HMI development, manufacturing efficiency, Industry 4.0",
-    image: "/blog/scada-monitors.jpg",
+    image: "/images/blog/industrial-process-automation-future-manufacturing.jpg",
     imageAlt: "An operator using multi-monitor displays showing complex SCADA system diagrams.",
     content: `
       <p>
@@ -12995,7 +12995,7 @@ content: `
     pillar: "Pillar 3: Analyzers & Inspection",
     description: "Why proactive testing and compliance certifications are the backbone of modern industrial operations.",
     keywords: "industrial inspection, non-destructive testing, NDT, equipment testing, compliance certification, ISO 9001, asset integrity",
-    image: "/homevideos/INSPECTION-AND-TESTING1.jpg",
+    image: "/images/blog/comprehensive-inspection-testing-industrial-assets.jpg",
     imageAlt: "Routine industrial inspections identifying issues before they cause critical failures.",
     content: `
       <p>
@@ -13071,7 +13071,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "In high-stakes industries like Oil & Gas, Petrochemicals, and Power Generation, every drop — and every data point — counts.",
     keywords: "custody metering upgrade, flow measurement accuracy, API AGA standards, metering system modernization, fiscal transfer, revenue protection",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/blog/custody-metering-upgrade-strategic-necessity.jpg",
     imageAlt: "A modern custody transfer metering skid with valves, meters, and sensors for absolute precision.",
     content: `
       <p>
@@ -13166,7 +13166,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Learn how Coriolis flow meter calibration works, the international standards that govern it, and why choosing an accredited calibration provider matters for custody transfer accuracy.",
     keywords: "Coriolis flow meter calibration, Coriolis meter calibration, micro motion flow meter calibration, flow meter calibration Kuwait, ISO 17025 calibration",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/blog/coriolis-flow-meter-calibration-guide.jpg",
     imageAlt: "A Coriolis flow meter being calibrated in an accredited laboratory with reference standards.",
     content: `
       <p>
@@ -13312,7 +13312,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Understand the different types of ultrasonic flow meters, how they work, and how to select the right technology for your application in oil & gas, power generation, and industrial processes.",
     keywords: "ultrasonic flow meter, ultrasonic pipe flow meter, clamp on liquid flow meter, ultrasonic natural gas flow meter, high pressure gas flow meter",
-    image: "/ultrasonic_gas_flow_meter.webp",
+    image: "/images/blog/ultrasonic-flow-meter-guide.jpg",
     imageAlt: "An industrial ultrasonic flow meter installed on a pipeline for flow measurement.",
     content: `
       <p>
@@ -13434,7 +13434,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Understand how FactoryTalk MES connects production systems to business systems, enabling real-time visibility, optimized scheduling, and improved operational efficiency.",
     keywords: "FactoryTalk MES, FactoryTalk analytics, FactoryTalk Asset Centre, FactoryTalk software, MES vendor, Rockwell automation factorytalk",
-    image: "/images/industrial_automation/industrial_control_panels/1.jpg",
+    image: "/images/blog/factorytalk-mes-guide.jpg",
     imageAlt: "An industrial manufacturing execution system dashboard displaying real-time production metrics.",
     content: `
       <p>
@@ -13552,7 +13552,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Learn about common Allen-Bradley PLC failure modes, preventive maintenance best practices, and when to choose repair vs. replacement for your automation systems.",
     keywords: "Allen Bradley PLC repair, Allen Bradley system integrators, PLC distributors, Allen Bradley tools, Rockwell automation support",
-    image: "/images/industrial_automation/plc_&_io_module/1.jpg",
+    image: "/images/blog/allen-bradley-plc-repair-maintenance.jpg",
     imageAlt: "Allen-Bradley ControlLogix PLC system in an industrial control panel with diagnostic indicators.",
     content: `
       <p>
@@ -13654,7 +13654,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Learn how to select, design, and implement industrial gas detection systems for worker safety and regulatory compliance in oil & gas, refinery, and industrial facilities.",
     keywords: "gas detection system, Honeywell analytics gas detection, portable multi gas monitor, fixed gas detection system, industrial gas detection systems, gas detection panel",
-    image: "/extractive_gas_analyzer.jpg",
+    image: "/images/blog/industrial-gas-detection-guide.jpg",
     imageAlt: "An industrial gas detection system with fixed detectors and control panel in a processing facility.",
     content: `
       <p>
@@ -13782,7 +13782,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Learn how vibration monitoring and condition monitoring systems predict equipment failures, reduce unplanned downtime, and optimize maintenance strategies for rotating equipment.",
     keywords: "ABB vibration monitoring, ABB condition monitoring, Rockwell vibration monitoring, Rockwell condition monitoring, predictive maintenance Kuwait, vibration monitoring Dubai",
-    image: "/images/field_instruments/condition_monitoring_sensors/1.png",
+    image: "/images/blog/vibration-condition-monitoring-predictive-maintenance.jpg",
     imageAlt: "A vibration monitoring sensor installed on an industrial rotating equipment with data analysis dashboard.",
     content: `
       <p>
@@ -13894,7 +13894,7 @@ content: `
     pillar: "Pillar 2: Industrial Process Automation",
     description: "Learn how to select, program, and optimize variable frequency drives for motor speed control, energy savings, and process optimization in industrial applications.",
     keywords: "Allen Bradley VFD distributor, PowerFlex drive, PowerFlex 753 AC drive, variable speed drive system, VFD generator, Allen Bradley motor controller",
-    image: "/images/industrial_automation/industrial_control_panels/1.jpg",
+    image: "/images/blog/vfd-selection-programming-guide.jpg",
     imageAlt: "Allen-Bradley PowerFlex variable frequency drives installed in an industrial motor control center.",
     content: `
       <p>
@@ -14011,7 +14011,7 @@ content: `
     pillar: "Pillar 1: Flow Measurement & Custody Metering",
     description: "Learn about metering skid design, components, fabrication, and commissioning for custody transfer applications in oil & gas, refinery, and petrochemical industries.",
     keywords: "metering skids, custody transfer metering, flow computer configuration, metering control system integration, Coriolis meter oil and gas",
-    image: "/flow_metering_skid.jpg",
+    image: "/images/blog/metering-skids-design-commissioning.jpg",
     imageAlt: "A custody transfer metering skid with flow meters, valves, and control instruments in an oil and gas facility.",
     content: `
       <p>

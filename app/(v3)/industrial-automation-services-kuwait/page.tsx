@@ -86,7 +86,7 @@ const faqItems = [
   },
   {
     q: "Where is your Kuwait office located?",
-    a: "Our Kuwait office is located in Munira Tower, 9th Floor — Makkah Street, Block 7, Fahaheel, Kuwait. Fahaheel is strategically positioned near the heart of Kuwait's oil and gas industrial zone, allowing us to provide rapid on-site support to refineries, petrochemical plants, and upstream facilities across the region including Ahmadi, Shuaiba, and Mina Al-Ahmadi.",
+    a: "Our Kuwait office is located at Texas Technical Services Co. W.L.L - Ajial Complex, Office No. C9, 2nd Floor, Street 57, Block 11, Fahaheel, Kuwait. Fahaheel is strategically positioned near the heart of Kuwait's oil and gas industrial zone, allowing us to provide rapid on-site support to refineries, petrochemical plants, and upstream facilities across the region including Ahmadi, Shuaiba, and Mina Al-Ahmadi.",
   },
   {
     q: "Which industries do you serve in Kuwait?",
@@ -98,7 +98,7 @@ const faqItems = [
   },
   {
     q: "How can I request a quote for automation services in Kuwait?",
-    a: "You can contact our Fahaheel office directly through the contact form on our website, call us, or visit our office in Munira Tower. Our engineering team will discuss your requirements, conduct a site assessment if needed, and provide a detailed proposal tailored to your project scope and industry standards.",
+    a: "You can contact our Fahaheel office directly through the contact form on our website, call us, or visit our office at Ajial Complex, Fahaheel. Our engineering team will discuss your requirements, conduct a site assessment if needed, and provide a detailed proposal tailored to your project scope and industry standards.",
   },
 ];
 
@@ -288,7 +288,7 @@ export default function IndustrialAutomationKuwaitPage() {
               <div>
                 <span className="text-[11px] font-bold tracking-widest text-[#8a302f] uppercase block">Corporate Headquarters</span>
                 <h3 className="text-xl font-bold text-[#0f172a] mt-1">Kuwait Operations &amp; Engineering Center</h3>
-                <p className="text-[14px] text-[#64748b]">Munira Tower, 9th Floor — Makkah Street, Block 7, Fahaheel, Kuwait</p>
+                <p className="text-[14px] text-[#64748b]">Texas Technical Services Co. W.L.L - Ajial Complex, Office No. C9, 2nd Floor, Street 57, Block 11, Fahaheel, Kuwait</p>
               </div>
               <Link
                 href="/contacts/"
@@ -300,7 +300,7 @@ export default function IndustrialAutomationKuwaitPage() {
             </div>
             <div className="rounded-2xl overflow-hidden border border-black/[0.08] shadow-sm h-[360px]">
               <iframe
-                src="https://www.google.com/maps?q=Munira+Tower+Fahaheel+Kuwait&output=embed&z=15"
+                src="https://www.google.com/maps?q=Ajial+Complex+Fahaheel+Kuwait&output=embed&z=15"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

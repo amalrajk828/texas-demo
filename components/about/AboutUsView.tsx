@@ -634,9 +634,9 @@ export default function AboutUsView() {
         {/* ══════════════════════════════════════════════════════════════
             2. IMAGE SHOWCASE (4 Organic ClipPath Shapes)
            ══════════════════════════════════════════════════════════════ */}
-        <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 pt-12 sm:pt-16 lg:h-[26rem] sm:h-[16rem]">
+        <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 pt-12 sm:pt-16 lg:h-[26rem]">
           {/* Image 1: Squiggle shape, rotate-6 */}
-          <Reveal variant="image" index={0} delay={100} className="w-full h-[11rem] sm:h-full">
+          <Reveal variant="image" index={0} delay={100} className="w-full h-[11rem] sm:h-[15rem] md:h-[17rem] lg:h-full">
             <figure
               className="w-full h-full overflow-hidden"
               style={{ clipPath: "url(#clip-squiggle)" }}
@@ -647,7 +647,7 @@ export default function AboutUsView() {
                   alt="Texas Technical Services control room monitoring and industrial automation systems"
                   fill
                   priority
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 300px"
+                  sizes="(max-width: 1024px) 50vw, 300px"
                   className="object-cover w-full h-full rotate-6 scale-110"
                 />
               </div>
@@ -655,7 +655,7 @@ export default function AboutUsView() {
           </Reveal>
 
           {/* Image 2: Scallop shape, -rotate-6 */}
-          <Reveal variant="image" index={1} delay={180} className="w-full h-[11rem] sm:h-full">
+          <Reveal variant="image" index={1} delay={180} className="w-full h-[11rem] sm:h-[15rem] md:h-[17rem] lg:h-full">
             <figure
               className="w-full h-full overflow-hidden"
               style={{ clipPath: "url(#clip-scallop)" }}
@@ -666,7 +666,7 @@ export default function AboutUsView() {
                   alt="Certified engineer performing precision flow measurement calibration"
                   fill
                   priority
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 300px"
+                  sizes="(max-width: 1024px) 50vw, 300px"
                   className="object-cover w-full h-full -rotate-6 scale-110"
                 />
               </div>
@@ -674,7 +674,7 @@ export default function AboutUsView() {
           </Reveal>
 
           {/* Image 3: Clover/Plus shape, -rotate-6 */}
-          <Reveal variant="image" index={2} delay={260} className="w-full h-[11rem] sm:h-full">
+          <Reveal variant="image" index={2} delay={260} className="w-full h-[11rem] sm:h-[15rem] md:h-[17rem] lg:h-full">
             <figure
               className="w-full h-full overflow-hidden"
               style={{ clipPath: "url(#clip-clover)" }}
@@ -684,7 +684,7 @@ export default function AboutUsView() {
                   src="/about/workshop.jpg"
                   alt="TTS industrial instrumentation workshop and assembly operations in Kuwait"
                   fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 300px"
+                  sizes="(max-width: 1024px) 50vw, 300px"
                   className="object-cover w-full h-full -rotate-6 scale-110"
                 />
               </div>
@@ -692,7 +692,7 @@ export default function AboutUsView() {
           </Reveal>
 
           {/* Image 4: Ripple shape, rotate-6 */}
-          <Reveal variant="image" index={3} delay={340} className="w-full h-[11rem] sm:h-full">
+          <Reveal variant="image" index={3} delay={340} className="w-full h-[11rem] sm:h-[15rem] md:h-[17rem] lg:h-full">
             <figure
               className="w-full h-full overflow-hidden"
               style={{ clipPath: "url(#clip-ripple)" }}
@@ -702,7 +702,7 @@ export default function AboutUsView() {
                   src="/about/texas-team.jpeg"
                   alt="Texas Technical Services specialized field engineering team"
                   fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 300px"
+                  sizes="(max-width: 1024px) 50vw, 300px"
                   className="object-cover w-full h-full rotate-6 scale-110"
                 />
               </div>

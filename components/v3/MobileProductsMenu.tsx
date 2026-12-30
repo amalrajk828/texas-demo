@@ -41,7 +41,6 @@ export default function MobileProductsMenu({
     null,
     resolvedConfig.defaultViewAllHref
   );
-  const [activeHash, setActiveHash] = useState<string>("");
   const [expandedPillarId, setExpandedPillarId] = useState<string | null>(
     matchedPillar?.id || resolvedConfig.pillars[0]?.id || null
   );
@@ -50,7 +49,6 @@ export default function MobileProductsMenu({
   useEffect(() => {
     const syncFromHash = () => {
       const cleanHash = window.location.hash.replace(/^#/, "").trim();
-      setActiveHash(cleanHash);
       const matched = findProgressivePillarForPath(
         resolvedConfig.pillars,
         pathname,
@@ -97,11 +95,10 @@ export default function MobileProductsMenu({
                 setExpandedPillarId((prev) => (prev === pillar.id ? null : pillar.id))
               }
               aria-expanded={isPillarOpen}
-              className={`flex items-center justify-between w-full min-h-[44px] px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] ${
-                isPillarOpen
-                  ? "bg-[#8a302f]/[0.08] text-[#8a302f]"
-                  : "text-[#1a1a1a] active:bg-[#8a302f]/[0.06]"
-              }`}
+              className={`flex items-center justify-between w-full min-h-[44px] px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] ${isPillarOpen
+                ? "bg-[#8a302f]/[0.08] text-[#8a302f]"
+                : "text-[#1a1a1a] active:bg-[#8a302f]/[0.06]"
+                }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="w-8 h-8 rounded-[9px] bg-white border border-black/[0.08] text-[#8B2E2E] flex items-center justify-center shrink-0">
@@ -118,9 +115,8 @@ export default function MobileProductsMenu({
               </div>
               <ChevronDown
                 size={15}
-                className={`shrink-0 ml-2 transition-transform duration-200 ${
-                  isPillarOpen ? "rotate-180 text-[#8a302f]" : "text-black/45"
-                }`}
+                className={`shrink-0 ml-2 transition-transform duration-200 ${isPillarOpen ? "rotate-180 text-[#8a302f]" : "text-black/45"
+                  }`}
                 aria-hidden="true"
               />
             </button>
@@ -128,29 +124,40 @@ export default function MobileProductsMenu({
             {/* Tier 2: Sub-categories or Direct Items */}
             {isPillarOpen && (
               <div className="flex flex-col gap-1 px-2.5 pb-2.5 pt-1 border-t border-black/[0.05]">
-                {pillar.subcategories.map((sub) => {
-                  const subBase = normalizeProductPath(sub.href.split("#")[0]);
-                  const hubNorm = normalizeProductPath(resolvedConfig.defaultViewAllHref);
+                {pillar.subcategories.length === 1 && pillar.subcategories[0].items.length > 0 ? (
+                  <>
+                    {pillar.subcategories[0].items.map((detail) => (
+                      <Link
+                        key={detail.href + detail.label}
+                        href={detail.href}
+                        onClick={onNavigate}
+                        className="flex items-center justify-between gap-2 min-h-[40px] px-3 py-1.5 rounded-lg bg-white/80 hover:bg-[#8a302f]/[0.06] border border-black/[0.05] text-[12.5px] font-medium text-[#1a1a1a] active:text-[#8a302f] outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f]"
+                      >
+                        <span className="truncate">{detail.label}</span>
+                        <ChevronRight
+                          size={13}
+                          className="text-[#8a302f] shrink-0"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ))}
+                  </>
+                ) : (
+                  pillar.subcategories.map((sub) => {
+                  const subBase = sub.href.split("#")[0];
                   const hasTier3 = sub.items.length > 0;
-                  const isHashMatch = Boolean(
-                    activeHash &&
-                      (sub.id === activeHash || sub.href.endsWith(`#${activeHash}`))
-                  );
                   const isSubActive =
-                    isHashMatch ||
-                    (pathname !== null &&
-                      ((subBase !== hubNorm && normPath === subBase) ||
-                        sub.matchPaths.includes(normPath)));
+                    pathname !== null &&
+                    (normPath === subBase || sub.matchPaths.includes(normPath));
                   const isSubOpen = hasTier3 && expandedSubId === sub.id;
 
                   return (
                     <div
                       key={sub.id}
-                      className={`rounded-[10px] border transition-colors ${
-                        isSubActive
-                          ? "bg-[#8a302f]/[0.07] border-[#8a302f]/25"
-                          : "bg-white/75 border-black/[0.05]"
-                      }`}
+                      className={`rounded-[10px] border transition-colors ${isSubActive
+                        ? "bg-[#8a302f]/[0.07] border-[#8a302f]/25"
+                        : "bg-white/75 border-black/[0.05]"
+                        }`}
                     >
                       <div className="flex items-center justify-between gap-1 min-h-[44px] pl-2.5 pr-1">
                         <Link
@@ -165,9 +172,8 @@ export default function MobileProductsMenu({
                           />
                           <div className="min-w-0 flex-1">
                             <span
-                              className={`block text-[13px] font-semibold leading-tight truncate ${
-                                isSubActive ? "text-[#8a302f]" : "text-[#1a1a1a]"
-                              }`}
+                              className={`block text-[13px] font-semibold leading-tight truncate ${isSubActive ? "text-[#8a302f]" : "text-[#1a1a1a]"
+                                }`}
                             >
                               {sub.label}
                             </span>
@@ -204,9 +210,8 @@ export default function MobileProductsMenu({
                           >
                             <ChevronDown
                               size={14}
-                              className={`transition-transform duration-200 ${
-                                isSubOpen ? "rotate-180" : ""
-                              }`}
+                              className={`transition-transform duration-200 ${isSubOpen ? "rotate-180" : ""
+                                }`}
                               aria-hidden="true"
                             />
                           </button>
@@ -233,7 +238,7 @@ export default function MobileProductsMenu({
                           ))}
                           <Link
                             href={sub.href}
-                            onClick={onNavigate}
+                            onClick={() => handleLinkClick(sub.href)}
                             className="inline-flex items-center gap-1.5 px-2.5 pt-1 text-[11.5px] font-bold text-[#8a302f]"
                           >
                             <span>View all in {sub.label}</span>
@@ -243,7 +248,7 @@ export default function MobileProductsMenu({
                       )}
                     </div>
                   );
-                })}
+                }))}
                 {pillar.href && (
                   <Link
                     href={pillar.href}

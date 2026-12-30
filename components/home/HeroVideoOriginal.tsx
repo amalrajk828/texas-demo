@@ -27,16 +27,16 @@ interface NetworkInformationLike {
 const MOBILE_MEDIA_QUERY = "(max-width: 767px) and (orientation: portrait)";
 const TABLET_MEDIA_QUERY =
   "(min-width: 768px) and (max-width: 1366px) and (max-aspect-ratio: 29/20)";
-const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop-before.mp4?v=13";
-const TABLET_VIDEO_SRC = "/videos/texas-hero-ipad.mp4?v=3";
-const MOBILE_VIDEO_SRC = "/videos/texas-hero-mobile.mp4?v=4";
-const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg?v=9";
-const TABLET_POSTER_SRC = "/videos/texas-hero-ipad-poster.jpg?v=3";
-const MOBILE_POSTER_SRC = "/videos/texas-hero-mobile-poster.jpg?v=3";
+const DESKTOP_VIDEO_SRC = "/videos/texas-hero-desktop-before.mp4?v=14";
+const TABLET_VIDEO_SRC = "/videos/texas-hero-ipad.mp4?v=4";
+const MOBILE_VIDEO_SRC = "/videos/texas-hero-mobile.mp4?v=5";
+const DESKTOP_POSTER_SRC = "/videos/texas-hero-desktop-poster.jpg?v=10";
+const TABLET_POSTER_SRC = "/videos/texas-hero-ipad-poster.jpg?v=5";
+const MOBILE_POSTER_SRC = "/videos/texas-hero-mobile-poster.jpg?v=4";
 
 const DATA_SAVER_PEEK_DELAY_MS = 2000;
 const FALLBACK_PEEK_DELAY_MS = 3000;
-const AUTOPLAY_CHECK_DELAY_MS = 1800;
+const AUTOPLAY_CHECK_DELAY_MS = 3000;
 
 function isConstrainedConnection(): boolean {
   if (typeof navigator === "undefined") return false;
@@ -103,11 +103,13 @@ export default function HeroVideoOriginal({
 }: HeroVideoOriginalProps) {
   const {
     phase,
+    isNearTop,
     isAtPeek,
     isReducedMotion,
     heroCtaVisible,
     restartCount,
     enterPeek,
+    startPlayFromLoading,
     startRestart,
     resetForMediaSwap,
   } = useHeroPeek();
@@ -143,8 +145,46 @@ export default function HeroVideoOriginal({
   const [fallbackMode, setFallbackMode] = useState(false);
   const [cycleKey, setCycleKey] = useState(0);
   const [isUserPaused, setIsUserPaused] = useState(false);
+  const [shouldMountVideo, setShouldMountVideo] = useState(false);
+  const [isVideoReadyToShow, setIsVideoReadyToShow] = useState(false);
 
   const isPosterOnly = isDataSaver || fallbackMode;
+
+  // Let initial paint + hero splash poster commit before attaching/fetching heavy hero MP4s
+  useEffect(() => {
+    if (mode === null || isDataSaver) return;
+    if (shouldMountVideo) return;
+
+    let timerId: number | null = null;
+    let rafId = 0;
+
+    const enableVideo = () => {
+      rafId = window.requestAnimationFrame(() => {
+        setShouldMountVideo(true);
+      });
+    };
+
+    if (document.readyState === "complete") {
+      timerId = window.setTimeout(enableVideo, 120);
+    } else {
+      const onLoad = () => {
+        timerId = window.setTimeout(enableVideo, 120);
+      };
+      window.addEventListener("load", onLoad, { once: true });
+      // Cap deferral at 700ms so fast connections still start playing promptly
+      timerId = window.setTimeout(enableVideo, 700);
+      return () => {
+        window.removeEventListener("load", onLoad);
+        if (timerId !== null) window.clearTimeout(timerId);
+        if (rafId) window.cancelAnimationFrame(rafId);
+      };
+    }
+
+    return () => {
+      if (timerId !== null) window.clearTimeout(timerId);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [mode, isDataSaver, shouldMountVideo]);
 
   useEffect(() => {
     phaseRef.current = phase;
@@ -155,6 +195,7 @@ export default function HeroVideoOriginal({
     if (typeof window === "undefined") return;
     const onHomeRestart = () => {
       setFallbackMode(false);
+      setShouldMountVideo(true);
       setCycleKey((k) => k + 1);
     };
     window.addEventListener("tts:home-restart", onHomeRestart);
@@ -174,6 +215,7 @@ export default function HeroVideoOriginal({
 
     prevModeRef.current = mode;
     hasPlayedRef.current = false;
+    setIsVideoReadyToShow(false);
     pausedByVisibilityRef.current = false;
     needsSourceLoadRef.current = true;
     fillElapsedMsRef.current = 0;
@@ -221,8 +263,55 @@ export default function HeroVideoOriginal({
       };
     }
 
+    if (!shouldMountVideo) return;
+
     const video = videoRef.current;
-    if (!video || phase !== "playing") return;
+    if (!video) return;
+
+    if (phase === "loading") {
+      if (needsSourceLoadRef.current) {
+        needsSourceLoadRef.current = false;
+        try {
+          video.pause();
+          video.load();
+        } catch {
+          // Ignore load errors before metadata arrives
+        }
+      }
+
+      // Wait for initial video data while keeping poster + CTA + loading bar + bottom peek visible
+      const handleReadyToPlay = () => {
+        if (cancelled || phaseRef.current !== "loading") return;
+        clearFallbackTimer();
+        if (!video.paused) {
+          try {
+            video.pause();
+            video.currentTime = 0;
+          } catch {
+            // Ignore pause/seek errors before metadata settles
+          }
+        }
+        startPlayFromLoading();
+      };
+
+      if (video.readyState >= 2) {
+        fallbackTimerRef.current = window.setTimeout(handleReadyToPlay, 220);
+      } else {
+        video.addEventListener("loadeddata", handleReadyToPlay, { once: true });
+        video.addEventListener("canplay", handleReadyToPlay, { once: true });
+        video.addEventListener("playing", handleReadyToPlay, { once: true });
+      }
+
+      return () => {
+        cancelled = true;
+        video.removeEventListener("loadeddata", handleReadyToPlay);
+        video.removeEventListener("canplay", handleReadyToPlay);
+        video.removeEventListener("playing", handleReadyToPlay);
+        clearFallbackTimer();
+      };
+    }
+
+    if (phase !== "playing") return;
 
     video.defaultMuted = true;
     video.muted = true;
@@ -282,7 +371,16 @@ export default function HeroVideoOriginal({
       window.clearTimeout(autoplayWatchTimer);
       clearFallbackTimer();
     };
-  }, [mode, phase, restartCount, isDataSaver, fallbackMode, enterPeek]);
+  }, [
+    mode,
+    phase,
+    restartCount,
+    isDataSaver,
+    fallbackMode,
+    shouldMountVideo,
+    enterPeek,
+    startPlayFromLoading,
+  ]);
 
   // Pause active video on tab hide and resume when visible
   useEffect(() => {
@@ -307,7 +405,9 @@ export default function HeroVideoOriginal({
     }
   }, [isTabHidden, phase, isPosterOnly]);
 
+  const shouldShowLoadingTrack = phase === "loading" && isNearTop && !isPosterOnly;
   const shouldRunRestartBar = isAtPeek && !isPosterOnly;
+  const isRestartBarActive = shouldShowLoadingTrack || shouldRunRestartBar;
   const isRestartBarPaused = isUserPaused || isTabHidden;
 
   // Reset loading bar cleanly when entering/leaving peek
@@ -361,8 +461,22 @@ export default function HeroVideoOriginal({
   }, [shouldRunRestartBar, isRestartBarPaused, cycleKey, startRestart]);
 
   const handlePlaying = () => {
+    if (phaseRef.current === "loading") {
+      // Do not uncover video yet while still in initial loading poster phase
+      const video = videoRef.current;
+      if (video && !video.paused) {
+        try {
+          video.pause();
+          video.currentTime = 0;
+        } catch {
+          // Ignore pause/seek errors before metadata settles
+        }
+      }
+      return;
+    }
     hasPlayedRef.current = true;
     pausedByVisibilityRef.current = false;
+    setIsVideoReadyToShow(true);
     if (fallbackTimerRef.current !== null) {
       window.clearTimeout(fallbackTimerRef.current);
       fallbackTimerRef.current = null;
@@ -370,9 +484,11 @@ export default function HeroVideoOriginal({
   };
 
   const handleTimeUpdate = () => {
+    if (phaseRef.current !== "playing") return;
     const video = videoRef.current;
-    if (video && video.currentTime > 0.15) {
+    if (video && video.currentTime > 0.08) {
       hasPlayedRef.current = true;
+      setIsVideoReadyToShow(true);
     }
   };
 
@@ -401,7 +517,7 @@ export default function HeroVideoOriginal({
           : undefined;
   const activePoster =
     mode === "mobile" ? mobilePoster : mode === "tablet" ? tabletPoster : desktopPoster;
-  const activePreload = mode === "mobile" ? "metadata" : "auto";
+  const activePreload = "auto";
   const ctaAnimateState = heroCtaVisible ? "visible" : "hidden";
 
   return (
@@ -426,7 +542,7 @@ export default function HeroVideoOriginal({
         />
       </picture>
 
-      {mode !== null && !isPosterOnly && activeSrc && (
+      {mode !== null && shouldMountVideo && !isPosterOnly && activeSrc && (
         <video
           ref={videoRef}
           src={activeSrc}
@@ -440,7 +556,9 @@ export default function HeroVideoOriginal({
           onTimeUpdate={handleTimeUpdate}
           onEnded={handleEnded}
           onError={handleError}
-          className="hero-video-media"
+          className={`hero-video-media transition-opacity duration-500 ease-out ${
+            isVideoReadyToShow ? "opacity-100" : "opacity-0"
+          }`}
         />
       )}
 
@@ -457,7 +575,7 @@ export default function HeroVideoOriginal({
           </p>
 
           <div
-            className={`hero-restart-track ${shouldRunRestartBar ? "is-active" : ""}`}
+            className={`hero-restart-track ${isRestartBarActive ? "is-active" : ""}`}
             aria-hidden="true"
           >
             <span key={cycleKey} ref={lineFillRef} className="hero-restart-fill" />

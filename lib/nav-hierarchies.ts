@@ -1,8 +1,11 @@
+import { normalizeProductPath, type ProductIconKey } from "@/lib/product-hierarchy";
 import {
-  PRODUCT_PILLARS,
-  normalizeProductPath,
-  type ProductIconKey,
-} from "@/lib/product-hierarchy";
+  EXCEL_CATEGORIES_ORDERED,
+  EXCEL_CATEGORY_ICONS,
+  EXCEL_PRODUCT_FAMILIES,
+  EXCEL_SUBCATEGORY_DESCRIPTIONS,
+  toProductSubFilterId,
+} from "@/lib/excel-products-catalog";
 import {
   SERVICE_MAIN_CATEGORIES,
   SERVICE_SUBCATEGORY_DESCRIPTIONS,
@@ -51,27 +54,44 @@ export interface ProgressiveMenuConfig {
   pillars: ProgressivePillar[];
 }
 
-const PRODUCTS_PROGRESSIVE_PILLARS: ProgressivePillar[] = PRODUCT_PILLARS.map((pillar) => ({
-  id: pillar.id,
-  title: pillar.title,
-  shortTitle: pillar.shortTitle,
-  badge: pillar.badge,
-  iconKey: pillar.iconKey,
-  subcategories: pillar.subcategories.map((sub) => ({
-    id: sub.id,
-    label: sub.label,
-    href: sub.href,
-    desc: sub.desc,
-    iconKey: sub.iconKey,
-    countLabel: sub.countLabel,
-    matchPaths: sub.matchPaths,
-    items: sub.featuredProducts.map((fp) => ({
-      label: fp.label,
-      href: fp.href,
-      specHint: fp.specHint,
-    })),
-  })),
-}));
+const PRODUCTS_PROGRESSIVE_PILLARS: ProgressivePillar[] = EXCEL_CATEGORIES_ORDERED.map(
+  (category, idx) => {
+    const families = EXCEL_PRODUCT_FAMILIES.filter((fam) => fam.excelCategory === category);
+    const catId = toProductSubFilterId(category);
+    const iconKey = EXCEL_CATEGORY_ICONS[category] || "layers";
+    const desc =
+      EXCEL_SUBCATEGORY_DESCRIPTIONS[category] ||
+      `${families.length} ${families.length === 1 ? "Product" : "Products"}`;
+    const countLabel = `${families.length} ${families.length === 1 ? "Product" : "Products"}`;
+
+    return {
+      id: catId,
+      href: `/products/#${catId}`,
+      title: category,
+      shortTitle: category,
+      badge: `${String(idx + 1).padStart(2, "0")} · ${countLabel}`,
+      iconKey,
+      subcategories: [
+        {
+          id: catId,
+          label: category,
+          href: `/products/#${catId}`,
+          desc,
+          iconKey,
+          countLabel,
+          matchPaths: Array.from(
+            new Set(families.map((fam) => normalizeProductPath(fam.href)))
+          ),
+          items: families.map((fam) => ({
+            label: fam.name,
+            href: fam.href,
+            specHint: fam.variants.split(";")[0].trim(),
+          })),
+        },
+      ],
+    };
+  }
+);
 
 const SERVICES_PROGRESSIVE_PILLARS: ProgressivePillar[] = SERVICE_MAIN_CATEGORIES.map((group) => {
   const groupItems = SERVICES_CATALOG.filter((item) => item.mainCategoryId === group.id);
@@ -285,8 +305,8 @@ const SOLUTIONS_PROGRESSIVE_PILLARS: ProgressivePillar[] = SOLUTION_MAIN_CATEGOR
 export const PROGRESSIVE_MENU_CONFIGS: Record<string, ProgressiveMenuConfig> = {
   Products: {
     menuKey: "products",
-    col1Title: "Main Categories",
-    col1AriaLabel: "Main Product Categories",
+    col1Title: "Product Categories",
+    col1AriaLabel: "Product Categories",
     defaultViewAllHref: "/products/",
     defaultViewAllLabel: "View All Products Catalog →",
     pillars: PRODUCTS_PROGRESSIVE_PILLARS,

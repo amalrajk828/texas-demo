@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   Section,
   Container,
@@ -6,10 +7,7 @@ import {
   CTASection,
 } from "@/components/v3";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
-import HangingStatCards from "@/components/v3/service/HangingStatCards";
 import TestimonialsSection from "@/components/clients/TestimonialsSection";
-import ClientsMarquee from "@/components/clients/ClientsMarquee";
-import ClientsRibbonHero from "@/components/clients/ClientsRibbonHero";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
 import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
@@ -81,7 +79,7 @@ const CLIENTS: Client[] = [
   { name: "Kuwaiti Danish Dairy Company (KDD)", logo: "/clients/kdd.svg", url: "https://www.kddc.com/", external: true },
   { name: "Société d'Entreprise et de Gestion (SEG)", logo: "/clients/seg.svg", url: "https://seglebanon.com/", external: true },
   { name: "Al-Essa & Haddad Trading and Decorating Co.", logo: "/clients/haddads.png", url: "https://www.haddads-group.com/", external: true },
-  { name: "IMAR", logo: "/clients/imar.png", url: "https://imar.com/", external: true },
+  { name: "IMAR", logo: "/clients/imar-light.png", url: "https://imar.com/", external: true },
   { name: "MJW International Trading Co. LLC", logo: "/clients/mjw.svg", url: "/clients/", external: false },
   { name: "FIRSTGROUP", logo: "/clients/first_group.svg", url: "https://firstgroupkw.com/", external: true },
   { name: "Rezayat Group", logo: "/clients/rezayat.svg", url: "https://www.rezayat.com/", external: true },
@@ -104,18 +102,11 @@ const CLIENTS: Client[] = [
   { name: "KEO", logo: "/clients/keo.svg", url: "https://www.keo.com/", external: true },
 ];
 
-const STATS = [
-  { value: "46+", label: "Clients Served" },
-  { value: "100%", label: "Satisfaction Rate" },
-  { value: "18+", label: "Years Experience" },
-  { value: "2", label: "Operating Hubs" },
-];
-
 export default function ClientsPage() {
   const faqItems = clientsFaq;
 
   return (
-    <div style={{ "--eyebrow-color": "#8a302f" } as React.CSSProperties}>
+    <div className="bg-white" style={{ "--eyebrow-color": "#8a302f" } as React.CSSProperties}>
       <BreadcrumbJsonLd
         items={[
           { name: "Home", href: "/" },
@@ -124,26 +115,95 @@ export default function ClientsPage() {
       />
       <SpeakableJsonLd headline="Our Clients — Trusted by Kuwait & GCC Industry Leaders" />
 
-      {/* ── 1. Unified 3D Wave Hero -> 46+ Client Roster Grid ── */}
-      <ClientsRibbonHero clients={CLIENTS} />
+      {/* ── 1. Clean Top Full-Bleed Banner + Centered Intro + Minimalist Client Logo Grid ── */}
+      <section className="bg-white pb-16 sm:pb-24">
+        {/* Full-Bleed Top Banner Photo */}
+        <div className="relative w-full h-[280px] sm:h-[380px] lg:h-[440px] overflow-hidden bg-[#f4f4f5] mb-12 sm:mb-14">
+          <Image
+            src="/images/clients-hero-kuwait.jpg"
+            alt="Kuwait City skyline and Kuwait Towers overlooking the Gulf — serving Kuwait and GCC industry leaders"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
-      {/* ── 1b. Enterprise Trust Stats ── */}
-      <section aria-label="Client trust metrics" className="bg-[#ffffff] py-8 sm:py-10 border-b border-black/[0.06]">
-        <Container>
-          <HangingStatCards stats={STATS} className="!mb-0" />
-        </Container>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          {/* Centered Title & Editorial Paragraphs */}
+          <div className="max-w-5xl mx-auto text-center mb-14 sm:mb-16">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.025em] text-[#1a1a1a] mb-6">
+              Our Clients
+            </h1>
+            <div className="space-y-4 text-[14.5px] sm:text-[15.5px] leading-[1.75] text-[#595956]">
+              <p>
+                Since 2008, Texas Technical Services has earned approved vendor status and long-term engineering trust with 46+ national oil companies, government ministries, refineries, and power &amp; water utilities across Kuwait, the UAE, and the wider GCC.
+              </p>
+              <p>
+                From KOC, KNPC, Chevron, and KGOC custody transfer facilities to global EPCs including Saipem, Siemens, Honeywell, and Parsons, our ISO 9001:2015 certified teams deliver turnkey flow measurement, continuous emissions monitoring (CEMS), industrial automation, and accredited inspection services built for mission-critical reliability.
+              </p>
+            </div>
+          </div>
+
+          {/* Static Minimalist Client Logo Grid */}
+          <div
+            aria-label="Client Roster"
+            className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-8 sm:gap-x-10 gap-y-10 sm:gap-y-12 items-center justify-items-center"
+          >
+            {CLIENTS.map((client) => {
+              const isAlkhorayef = client.logo.includes("alkhorayef");
+              const isRasterBg =
+                client.logo.endsWith(".png") ||
+                client.logo.endsWith(".jpg") ||
+                client.logo.endsWith(".jpeg");
+
+              const logoImg = (
+                <Image
+                  src={client.logo}
+                  alt={client.name}
+                  width={150}
+                  height={64}
+                  unoptimized
+                  className="max-h-12 sm:max-h-14 w-auto max-w-[140px] object-contain transition-transform duration-200 group-hover:scale-105"
+                  style={{
+                    mixBlendMode: isRasterBg ? "multiply" : undefined,
+                    filter: isAlkhorayef ? "invert(1)" : undefined,
+                  }}
+                />
+              );
+
+              return client.external ? (
+                <a
+                  key={client.name}
+                  href={client.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={client.name}
+                  aria-label={client.name}
+                  className="group flex items-center justify-center w-full h-16 px-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f]"
+                >
+                  {logoImg}
+                </a>
+              ) : (
+                <div
+                  key={client.name}
+                  title={client.name}
+                  aria-label={client.name}
+                  className="group flex items-center justify-center w-full h-16 px-2"
+                >
+                  {logoImg}
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
-      {/* ── 2. Clients Marquee ── */}
-      <div className="py-6 border-b border-black/[0.06] bg-white overflow-hidden">
-        <ClientsMarquee clients={CLIENTS} />
-      </div>
-
-      {/* ── 4. Testimonials Section ── */}
+      {/* ── 2. Testimonials Section ── */}
       <TestimonialsSection tone="white" />
 
-      {/* ── 5. Client FAQ ── */}
-      <Section tone="grey">
+      {/* ── 3. Client FAQ ── */}
+      <Section tone="white">
         <Container>
           <SectionHeading
             eyebrow="Client FAQ"
@@ -159,7 +219,7 @@ export default function ClientsPage() {
 
       <FaqPageJsonLd items={clientsFaq} />
 
-      {/* ── 6. CTA Section ── */}
+      {/* ── 4. CTA Section ── */}
       <CTASection
         variant="white"
         eyebrow="Vendor Prequalification"

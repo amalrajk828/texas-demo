@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import {
-  PageHero,
   Section,
   Container,
   SectionHeading,
@@ -8,6 +7,7 @@ import {
 } from "@/components/v3";
 import { blogMetadata } from "@/lib/blogMetadata";
 import BlogPageContent, { type BlogPost } from "@/components/blog/BlogPageContent";
+import BlogSphereHero, { type SphereHeroPhoto } from "@/components/blog/BlogSphereHero";
 import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { ItemListJsonLd } from "@/components/schema/ItemListJsonLd";
@@ -64,12 +64,16 @@ export const metadata: Metadata = {
   },
 };
 
-const STATS = [
-  { value: "50+", label: "Technical Guides" },
-  { value: "4", label: "Core Disciplines" },
-  { value: "100%", label: "API / ISO Aligned" },
-  { value: "Weekly", label: "Updated Insights" },
-];
+const spherePhotos: SphereHeroPhoto[] = Array.from({ length: 22 }, (_, i) => {
+  const index = Math.floor((i * blogMetadata.length) / 22);
+  const article = blogMetadata[index];
+  return {
+    slug: article.slug,
+    src: article.image,
+    title: article.title,
+    category: article.category,
+  };
+});
 
 const blogPosts: BlogPost[] = blogMetadata.map((article) => {
   let iconName = "FileText";
@@ -115,13 +119,8 @@ export default function BlogIndexPage() {
       />
       <SpeakableJsonLd headline="Industrial Engineering Knowledge Hub — Technical Guides & Insights" />
 
-      {/* ── 1. Page Hero ── */}
-      <PageHero
-        title="Industrial Engineering Knowledge Hub"
-        subtitle="In-depth technical guides, engineering compliance manuals, and authoritative articles on fiscal metering skids, SCADA telemetry, and CEMS analyzer maintenance."
-        badge="Engineering Insights"
-        stats={STATS}
-      />
+      {/* ── 1. Interactive 3D Sphere Blog Hero ── */}
+      <BlogSphereHero photos={spherePhotos} />
 
       {/* ── 2. Blog Catalog with Search & Filter ── */}
       <BlogPageContent allPosts={blogPosts} />

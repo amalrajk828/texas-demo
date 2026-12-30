@@ -10,7 +10,7 @@ import React, {
   useState,
 } from "react";
 
-export type HeroPhase = "playing" | "peek" | "restarting";
+export type HeroPhase = "loading" | "playing" | "peek" | "restarting";
 
 const LEAVE_TOP_SCROLL_PX = 80;
 const RETURN_TOP_SCROLL_PX = 40;
@@ -27,6 +27,7 @@ export interface HeroPeekContextValue {
   restartCount: number;
   enterPeek: () => void;
   markPeekSettled: () => void;
+  startPlayFromLoading: () => void;
   startRestart: () => void;
   completeRestart: () => void;
   resetForMediaSwap: () => void;
@@ -36,7 +37,7 @@ export interface HeroPeekContextValue {
 const HeroPeekContext = createContext<HeroPeekContextValue | null>(null);
 
 export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
-  const [phase, setPhase] = useState<HeroPhase>("playing");
+  const [phase, setPhase] = useState<HeroPhase>("loading");
   const [isNearTop, setIsNearTop] = useState(true);
   const [shouldBounce, setShouldBounce] = useState(false);
   const [isPeekSettled, setIsPeekSettled] = useState(false);
@@ -44,7 +45,7 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
   const [userHasScrolledPastTop, setUserHasScrolledPastTop] = useState(false);
   const [restartCount, setRestartCount] = useState(0);
 
-  const phaseRef = useRef<HeroPhase>("playing");
+  const phaseRef = useRef<HeroPhase>("loading");
   const nearTopRef = useRef(true);
   const reducedMotionRef = useRef(false);
 
@@ -68,6 +69,18 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const startPlayFromLoading = useCallback(() => {
+    if (phaseRef.current !== "loading") return;
+    setShouldBounce(false);
+    if (!nearTopRef.current) {
+      setIsPeekSettled(true);
+      updatePhase("peek");
+      return;
+    }
+    setIsPeekSettled(false);
+    updatePhase("restarting");
+  }, [updatePhase]);
+
   const startRestart = useCallback(() => {
     if (!nearTopRef.current || phaseRef.current !== "peek") return;
     setShouldBounce(false);
@@ -90,7 +103,7 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     setIsPeekSettled(false);
-    updatePhase("playing");
+    updatePhase("loading");
   }, [updatePhase]);
 
   const restartFromHome = useCallback(() => {
@@ -102,12 +115,24 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
     if (typeof document !== "undefined") {
       document.documentElement.classList.remove("home-early-scroll");
     }
-    if (phaseRef.current === "peek") {
+    if (phaseRef.current === "peek" || phaseRef.current === "loading") {
       updatePhase("restarting");
     } else if (phaseRef.current === "playing") {
       setRestartCount((c) => c + 1);
     }
   }, [updatePhase]);
+
+  useEffect(() => {
+    if (phase !== "restarting") return;
+    const safetyTimer = window.setTimeout(() => {
+      if (phaseRef.current === "restarting" && nearTopRef.current) {
+        setShouldBounce(false);
+        setIsPeekSettled(false);
+        updatePhase("playing");
+      }
+    }, 950);
+    return () => window.clearTimeout(safetyTimer);
+  }, [phase, updatePhase]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -195,7 +220,7 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
   }, [updatePhase]);
 
   const isAtPeek = phase === "peek" && isNearTop;
-  const heroCtaVisible = phase === "peek" || !isNearTop;
+  const heroCtaVisible = phase === "loading" || phase === "peek" || !isNearTop;
 
   const value = useMemo<HeroPeekContextValue>(
     () => ({
@@ -210,6 +235,7 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
       restartCount,
       enterPeek,
       markPeekSettled,
+      startPlayFromLoading,
       startRestart,
       completeRestart,
       resetForMediaSwap,
@@ -227,6 +253,7 @@ export function HeroPeekProvider({ children }: { children: React.ReactNode }) {
       restartCount,
       enterPeek,
       markPeekSettled,
+      startPlayFromLoading,
       startRestart,
       completeRestart,
       resetForMediaSwap,

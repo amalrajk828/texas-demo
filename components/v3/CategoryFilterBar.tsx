@@ -19,13 +19,14 @@ interface CategoryFilterBarProps<T extends string> {
   categories: CategoryFilterOption<T>[];
   activeCategory: T | "all";
   onSelectCategory: (category: T | "all") => void;
+  dropdownOnly?: boolean;
   className?: string;
 }
 
 /**
- * Shared category filter control for Services, Solutions, and Industries:
- * - Desktop/tablet (`sm:` and up): horizontal filter pills row
- * - Mobile (`< 640px`): compact "Filter" button that opens an options menu
+ * Shared category filter control for Products, Services, Solutions, and Industries:
+ * - Desktop (`lg:` and up) when `<= 6` categories: horizontal filter pills row
+ * - Mobile/tablet (`< 1024px`) or large catalogs (`> 6` categories / `dropdownOnly`): compact "Filter" button displaying the active selection
  */
 export default function CategoryFilterBar<T extends string>({
   ariaLabel,
@@ -35,8 +36,10 @@ export default function CategoryFilterBar<T extends string>({
   categories,
   activeCategory,
   onSelectCategory,
+  dropdownOnly,
   className = "",
 }: CategoryFilterBarProps<T>) {
+  const useDropdownAlways = dropdownOnly ?? categories.length > 6;
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileWrapRef = useRef<HTMLDivElement>(null);
 
@@ -72,8 +75,14 @@ export default function CategoryFilterBar<T extends string>({
     <div
       className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/[0.06] ${className}`}
     >
-      {/* Mobile (< 640px): Compact "Filter" button + dropdown options */}
-      <div ref={mobileWrapRef} className="relative sm:hidden">
+      {/* Compact "Filter" button + dropdown options (mobile/tablet, or all viewports for large catalogs) */}
+      <div
+        ref={mobileWrapRef}
+        className={`relative ${useDropdownAlways
+          ? "w-full sm:w-auto sm:min-w-[300px]"
+          : "lg:hidden sm:w-full sm:max-w-[360px]"
+          }`}
+      >
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
@@ -102,7 +111,10 @@ export default function CategoryFilterBar<T extends string>({
           <div
             role="listbox"
             aria-label={ariaLabel}
-            className="absolute left-0 right-0 top-full mt-2 z-30 rounded-2xl bg-white border border-black/[0.09] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.18)] p-2 space-y-1"
+            className={`absolute left-0 top-full mt-2 z-30 rounded-2xl bg-white border border-black/[0.09] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.18)] p-2 space-y-1 max-h-[60vh] overflow-y-auto ${useDropdownAlways
+              ? "right-0 sm:right-auto sm:min-w-full sm:w-[380px] max-w-[calc(100vw-32px)]"
+              : "right-0"
+              }`}
           >
             <button
               type="button"
@@ -148,12 +160,13 @@ export default function CategoryFilterBar<T extends string>({
         )}
       </div>
 
-      {/* Desktop & Tablet (>= 640px): Horizontal Category Filter Pills */}
-      <div
-        role="tablist"
-        aria-label={ariaLabel}
-        className="hidden sm:flex flex-wrap items-center gap-2.5"
-      >
+      {/* Desktop (>= 1024px): Horizontal Category Filter Pills (for compact category sets) */}
+      {!useDropdownAlways && (
+        <div
+          role="tablist"
+          aria-label={ariaLabel}
+          className="hidden lg:flex flex-wrap items-center gap-2.5"
+        >
         <button
           type="button"
           role="tab"
@@ -188,7 +201,8 @@ export default function CategoryFilterBar<T extends string>({
             </button>
           );
         })}
-      </div>
+        </div>
+      )}
 
       <span className="text-[12px] font-mono text-[#6b7280] shrink-0">
         {countSummary}
@@ -237,11 +251,10 @@ export function SubcategoryFilterBar({
         role="tab"
         aria-selected={activeSubcategory === "all"}
         onClick={() => onSelectSubcategory("all")}
-        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
-          activeSubcategory === "all"
-            ? "bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-sm"
-            : "bg-[#faf9f8] text-[#3d3d3a] border-black/[0.09] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
-        }`}
+        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${activeSubcategory === "all"
+          ? "bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-sm"
+          : "bg-[#faf9f8] text-[#3d3d3a] border-black/[0.09] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
+          }`}
       >
         <span>{allLabel}</span>
       </button>
@@ -255,11 +268,10 @@ export function SubcategoryFilterBar({
             role="tab"
             aria-selected={isSelected}
             onClick={() => onSelectSubcategory(sub.id)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${
-              isSelected
-                ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
-                : "bg-[#faf9f8] text-[#3d3d3a] border-black/[0.09] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
-            }`}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-all duration-200 border cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] focus-visible:ring-offset-2 active:scale-[0.98] ${isSelected
+              ? "bg-[#8a302f] text-white border-[#8a302f] shadow-sm"
+              : "bg-[#faf9f8] text-[#3d3d3a] border-black/[0.09] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
+              }`}
           >
             {sub.iconKey && <ProductHierarchyIcon iconKey={sub.iconKey} size={13} />}
             <span>

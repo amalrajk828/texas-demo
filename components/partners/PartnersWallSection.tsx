@@ -176,8 +176,10 @@ export default function PartnersWallSection({
   };
 
   const planeStyle: CSSProperties = {
-    transform: prefersReducedMotion ? "none" : `rotateX(${tilt}deg)`,
-    transformStyle: prefersReducedMotion ? "flat" : "preserve-3d",
+    transform: prefersReducedMotion
+      ? "none"
+      : `perspective(${perspective}px) rotateX(${tilt}deg)`,
+    transformOrigin: "50% 42%",
   };
 
   const gridStyle: CSSProperties = {
@@ -202,7 +204,7 @@ export default function PartnersWallSection({
 
         const cardContent = (
           <span
-            className="partner-glass-surface partner-glass-interactive absolute inset-0 rounded-[14px] p-4 flex items-center justify-center transition-all duration-300 ease-out group-hover:z-20 group-hover:scale-[1.12] group-focus-visible:z-20 group-focus-visible:scale-[1.12] group-focus-visible:ring-2 group-focus-visible:ring-[#8a302f] group-focus-visible:ring-offset-2 overflow-hidden"
+            className="partner-glass-surface partner-wall-tile partner-glass-interactive absolute inset-0 rounded-[14px] p-4 flex items-center justify-center transition-all duration-300 ease-out group-hover:scale-[1.12] group-focus-visible:scale-[1.12] group-focus-visible:ring-2 group-focus-visible:ring-[#8a302f] group-focus-visible:ring-offset-2 overflow-hidden"
           >
             {/* Thin Red Top Line (#8a302f) appearing on hover or focus */}
             <span className="absolute top-0 inset-x-0 h-[3px] bg-[#8a302f] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none" />
@@ -232,9 +234,10 @@ export default function PartnersWallSection({
               prefetch={false}
               aria-label={`${p.name} - ${p.role}`}
               onMouseEnter={(e) => handleTileEnter(e, p)}
+              onMouseLeave={handleTileLeave}
               onFocus={(e) => handleTileEnter(e, p)}
               onBlur={handleTileLeave}
-              className="group relative block aspect-[4/3] outline-none cursor-pointer"
+              className="group relative block aspect-[4/3] outline-none cursor-pointer hover:z-30 focus-visible:z-30"
             >
               {cardContent}
             </Link>
@@ -248,9 +251,10 @@ export default function PartnersWallSection({
             tabIndex={0}
             aria-label={`${p.name} - ${p.role}`}
             onMouseEnter={(e) => handleTileEnter(e, p)}
+            onMouseLeave={handleTileLeave}
             onFocus={(e) => handleTileEnter(e, p)}
             onBlur={handleTileLeave}
-            className="group relative block aspect-[4/3] outline-none cursor-pointer"
+            className="group relative block aspect-[4/3] outline-none cursor-pointer hover:z-30 focus-visible:z-30"
           >
             {cardContent}
           </div>
@@ -365,39 +369,37 @@ export default function PartnersWallSection({
           /* ── 3D Tilted Infinite Scrolling Wall ── */
           <div
             ref={wallRef}
-            className="relative mx-auto max-w-6xl overflow-hidden h-[320px] sm:h-[380px] lg:h-[420px]"
-            style={{
-              perspective: `${perspective}px`,
-              perspectiveOrigin: "50% 50%",
-            }}
+            className="relative mx-auto max-w-6xl"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => {
               setIsHovered(false);
               setTooltip(null);
             }}
           >
-            {/* Tilted Plane */}
-            <div className="h-full" style={planeStyle}>
-              <motion.div className="flex w-full flex-col" style={{ y, gap: GAP }}>
-                {renderGrid(0, blockRef)}
-                {renderGrid(1)}
-              </motion.div>
+            {/* Inner Viewport Stage (overflow-clip preserves exact hit-test geometry while clipping scrolling tiles) */}
+            <div className="relative overflow-clip h-[320px] sm:h-[380px] lg:h-[420px]">
+              {/* Tilted Plane */}
+              <div className="w-full" style={planeStyle}>
+                <motion.div className="flex w-full flex-col" style={{ y, gap: GAP }}>
+                  {renderGrid(0, blockRef)}
+                  {renderGrid(1)}
+                </motion.div>
+              </div>
+
+              {/* Seamless Subtle Edge Fade Mask blending outer edges into --wall-bg */}
+              <div
+                className="pointer-events-none absolute inset-0 z-20"
+                style={{
+                  background: `
+                    linear-gradient(to bottom, var(--wall-bg) 0%, transparent 11%, transparent 89%, var(--wall-bg) 100%),
+                    linear-gradient(to right, var(--wall-bg) 0%, transparent 6%, transparent 94%, var(--wall-bg) 100%)
+                  `,
+                }}
+                aria-hidden="true"
+              />
             </div>
 
-            {/* Seamless Edge Fade Mask blending into --wall-bg (#e8e7e5) */}
-            <div
-              className="pointer-events-none absolute inset-0 z-20"
-              style={{
-                background: `
-                  radial-gradient(130% 95% at 50% 50%, transparent 35%, var(--wall-bg) 85%),
-                  linear-gradient(to bottom, var(--wall-bg) 0%, transparent 18%, transparent 82%, var(--wall-bg) 100%),
-                  linear-gradient(to right, var(--wall-bg) 0%, transparent 12%, transparent 88%, var(--wall-bg) 100%)
-                `,
-              }}
-              aria-hidden="true"
-            />
-
-            {/* Hover Tooltip (Clamped to never leave wall container) */}
+            {/* Hover Tooltip rendered outside overflow-clip so top-row cards never clip their tooltip */}
             {tooltip && (
               <div
                 className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-[calc(100%+14px)] whitespace-nowrap rounded-lg border border-black/10 bg-white px-3.5 py-2 text-center shadow-[0_10px_25px_-5px_rgba(0,0,0,0.15)]"
