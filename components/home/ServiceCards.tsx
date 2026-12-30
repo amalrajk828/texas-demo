@@ -123,7 +123,6 @@ export default function ServiceCards() {
             <div className="card-content service-card-content">
               <div className="service-card-icon-tile">{service.icon}</div>
               <h3 className="service-card-title">{service.title}</h3>
-              <div className="service-card-divider" />
               <p className="service-card-desc">{service.description}</p>
             </div>
           </article>

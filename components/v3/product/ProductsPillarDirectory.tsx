@@ -4,8 +4,12 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import {
+  EXCEL_CATEGORY_ICONS,
   EXCEL_PRODUCT_FAMILIES,
-  type ExcelProductFamily,
+  buildExcelProductDescription,
+  resolveProductPillarId,
+  resolveProductSubCategoryLabel,
+  toProductSubFilterId,
 } from "@/lib/excel-products-catalog";
 import {
   PRODUCT_PILLARS,
@@ -69,65 +73,6 @@ const WHITE_BG_CUTOUT_PATHS = new Set<string>([
   "/images/iconics/GENESIS64.webp",
 ]);
 
-const EXCEL_CATEGORY_ICONS: Record<string, ProductIconKey> = {
-  "Flow Measurement": "gauge",
-  "Flow Computers & Metering Control": "cpu",
-  "Provers & Accessories": "sliders",
-  "Automatic Sampling Systems": "droplets",
-  "Metering Skids": "boxes",
-  "Pressure Measurement": "wrench",
-  "Temperature Measurement": "flame",
-  "Level Measurement": "activity",
-  "Analytical Measurement": "wind",
-  "Industrial Sensors & Accessories": "shield",
-  "Industrial Automation": "cpu",
-  "Industrial Software": "monitor",
-  "Control Room Solutions": "layers",
-  "Drives & Servo Motion": "zap",
-};
-
-function resolvePillarId(fam: ExcelProductFamily): string {
-  if (
-    fam.disciplineId === "automation-drives-software" &&
-    (fam.no === 61 || fam.no === 62 || /VFD|Servo/i.test(fam.name))
-  ) {
-    return "drives-servo-motion";
-  }
-  if (
-    fam.disciplineId === "automation-drives-software" ||
-    fam.disciplineId === "control-room-solutions"
-  ) {
-    return "automation-scada-control";
-  }
-  if (
-    fam.disciplineId === "analytical-cems" ||
-    fam.excelCategory === "Industrial Sensors & Accessories"
-  ) {
-    return "analyzers-industrial-sensors";
-  }
-  return "flow-field-instrumentation";
-}
-
-function resolveSubCategoryLabel(fam: ExcelProductFamily, pillarId: string): string {
-  if (pillarId === "drives-servo-motion") {
-    return "Drives & Servo Motion";
-  }
-  return fam.excelCategory;
-}
-
-function toSubFilterId(label: string): string {
-  return `sub-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
-}
-
-function buildDescription(fam: ExcelProductFamily): string {
-  const app = fam.applications.trim().replace(/\.$/, "");
-  const variants = fam.variants.trim().replace(/\.$/, "");
-  if (!variants || variants.toLowerCase() === app.toLowerCase()) {
-    return `${app}.`;
-  }
-  return `${variants} — for ${app.charAt(0).toLowerCase()}${app.slice(1)}.`;
-}
-
 /**
  * Products directory displaying all 75 Excel product families using Services & Solutions
  * two-tier filtering (`CategoryFilterBar` + `SubcategoryFilterBar`), search, pagination,
@@ -163,9 +108,9 @@ export default function ProductsPillarDirectory({
     >();
 
     const items = EXCEL_PRODUCT_FAMILIES.map((fam) => {
-      const pillarId = resolvePillarId(fam);
-      const subLabel = resolveSubCategoryLabel(fam, pillarId);
-      const subId = toSubFilterId(subLabel);
+      const pillarId = resolveProductPillarId(fam);
+      const subLabel = resolveProductSubCategoryLabel(fam, pillarId);
+      const subId = toProductSubFilterId(subLabel);
       parentMap[subId] = pillarId;
 
       const existingSub = subCountMap.get(`${pillarId}::${subId}`);
@@ -195,7 +140,7 @@ export default function ProductsPillarDirectory({
         subId,
         subLabel,
         image,
-        description: buildDescription(fam),
+        description: buildExcelProductDescription(fam),
       };
     });
 

@@ -4,6 +4,15 @@ import {
   type ProductIconKey,
 } from "@/lib/product-hierarchy";
 import {
+  EXCEL_CATEGORY_ICONS,
+  EXCEL_PRODUCT_FAMILIES,
+  EXCEL_SUBCATEGORY_DESCRIPTIONS,
+  resolveProductPillarId,
+  resolveProductSubCategoryLabel,
+  toProductSubFilterId,
+  type ExcelProductFamily,
+} from "@/lib/excel-products-catalog";
+import {
   SERVICE_MAIN_CATEGORIES,
   SERVICE_SUBCATEGORY_DESCRIPTIONS,
   SERVICES_CATALOG,
@@ -51,27 +60,51 @@ export interface ProgressiveMenuConfig {
   pillars: ProgressivePillar[];
 }
 
-const PRODUCTS_PROGRESSIVE_PILLARS: ProgressivePillar[] = PRODUCT_PILLARS.map((pillar) => ({
-  id: pillar.id,
-  title: pillar.title,
-  shortTitle: pillar.shortTitle,
-  badge: pillar.badge,
-  iconKey: pillar.iconKey,
-  subcategories: pillar.subcategories.map((sub) => ({
-    id: sub.id,
-    label: sub.label,
-    href: sub.href,
-    desc: sub.desc,
-    iconKey: sub.iconKey,
-    countLabel: sub.countLabel,
-    matchPaths: sub.matchPaths,
-    items: sub.featuredProducts.map((fp) => ({
-      label: fp.label,
-      href: fp.href,
-      specHint: fp.specHint,
-    })),
-  })),
-}));
+const PRODUCTS_PROGRESSIVE_PILLARS: ProgressivePillar[] = PRODUCT_PILLARS.map((pillar) => {
+  const pillarFamilies = EXCEL_PRODUCT_FAMILIES.filter(
+    (fam) => resolveProductPillarId(fam) === pillar.id
+  );
+  const subMap = new Map<string, { label: string; families: ExcelProductFamily[] }>();
+  for (const fam of pillarFamilies) {
+    const subLabel = resolveProductSubCategoryLabel(fam, pillar.id);
+    const subId = toProductSubFilterId(subLabel);
+    const existing = subMap.get(subId);
+    if (existing) {
+      existing.families.push(fam);
+    } else {
+      subMap.set(subId, { label: subLabel, families: [fam] });
+    }
+  }
+
+  const subcategories: ProgressiveSubcategory[] = Array.from(subMap.entries()).map(
+    ([subId, { label, families }]) => ({
+      id: subId,
+      label,
+      href: subMap.size > 1 ? `/products/#${subId}` : `/products/#${pillar.id}`,
+      desc: EXCEL_SUBCATEGORY_DESCRIPTIONS[label] || pillar.description,
+      iconKey: EXCEL_CATEGORY_ICONS[label] || pillar.iconKey,
+      countLabel: `${families.length} ${families.length === 1 ? "Product" : "Products"}`,
+      matchPaths: Array.from(
+        new Set(families.map((fam) => normalizeProductPath(fam.href)))
+      ),
+      items: families.map((fam) => ({
+        label: fam.name,
+        href: fam.href,
+        specHint: fam.variants.split(";")[0].trim(),
+      })),
+    })
+  );
+
+  return {
+    id: pillar.id,
+    href: `/products/#${pillar.id}`,
+    title: pillar.title,
+    shortTitle: pillar.shortTitle,
+    badge: pillar.badge,
+    iconKey: pillar.iconKey,
+    subcategories,
+  };
+});
 
 const SERVICES_PROGRESSIVE_PILLARS: ProgressivePillar[] = SERVICE_MAIN_CATEGORIES.map((group) => {
   const groupItems = SERVICES_CATALOG.filter((item) => item.mainCategoryId === group.id);

@@ -73,12 +73,21 @@
    -------------------------------------------------------------------------- */
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     background-color: var(--bg-studio);
     color: var(--text-primary);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
   }
 
   body {
@@ -1610,7 +1619,6 @@ html.home-early-scroll .about-peek-wrapper {
   .stat-card .stat-desc,
   .service-card .service-card-icon-tile,
   .service-card .service-card-title,
-  .service-card .service-card-divider,
   .service-card .service-card-desc {
     position: relative !important;
     z-index: 1 !important;
@@ -2076,7 +2084,6 @@ html.home-early-scroll .about-peek-wrapper {
 
         .service-card-icon-tile,
         .service-card-title,
-        .service-card-divider,
         .service-card-desc {
           position: relative !important;
           z-index: 2 !important;
@@ -2120,16 +2127,6 @@ html.home-early-scroll .about-peek-wrapper {
           }
         }
 
-        /* Short Maroon Divider - stays maroon */
-        .service-card-divider {
-          width: 40px !important;
-          height: 3px !important;
-          background-color: var(--accent, #8a302f) !important;
-          border-radius: 2px !important;
-          margin-bottom: 10px !important;
-          flex-shrink: 0 !important;
-        }
-
         /* Description - dark gray */
         .service-card-desc {
           font-size: 13.25px !important;
@@ -2152,11 +2149,6 @@ html.home-early-scroll .about-peek-wrapper {
           .service-card:hover .service-card-desc,
           .service-static-card:hover .service-card-desc {
             color: #333333 !important;
-          }
-
-          .service-card:hover .service-card-divider,
-          .service-static-card:hover .service-card-divider {
-            background-color: var(--accent, #8a302f) !important;
           }
 
           .service-card:hover .service-card-icon-tile,

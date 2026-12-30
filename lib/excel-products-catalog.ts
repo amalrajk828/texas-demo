@@ -945,3 +945,96 @@ export const EXCEL_CATEGORIES_ORDERED = Array.from(
 export const EXCEL_INDUSTRIES_ORDERED = Array.from(
   new Set(EXCEL_PRODUCT_FAMILIES.flatMap((f) => f.industries))
 ).sort();
+
+export const EXCEL_CATEGORY_ICONS: Record<string, ProductIconKey> = {
+  "Flow Measurement": "gauge",
+  "Flow Computers & Metering Control": "cpu",
+  "Provers & Accessories": "sliders",
+  "Automatic Sampling Systems": "droplets",
+  "Metering Skids": "boxes",
+  "Pressure Measurement": "wrench",
+  "Temperature Measurement": "flame",
+  "Level Measurement": "activity",
+  "Analytical Measurement": "wind",
+  "Industrial Sensors & Accessories": "shield",
+  "Industrial Automation": "cpu",
+  "Industrial Software": "monitor",
+  "Control Room Solutions": "layers",
+  "Drives & Servo Motion": "zap",
+};
+
+export const EXCEL_SUBCATEGORY_DESCRIPTIONS: Record<string, string> = {
+  "Flow Measurement":
+    "Turbine, Coriolis, ultrasonic, DP, electromagnetic, vortex, rotameter & flare flowmeters",
+  "Flow Computers & Metering Control":
+    "API/AGA fiscal flow computers and TEXAFLOW custody metering supervisory panels",
+  "Provers & Accessories":
+    "Bidirectional, unidirectional, MagnaProve compact piston & mobile meter provers",
+  "Automatic Sampling Systems":
+    "ISO 3171 / API 8.2 jet-mix, in-line, fast-loop, LNG, LACT & online BS&W analyzers",
+  "Metering Skids":
+    "Turnkey liquid/gas custody skids, truck/rail/marine loading & LPG bottling skids",
+  "Pressure Measurement":
+    "HART pressure & DP transmitters, gauges, diaphragm seals & instrument manifolds",
+  "Temperature Measurement":
+    "RTD/thermocouple transmitters, barstock thermowells & signal conditioners",
+  "Level Measurement":
+    "Radar, guided-wave radar, magnetostrictive, laser & magnetic level gauges",
+  "Analytical Measurement":
+    "CEMS emissions systems, process gas/dust analyzers, GCs & sample shelters",
+  "Industrial Sensors & Accessories":
+    "Optical, inductive, radar & safety sensors plus Ex field junction boxes",
+  "Industrial Automation":
+    "Modular/compact PLCs, GOT HMI terminals, SCADA software, robots & BMS devices",
+  "Industrial Software":
+    "High-speed plant historians, OPC UA connectivity gateways & predictive Industrial AI",
+  "Control Room Solutions":
+    "ISO 11064 operator consoles, sit-stand desks, raised floors & turnkey interiors",
+  "Drives & Servo Motion":
+    "Energy-saving variable frequency drives (VFDs) and high-precision AC servo systems",
+};
+
+export function resolveProductPillarId(fam: ExcelProductFamily): string {
+  if (
+    fam.disciplineId === "automation-drives-software" &&
+    (fam.no === 61 || fam.no === 62 || /VFD|Servo/i.test(fam.name))
+  ) {
+    return "drives-servo-motion";
+  }
+  if (
+    fam.disciplineId === "automation-drives-software" ||
+    fam.disciplineId === "control-room-solutions"
+  ) {
+    return "automation-scada-control";
+  }
+  if (
+    fam.disciplineId === "analytical-cems" ||
+    fam.excelCategory === "Industrial Sensors & Accessories"
+  ) {
+    return "analyzers-industrial-sensors";
+  }
+  return "flow-field-instrumentation";
+}
+
+export function resolveProductSubCategoryLabel(
+  fam: ExcelProductFamily,
+  pillarId: string
+): string {
+  if (pillarId === "drives-servo-motion") {
+    return "Drives & Servo Motion";
+  }
+  return fam.excelCategory;
+}
+
+export function toProductSubFilterId(label: string): string {
+  return `sub-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
+
+export function buildExcelProductDescription(fam: ExcelProductFamily): string {
+  const app = fam.applications.trim().replace(/\.$/, "");
+  const variants = fam.variants.trim().replace(/\.$/, "");
+  if (!variants || variants.toLowerCase() === app.toLowerCase()) {
+    return `${app}.`;
+  }
+  return `${variants} — for ${app.charAt(0).toLowerCase()}${app.slice(1)}.`;
+}

@@ -53,6 +53,12 @@ a:focus-visible .partner-glass-interactive {
   );
 }
 
+/* Inside the 3D tilted wall, opaque card backgrounds need no backdrop-filter (avoids 3D compositor hit-test drift) */
+.partner-wall-tile {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 /* Blend solid white JPEG/PNG logo canvases cleanly into the frosted slate-blue card */
 .partner-logo-multiply {
   mix-blend-mode: multiply;

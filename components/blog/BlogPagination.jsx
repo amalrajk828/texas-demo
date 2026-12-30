@@ -44,7 +44,7 @@ export default function BlogPagination({ currentPage, totalPages, onPageChange }
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="inline-flex items-center justify-center gap-1 h-11 px-3.5 text-[13px] font-medium leading-none rounded-lg border border-gray-200 text-gray-500 hover:border-[#e7212b]/40 hover:text-[#e7212b] transition-colors disabled:opacity-30 disabled:pointer-events-none"
+        className="inline-flex items-center justify-center gap-1 h-11 px-3.5 text-[13px] font-medium leading-none rounded-lg border border-black/[0.08] text-[#4b5563] hover:border-[#8a302f]/40 hover:text-[#8a302f] transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
       >
         <ChevronLeft className="w-3.5 h-3.5" />
         Prev
@@ -62,12 +62,12 @@ export default function BlogPagination({ currentPage, totalPages, onPageChange }
           <button
             key={page}
             onClick={() => onPageChange(page)}
-            className={`h-11 w-11 min-w-[44px] text-[13px] font-medium leading-none rounded-lg transition-colors ${
+            className={`h-11 w-11 min-w-[44px] text-[13px] font-medium leading-none rounded-lg transition-colors cursor-pointer ${
               isMobileExtra(page) ? "hidden sm:inline-flex " : "inline-flex "
             }items-center justify-center ${
               currentPage === page
-                ? "bg-[#e7212b] text-white border border-[#e7212b] shadow-md shadow-[#e7212b]/20"
-                : "border border-gray-200 text-gray-500 hover:border-[#e7212b]/40 hover:text-[#e7212b]"
+                ? "bg-[#8a302f] text-white border border-[#8a302f] shadow-sm"
+                : "border border-black/[0.08] text-[#4b5563] hover:border-[#8a302f]/40 hover:text-[#8a302f]"
             }`}
           >
             {page}
@@ -78,7 +78,7 @@ export default function BlogPagination({ currentPage, totalPages, onPageChange }
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="inline-flex items-center justify-center gap-1 h-11 px-3.5 text-[13px] font-medium leading-none rounded-lg border border-gray-200 text-gray-500 hover:border-[#e7212b]/40 hover:text-[#e7212b] transition-colors disabled:opacity-30 disabled:pointer-events-none"
+        className="inline-flex items-center justify-center gap-1 h-11 px-3.5 text-[13px] font-medium leading-none rounded-lg border border-black/[0.08] text-[#4b5563] hover:border-[#8a302f]/40 hover:text-[#8a302f] transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
       >
         Next
         <ChevronRight className="w-3.5 h-3.5" />

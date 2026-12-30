@@ -52,10 +52,15 @@ export default function ProductsPreviewSwitcher({
       }
     };
     const raf = requestAnimationFrame(syncFromUrl);
+    const handleFilterSwitch = () => {
+      setActiveMethod("original");
+    };
     window.addEventListener("popstate", syncFromUrl);
+    window.addEventListener("tts-filter-category", handleFilterSwitch);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("popstate", syncFromUrl);
+      window.removeEventListener("tts-filter-category", handleFilterSwitch);
     };
   }, []);
 

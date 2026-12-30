@@ -78,7 +78,6 @@ export default function V3RootLayout({ children }: { children: React.ReactNode }
     <html
       lang="en"
       suppressHydrationWarning
-      data-scroll-behavior="smooth"
       className={`${sora.variable} ${inter.variable} ${plusJakarta.variable}`}
       style={{ backgroundColor: "#ffffff", color: "#1a1a1a" }}
     >

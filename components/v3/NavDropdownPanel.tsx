@@ -515,7 +515,11 @@ function ProgressiveMegaPanel({
 
             <Link
               href={resolvedTier3Sub.href}
-              onClick={onClose}
+              onClick={() => {
+                setHoveredThumb(null);
+                notifyFilterIfHash(resolvedTier3Sub.href);
+                onClose();
+              }}
               onKeyDown={handleEscape}
               className="mt-1.5 inline-flex items-center gap-1.5 px-2 py-1 text-[12.5px] font-bold text-[#8a302f] hover:underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] rounded-md w-fit"
             >
