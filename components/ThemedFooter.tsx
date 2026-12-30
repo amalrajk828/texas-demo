@@ -8,7 +8,7 @@ const services = [
   { label: "Industrial Automation", href: "/service/industrial-automation/" },
   { label: "Inspection & Testing", href: "/service/inspection-testing/" },
   { label: "Flow Meter Calibration", href: "/service/flow-meter-calibration/" },
-  { label: "CEMS Solutions", href: "/service/cems-solutions/" },
+  { label: "CEMS Solutions", href: "/solutions/cems/" },
   { label: "Plant Automation", href: "/service/plant-automation/" },
 ];
 
@@ -100,7 +100,7 @@ export default function ThemedFooter() {
             <h3 className="text-white/40 text-[9px] font-medium tracking-[2px] uppercase mb-5">Our Locations</h3>
             <div className="space-y-5">
               {[
-                { city: "Kuwait", address: "Munira Tower Office No. 30, 9th Floor – Building No.6702, Block 7 – Makkah Street Fahaheel, Kuwait", phones: ["+965 97243755", "+965 66347267"] },
+                { city: "Kuwait", address: "Texas Technical Services Co. W.L.L - Ajial Complex, Office No. C9, 2nd Floor, Street 57, Block 11, Fahaheel, Kuwait", phones: ["+965 97243755", "+965 66347267"] },
                 { city: "Dubai",  address: "Amna Naseer Building, Al Marar Area 20th Street #529 Plot #302 Office #201-19, Deira, Dubai", phones: ["+971 569553747", "+971 567793973"] },
               ].map((office) => (
                 <div key={office.city}>

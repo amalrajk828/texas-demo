@@ -83,7 +83,7 @@ export default function ProductsPreviewSwitcher({
             {activeMethod === "disciplines"
               ? "Recommended: 6 visual discipline cards (homepage frosted slate + Texas logo prism) with a simple 75-product catalog directly below."
               : activeMethod === "original"
-              ? "Catalog · 75 Products: All 75 Excel product families with 2-tier pillar/category filters, search, pagination, and Services-style cards."
+              ? "Catalog · 75 Products: All 75 Excel product families with 13 category filters, search, pagination, and Services-style cards."
               : activeMethod === "method1"
               ? "Method 1: Clean 4 Main Pillar cards matching your top Navbar + instant quick search across all live models."
               : "Method 2: Unified 9-category SaaS overview with Cmd+K palette, Featured Bento, and Industry filtering."}
@@ -172,7 +172,7 @@ export default function ProductsPreviewSwitcher({
               </h2>
             </div>
             <span className="text-[#7a7773] text-[13px] font-mono font-medium">
-              75 Product Families Across 4 Pillars &amp; 13 Categories
+              75 Product Families Across 13 Categories
             </span>
           </div>
 

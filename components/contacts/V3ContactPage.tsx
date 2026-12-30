@@ -20,12 +20,12 @@ const offices = [
     country: "Kuwait",
     title: "Headquarters & Engineering Base",
     address:
-      "Munira Tower, Office No. 30, 9th Floor – Building No. 6702, Block 7 – Makkah Street, Fahaheel, Kuwait",
+      "Texas Technical Services Co. W.L.L - Ajial Complex, Office No. C9, 2nd Floor, Street 57, Block 11, Fahaheel, Kuwait",
     phones: ["+965 97243755", "+965 66347267"],
     email: SITE_EMAIL,
     hours: "Sun – Thu: 8:00 AM – 5:00 PM",
     mapEmbed:
-      "https://www.google.com/maps?q=29.1137,48.1295&z=14&output=embed",
+      "https://www.google.com/maps?q=Ajial+Complex+Fahaheel+Kuwait&output=embed&z=15",
   },
   {
     country: "United Arab Emirates",

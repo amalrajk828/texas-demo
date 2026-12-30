@@ -124,7 +124,26 @@ export default function MobileProductsMenu({
             {/* Tier 2: Sub-categories or Direct Items */}
             {isPillarOpen && (
               <div className="flex flex-col gap-1 px-2.5 pb-2.5 pt-1 border-t border-black/[0.05]">
-                {pillar.subcategories.map((sub) => {
+                {pillar.subcategories.length === 1 && pillar.subcategories[0].items.length > 0 ? (
+                  <>
+                    {pillar.subcategories[0].items.map((detail) => (
+                      <Link
+                        key={detail.href + detail.label}
+                        href={detail.href}
+                        onClick={onNavigate}
+                        className="flex items-center justify-between gap-2 min-h-[40px] px-3 py-1.5 rounded-lg bg-white/80 hover:bg-[#8a302f]/[0.06] border border-black/[0.05] text-[12.5px] font-medium text-[#1a1a1a] active:text-[#8a302f] outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f]"
+                      >
+                        <span className="truncate">{detail.label}</span>
+                        <ChevronRight
+                          size={13}
+                          className="text-[#8a302f] shrink-0"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ))}
+                  </>
+                ) : (
+                  pillar.subcategories.map((sub) => {
                   const subBase = sub.href.split("#")[0];
                   const hasTier3 = sub.items.length > 0;
                   const isSubActive =
@@ -229,7 +248,7 @@ export default function MobileProductsMenu({
                       )}
                     </div>
                   );
-                })}
+                }))}
                 {pillar.href && (
                   <Link
                     href={pillar.href}

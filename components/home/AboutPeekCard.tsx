@@ -11,6 +11,10 @@ export interface AboutPeekCardProps {
 export const HERO_RESTART_TRANSITION_S = 0.6;
 
 const peekCardVariants: Variants = {
+  loading: {
+    y: "0vh",
+    transition: { duration: 0 },
+  },
   playing: {
     y: "100vh",
     transition: { duration: 0 },
@@ -65,14 +69,16 @@ export default function AboutPeekCard({ children }: AboutPeekCardProps) {
 
   const variantKey = !isNearTop
     ? "scrolled"
-    : phase === "peek"
-      ? shouldBounce && !isReducedMotion
-        ? "peek"
-        : "peekSettled"
-      : phase;
+    : phase === "loading"
+      ? "loading"
+      : phase === "peek"
+        ? shouldBounce && !isReducedMotion
+          ? "peek"
+          : "peekSettled"
+        : phase;
 
   const dataPeekState =
-    !isNearTop || (phase === "peek" && isPeekSettled)
+    !isNearTop || phase === "loading" || (phase === "peek" && isPeekSettled)
       ? "settled"
       : phase === "peek"
         ? "peeking"
@@ -81,7 +87,9 @@ export default function AboutPeekCard({ children }: AboutPeekCardProps) {
           : "hidden";
 
   const showNudgeHint =
-    isAtPeek && isPeekSettled && !userHasScrolledPastTop && !isReducedMotion;
+    (phase === "loading" || (isAtPeek && isPeekSettled)) &&
+    !userHasScrolledPastTop &&
+    !isReducedMotion;
 
   React.useEffect(() => {
     const stopEarly = (window as unknown as { __ttsStopEarlyScroll?: () => void }).__ttsStopEarlyScroll;

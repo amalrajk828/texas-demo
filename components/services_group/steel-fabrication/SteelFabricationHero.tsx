@@ -21,7 +21,7 @@ export default function SteelFabricationHero() {
           <nav className="flex items-center gap-1.5 text-[11px] text-white/35 tracking-[1.5px] uppercase mb-10 flex-wrap">
             <Link href="/" className="hover:text-white/60 transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />
-            <Link href="/services_group/services/" className="hover:text-white/60 transition-colors">Main Services</Link>
+            <Link href="/services/" className="hover:text-white/60 transition-colors">Main Services</Link>
             <ChevronRight className="w-3 h-3" />
             <span className="text-white/60">Steel Fabrication</span>
           </nav>
@@ -53,7 +53,7 @@ export default function SteelFabricationHero() {
                 Request Quote
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/services_group/services/" className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white font-semibold px-7 py-3.5 rounded-lg transition-all duration-200 text-sm">
+              <Link href="/services/" className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white font-semibold px-7 py-3.5 rounded-lg transition-all duration-200 text-sm">
                 ← All Services
               </Link>
             </div>

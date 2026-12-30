@@ -121,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               address: [
                 {
                   "@type": "PostalAddress",
-                  streetAddress: "Munira Tower Office No. 30, 9th Floor – Building No.6702, Block 7 – Makkah Street",
+                  streetAddress: "Texas Technical Services Co. W.L.L - Ajial Complex, Office No. C9, 2nd Floor, Street 57, Block 11",
                   addressLocality: "Fahaheel",
                   addressCountry: "KW",
                 },

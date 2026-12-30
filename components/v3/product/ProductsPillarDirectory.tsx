@@ -4,20 +4,15 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import {
+  EXCEL_CATEGORIES_ORDERED,
   EXCEL_CATEGORY_ICONS,
   EXCEL_PRODUCT_FAMILIES,
   buildExcelProductDescription,
-  resolveProductPillarId,
-  resolveProductSubCategoryLabel,
   toProductSubFilterId,
 } from "@/lib/excel-products-catalog";
-import {
-  PRODUCT_PILLARS,
-  normalizeProductPath,
-  type ProductIconKey,
-} from "@/lib/product-hierarchy";
+import { normalizeProductPath } from "@/lib/product-hierarchy";
 import { useCategoryHashFilter } from "@/lib/useCategoryHashFilter";
-import CategoryFilterBar, { SubcategoryFilterBar } from "@/components/v3/CategoryFilterBar";
+import CategoryFilterBar from "@/components/v3/CategoryFilterBar";
 import { ProductShowcaseGrid } from "./ProductCard";
 import { CATALOG_HIGHLIGHT_TERMS } from "./TexasVisualCard";
 import type { CategoryItem } from "./CategoryMountainGrid";
@@ -29,7 +24,13 @@ interface ProductsPillarDirectoryProps {
 }
 
 const PER_PAGE = 9;
-const PRODUCT_PILLAR_IDS = PRODUCT_PILLARS.map((p) => p.id);
+const PRODUCT_CATEGORY_IDS = EXCEL_CATEGORIES_ORDERED.map((cat) => toProductSubFilterId(cat));
+const LEGACY_HASH_ALIASES: Record<string, string> = {
+  "drives-servo-motion": "sub-industrial-automation",
+  "flow-field-instrumentation": "sub-flow-measurement",
+  "analyzers-industrial-sensors": "sub-analytical-measurement",
+  "automation-scada-control": "sub-industrial-automation",
+};
 
 const TRANSPARENT_CUTOUT_PATHS = new Set<string>([
   "/flow_run.png",
@@ -86,7 +87,7 @@ export default function ProductsPillarDirectory({
   const [page, setPage] = useState(1);
   const searchRef = useRef<HTMLDivElement>(null);
 
-  const { enrichedItems, subCategoriesByPillar, subParentMap } = useMemo(() => {
+  const { enrichedItems, categoryOptions } = useMemo(() => {
     const bySlug = new Map<string, string>();
     const byParent = new Map<string, string>();
     products.forEach((p) => {
@@ -101,30 +102,11 @@ export default function ProductsPillarDirectory({
       byParent.set(norm, c.image);
     });
 
-    const parentMap: Record<string, string> = {};
-    const subCountMap = new Map<
-      string,
-      { id: string; label: string; pillarId: string; iconKey: ProductIconKey; count: number }
-    >();
+    const countByCat = new Map<string, number>();
 
     const items = EXCEL_PRODUCT_FAMILIES.map((fam) => {
-      const pillarId = resolveProductPillarId(fam);
-      const subLabel = resolveProductSubCategoryLabel(fam, pillarId);
-      const subId = toProductSubFilterId(subLabel);
-      parentMap[subId] = pillarId;
-
-      const existingSub = subCountMap.get(`${pillarId}::${subId}`);
-      if (existingSub) {
-        existingSub.count += 1;
-      } else {
-        subCountMap.set(`${pillarId}::${subId}`, {
-          id: subId,
-          label: subLabel,
-          pillarId,
-          iconKey: EXCEL_CATEGORY_ICONS[subLabel] || "layers",
-          count: 1,
-        });
-      }
+      const catId = toProductSubFilterId(fam.excelCategory);
+      countByCat.set(catId, (countByCat.get(catId) || 0) + 1);
 
       let image = "/flow_metering_skid.jpg";
       if (fam.href.startsWith("/portfolio/")) {
@@ -136,77 +118,46 @@ export default function ProductsPillarDirectory({
 
       return {
         fam,
-        pillarId,
-        subId,
-        subLabel,
+        catId,
         image,
         description: buildExcelProductDescription(fam),
       };
     });
 
-    const byPillar: Record<
-      string,
-      Array<{ id: string; label: string; count: number; iconKey: ProductIconKey }>
-    > = {};
-    for (const sub of subCountMap.values()) {
-      if (!byPillar[sub.pillarId]) byPillar[sub.pillarId] = [];
-      byPillar[sub.pillarId].push({
-        id: sub.id,
-        label: sub.label,
-        count: sub.count,
-        iconKey: sub.iconKey,
-      });
-    }
+    const options = EXCEL_CATEGORIES_ORDERED.map((cat) => {
+      const catId = toProductSubFilterId(cat);
+      return {
+        id: catId,
+        label: cat,
+        count: countByCat.get(catId) || 0,
+        iconKey: EXCEL_CATEGORY_ICONS[cat] || "layers",
+      };
+    });
 
     return {
       enrichedItems: items,
-      subCategoriesByPillar: byPillar,
-      subParentMap: parentMap,
+      categoryOptions: options,
     };
   }, [categories, products]);
 
   const {
     activeCategory,
-    activeSubcategory,
     selectCategory,
-    selectSubcategory,
   } = useCategoryHashFilter<string>({
-    validIds: PRODUCT_PILLAR_IDS,
+    validIds: PRODUCT_CATEGORY_IDS,
     containerId: "all-products",
     basePath: "/products/",
-    subCategoryParentMap: subParentMap,
+    subCategoryParentMap: LEGACY_HASH_ALIASES,
   });
 
   useEffect(() => {
     setPage(1);
-  }, [activeCategory, activeSubcategory]);
-
-  const activePillarMeta = useMemo(
-    () => PRODUCT_PILLARS.find((p) => p.id === activeCategory) || null,
-    [activeCategory]
-  );
-
-  const subCategoriesForActive = useMemo(() => {
-    if (activeCategory === "all") return [];
-    const list = subCategoriesByPillar[activeCategory] || [];
-    return list.length > 1 ? list : [];
-  }, [activeCategory, subCategoriesByPillar]);
-
-  const activePillarTotal = useMemo(
-    () =>
-      activeCategory === "all"
-        ? enrichedItems.length
-        : enrichedItems.filter((item) => item.pillarId === activeCategory).length,
-    [activeCategory, enrichedItems]
-  );
+  }, [activeCategory]);
 
   const filteredItems = useMemo(() => {
     const query = searchQuery.toLowerCase().trim();
     return enrichedItems.filter((item) => {
-      if (activeCategory !== "all" && item.pillarId !== activeCategory) {
-        return false;
-      }
-      if (activeSubcategory !== "all" && item.subId !== activeSubcategory) {
+      if (activeCategory !== "all" && item.catId !== activeCategory) {
         return false;
       }
       if (!query) return true;
@@ -218,7 +169,7 @@ export default function ProductsPillarDirectory({
         item.fam.industries.some((ind) => ind.toLowerCase().includes(query))
       );
     });
-  }, [enrichedItems, activeCategory, activeSubcategory, searchQuery]);
+  }, [enrichedItems, activeCategory, searchQuery]);
 
   const totalPages = Math.ceil(filteredItems.length / PER_PAGE);
   const start = (page - 1) * PER_PAGE;
@@ -250,32 +201,14 @@ export default function ProductsPillarDirectory({
     <div id="all-products" className="scroll-mt-28">
       {/* Category Filter Bar — mobile Filter button + desktop pills */}
       <CategoryFilterBar<string>
-        ariaLabel="Filter products by main engineering pillar"
+        ariaLabel="Filter products by category"
         allLabel="All Products"
         totalCount={enrichedItems.length}
         countSummary={`${enrichedItems.length} Industrial Products Cataloged`}
-        categories={PRODUCT_PILLARS.map((pillar) => ({
-          id: pillar.id,
-          label: pillar.shortTitle,
-          count: enrichedItems.filter((item) => item.pillarId === pillar.id).length,
-          iconKey: pillar.iconKey,
-        }))}
+        categories={categoryOptions}
         activeCategory={activeCategory}
         onSelectCategory={(cat) => {
           selectCategory(cat);
-          setPage(1);
-        }}
-        className={subCategoriesForActive.length > 0 ? "mb-4" : "mb-8"}
-      />
-
-      {/* Sub-category Filter Pills (shown below primary filter when a main pillar has multiple categories) */}
-      <SubcategoryFilterBar
-        ariaLabel={`Filter ${activePillarMeta?.shortTitle || "product"} sub-categories`}
-        allLabel={`All ${activePillarMeta?.shortTitle} (${activePillarTotal})`}
-        subcategories={subCategoriesForActive}
-        activeSubcategory={activeSubcategory}
-        onSelectSubcategory={(subId) => {
-          selectSubcategory(subId);
           setPage(1);
         }}
         className="mb-8"

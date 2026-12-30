@@ -162,7 +162,7 @@ export const PRODUCTS_CHILDREN: NavChild[] = [
   },
   {
     label: "Field Instruments",
-    href: "/products/#flow-field-instrumentation",
+    href: "/products/#sub-pressure-measurement",
     desc: "Pressure, temperature, level & proving instrumentation",
     icon: Wrench,
     group: "Flow & Field",
@@ -190,7 +190,7 @@ export const PRODUCTS_CHILDREN: NavChild[] = [
   },
   {
     label: "VFD & AC Servos",
-    href: "/products/#drives-servo-motion",
+    href: "/products/#sub-industrial-automation",
     desc: "High-efficiency variable frequency drives & AC servos",
     icon: Zap,
     group: "Drives & Motion",

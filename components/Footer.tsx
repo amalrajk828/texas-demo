@@ -198,7 +198,7 @@ export default function Footer() {
                 {
                   city: "Kuwait",
                   address:
-                    "Munira Tower Office No. 30, 9th Floor – Building No.6702, Block 7 – Makkah Street Fahaheel, Kuwait",
+                    "Texas Technical Services Co. W.L.L - Ajial Complex, Office No. C9, 2nd Floor, Street 57, Block 11, Fahaheel, Kuwait",
                 },
                 {
                   city: "Dubai",

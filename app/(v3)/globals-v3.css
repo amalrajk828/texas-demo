@@ -1853,6 +1853,59 @@ input[type="submit"].btn-primary:hover,
   }
 }
 
+@media (max-width: 1023px) {
+  .overview-stage {
+    height: 430px;
+  }
+  .overview-card {
+    width: min(760px, calc(100% - 108px));
+    height: 410px;
+    border-radius: 44px;
+  }
+  .overview-media {
+    flex: 0 0 250px;
+    border-radius: 38px;
+  }
+  .overview-content {
+    padding: 24px 26px 22px 26px;
+  }
+  .overview-brand {
+    margin-bottom: 14px;
+  }
+  .overview-content h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+  .overview-content p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .overview-more {
+    margin-top: 12px;
+  }
+  .overview-stats {
+    gap: 20px;
+    padding-top: 12px;
+  }
+  .overview-stat b {
+    font-size: 20px;
+  }
+  .overview-stat span {
+    display: block;
+    font-size: 10.5px;
+  }
+  .overview-arrow {
+    width: 36px;
+    height: 36px;
+  }
+  .overview-arrow.left {
+    left: 10px;
+  }
+  .overview-arrow.right {
+    right: 10px;
+  }
+}
+
 @media (max-width: 760px) {
   .overview-carousel-section {
     padding: 48px 0 56px;

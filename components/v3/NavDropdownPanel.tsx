@@ -521,7 +521,7 @@ function ProgressiveMegaPanel({
                 onClose();
               }}
               onKeyDown={handleEscape}
-              className="mt-1.5 inline-flex items-center gap-1.5 px-2 py-1 text-[12.5px] font-bold text-[#8a302f] hover:underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] rounded-md w-fit"
+              className="mt-1.5 inline-flex items-center gap-1.5 px-2 py-1 text-[12.5px] font-bold text-[#8a302f] hover:underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[#8a302f] rounded-md w-fit shrink-0"
             >
               <span>Explore {resolvedTier3Sub.label}</span>
               <ArrowRight size={13} aria-hidden="true" />
@@ -665,6 +665,10 @@ export default function NavDropdownPanel({
       }
 
       wrapper.style.left = `${Math.round(left - liRect.left)}px`;
+
+      // Cap total panel height strictly to remaining viewport below header so footer never clips
+      const availableHeight = Math.max(240, Math.floor(window.innerHeight - liRect.bottom - 24));
+      panel.style.maxHeight = `${availableHeight}px`;
     };
 
     updatePosition(true);
