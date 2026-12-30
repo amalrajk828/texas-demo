@@ -1,12 +1,4 @@
 import type { Metadata } from "next";
-import {
-  PageHero,
-  Section,
-  Container,
-  SectionHeading,
-  CTASection,
-} from "@/components/v3";
-import ServiceFaqAccordion from "@/components/v3/service/ServiceFaqAccordion";
 import { BreadcrumbJsonLd } from "@/components/schema/BreadcrumbJsonLd";
 import { SpeakableJsonLd } from "@/components/schema/SpeakableJsonLd";
 import { FaqPageJsonLd } from "@/components/schema/FaqPageJsonLd";
@@ -252,57 +244,15 @@ export default function ProductsPage() {
         ]}
       />
       <SpeakableJsonLd headline="Flow Meters, Analyzers, PLCs & Industrial Automation Products" />
-
-      {/* ── 1. Page Hero ── */}
-      <PageHero
-        title="Industrial Automation & Measurement Products"
-        subtitle="Integrated process instrumentation, custody transfer flow meters, analytical CEMS systems, and industrial control hardware engineered for Middle East plants."
-        badge="Product Catalog"
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Products", href: "/products/" },
-        ]}
-        stats={STATS}
-        flatBg={true}
-      />
-
-      {/* ── 2. Product Catalog Layout Switcher (Original + Preview Modes) ── */}
-      <Section tone="light" className="!bg-[#ffffff] !pt-8">
-        <Container>
-          <ProductsPreviewSwitcher
-            categories={CATEGORIES}
-            pillars={pillarCards}
-            products={productPreviews}
-            categoryShortcuts={categoryShortcuts}
-          />
-        </Container>
-      </Section>
-
-      {/* ── 3. Technical FAQ ── */}
-      <Section tone="light" className="!bg-[#ffffff] !mt-0 !pt-8">
-        <Container>
-          <SectionHeading
-            eyebrow="Equipment FAQ"
-            title="Frequently Asked Questions on Products"
-            description="Direct answers regarding lead times, hazardous area certifications, and comprehensive warranty coverage."
-            align="center"
-          />
-          <div className="max-w-[840px] mx-auto mt-10">
-            <ServiceFaqAccordion items={faqItems} />
-          </div>
-        </Container>
-      </Section>
-
       <FaqPageJsonLd items={productsListingFaq} />
 
-      {/* ── 4. CTA Section ── */}
-      <CTASection
-        variant="white"
-        eyebrow="Catalog & Sizing Quotations"
-        title="Request Official Datasheets & Commercial Pricing"
-        description="Our product sales engineers provide competitive pricing, certified compliance documentation, and technical datasheets within 24 hours."
-        primaryCta={{ label: "Request Product Quotation", href: "/contacts/" }}
-        secondaryCta={{ label: "Contact Sales Desk", href: "/contacts/" }}
+      <ProductsPreviewSwitcher
+        categories={CATEGORIES}
+        pillars={pillarCards}
+        products={productPreviews}
+        categoryShortcuts={categoryShortcuts}
+        stats={STATS}
+        faqItems={faqItems}
       />
     </>
   );
